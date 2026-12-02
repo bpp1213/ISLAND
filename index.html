@@ -124,6 +124,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .stp{display:flex;align-items:center;gap:10px}.stp b{font-size:30px;min-width:3.4em;text-align:center}
 .stp button{width:56px;height:56px;border-radius:16px;background:#fff;font-size:30px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .btn{font-size:19px;padding:0 16px;min-height:52px}
+.stp .btn.on{background:#1b9aaa;color:#fff}
 .btn.warn{color:#c0392b}
 .shop{display:grid;gap:12px}
 .item{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:20px;padding:12px 16px;font-size:22px;font-weight:700}
@@ -260,12 +261,12 @@ const stars=(n,m=3)=>`<div class="stars">${[0,1,2].slice(0,m).map(i=>star(i<n)).
 const WORDS=[['apple','🍎'],['cat','🐱'],['dog','🐶'],['fish','🐟'],['bee','🐝'],['ball','⚽'],['car','🚗'],['sun','☀️'],['moon','🌙'],['egg','🥚'],['hat','🎩'],['pig','🐷'],['duck','🦆'],['frog','🐸'],['cake','🍰'],['tree','🌳'],['star','⭐'],['bear','🐻'],['book','📖'],['banana','🍌'],['milk','🥛'],['bus','🚌'],['lion','🦁'],['bird','🐦'],['rain','🌧️'],['house','🏠'],['flower','🌸'],['shoe','👟'],['horse','🐴'],['snake','🐍'],['train','🚆'],['clock','⏰'],['pizza','🍕'],['robot','🤖'],['rocket','🚀'],['turtle','🐢'],['rabbit','🐰'],['monkey','🐵'],['pencil','✏️'],['orange','🍊'],['cow','🐮'],['fox','🦊'],['bed','🛏️'],['key','🔑'],['cup','🥤'],['owl','🦉'],['ant','🐜'],['box','📦']].map(([w,e])=>({w,e}));
 const THINGS=['🐟','🌸','🍓','⭐','🐞','🍎','🐠','🌼','🐱','🎈'];
 const WORLDS={
- alvin:[{k:'en',n:'英文島',lv:[{id:'e1',n:'聽音選圖',t:'listen'},{id:'e2',n:'看圖選字',t:'read'},{id:'e3',n:'開頭字母',t:'first'},{id:'e4',n:'跟我唸',t:'speak'},{id:'e5',n:'大挑戰',t:'mix'},{id:'e6',n:'缺了誰',t:'miss'},{id:'e7',n:'聽音選字',t:'hear'},{id:'e8',n:'拼拼看',t:'spell'},{id:'e9',n:'幾個呢',t:'qty'},{id:'e10',n:'超級挑戰',t:'mix2'}]},
-  {k:'zy',n:'注音島',lv:[{id:'z1',n:'開頭聲母',t:'zini'},{id:'z2',n:'找韻母',t:'zfin'},{id:'z3',n:'看注音',t:'zread'},{id:'z4',n:'聽音拼音',t:'zhear'},{id:'z5',n:'哪個聲調',t:'ztone'},{id:'z6',n:'拼注音',t:'zspell'},{id:'z7',n:'超級挑戰',t:'zmix'}]},
-  {k:'pop',n:'點點樂'}],
- lulu:[{k:'math',n:'數字花園',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'}]},
-  {k:'len',n:'英文小島',lv:[{id:'l1',n:'動物',t:'lpic',pool:'ani',o:2},{id:'l2',n:'東西',t:'lpic',pool:'thing',o:2},{id:'l3',n:'顏色',t:'lcol',o:2},{id:'l4',n:'三選一',t:'lpic',pool:'all',o:3},{id:'l5',n:'顏色三選一',t:'lcol',o:3}]},
-  {k:'pop',n:'點點樂'}]
+ alvin:[{k:'en',n:'英文島',e:'English Island',lv:[{id:'e1',n:'聽音選圖',t:'listen'},{id:'e2',n:'看圖選字',t:'read'},{id:'e3',n:'開頭字母',t:'first'},{id:'e4',n:'跟我唸',t:'speak'},{id:'e5',n:'大挑戰',t:'mix'},{id:'e6',n:'缺了誰',t:'miss'},{id:'e7',n:'聽音選字',t:'hear'},{id:'e8',n:'拼拼看',t:'spell'},{id:'e9',n:'幾個呢',t:'qty'},{id:'e10',n:'超級挑戰',t:'mix2'}]},
+  {k:'zy',n:'注音島',e:'Zhuyin Island',lv:[{id:'z1',n:'開頭聲母',t:'zini'},{id:'z2',n:'找韻母',t:'zfin'},{id:'z3',n:'看注音',t:'zread'},{id:'z4',n:'聽音拼音',t:'zhear'},{id:'z5',n:'哪個聲調',t:'ztone'},{id:'z6',n:'拼注音',t:'zspell'},{id:'z7',n:'超級挑戰',t:'zmix'}]},
+  {k:'pop',n:'點點樂',e:'Tap tap game'}],
+ lulu:[{k:'math',n:'數字花園',e:'Number Garden',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'}]},
+  {k:'len',n:'英文小島',e:'English Island',lv:[{id:'l1',n:'動物',t:'lpic',pool:'ani',o:2},{id:'l2',n:'東西',t:'lpic',pool:'thing',o:2},{id:'l3',n:'顏色',t:'lcol',o:2},{id:'l4',n:'三選一',t:'lpic',pool:'all',o:3},{id:'l5',n:'顏色三選一',t:'lcol',o:3}]},
+  {k:'pop',n:'點點樂',e:'Tap tap game'}]
 };
 const wi={alvin:0,lulu:0};
 const W=()=>WORLDS[cur][wi[cur]];
@@ -275,13 +276,14 @@ const ZW=[['貓','🐱','ㄇㄠ',1],['狗','🐶','ㄍㄡ',3],['牛','🐮','ㄋ
 const TM=['','','ˊ','ˇ','ˋ'],INIT='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ';
 const ZG=['ㄅㄆㄇㄈ','ㄉㄊㄋㄌ','ㄍㄎㄏ','ㄐㄑㄒ','ㄓㄔㄕㄖ','ㄗㄘㄙ','ㄚㄛㄜㄝ','ㄞㄟㄠㄡ','ㄢㄣㄤㄥㄦ','ㄧㄨㄩ'],ZALL=ZG.join('');
 const ini=w=>INIT.includes(w.z[0])?w.z[0]:'',fin=w=>w.z.slice(ini(w).length),zyT=w=>w.z+TM[w.t];
-const ITEMS={cat:[{id:'bow',n:'蝴蝶結',p:3},{id:'scarf',n:'小圍巾',p:6},{id:'crown',n:'皇冠',p:10}],eel:[{id:'coral',n:'珊瑚',p:3},{id:'starf',n:'海星',p:6},{id:'chest',n:'寶箱',p:10}]};
-const PETN={cat:'貓咪',eel:'花園鰻'};
+const ITEMS={cat:[{id:'bow',n:'蝴蝶結',p:3,e:'bow'},{id:'scarf',n:'小圍巾',p:6,e:'scarf'},{id:'crown',n:'皇冠',p:10,e:'crown'}],eel:[{id:'coral',n:'珊瑚',p:3,e:'coral'},{id:'starf',n:'海星',p:6,e:'starfish'},{id:'chest',n:'寶箱',p:10,e:'treasure chest'}]};
+const PETN={cat:'貓咪',eel:'花園鰻'},PETE={cat:'kitty',eel:'garden eel'};
 const GROW=[0,5,15,30];
 const stageOf=k=>GROW.filter(g=>k.earned>=g).length-1;
 const STN={cat:['小小貓','小貓咪','大貓咪','貓咪國王'],eel:['花園鰻 1 隻','花園鰻 2 隻','花園鰻 3 隻','花園鰻一大家族']};
 const NUMC=['#ef6f9c','#1b9aaa','#f39c12','#6c5ce7','#27ae60'];
-const PRAISE=['答對了！','好棒！','太厲害了！','你好聰明！'];
+const PRAISE=['答對了！','好棒！','太厲害了！','你好聰明！'],PRAISE_E=['Great job!','Correct!','Awesome!','You are so smart!','Well done!'];
+const EN={'聽一聽，是哪一個？':'Listen. Which one is it?','這是哪個英文單字？':'Which word is this?','第一個字母是什麼？':'What is the first letter?','跟我一起唸！':'Say it with me!','數一數，有幾個？':"Let's count. How many are there?",'哪一邊比較多？':'Which side has more?','再多一個，現在有幾個？':'One more. How many now?','少了哪個字母？':'Which letter is missing?','聽一聽，是哪個單字？':'Listen. Which word is it?','照順序拼出單字！':'Spell the word!','聽一聽，是哪一組？':'Listen. Which group is it?','開頭的聲母是哪一個？':'Which zhuyin comes first?','後面的韻母是哪一個？':'Which zhuyin comes next?','這個注音是哪一個？':'Which picture matches this zhuyin?','聽一聽，注音怎麼拼？':'Listen. How do you spell it in zhuyin?','是第幾聲？':'Which tone is it?','照順序拼出注音！':'Spell it in zhuyin!','點點看，是哪一個？':'Tap the right one!','點點看，是哪個顏色？':'Tap the right color!'};
 
 /* ---------- state ---------- */
 const KEY='islandGame.v1';
@@ -289,7 +291,7 @@ const blank=name=>({name,pet:null,stars:0,earned:0,best:{},owned:[],date:'',left
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.kids)S={minutes:10,kids:{alvin:blank('Alvin'),lulu:blank('LuLu')}};
-S.faces=S.faces||{};
+S.faces=S.faces||{};if(!S.voice)S.voice='en';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let cur=null,screen='home',R=null,modal=false;
@@ -298,16 +300,23 @@ function refreshDay(k){if(k.date!==today()){k.date=today();k.left=S.minutes*60}}
 
 /* ---------- sound ---------- */
 const synth=window.speechSynthesis;
-if(synth)synth.onvoiceschanged=()=>{};
+if(synth)synth.onvoiceschanged=()=>{for(const k in vCache)delete vCache[k]};
+const vCache={};
+function bestVoice(lang){if(vCache[lang])return vCache[lang];const vs=synth.getVoices();if(!vs.length)return null;
+ let c=vs.filter(v=>v.lang.replace('_','-')===lang);if(!c.length)c=vs.filter(v=>v.lang.startsWith(lang.slice(0,2)));
+ const sc=v=>(/premium/i.test(v.name)?6:0)+(/enhanced|增強|加強/i.test(v.name)?4:0)+(/meijia|美佳|samantha|ava|allison|susan|zoe/i.test(v.name)?2:0)+(v.localService?1:0)-(/novelty|whisper|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|zarvox|albert|fred|junior|ralph|kathy|bahh|wobble|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i.test(v.name)?10:0);
+ c.sort((a,b)=>sc(b)-sc(a));return vCache[lang]=c[0]||null}
 function say(text,lang='zh-TW',queue){
  if(!synth||!text)return;
  try{
   if(!queue)synth.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang.startsWith('en')?.78:.95;u.pitch=1.1;
-  const vs=synth.getVoices();const v=vs.find(v=>v.lang.replace('_','-')===lang)||vs.find(v=>v.lang.startsWith(lang.slice(0,2)));
+  const v=bestVoice(lang);
   if(v)u.voice=v;synth.speak(u);
  }catch(e){}
 }
+function T(zh,en,q){if(S.voice==='zh')say(zh,'zh-TW',q);else say(en,'en-US',q)}
+function praise(q){S.voice==='zh'?say(pick(PRAISE),'zh-TW',q):say(pick(PRAISE_E),'en-US',q)}
 let ac=null;
 function tone(f,d,type='sine',w=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const ding=()=>{tone(660,.15);tone(880,.3,'sine',.12)}, boop=()=>tone(200,.25,'triangle');
@@ -375,11 +384,11 @@ $('#kids').onclick=e=>{const b=e.target.closest('.kid');if(!b)return;enterKid(b.
 function enterKid(id){cur=id;const k=K();refreshDay(k);save();
  if(!k.pet){$('#pickT').textContent=`${k.name}，選一隻你的寵物！`;
   $('#pickOpts').innerHTML=['cat','eel'].map(p=>`<button class="kid ${id}" data-p="${p}"><div class="pv scene ${p}">${(p==='cat'?catSVG:eelSVG)(1,[],false)}</div><strong>${PETN[p]}</strong></button>`).join('');
-  show('pick');say(`${k.name}，你想養貓咪，還是花園鰻？`);return}
+  show('pick');T(`${k.name}，你想養貓咪，還是花園鰻？`,`${k.name}, do you want a cat or a garden eel?`);return}
  if(k.left<=0)return sleep();
- renderHub();show('hub');say(`${k.name}，歡迎回來！`);
+ renderHub();show('hub');T(`${k.name}，歡迎回來！`,`Welcome back, ${k.name}!`);
 }
-$('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;K().pet=b.dataset.p;save();ding();say(`你選了${PETN[K().pet]}！拿星星讓牠長大吧！`);renderHub();show('hub')};
+$('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;K().pet=b.dataset.p;save();ding();T(`你選了${PETN[K().pet]}！拿星星讓牠長大吧！`,`You picked the ${PETE[K().pet]}! Collect stars to help it grow!`);renderHub();show('hub')};
 
 /* ---------- hub ---------- */
 const faceHTML=w=>S.faces[w]?`<img src="${S.faces[w]}" alt="">`:`<span class="ff">${w==='dad'?'爸':'媽'}</span>`;
@@ -398,17 +407,17 @@ function renderHub(){const k=K(),st=stageOf(k),w=W();
  $('#map').innerHTML=lv.map((l,i)=>{const lock=i>0&&!(k.best[lv[i-1].id]>0);
   return `<button class="stone${lock?' lock':''}" data-i="${i}" ${lock?'aria-disabled="true"':''}><span class="n">${i+1}</span><span class="l">${l.n}</span>${stars(k.best[l.id]||0)}</button>`}).join('');
 }
-$('#tabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wi[cur]=+b.dataset.w;renderHub();say(W().n)};
-$('#map').onclick=e=>{if(e.target.closest('#popGo'))return startPop();const b=e.target.closest('.stone');if(!b)return;if(b.classList.contains('lock')){boop();say('先完成前面的關卡喔');return}startLevel(+b.dataset.i)};
-$('#feed').onclick=()=>{const k=K();if(k.stars<1){boop();say('去闖關拿星星吧！');return}
- k.stars--;save();renderHub();ding();say(k.pet==='cat'?'喵～好好吃，謝謝你！':'好好吃，謝謝你！');
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wi[cur]=+b.dataset.w;renderHub();T(W().n,W().e)};
+$('#map').onclick=e=>{if(e.target.closest('#popGo'))return startPop();const b=e.target.closest('.stone');if(!b)return;if(b.classList.contains('lock')){boop();T('先完成前面的關卡喔','Finish the level before this one first!');return}startLevel(+b.dataset.i)};
+$('#feed').onclick=()=>{const k=K();if(k.stars<1){boop();T('去闖關拿星星吧！','Play a level to get more stars!');return}
+ k.stars--;save();renderHub();ding();T(k.pet==='cat'?'喵～好好吃，謝謝你！':'好好吃，謝謝你！',k.pet==='cat'?'Meow! Yummy! Thank you!':'Yummy! Thank you!');
  const h=$('#hearts');for(let i=0;i<5;i++){const s=document.createElement('span');s.textContent='♥';s.style.left=(30+Math.random()*40)+'%';s.style.animationDelay=i*.15+'s';h.appendChild(s)}};
 $('#shopBtn').onclick=()=>{renderShop();openMod('shop')};
 function renderShop(){const k=K();$('#shopT').textContent=`${PETN[k.pet]}商店（有 ${k.stars} 顆星星）`;
  $('#shopList').innerHTML=ITEMS[k.pet].map(it=>{const o=k.owned.includes(it.id);
   return `<div class="item"><span>${it.n}</span>${o?'<span>已擁有</span>':`<button class="btn" data-b="${it.id}" ${k.stars<it.p?'disabled':''}>${star(1)}${it.p}</button>`}</div>`}).join('')}
 $('#shopList').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const k=K(),it=ITEMS[k.pet].find(i=>i.id===b.dataset.b);
- k.stars-=it.p;k.owned.push(it.id);save();ding();say(`買到${it.n}了！`);renderShop();renderHub()};
+ k.stars-=it.p;k.owned.push(it.id);save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();renderHub()};
 
 /* ---------- questions ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -457,14 +466,14 @@ function makeQ(lv){
    onok:()=>{$('#fw').innerHTML=w.w}, after:w.w}}
  if(t==='speak'){const w=newWord();return{zh:'跟我一起唸！',en:w.w,speak:true,stage:`<span class="big">${w.e}</span><span class="word">${w.w}</span>`,opts:[]}}
  if(t==='count'){const n=lv.max===5?rnd(1,5):rnd(3,10);return{zh:'數一數，有幾個？',stage:items(n,pick(THINGS),true),tap:1,opts:numOpts(n,1,lv.max).map(numBtn),ans:n}}
- if(t==='find'){const n=rnd(1,10);return{zh:`找到數字 ${n}`,stage:'',opts:numOpts(n,1,10).map(numBtn),ans:n}}
+ if(t==='find'){const n=rnd(1,10);return{zh:`找到數字 ${n}`,ze:`Find the number ${n}`,stage:'',opts:numOpts(n,1,10).map(numBtn),ans:n}}
  if(t==='more'){let a=rnd(1,8),b;do{b=rnd(1,10)}while(Math.abs(a-b)<2);const e=pick(THINGS);
   return{zh:'哪一邊比較多？',stage:'',cls:'panels',opts:[{html:items(a,e),val:a},{html:items(b,e),val:b}],ans:Math.max(a,b)}}
  if(t==='plus1'){const n=rnd(1,6),e=pick(THINGS);return{zh:'再多一個，現在有幾個？',stage:items(n,e)+`<span class="plus">+</span><span class="it new">${e}</span>`,opts:numOpts(n+1,1,10).map(numBtn),ans:n+1}}
 }
 function startLevel(i){R={i,lv:W().lv[i],n:0,score:0,used:new Set(),q:null,lock:false,miss:false};show('quiz');nextQ()}
 function nextQ(){stopRec();if(R.n>=5)return finish();R.q=makeQ(R.lv);R.lock=false;R.miss=false;R.cnt=0;R.n++;renderQ();intro()}
-function intro(){const q=R.q;say(q.zh);if(q.en)say(q.en,'en-US',true);if(q.zw)say(q.zw,'zh-TW',true)}
+function intro(){const q=R.q;T(q.zh,q.ze||EN[q.zh]||'');if(q.en)say(q.en,'en-US',true);if(q.zw)say(q.zw,'zh-TW',true)}
 function renderQ(){const q=R.q;
  $('#dots').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('');
  $('#qtext').textContent=q.zh;$('#stage').innerHTML=q.stage;
@@ -474,17 +483,17 @@ function renderQ(){const q=R.q;
 }
 $('#replay').onclick=()=>R&&intro();
 $('#quitQ').onclick=()=>{stopRec();renderHub();show('hub')};
-$('#stage').onclick=e=>{const b=e.target.closest('button.it');if(!b||!R.q.tap||b.classList.contains('t'))return;R.cnt++;b.dataset.n=R.cnt;b.classList.add('t');say(String(R.cnt))};
+$('#stage').onclick=e=>{const b=e.target.closest('button.it');if(!b||!R.q.tap||b.classList.contains('t'))return;R.cnt++;b.dataset.n=R.cnt;b.classList.add('t');T(String(R.cnt),String(R.cnt))};
 $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled||R.lock)return;const q=R.q,o=q.opts[+b.dataset.k];
  if(q.spell){
   if(o.val===q.spell[q.pos]){$$('#sw u')[q.pos].textContent=o.val;b.classList.add('ok');b.disabled=true;q.pos++;tone(520+q.pos*90,.15);
-   if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;q.onok&&q.onok();say(pick(PRAISE));say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
+   if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();R.miss=true}
   return}
  if(o.say)say(o.say,'en-US');
  if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;q.onok&&q.onok();
-  say(pick(PRAISE),'zh-TW',!!o.say);if(q.after)say(q.after,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1700)}
- else{b.classList.add('no');b.disabled=true;boop();R.miss=true;say('再試試看','zh-TW',!!o.say)}
+  praise(!!o.say);if(q.after)say(q.after,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1700)}
+ else{b.classList.add('no');b.disabled=true;boop();R.miss=true;T('再試試看','Try again!',!!o.say)}
 };
 
 /* ---------- speaking (record & replay) ---------- */
@@ -496,7 +505,7 @@ function renderSpeak(){
  if(!micOK)$('#stage').insertAdjacentHTML('beforeend','<p class="note" style="width:100%">大聲跟著唸一次，唸完按「唸好了」！</p>');
  $('#sL').onclick=()=>say(R.q.en,'en-US');
  if(micOK){$('#sR').onclick=recToggle;$('#sP').onclick=()=>{if(recURL){try{new Audio(recURL).play()}catch(e){}}}}
- $('#sD').onclick=()=>{if(R.lock)return;R.lock=true;stopRec();R.score++;ding();say(pick(PRAISE));setTimeout(()=>screen==='quiz'&&nextQ(),1200)};
+ $('#sD').onclick=()=>{if(R.lock)return;R.lock=true;stopRec();R.score++;ding();praise();setTimeout(()=>screen==='quiz'&&nextQ(),1200)};
 }
 async function recToggle(){const b=$('#sR');
  if(rec&&rec.state==='recording'){rec.stop();return}
@@ -516,7 +525,7 @@ function finish(){const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,
  $('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`拿到 ${got} 顆星星！`;
  $('#resS').textContent=grew?`哇！${PETN[k.pet]}長大了，變成「${STN[k.pet][stageOf(k)]}」！`:`答對 ${R.score} 題，${PETN[k.pet]}好開心！`;
- show('result');ding();say(`拿到${got}顆星星！`+(grew?`${PETN[k.pet]}長大了！`:''));
+ show('result');ding();T(`拿到${got}顆星星！`+(grew?`${PETN[k.pet]}長大了！`:''),`You got ${got} star${got>1?'s':''}!`+(grew?` Your ${PETE[k.pet]} grew bigger!`:''));
 }
 $('#again').onclick=()=>R.pop?startPop():startLevel(R.i);
 
@@ -530,20 +539,20 @@ function clearPop(){P.items.forEach(i=>i.el.remove());P.items=[];pa.innerHTML=''
 function startPop(){R={pop:true};const L=cur==='lulu';
  Object.assign(P,{L,score:0,t:60,mult:1,multT:0,next:.3,petNext:rnd(7,10),faceNext:L?rnd(6,8):rnd(3,5),tgT:0,tgi:rnd(0,2),run:false});
  clearPop();$('#ptg').innerHTML='';hud();show('pop');
- let n=3;const o=$('#pcd');o.style.display='grid';o.textContent=n;tone(520,.15);say('準備好了嗎？');
+ let n=3;const o=$('#pcd');o.style.display='grid';o.textContent=n;tone(520,.15);T('準備好了嗎？','Ready?');
  const iv=setInterval(()=>{if(screen!=='pop'){clearInterval(iv);o.style.display='none';return}n--;
   if(n>0){o.textContent=n;tone(520,.15)}else{clearInterval(iv);o.style.display='none';tone(880,.25);newTarget();P.run=true;P.last=performance.now();requestAnimationFrame(loop)}},800);
 }
 function newTarget(){let tg;
- if(P.L){if(P.tgi%2===0){const n=rnd(1,10);tg={show:n+'',val:n+'',d:()=>rnd(1,10)+'',z:`找到數字 ${n}`}}
-  else{const pool=WORDS.filter(x=>LW.all.includes(x.w)),w=pick(pool);tg={show:w.e,val:w.e,d:()=>pick(pool).e,z:'找到',e:w.w,pic:1}}}
+ if(P.L){if(P.tgi%2===0){const n=rnd(1,10);tg={show:n+'',val:n+'',d:()=>rnd(1,10)+'',z:`找到數字 ${n}`,ze:`Find number ${n}`}}
+  else{const pool=WORDS.filter(x=>LW.all.includes(x.w)),w=pick(pool);tg={show:w.e,val:w.e,d:()=>pick(pool).e,z:'找到',ze:'Find the',e:w.w,pic:1}}}
  else{const k=P.tgi%3;
-  if(k===0){const s=pick([...ZALL]),d=simSym(s,4);tg={show:s,val:s,d:()=>pick(d),z:'點掉這個注音'}}
-  if(k===1){const ab='abdefghmnpqrtuwy',s=pick([...ab]),sim={b:'dpq',d:'bpq',p:'bdq',q:'bdp',m:'nwu',n:'mhu',u:'nw',w:'mu',h:'nb',e:'a',a:'e'},d=[...(sim[s]||''),...shuffle([...ab].filter(c=>c!==s)).slice(0,3)];tg={show:s,val:s,d:()=>pick(d),z:'找英文字母',e:s}}
-  if(k===2){const n=rnd(1,20),d=[n-1,n+1,n>10?n-10:n+10,+[...(n+'')].reverse().join('')].filter(x=>x>0&&x<=20&&x!==n);tg={show:n+'',val:n+'',d:()=>(d.length?pick(d):rnd(1,20))+'',z:`找數字 ${n}`}}}
+  if(k===0){const s=pick([...ZALL]),d=simSym(s,4);tg={show:s,val:s,d:()=>pick(d),z:'點掉這個注音',ze:'Tap this zhuyin!'}}
+  if(k===1){const ab='abdefghmnpqrtuwy',s=pick([...ab]),sim={b:'dpq',d:'bpq',p:'bdq',q:'bdp',m:'nwu',n:'mhu',u:'nw',w:'mu',h:'nb',e:'a',a:'e'},d=[...(sim[s]||''),...shuffle([...ab].filter(c=>c!==s)).slice(0,3)];tg={show:s,val:s,d:()=>pick(d),z:'找英文字母',ze:'Find the letter',e:s}}
+  if(k===2){const n=rnd(1,20),d=[n-1,n+1,n>10?n-10:n+10,+[...(n+'')].reverse().join('')].filter(x=>x>0&&x<=20&&x!==n);tg={show:n+'',val:n+'',d:()=>(d.length?pick(d):rnd(1,20))+'',z:`找數字 ${n}`,ze:`Find number ${n}`}}}
  P.tg=tg;P.tgi++;P.tgT=12;
  const el=$('#ptg');el.innerHTML=`<small>目標</small><b>${tg.show}</b>`;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
- say(tg.z);if(tg.e)say(tg.e,'en-US',true);
+ T(tg.z,tg.ze);if(tg.e)say(tg.e,'en-US',true);
 }
 function spawn(kind){const H=pa.clientHeight,Wd=pa.clientWidth,L=P.L,sz=Math.round(Math.min(L?140:104,Wd/4.2));
  const el=document.createElement('button');el.className='pi '+kind;el.style.width=el.style.height=sz+'px';el.style.fontSize=sz+'px';
@@ -579,8 +588,8 @@ function hitEl(el){const it=P.items.find(i=>i.el===el);if(!it||it.dead||!P.run)r
  if(it.kind==='n'){
   if(it.val===P.tg.val){P.score+=P.mult;burst(it,'+'+P.mult,P.mult>1?'#e0a100':'#1f9d55');tone(660+rnd(0,300),.12);kill(it)}
   else if(!it.wob){it.wob=1;el.classList.add('wob');setTimeout(()=>{it.wob=0;el.classList.remove('wob')},380)}}
- else if(it.kind==='pet'){P.mult=2;P.multT=5;burst(it,'×2','#e0a100');ding();say('分數兩倍！');kill(it)}
- else{P.score=Math.max(0,P.score-1);burst(it,'-1','#e74c3c');boop();say(pick(['哎呀！','被爸媽抓到了！']));pa.classList.remove('hurt');void pa.offsetWidth;pa.classList.add('hurt');kill(it)}
+ else if(it.kind==='pet'){P.mult=2;P.multT=5;burst(it,'×2','#e0a100');ding();T('分數兩倍！','Double points!');kill(it)}
+ else{P.score=Math.max(0,P.score-1);burst(it,'-1','#e74c3c');boop();(Math.random()<.5?T('哎呀！','Oops!'):T('被爸媽抓到了！','Mom and Dad caught you!'));pa.classList.remove('hurt');void pa.offsetWidth;pa.classList.add('hurt');kill(it)}
  hud();
 }
 let pdown=false;
@@ -595,7 +604,7 @@ function endPop(){P.run=false;clearPop();const k=K(),before=stageOf(k),L=P.L,sc=
  scene($('#resScene'),k);$('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`點點樂 ${sc} 分！`;
  $('#resS').textContent=(rec&&sc>0?'新紀錄！':`最高紀錄 ${k.popBest||0} 分`)+(grew?`　${PETN[k.pet]}長大了！`:'');
- show('result');ding();say(`時間到！你得到${sc}分`+(rec&&sc>0?'，是新紀錄！':''));
+ show('result');ding();T(`時間到！你得到${sc}分`+(rec&&sc>0?'，是新紀錄！':''),`Time is up! You got ${sc} point${sc===1?'':'s'}`+(rec&&sc>0?'. A new record!':'!'));
 }
 $('#toHub').onclick=()=>{renderHub();show('hub')};
 
@@ -603,9 +612,9 @@ $('#toHub').onclick=()=>{renderHub();show('hub')};
 function drawTime(){if(!cur)return;const k=K(),tot=S.minutes*60,p=Math.max(0,Math.min(1,k.left/tot));
  $$('.tbar').forEach(t=>{t.querySelector('i').style.width=(p*100)+'%';t.querySelector('i').style.setProperty('--g',p>.5?'#4cc27a':p>.2?'#f5b82e':'#ff6f59');
   t.querySelector('b').textContent=k.left>=60?`還剩 ${Math.ceil(k.left/60)} 分鐘`:`還剩 ${k.left} 秒`})}
-function sleep(){stopRec();P.run=false;const k=K();scene($('#sleepScene'),k,true);$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');say(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`)}
+function sleep(){stopRec();P.run=false;const k=K();scene($('#sleepScene'),k,true);$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
 setInterval(()=>{if(!cur||modal||document.hidden||!['hub','quiz','result','pop'].includes(screen))return;const k=K();
- k.left=Math.max(0,k.left-1);if(k.left===60)say('還剩一分鐘喔');if(k.left%5===0)save();drawTime();if(k.left<=0){save();sleep()}},1000);
+ k.left=Math.max(0,k.left-1);if(k.left===60)T('還剩一分鐘喔','One minute left!');if(k.left%5===0)save();drawTime();if(k.left<=0){save();sleep()}},1000);
 
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
@@ -624,7 +633,9 @@ $('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.
  $('#gateA').textContent=gIn};
 let confirmReset=false;
 function renderSet(){
- $('#setBody').innerHTML=`<div class="srow"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
+ $('#setBody').innerHTML=`<div class="srow"><span>說明語音</span><div class="stp"><button class="btn${S.voice==='en'?' on':''}" data-v="en" style="width:auto">English</button><button class="btn${S.voice==='zh'?' on':''}" data-v="zh" style="width:auto">中文</button></div></div>
+ <p class="hint" style="text-align:start">注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
+ <div class="srow" style="margin-top:12px"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
  ${['alvin','lulu'].map(id=>{const k=S.kids[id];refreshDay(k);return `<div class="srow" style="margin-top:12px"><span>${k.name}：今天剩 ${Math.ceil(k.left/60)} 分</span><button class="btn" data-r="${id}">重設今天時間</button></div>`}).join('')}
  <div class="srow" style="margin-top:12px"><span>星星與寵物進度</span><button class="btn warn" id="wipe">${confirmReset?'確定要全部清除？':'重設全部進度'}</button></div>
  <p class="hint" style="margin-top:12px">兩個孩子的時間分開計算，每天自動重新開始。點點樂也算在遊戲時間裡。</p>
@@ -637,6 +648,7 @@ $('#setBody').onchange=e=>{const i=e.target.closest('[data-f]');if(!i||!i.files|
   try{S.faces[who]=c.toDataURL('image/jpeg',.82)}catch(er){}URL.revokeObjectURL(u);save();renderSet()};img.src=u};
 $('#setBody').onclick=e=>{const m=e.target.closest('[data-m]'),r=e.target.closest('[data-r]'),w=e.target.closest('#wipe'),fc=e.target.closest('#fclr');
  if(fc){S.faces={};save();renderSet();return}
+ const vb=e.target.closest('[data-v]');if(vb){S.voice=vb.dataset.v;save();renderSet();T('已改成中文語音','Voice is now English');return}
  if(!m&&!r&&!w)return;
  if(m){const old=S.minutes;S.minutes=Math.max(5,Math.min(60,S.minutes+ +m.dataset.m));const d=(S.minutes-old)*60;
   Object.values(S.kids).forEach(k=>{refreshDay(k);k.left=Math.max(0,Math.min(S.minutes*60,k.left+d))})}
