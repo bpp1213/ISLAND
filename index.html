@@ -215,6 +215,29 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .scene.hasbg{background:none}
 .scene>svg.pet{width:100%;height:100%}
 .stabs .tab.on{background:var(--c);color:#fff}
+.wbox{flex:1;display:flex;gap:20px;align-items:center;justify-content:center;padding:8px 0}
+.wpad{position:relative;width:min(64vh,88vw,580px);aspect-ratio:1;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.12);background:#fffdf6;flex:none}
+.wpad canvas{position:absolute;left:0;top:0;touch-action:none}
+.wpad.shake{animation:shake .4s}
+.wside{display:flex;flex-direction:column;gap:12px;align-items:center;width:210px}
+.wside .act{width:100%;min-height:60px}
+.wword{text-align:center;display:flex;flex-direction:column;align-items:center}.wword .big2{font-size:84px;line-height:1}.wword b{font-size:32px}
+.wmsg{font-size:20px;font-weight:700;text-align:center;margin:0;min-height:58px}
+@media (orientation:portrait){.wbox{flex-direction:column}.wpad{width:min(90vw,58vh)}.wside{flex-direction:row;flex-wrap:wrap;justify-content:center;width:100%}.wside .act{width:auto;flex:1}.wmsg{width:100%;min-height:0}}
+.eqn{font-size:clamp(60px,10vw,110px);letter-spacing:.02em}
+.zyl{font-size:clamp(36px,5.5vw,60px);word-spacing:.3em;text-align:center}
+.wq{font-size:clamp(24px,3.4vw,34px);font-weight:700;text-align:center;margin:0;max-width:900px;line-height:1.45}.wq.story{background:#fff;border-radius:22px;padding:14px 22px}
+.wqp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:100%}.wqp .it{font-size:clamp(30px,4.4vw,44px)}
+.pv10{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;justify-content:center}
+.rod{width:22px;height:200px;border-radius:4px;background:repeating-linear-gradient(#3b82f6 0 18px,#2a66c9 18px 20px);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.cube{width:22px;height:18px;border-radius:3px;background:#ffc93c;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.coins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:760px}
+.clock{width:clamp(190px,30vw,260px);height:auto}
+.ruler{width:min(90vw,560px);height:auto}
+.stk{font-size:clamp(50px,7vw,72px);line-height:1.05;text-align:center}
+.it.sm{font-size:clamp(34px,5vw,50px)}
+.it.gone{opacity:.3;filter:grayscale(1)}.it.gone::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#e74c3c;font-weight:800}
+.chunks .opt{font-size:clamp(30px,4vw,44px)!important;min-height:96px}
 @keyframes wob{50%{scale:.82}}
 @keyframes hurt{30%{background:rgba(231,76,60,.35)}}
 @keyframes fade{to{opacity:0;scale:.3}}
@@ -271,6 +294,13 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
   <div class="pcd" id="pcd"></div>
 </section>
 
+<section class="scr" id="write">
+  <div class="top"><button class="ib" id="quitW" aria-label="回小島"></button><div class="tbar"><i></i><b></b></div><div class="dots" id="wdots"></div></div>
+  <div class="prompt"><button class="ib" id="wsay" aria-label="再聽一次"></button><span id="wtext"></span></div>
+  <div class="wbox"><div class="wpad" id="wpad"><canvas id="wc1"></canvas><canvas id="wc2"></canvas></div>
+    <div class="wside"><div class="wword" id="wword"></div><p class="wmsg" id="wmsg"></p><button class="act" id="wdemo">看示範</button><button class="act" id="wclear">重寫</button></div></div>
+</section>
+
 <section class="scr" id="result">
   <div class="top"><div class="tbar"><i></i><b></b></div></div>
   <div class="res"><div class="scene" id="resScene"></div><div class="bigstars" id="resStars"></div><h2 id="resT"></h2><p class="sub" id="resS"></p>
@@ -309,14 +339,18 @@ const stars=(n,m=3)=>`<div class="stars">${[0,1,2].slice(0,m).map(i=>star(i<n)).
 const WORDS=[['apple','🍎'],['cat','🐱'],['dog','🐶'],['fish','🐟'],['bee','🐝'],['ball','⚽'],['car','🚗'],['sun','☀️'],['moon','🌙'],['egg','🥚'],['hat','🎩'],['pig','🐷'],['duck','🦆'],['frog','🐸'],['cake','🍰'],['tree','🌳'],['star','⭐'],['bear','🐻'],['book','📖'],['banana','🍌'],['milk','🥛'],['bus','🚌'],['lion','🦁'],['bird','🐦'],['rain','🌧️'],['house','🏠'],['flower','🌸'],['shoe','👟'],['horse','🐴'],['snake','🐍'],['train','🚆'],['clock','⏰'],['pizza','🍕'],['robot','🤖'],['rocket','🚀'],['turtle','🐢'],['rabbit','🐰'],['monkey','🐵'],['pencil','✏️'],['orange','🍊'],['cow','🐮'],['fox','🦊'],['bed','🛏️'],['key','🔑'],['cup','🥤'],['owl','🦉'],['ant','🐜'],['box','📦'],['eye','👁️'],['ear','👂'],['nose','👃'],['mouth','👄'],['hand','✋'],['foot','🦶'],['grapes','🍇'],['strawberry','🍓'],['watermelon','🍉'],['lemon','🍋']].map(([w,e])=>({w,e}));
 const THINGS=['🐟','🌸','🍓','⭐','🐞','🍎','🐠','🌼','🐱','🎈'];
 const WORLDS={
- alvin:[{k:'en',n:'英文島',e:'English Island',lv:[{id:'e1',n:'聽音選圖',t:'listen'},{id:'e2',n:'看圖選字',t:'read'},{id:'e3',n:'開頭字母',t:'first'},{id:'e4',n:'跟我唸',t:'speak'},{id:'e5',n:'大挑戰',t:'mix'},{id:'e6',n:'缺了誰',t:'miss'},{id:'e7',n:'聽音選字',t:'hear'},{id:'e8',n:'拼拼看',t:'spell'},{id:'e9',n:'幾個呢',t:'qty'},{id:'e10',n:'超級挑戰',t:'mix2'},{id:'e11',n:'相反詞',t:'opp'},{id:'e12',n:'顏色單字',t:'colw'},{id:'e13',n:'句子填空',t:'sent'},{id:'e14',n:'這是什麼',t:'qa'},{id:'e15',n:'終極挑戰',t:'mix3'}]},
+ alvin:[{k:'en',n:'英文島',e:'English Island',lv:[{id:'e1',n:'聽音選圖',t:'listen'},{id:'e2',n:'看圖選字',t:'read'},{id:'e3',n:'開頭字母',t:'first'},{id:'e4',n:'跟我唸',t:'speak'},{id:'e5',n:'大挑戰',t:'mix'},{id:'e6',n:'缺了誰',t:'miss'},{id:'e7',n:'聽音選字',t:'hear'},{id:'e8',n:'拼拼看',t:'spell'},{id:'e9',n:'幾個呢',t:'qty'},{id:'e10',n:'超級挑戰',t:'mix2'},{id:'e11',n:'相反詞',t:'opp'},{id:'e12',n:'顏色單字',t:'colw'},{id:'e13',n:'句子填空',t:'sent'},{id:'e14',n:'這是什麼',t:'qa'},{id:'e15',n:'終極挑戰',t:'mix3'},{id:'e16',n:'自然發音',t:'phon'},{id:'e17',n:'押韻',t:'rhyme'},{id:'e18',n:'常見字',t:'sight'},{id:'e19',n:'看圖選句',t:'psent'},{id:'e20',n:'英文大挑戰',t:'emix4'}]},
   {k:'zy',n:'注音島',e:'Zhuyin Island',lv:[{id:'z1',n:'開頭聲母',t:'zini'},{id:'z2',n:'找韻母',t:'zfin'},{id:'z3',n:'看注音',t:'zread'},{id:'z4',n:'聽音拼音',t:'zhear'},{id:'z5',n:'哪個聲調',t:'ztone'},{id:'z6',n:'拼注音',t:'zspell'},{id:'z7',n:'超級挑戰',t:'zmix'},{id:'z8',n:'介音',t:'zmed'},{id:'z9',n:'詞的注音',t:'zw2read'},{id:'z10',n:'看注音找圖',t:'zw2pic'},{id:'z11',n:'詞的聲調',t:'zw2tone'},{id:'z12',n:'缺了哪個',t:'zw2miss'},{id:'z13',n:'聽音高手',t:'zhear2'},{id:'z14',n:'拼音加聲調',t:'zspell2'},{id:'z15',n:'終極挑戰',t:'zmix2'}]},
-  {k:'cn',n:'國語島',e:'Chinese Island',lv:[{id:'c1',n:'看圖認字',t:'cpic'},{id:'c2',n:'聽音選字',t:'chear'},{id:'c3',n:'長得像的字',t:'clook'},{id:'c4',n:'量詞',t:'cmw'},{id:'c5',n:'相反詞',t:'copp'}]},
+  {k:'cn',n:'國語島',e:'Chinese Island',lv:[{id:'c1',n:'看圖認字',t:'cpic'},{id:'c2',n:'聽音選字',t:'chear'},{id:'c3',n:'長得像的字',t:'clook'},{id:'c4',n:'量詞',t:'cmw'},{id:'c5',n:'相反詞',t:'copp'},{id:'c6',n:'部首',t:'crad'},{id:'c7',n:'選對的字',t:'cword'},{id:'c8',n:'量詞進階',t:'cmw2'},{id:'c9',n:'標點符號',t:'cpunc'},{id:'c10',n:'讀注音句子',t:'csent'},{id:'c11',n:'句子排排看',t:'corder'},{id:'c12',n:'相反詞進階',t:'copp2'},{id:'c13',n:'意思一樣',t:'csyn'},{id:'c14',n:'聽故事',t:'cstory'},{id:'c15',n:'國語大挑戰',t:'cmix2'}]},
+  {k:'amath',n:'數學島',e:'Math Island',lv:[{id:'a1',n:'認識數字',t:'anum'},{id:'a2',n:'前後數字',t:'aseq'},{id:'a3',n:'比大小',t:'acmp'},{id:'a4',n:'十位個位',t:'aplace'},{id:'a5',n:'10以內加法',t:'add10'},{id:'a6',n:'10以內減法',t:'sub10'},{id:'a7',n:'湊十',t:'make10'},{id:'a8',n:'20以內加減',t:'as20'},{id:'a9',n:'二位數加減',t:'a2nc'},{id:'a10',n:'進位退位',t:'a2c'},{id:'a11',n:'看時鐘',t:'aclock'},{id:'a12',n:'認識錢幣',t:'acoin'},{id:'a13',n:'量長度',t:'alen'},{id:'a14',n:'應用題',t:'aword'},{id:'a15',n:'數學大挑戰',t:'amix'}]},
   {k:'geo',n:'地理島',e:'World Island',lv:[{id:'g1',n:'國旗與國名',t:'gname'},{id:'g2',n:'英文國名',t:'gnameEn'},{id:'g3',n:'聽音找國旗',t:'gflag',o:4},{id:'g4',n:'地標在哪國',t:'glm2c'},{id:'g5',n:'地標名字',t:'glmname'},{id:'g6',n:'在哪一洲',t:'gcont'},{id:'g7',n:'打招呼',t:'ghi'},{id:'g8',n:'拼國名',t:'gspell'},{id:'g9',n:'國旗記憶',t:'gmem'},{id:'g10',n:'超級挑戰',t:'gmix'}]},
+  {k:'write',n:'寫字島',e:'Writing Island',lv:[{id:'w1',n:'大寫 A–M',t:'write',set:'AM'},{id:'w2',n:'大寫 N–Z',t:'write',set:'NZ'},{id:'w3',n:'小寫 a–m',t:'write',set:'am'},{id:'w4',n:'小寫 n–z',t:'write',set:'nz'},{id:'w5',n:'國字 一',t:'write',set:'c1'},{id:'w6',n:'國字 二',t:'write',set:'c2'},{id:'w7',n:'國字 三',t:'write',set:'c3'},{id:'w8',n:'日文 あ〜こ',t:'write',set:'j1'},{id:'w9',n:'日文 さ〜と',t:'write',set:'j2'},{id:'w10',n:'日文 な〜の',t:'write',set:'j3'}]},
   {k:'pop',n:'點點樂',e:'Tap tap game'}],
- lulu:[{k:'math',n:'數字花園',e:'Number Garden',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'},{id:'m6',n:'形狀',t:'shape',o:3},{id:'m7',n:'大和小',t:'size'},{id:'m8',n:'找規律',t:'pattern'},{id:'m9',n:'一樣的',t:'same'},{id:'m10',n:'加起來',t:'add'}]},
-  {k:'len',n:'英文小島',e:'English Island',lv:[{id:'l1',n:'動物',t:'lpic',pool:'ani',o:2},{id:'l2',n:'東西',t:'lpic',pool:'thing',o:2},{id:'l3',n:'顏色',t:'lcol',o:2},{id:'l4',n:'三選一',t:'lpic',pool:'all',o:3},{id:'l5',n:'顏色三選一',t:'lcol',o:3},{id:'l6',n:'數字',t:'lnum',o:2},{id:'l7',n:'身體',t:'lpic',pool:'body',o:2},{id:'l8',n:'形狀',t:'lshape',o:2},{id:'l9',n:'水果',t:'lpic',pool:'fruit',o:3},{id:'l10',n:'大挑戰',t:'lmix'}]},
+ lulu:[{k:'math',n:'數字花園',e:'Number Garden',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'},{id:'m6',n:'形狀',t:'shape',o:3},{id:'m7',n:'大和小',t:'size'},{id:'m8',n:'找規律',t:'pattern'},{id:'m9',n:'一樣的',t:'same'},{id:'m10',n:'加起來',t:'add'},{id:'m11',n:'數到 20',t:'count20'},{id:'m12',n:'找數字 20',t:'find20'},{id:'m13',n:'上和下',t:'pos'},{id:'m14',n:'左和右',t:'pos2'},{id:'m15',n:'哪個不一樣',t:'sort'},{id:'m16',n:'10以內加法',t:'addp'},{id:'m17',n:'還剩幾個',t:'subp'},{id:'m18',n:'數字排隊',t:'order',max:5},{id:'m19',n:'白天晚上',t:'daynight'},{id:'m20',n:'大挑戰',t:'mmix2'}]},
+  {k:'len',n:'英文小島',e:'English Island',lv:[{id:'l1',n:'動物',t:'lpic',pool:'ani',o:2},{id:'l2',n:'東西',t:'lpic',pool:'thing',o:2},{id:'l3',n:'顏色',t:'lcol',o:2},{id:'l4',n:'三選一',t:'lpic',pool:'all',o:3},{id:'l5',n:'顏色三選一',t:'lcol',o:3},{id:'l6',n:'數字',t:'lnum',o:2},{id:'l7',n:'身體',t:'lpic',pool:'body',o:2},{id:'l8',n:'形狀',t:'lshape',o:2},{id:'l9',n:'水果',t:'lpic',pool:'fruit',o:3},{id:'l10',n:'大挑戰',t:'lmix'},{id:'l11',n:'字母 A–M',t:'lletter',rng:'AM',o:2},{id:'l12',n:'字母 N–Z',t:'lletter',rng:'NZ',o:2},{id:'l13',n:'大小寫',t:'lcase',o:2},{id:'l14',n:'動物叫聲',t:'lsound',o:3},{id:'l15',n:'英文大挑戰',t:'lmix2',pool:'all',o:3}]},
+  {k:'lzy',n:'注音小島',e:'Zhuyin Island',lv:[{id:'lz1',n:'一樣的注音',t:'lzsame',o:2},{id:'lz2',n:'ㄅㄆㄇㄈ',t:'lzini',g:'ㄅㄆㄇㄈ',o:2},{id:'lz3',n:'ㄉㄊㄋㄌ',t:'lzini',g:'ㄉㄊㄋㄌ',o:2},{id:'lz4',n:'更多注音',t:'lzini',o:2},{id:'lz5',n:'大挑戰',t:'lzmix'}]},
   {k:'geo',n:'地理島',e:'World Island',lv:[{id:'lg1',n:'一樣的國旗',t:'gsame',pool:'L',o:2},{id:'lg2',n:'聽音找國旗',t:'gflag',pool:'L',o:2},{id:'lg3',n:'地標配國旗',t:'glm2c',pool:'L',o:2},{id:'lg4',n:'找地標',t:'gc2lm',pool:'L',o:2},{id:'lg5',n:'大挑戰',t:'gmixL',pool:'L',o:2}]},
+  {k:'write',n:'畫畫島',e:'Drawing Island',lv:[{id:'lw1',n:'直直線',t:'write',set:'pl'},{id:'lw2',n:'斜斜線',t:'write',set:'pd'},{id:'lw3',n:'圓圓彎彎',t:'write',set:'po'},{id:'lw4',n:'波浪小山',t:'write',set:'pw'},{id:'lw5',n:'數字 1–5',t:'write',set:'n1'},{id:'lw6',n:'數字 6–10',t:'write',set:'n2'}]},
   {k:'pop',n:'點點樂',e:'Tap tap game'}]
 };
 const wi={alvin:0,lulu:0};
@@ -480,7 +514,7 @@ const scene=(el,k,sl)=>{el.className='scene '+k.pet+((k.wear||{}).bg?' hasbg':''
 /* ---------- navigation ---------- */
 function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime()}
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
-$('#quitQ').innerHTML=IC.back;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
+$('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
 function renderHome(){
  $('#kids').innerHTML=['alvin','lulu'].map(id=>{const k=S.kids[id];refreshDay(k);
@@ -719,8 +753,118 @@ function makeQ2(t,lv){
  return null;
 }
 
+/* ---------- batch: grade-1 / kindergarten content ---------- */
+const CRAD=[['媽','女'],['姐','女'],['好','女'],['河','氵'],['海','氵'],['湖','氵'],['林','木'],['樹','木'],['桌','木'],['唱','口'],['吃','口'],['叫','口'],['你','亻'],['他','亻'],['休','亻'],['花','艹'],['草','艹'],['茶','艹'],['說','言'],['話','言'],['語','言'],['想','心'],['忘','心'],['打','扌'],['拍','扌'],['推','扌'],['晴','日'],['明','日'],['時','日']];
+const RADN={女:'女字旁',氵:'三點水',木:'木字旁',口:'口字旁',亻:'單人旁',艹:'草字頭',言:'言字旁',心:'心字底',扌:'提手旁',日:'日字旁'};
+const CWORD=[['花朵',0,['化','華']],['天空',0,['添','田']],['大象',1,['像','向']],['小鳥',1,['烏','島']],['朋友',1,['有','又']],['老師',1,['獅','詩']],['學校',1,['笑','效']],['蘋果',1,['國','過']],['書包',1,['抱','飽']],['公園',1,['圓','員']],['早上',0,['草','找']],['電話',1,['畫','化']],['眼睛',1,['晴','精']],['晴天',0,['睛','清']],['生日',1,['目','白']]];
+const MW2=[['紙','📄','張'],['衣服','👕','件'],['筆','✏️','支'],['帽子','🎩','頂'],['山','⛰️','座'],['葉子','🍃','片'],['水','🥛','杯'],['飯','🍚','碗'],['牛','🐮','頭'],['橋','🌉','座'],['蛋糕','🍰','塊'],['鉛筆','✏️','枝']];
+const CPUNC=[['你今天好嗎','？'],['好棒喔','！'],['我喜歡吃蘋果','。'],['你叫什麼名字','？'],['哇，好漂亮','！'],['今天天氣很好','。'],['小心','！'],['這是誰的書','？'],['我們一起去公園','。'],['你要不要喝水','？'],['太好了','！'],['媽媽在煮飯','。']];
+const PUNN={'。':'句號','？':'問號','！':'驚嘆號'};
+const CSENT=[['小貓在睡覺','ㄒㄧㄠˇ ㄇㄠ ㄗㄞˋ ㄕㄨㄟˋ ㄐㄧㄠˋ','🐱💤'],['小狗在跑步','ㄒㄧㄠˇ ㄍㄡˇ ㄗㄞˋ ㄆㄠˇ ㄅㄨˋ','🐶🏃'],['魚在水裡游','ㄩˊ ㄗㄞˋ ㄕㄨㄟˇ ㄌㄧˇ ㄧㄡˊ','🐟🌊'],['我愛吃西瓜','ㄨㄛˇ ㄞˋ ㄔ ㄒㄧ ㄍㄨㄚ','🍉😋'],['太陽出來了','ㄊㄞˋ ㄧㄤˊ ㄔㄨ ㄌㄞˊ ˙ㄌㄜ','☀️🌄'],['下雨了','ㄒㄧㄚˋ ㄩˇ ˙ㄌㄜ','🌧️☂️'],['鳥在樹上','ㄋㄧㄠˇ ㄗㄞˋ ㄕㄨˋ ㄕㄤˋ','🐦🌳'],['我會踢足球','ㄨㄛˇ ㄏㄨㄟˋ ㄊㄧ ㄗㄨˊ ㄑㄧㄡˊ','👦⚽'],['月亮好圓','ㄩㄝˋ ㄌㄧㄤˋ ㄏㄠˇ ㄩㄢˊ','🌕✨'],['哥哥在看書','ㄍㄜ ˙ㄍㄜ ㄗㄞˋ ㄎㄢˋ ㄕㄨ','👦📖']];
+const CORDER=[['小狗','在','公園','跑步'],['我','喜歡','畫畫'],['媽媽','在','煮飯'],['爸爸','開車','上班'],['妹妹','在','唱歌'],['我們','一起','去','動物園'],['小鳥','在','樹上','唱歌'],['哥哥','喜歡','踢','足球'],['弟弟','在','吃','蘋果'],['老師','在','教室','上課']];
+const COPP2=[['高興','難過'],['乾淨','骯髒'],['安靜','吵鬧'],['開始','結束'],['輸','贏'],['新','舊'],['輕','重'],['早上','晚上'],['進來','出去'],['哭','笑'],['白天','晚上'],['胖','瘦']];
+const CSYN=[['開心','快樂'],['漂亮','美麗'],['馬上','立刻'],['一起','一同'],['喜歡','喜愛'],['朋友','好友'],['很多','許多'],['聰明','機靈'],['害怕','恐懼'],['大聲','響亮']];
+const CSTORY=[['小兔子早上起床，去河邊喝水，看到一隻小烏龜。','小兔子在哪裡看到小烏龜？',['河邊','山上','家裡']],['下雨了，小明帶了一把藍色的雨傘去上學。','小明的雨傘是什麼顏色？',['藍色','紅色','黃色']],['媽媽買了三顆蘋果和兩根香蕉。','媽媽買了幾顆蘋果？',['三顆','兩顆','五顆']],['小貓喜歡在太陽下睡覺，晚上才出去玩。','小貓什麼時候出去玩？',['晚上','早上','中午']],['哥哥生日那天，大家一起吃蛋糕、唱生日快樂歌。','大家一起吃什麼？',['蛋糕','麵包','西瓜']],['小熊在森林裡迷路了，小鳥幫牠找到回家的路。','誰幫小熊找到回家的路？',['小鳥','小狗','小魚']],['週末爸爸帶我們去海邊，我們在沙灘上堆城堡。','我們在沙灘上做什麼？',['堆城堡','放風箏','踢足球']],['奶奶種了一棵蘋果樹，秋天的時候結了好多紅紅的蘋果。','蘋果樹什麼時候結果？',['秋天','春天','冬天']]];
+const PHON=[['cat','🐱'],['bed','🛏️'],['pig','🐷'],['dog','🐶'],['bus','🚌'],['hat','🎩'],['pen','🖊️'],['fox','🦊'],['sun','☀️'],['cup','🥤'],['map','🗺️'],['net','🥅'],['box','📦'],['bug','🐛'],['six','6️⃣'],['ten','🔟'],['hen','🐔']];
+const RHY=[['cat','hat','bat','mat','rat'],['dog','frog','log','fog'],['sun','bun','run','fun'],['bed','red','fed'],['pig','big','wig','dig'],['top','mop','hop','pop'],['cake','snake','lake','bake'],['bee','tree','see','three'],['star','car','jar','far'],['moon','spoon','noon']];
+const SIGHT=['the','is','and','I','you','a','it','in','on','can','see','go','my','we','like','look','up','down','here','to','big','little','said','come','play'];
+const PSENT=[['🐱💤','The cat is sleeping.'],['🐶🏃','The dog is running.'],['🐟🌊','The fish is swimming.'],['🐦🎵','The bird is singing.'],['👦⚽','The boy is playing ball.'],['👧📖','The girl is reading.'],['🐸⬆️','The frog is jumping.'],['👶🍼','The baby is drinking milk.'],['🐵🍌','The monkey is eating a banana.'],['☀️😎','It is sunny.'],['🌧️☂️','It is raining.']];
+const SORTC=[['🍎','🍌','🍇','🍓','🍊'],['🐶','🐱','🐰','🐻','🐷'],['🚗','🚌','🚲','✈️','🚂'],['👕','👖','👗','🧢','🧦']];
+const DAYN=[['🛌','睡覺','sleeping',0],['🌙','看月亮','the moon',0],['⭐','看星星','the stars',0],['🦉','貓頭鷹','an owl',0],['🏫','上學','going to school',1],['🏖️','去海邊','the beach',1],['😎','曬太陽','sunshine',1],['🌻','向日葵','a sunflower',1]];
+const ASND=[['moo','🐮','牛','cow'],['woof woof','🐶','狗','dog'],['meow','🐱','貓','cat'],['quack quack','🦆','鴨子','duck'],['oink oink','🐷','豬','pig'],['baa','🐑','羊','sheep'],['neigh','🐴','馬','horse'],['ribbit','🐸','青蛙','frog'],['roar','🦁','獅子','lion']];
+const WORDQ=[['🍎','蘋果','顆','apple'],['🐟','魚','條','fish'],['🎈','氣球','個','balloon'],['🍪','餅乾','片','cookie'],['🚗','玩具車','台','toy car']];
+const coinSVG=v=>{const r={1:15,5:18,10:20,50:24}[v],c={1:'#d9a066',5:'#d5dde2',10:'#b9c6cd',50:'#ffd54f'}[v],s={1:'#a8723c',5:'#9aa5ad',10:'#8796a0',50:'#d4a017'}[v];return `<svg viewBox="${26-r-2} ${26-r-2} ${2*r+4} ${2*r+4}" style="width:${r*5}px;height:${r*5}px" aria-hidden="true"><circle cx="26" cy="26" r="${r}" fill="${c}" stroke="${s}" stroke-width="2"/><circle cx="26" cy="26" r="${r-3}" fill="none" stroke="${s}" stroke-width=".8" opacity=".6"/><text x="26" y="${26+r*.33}" font-size="${r*.9}" font-weight="800" text-anchor="middle" fill="#4a3b1f">${v}</text></svg>`};
+const clockSVG=(h,half)=>{const hm=(h%12+(half?.5:0))*30,mm=half?180:0,P=(a,l)=>[100+l*Math.sin(a*Math.PI/180),100-l*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+ return `<svg viewBox="0 0 200 200" class="clock" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#173a5e" stroke-width="7"/>${[...Array(12)].map((_,i)=>{const[x,y]=P((i+1)*30,72);return `<text x="${x}" y="${(+y+8).toFixed(1)}" font-size="22" font-weight="700" text-anchor="middle" fill="#173a5e">${i+1}</text>`}).join('')}
+ <line x1="100" y1="100" x2="${P(hm,46)[0]}" y2="${P(hm,46)[1]}" stroke="#ef6f9c" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="${P(mm,70)[0]}" y2="${P(mm,70)[1]}" stroke="#1b9aaa" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#173a5e"/></svg>`};
+const rodsHTML=n=>`<div class="pv10">${'<span class="rod"></span>'.repeat(Math.floor(n/10))}${'<span class="cube"></span>'.repeat(n%10)}</div>`;
+function nOpts(a,cands,min,max){const s=new Set([a]);for(const c of shuffle(cands))if(c>=min&&c<=max&&s.size<3)s.add(c);let g=0;while(s.size<3&&g++<50){const d=a+pick([-3,-2,-1,1,2,3]);if(d>=min&&d<=max)s.add(d)}return shuffle([...s])}
+const eq=(a,op,b)=>({zh:`${a} ${op==='+'?'加':'減'} ${b} 等於多少？`,ze:`What is ${a} ${op==='+'?'plus':'minus'} ${b}?`,stage:`<span class="word eqn">${a} ${op==='+'?'+':'−'} ${b} = <u>?</u></span>`});
+function makeQ4(t,lv){const o=lv.o||3;
+ if(t==='lzmix'){t=pick(['lzsame','lzini']);lv={...lv,o:3}}
+ if(t==='lzsame'){const s2=pick([...ZALL]);return{zh:'找一樣的注音！',ze:'Find the same zhuyin!',stage:`<span class="big" style="font-weight:800">${s2}</span>`,opts:shuffle([s2,...simSym(s2,(lv.o||3)-1)]).map(x=>({html:x,val:x,zy:1})),ans:s2}}
+ if(t==='lzini'){const g=lv.g,w=newZ(x=>ini(x)&&(!g||g.includes(ini(x)))),s2=ini(w);
+  return{zh:`「${w.c}」是哪一個注音開頭？`,ze:'Which zhuyin does it start with?',zw:w.c,stage:`<span class="big">${w.e}</span>`,opts:shuffle([s2,...simSym(s2,(lv.o||3)-1)]).map(x=>({html:x,val:x,zy:1})),ans:s2,after:w.c,al:'zh-TW'}}
+ return null}
+function makeQ3(t,lv){
+ const o=lv.o||3,mix=a=>makeQ({...lv,t:pick(a)});
+ if(t==='amix')return mix(['add10','sub10','make10','as20','a2nc','a2c','aclock','acoin','aword','acmp']);
+ if(t==='cmix2')return mix(['crad','cword','cmw2','cpunc','csent','corder','copp2','csyn','cstory']);
+ if(t==='emix4')return mix(['phon','rhyme','sight','psent','sent','qa']);
+ if(t==='mmix2')return mix(['count20','find20','pos','sort','addp','subp','daynight']);
+ if(t==='lmix2')return mix(['lletter','lcase','lsound','lpic']);
+ /* ---- math (Alvin) ---- */
+ if(t==='anum'){const n=rnd(10,100),rv=+[...String(n)].reverse().join('');return{zh:`找到數字 ${n}`,ze:`Find the number ${n}`,stage:'',opts:nOpts(n,[rv,n+10,n-10,n+1],1,100).map(numBtn),ans:n}}
+ if(t==='aseq'){const n=rnd(2,98),nx=rnd(0,1),a=nx?n+1:n-1;return{zh:`${n} 的${nx?'下一個':'前一個'}數字是多少？`,ze:`What number comes ${nx?'after':'before'} ${n}?`,stage:`<span class="word eqn">${nx?`${n}, <u>?</u>`:`<u>?</u>, ${n}`}</span>`,opts:nOpts(a,[nx?n-1:n+1,a+10,a-10,a+2],1,100).map(numBtn),ans:a}}
+ if(t==='acmp'){const a=rnd(1,99),b=Math.random()<.15?a:rnd(1,99),s=a>b?'>':a<b?'<':'=';return{zh:'中間要放哪一個符號？',ze:'Which sign goes in the middle?',stage:`<span class="word eqn">${a} <u>?</u> ${b}</span>`,opts:['>','<','='].map(x=>({html:x,val:x})),ans:s,after:`${a}${{'>':'大於','<':'小於','=':'等於'}[s]}${b}`,al:'zh-TW'}}
+ if(t==='aplace'){const n=rnd(11,59);return{zh:'一條是 10，一顆是 1，一共是多少？',ze:'Each stick is ten, each cube is one. How many in all?',stage:rodsHTML(n),opts:nOpts(n,[+[...String(n)].reverse().join(''),n+10,n-1],1,99).map(numBtn),ans:n}}
+ if(t==='add10'){const a=rnd(1,9),b=rnd(1,10-a);return{...eq(a,'+',b),opts:nOpts(a+b,[a+b+1,a+b-1],0,12).map(numBtn),ans:a+b}}
+ if(t==='sub10'){const a=rnd(3,10),b=rnd(1,a-1);return{...eq(a,'-',b),opts:nOpts(a-b,[a-b+1,a-b-1,a+b],0,12).map(numBtn),ans:a-b}}
+ if(t==='make10'){const a=rnd(1,9);return{zh:`${a} 加多少會變成 10？`,ze:`${a} plus what makes ten?`,stage:`<span class="word eqn">${a} + <u>?</u> = 10</span>`,opts:nOpts(10-a,[11-a,9-a],0,10).map(numBtn),ans:10-a}}
+ if(t==='as20'){if(rnd(0,1)){const a=rnd(5,15),b=rnd(2,20-a);return{...eq(a,'+',b),opts:nOpts(a+b,[a+b+1,a+b-1,a+b+10],0,30).map(numBtn),ans:a+b}}const a=rnd(11,20),b=rnd(2,a-1);return{...eq(a,'-',b),opts:nOpts(a-b,[a-b+1,a-b-1,a-b+10],0,30).map(numBtn),ans:a-b}}
+ if(t==='a2nc'){if(rnd(0,1)){const a=rnd(11,78),at=Math.floor(a/10),ao=a%10,b=rnd(1,8-at)*10+rnd(0,9-ao);return{...eq(a,'+',b),opts:nOpts(a+b,[a+b+10,a+b-10,a+b+1],1,99).map(numBtn),ans:a+b}}
+  const a=rnd(22,99),b=rnd(1,Math.floor(a/10)-1)*10+rnd(0,a%10);return{...eq(a,'-',b),opts:nOpts(a-b,[a-b+10,a-b-10,a-b+1],0,99).map(numBtn),ans:a-b}}
+ if(t==='a2c'){if(rnd(0,1)){const ao=rnd(2,9),bo=rnd(10-ao,9),at=rnd(1,6),bt=rnd(1,8-at),a=at*10+ao,b=bt*10+bo;return{...eq(a,'+',b),opts:nOpts(a+b,[a+b-10,a+b+10,a+b+1],1,99).map(numBtn),ans:a+b}}
+  const ao=rnd(0,7),bo=rnd(ao+1,9),at=rnd(3,9),bt=rnd(1,at-1),a=at*10+ao,b=bt*10+bo;return{...eq(a,'-',b),opts:nOpts(a-b,[a-b+10,a-b-10,a-b+1],0,99).map(numBtn),ans:a-b}}
+ if(t==='aclock'){const h=rnd(1,12),half=rnd(0,1),lab=(H,f)=>`${H} 點${f?'半':''}`,c=shuffle([[h,1-half],[h%12+1,half],[(h+10)%12+1,half]]);
+  return{zh:'時鐘上是幾點？',ze:'What time is it?',stage:clockSVG(h,half),cls:'sentences',opts:shuffle([[h,half],...c.filter(x=>!(x[0]===h&&x[1]===half)).slice(0,2)]).map(([H,f])=>({html:`${lab(H,f)}<small style="display:block;font-size:.5em;opacity:.65">${f?'half past '+H:H+" o'clock"}</small>`,val:H+'-'+f,txt:1,say:lab(H,f),sl:'zh-TW'})),ans:h+'-'+half,after:lab(h,half),al:'zh-TW'}}
+ if(t==='acoin'){let cs=[],tot=0;const k=rnd(3,6);for(let i=0;i<k;i++){const v=pick(tot>40?[1,5,10]:[1,5,10,50]);if(tot+v>99)continue;cs.push(v);tot+=v}cs.sort((a,b)=>b-a);if(!cs.length){cs=[10,5,1];tot=16}
+  return{zh:'一共有幾元？',ze:'How much money is this?',stage:`<div class="coins">${cs.map(coinSVG).join('')}</div>`,opts:nOpts(tot,[tot+5,tot-5,tot+10,tot-1],1,99).map(v=>({html:`<span style="color:${NUMC[v%5]}">${v}<small style="font-size:.4em">元</small></span>`,val:v})),ans:tot,after:`${tot}元`,al:'zh-TW'}}
+ if(t==='alen'){const n=rnd(2,9);return{zh:'這枝鉛筆有幾格長？',ze:'How many squares long is the pencil?',stage:`<svg viewBox="0 0 220 60" class="ruler" aria-hidden="true">${[...Array(10)].map((_,i)=>`<rect x="${10+i*20}" y="34" width="20" height="20" fill="${i%2?'#fff':'#e8f6f8'}" stroke="#9cc"/>`).join('')}<rect x="10" y="12" width="${n*20-10}" height="14" rx="3" fill="#ffc93c"/><path d="M${n*20} 12l10 7-10 7z" fill="#f4d7a8"/><rect x="10" y="12" width="8" height="14" fill="#ef6f9c"/></svg>`,opts:nOpts(n,[n+1,n-1],1,10).map(numBtn),ans:n}}
+ if(t==='aword'){const[w,n,u,en]=pick(WORDQ),add=rnd(0,1),a=add?rnd(2,9):rnd(5,12),b=add?rnd(1,9):rnd(1,a-1),r=add?a+b:a-b;
+  const zh=add?`哥哥有 ${a} ${u}${n}，媽媽又給他 ${b} ${u}，現在有幾${u}？`:`桌上有 ${a} ${u}${n}，拿走了 ${b} ${u}，還剩幾${u}？`,ze=add?`Ben has ${a} ${en}s. Mom gives him ${b} more. How many does he have now?`:`There are ${a} ${en}s. ${b} are taken away. How many are left?`;
+  return{zh,ze,stage:`<div class="wqp">${items(a,w)}<span class="plus">${add?'+':'−'}</span>${items(b,w)}</div>`,opts:nOpts(r,[r+1,r-1,add?a-b:a+b],0,25).map(numBtn),ans:r}}
+ /* ---- 國語 ---- */
+ if(t==='crad'){let c,i=0;do{c=pick(CRAD)}while(R.used.has(c[0])&&i++<20);R.used.add(c[0]);const ot=shuffle(Object.keys(RADN).filter(r=>r!==c[1])).slice(0,2);
+  return{zh:`「${c[0]}」的部首是哪一個？`,ze:'Which radical is in this word?',zw:c[0],stage:`<span class="big" style="font-weight:800">${c[0]}</span>`,opts:shuffle([c[1],...ot]).map(r=>({html:r,val:r,zy:1,say:RADN[r],sl:'zh-TW'})),ans:c[1],after:`${c[0]}是${RADN[c[1]]}`,al:'zh-TW'}}
+ if(t==='cword'){let w,i=0;do{w=pick(CWORD)}while(R.used.has(w[0])&&i++<20);R.used.add(w[0]);const[word,p,d]=w,ans=word[p];
+  return{zh:'哪一個字才對？',ze:'Which word is right?',zw:word,stage:`<span class="word" id="fw" style="font-size:clamp(64px,10vw,110px)">${p?word[0]+'<u>?</u>':'<u>?</u>'+word[1]}</span>`,opts:shuffle([ans,...d]).map(x=>({html:x,val:x,zy:1})),ans,onok:()=>{$('#fw').textContent=word},after:word,al:'zh-TW'}}
+ if(t==='cmw2'){const all=[...MW,...MW2];let m,i=0;do{m=pick(all)}while(R.used.has(m[0])&&i++<20);R.used.add(m[0]);const ws=[...new Set(all.map(x=>x[2]))].filter(x=>x!==m[2]&&!(m[0]==='筆'&&x==='枝')&&!(m[0]==='鉛筆'&&x==='支'));
+  return{zh:'要用哪一個字？',ze:'Which measure word fits?',stage:`<span class="big">${m[1]}</span><span class="word" id="fw">一<u>?</u>${m[0]}</span>`,opts:shuffle([m[2],...shuffle(ws).slice(0,2)]).map(x=>({html:x,val:x,zy:1})),ans:m[2],onok:()=>{$('#fw').textContent=`一${m[2]}${m[0]}`},after:`一${m[2]}${m[0]}`,al:'zh-TW'}}
+ if(t==='cpunc'){let p,i=0;do{p=pick(CPUNC)}while(R.used.has(p[0])&&i++<20);R.used.add(p[0]);
+  return{zh:'句子最後要放哪個標點符號？',ze:'Which mark goes at the end?',zw:p[0],stage:`<span class="word" id="fw" style="font-size:clamp(40px,6vw,64px)">${p[0]}<u>?</u></span>`,opts:['。','？','！'].map(x=>({html:x,val:x,zy:1,say:PUNN[x],sl:'zh-TW'})),ans:p[1],onok:()=>{$('#fw').textContent=p[0]+p[1]},after:PUNN[p[1]],al:'zh-TW'}}
+ if(t==='csent'){let s,i=0;do{s=pick(CSENT)}while(R.used.has(s[0])&&i++<20);R.used.add(s[0]);const ot=shuffle(CSENT.filter(x=>x!==s)).slice(0,2);
+  return{zh:'讀讀看，是哪一張圖？',ze:'Read the zhuyin. Which picture is it?',stage:`<span class="word zyl">${s[1]}</span>`,opts:shuffle([s,...ot]).map(x=>({html:x[2],val:x[0]})),ans:s[0],after:s[0],al:'zh-TW'}}
+ if(t==='corder'){let s,i=0;do{s=pick(CORDER)}while(R.used.has(s.join(''))&&i++<20);R.used.add(s.join(''));
+  return{zh:'照順序點，排成一個句子！',ze:'Tap the words in order to make a sentence!',spell:s,pos:0,cls:'letters chunks',stage:`<span class="word" id="sw" style="font-size:clamp(34px,5vw,54px)">${s.map(()=>'<u style="min-width:2.2em">&nbsp;</u>').join(' ')}</span>`,opts:shuffle(s).map(x=>({html:x,val:x,zy:1})),after:s.join(''),al:'zh-TW'}}
+ if(t==='copp2'||t==='csyn'){const L=t==='copp2'?COPP2:CSYN;let p,i=0;do{p=pick(L)}while(R.used.has(p[0])&&i++<20);R.used.add(p[0]);const d=rnd(0,1),a=p[d],b=p[1-d],ot=shuffle(L.filter(x=>x!==p)).slice(0,2).map(x=>x[rnd(0,1)]),w=t==='copp2'?'相反':'意思一樣';
+  return{zh:`和「${a}」${w}的是哪一個？`,ze:t==='copp2'?'Which one is the opposite?':'Which one means the same?',zw:a,stage:`<span class="big" style="font-weight:800;font-size:clamp(70px,12vw,120px)">${a}</span>`,opts:shuffle([b,...ot]).map(x=>({html:x,val:x,zy:1,txt:x.length>1})),ans:b,after:`${a}和${b}`,al:'zh-TW'}}
+ if(t==='cstory'){let s,i=0;do{s=pick(CSTORY)}while(R.used.has(s[0])&&i++<20);R.used.add(s[0]);
+  return{zh:'聽故事，回答問題',ze:'Listen to the story and answer.',zw:s[0]+s[1],stage:`<p class="wq story">${s[0]}<br><b>${s[1]}</b></p>`,cls:'sentences',opts:shuffle(s[2]).map(x=>({html:x,val:x,txt:1,say:x,sl:'zh-TW'})),ans:s[2][0]}}
+ /* ---- English (Alvin) ---- */
+ if(t==='phon'){let w,i=0;do{w=pick(PHON)}while(R.used.has(w[0])&&i++<20);R.used.add(w[0]);const v=w[0][1];
+  return{zh:'中間是哪個母音？',ze:'Which vowel is in the middle?',en:w[0],stage:`<span class="big">${w[1]}</span><span class="word" id="fw">${w[0][0]}<u>?</u>${w[0][2]}</span>`,cls:'letters',opts:[...'aeiou'].map(c=>({html:c,val:c,say:c})),ans:v,onok:()=>{$('#fw').textContent=w[0]},after:w[0]}}
+ if(t==='rhyme'){const f=pick(RHY),[a,b]=shuffle(f).slice(0,2),ot=shuffle(RHY.filter(x=>x!==f)).slice(0,2).map(x=>pick(x));
+  return{zh:`哪個字和 ${a} 押韻？`,ze:`Which word rhymes with ${a}?`,en:S.voice==='zh'?a:'',stage:`<span class="word">${a}</span>`,opts:shuffle([b,...ot]).map(x=>({html:x,val:x,txt:1,say:x})),ans:b,after:`${a}, ${b}`}}
+ if(t==='sight'){let w,i=0;do{w=pick(SIGHT)}while(R.used.has(w)&&i++<20);R.used.add(w);return{zh:'聽一聽，是哪個字？',ze:'Listen. Which word is it?',en:w,stage:'',opts:shuffle([w,...shuffle(SIGHT.filter(x=>x!==w)).slice(0,2)]).map(x=>({html:x,val:x,txt:1,say:x})),ans:w,after:w}}
+ if(t==='psent'){let s,i=0;do{s=pick(PSENT)}while(R.used.has(s[1])&&i++<20);R.used.add(s[1]);
+  return{zh:'哪一個句子和圖一樣？',ze:'Which sentence matches the picture?',stage:`<span class="big">${s[0]}</span>`,cls:'sentences',opts:shuffle([s,...shuffle(PSENT.filter(x=>x!==s)).slice(0,2)]).map(x=>({html:x[1],val:x[1],txt:1,say:x[1]})),ans:s[1]}}
+ /* ---- LuLu kindergarten ---- */
+ if(t==='count20'){const n=rnd(11,20);return{zh:'數一數，有幾個？',stage:items(n,pick(THINGS),true).replace(/class="it"/g,'class="it sm"'),tap:1,opts:numOpts(n,11,20).map(numBtn),ans:n}}
+ if(t==='find20'){const n=rnd(11,20);return{zh:`找到數字 ${n}`,ze:`Find the number ${n}`,stage:'',opts:numOpts(n,11,20).map(numBtn),ans:n}}
+ if(t==='pos'){const up=rnd(0,1),[a,b]=pick([['🐱','📦'],['🐦','🌳'],['⚽','🪑'],['🐶','🛏️']]),n={'📦':['箱子','box'],'🌳':['樹','tree'],'🪑':['椅子','chair'],'🛏️':['床','bed']}[b];
+  return{zh:`哪一個在${n[0]}的${up?'上面':'下面'}？`,ze:`Which one is ${up?'on top of':'under'} the ${n[1]}?`,stage:'',cls:'panels',opts:shuffle([{html:`<div class="stk">${a}<br>${b}</div>`,val:'u'},{html:`<div class="stk">${b}<br>${a}</div>`,val:'d'}]),ans:up?'u':'d'}}
+ if(t==='pos2'){const L=rnd(0,1),[a,b]=pick([['🐶','🏠'],['🐰','🌳'],['🐱','🚗']]),n={'🏠':['房子','house'],'🌳':['樹','tree'],'🚗':['車子','car']}[b];
+  return{zh:`哪一個在${n[0]}的${L?'左邊':'右邊'}？`,ze:`Which one is on the ${L?'left':'right'} of the ${n[1]}?`,stage:'',cls:'panels',opts:shuffle([{html:`<span>${a}${b}</span>`,val:'l'},{html:`<span>${b}${a}</span>`,val:'r'}]),ans:L?'l':'r'}}
+ if(t==='sort'){const[A,B]=shuffle(SORTC).slice(0,2),three=shuffle(A).slice(0,3),odd=pick(B);return{zh:'哪一個不一樣？',ze:'Which one is different?',stage:'',opts:shuffle([...three,odd]).map(x=>({html:x,val:x})),ans:odd}}
+ if(t==='addp'){const a=rnd(1,6),b=rnd(1,10-a),e=pick(THINGS);return{zh:'加起來有幾個？',ze:'How many altogether?',stage:items(a,e)+'<span class="plus">+</span>'+items(b,e),opts:numOpts(a+b,1,10).map(numBtn),ans:a+b}}
+ if(t==='subp'){const a=rnd(3,8),b=rnd(1,a-1),e=pick(THINGS);return{zh:'飛走了一些，還剩幾個？',ze:'Some went away. How many are left?',stage:items(a-b,e)+Array.from({length:b},()=>`<span class="it gone">${e}</span>`).join(''),opts:numOpts(a-b,1,10).map(numBtn),ans:a-b}}
+ if(t==='order'){const m=lv.max||5,tk=[...Array(m)].map((_,i)=>String(i+1));return{zh:`從 1 點到 ${m}！`,ze:`Tap from one to ${m}!`,spell:tk,pos:0,cls:'letters',stage:`<span class="word" id="sw">${tk.map(()=>'<u>&nbsp;</u>').join('')}</span>`,opts:shuffle(tk).map(x=>({html:`<span style="color:${NUMC[x%5]}">${x}</span>`,val:x}))}}
+ if(t==='daynight'){const d=pick(DAYN);return{zh:`${d[1]}，是白天還是晚上？`,ze:`Is ${d[2]} for day or night?`,stage:`<span class="big">${d[0]}</span>`,cls:'panels',opts:[{html:'<span style="font-size:110px">☀️</span>',val:1},{html:'<span style="font-size:110px">🌙</span>',val:0}],ans:d[3]}}
+ if(t==='lletter'){const set=[...(lv.rng==='NZ'?'NOPQRSTUVWXYZ':'ABCDEFGHIJKLM')];let L,i=0;do{L=pick(set)}while(R.used.has(L)&&i++<20);R.used.add(L);
+  return{zh:'聽一聽，是哪個字母？',ze:'Listen. Which letter is it?',en:L,stage:'',opts:shuffle([L,...shuffle(set.filter(x=>x!==L)).slice(0,o-1)]).map(x=>({html:x,val:x,say:x})),ans:L,after:L}}
+ if(t==='lcase'){const L=pick([...'ABDEFGHLMNQRT']),ot=shuffle([...'abdefghlmnqrt'].filter(x=>x!==L.toLowerCase())).slice(0,o-1);
+  return{zh:'找到一樣的小寫字母！',ze:'Find the same small letter!',en:L,stage:`<span class="word" style="font-size:clamp(90px,14vw,150px)">${L}</span>`,opts:shuffle([L.toLowerCase(),...ot]).map(x=>({html:x,val:x,say:x})),ans:L.toLowerCase()}}
+ if(t==='lsound'){const a=pick(ASND),ot=shuffle(ASND.filter(x=>x!==a)).slice(0,o-1);return{zh:'哪一隻動物會這樣叫？',ze:'Which animal says this?',en:a[0],stage:'',opts:shuffle([a,...ot]).map(x=>({html:x[1],val:x[3]})),ans:a[3],after:`The ${a[3]} says ${a[0]}`}}
+ return null;
+}
+/* adaptive difficulty for LuLu */
+function simplify(q){if(!q||q.spell||!q.opts||q.opts.length<=2)return;const a=q.opts.find(x=>x.val===q.ans);if(!a)return;q.opts=shuffle([a,pick(q.opts.filter(x=>x!==a))])}
+
 function makeQ(lv){
  let t=lv.t;if(t==='mix')t=pick(['listen','read','first']);if(t==='mix2')t=pick(['miss','hear','spell','qty']);if(t==='zmix')t=pick(['zini','zfin','zread','zhear','ztone','zspell']);if(t==='mix3')t=pick(['opp','colw','sent','qa','hear','spell','miss']);if(t==='zmix2')t=pick(['zmed','zw2read','zw2pic','zw2tone','zw2miss','zhear2','zspell2']);if(t==='gmix')t=pick(['gname','gnameEn','gflag','glm2c','glmname','gcont','ghi','gspell']);if(t==='gmixL')t=pick(['gsame','gflag','glm2c','gc2lm']);if(t==='lmix'){const s2=pick([['lpic',{pool:pick(['all','body','fruit']),o:3}],['lcol',{o:3}],['lshape',{o:3}],['lnum',{o:3}]]);t=s2[0];lv={...lv,...s2[1]}}
+ {const X4=makeQ4(t,lv);if(X4)return X4}
+ {const X3=makeQ3(t,lv);if(X3)return X3}
  {const X=makeQ2(t,lv);if(X)return X}
  const zbig=w=>`<span class="big">${w.e}</span><span class="word">${w.c}</span>`;
  if(t==='zini'){const w=newZ(x=>ini(x)),s=ini(w);return{zh:'開頭的聲母是哪一個？',zw:w.c,stage:zbig(w)+`<span class="word" id="fw"><u>?</u>${fin(w)}${TM[w.t]}</span>`,opts:shuffle([s,...simSym(s,3)]).map(c=>({html:c,val:c,zy:1})),ans:s,onok:()=>{$('#fw').textContent=zyT(w)},after:w.c,al:'zh-TW'}}
@@ -756,8 +900,8 @@ function makeQ(lv){
   return{zh:'哪一邊比較多？',stage:'',cls:'panels',opts:[{html:items(a,e),val:a},{html:items(b,e),val:b}],ans:Math.max(a,b)}}
  if(t==='plus1'){const n=rnd(1,6),e=pick(THINGS);return{zh:'再多一個，現在有幾個？',stage:items(n,e)+`<span class="plus">+</span><span class="it new">${e}</span>`,opts:numOpts(n+1,1,10).map(numBtn),ans:n+1}}
 }
-function startLevel(i){R={i,lv:W().lv[i],n:0,score:0,used:new Set(),q:null,lock:false,miss:false};show('quiz');nextQ()}
-function nextQ(){stopRec();if(R.n>=5)return finish();R.q=makeQ(R.lv);R.lock=false;R.miss=false;R.cnt=0;R.n++;renderQ();intro()}
+function startLevel(i){if(W().lv[i].t==='write')return startWrite(i);R={i,lv:W().lv[i],easy:((K().easy||{})[W().lv[i].id])||0,n:0,score:0,used:new Set(),q:null,lock:false,miss:false};show('quiz');nextQ()}
+function nextQ(){stopRec();if(R.n>=5)return finish();R.q=makeQ(R.lv);if(cur==='lulu'&&R.easy)simplify(R.q);R.lock=false;R.miss=false;R.cnt=0;R.n++;renderQ();intro()}
 function intro(){const q=R.q;T(q.zh,q.ze||EN[q.zh]||'');if(q.en)say(q.en,'en-US',true);if(q.zw)say(q.zw,'zh-TW',true);if(q.hi)say(q.hi[0],q.hi[1],true)}
 function renderQ(){const q=R.q;
  $('#dots').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('');
@@ -773,14 +917,225 @@ $('#stage').onclick=e=>{const b=e.target.closest('button.it');if(!b||!R.q.tap||b
 $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled||R.lock)return;const q=R.q,o=q.opts[+b.dataset.k];
  if(q.spell){
   if(o.val===q.spell[q.pos]){$$('#sw u')[q.pos].textContent=o.val;b.classList.add('ok');b.disabled=true;q.pos++;tone(520+q.pos*90,.15);
-   if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
+   if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();R.miss=true}
   return}
  if(o.say)say(o.say,o.sl||'en-US');
- if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;q.onok&&q.onok();
+ if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();
   praise(!!o.say);if(q.after)say(q.after,q.al||'en-US',true);if(q.after2)say(q.after2,q.al2||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1700)}
  else{b.classList.add('no');b.disabled=true;boop();R.miss=true;T('再試試看','Try again!',!!o.say)}
 };
+
+/* ---------- writing data (0-100 grid, y down) ---------- */
+const WG={
+ '一':[[[12,52],[88,50]]],
+ '二':[[[25,32],[75,31]],[[12,70],[88,68]]],
+ '三':[[[22,22],[78,21]],[[28,50],[72,49]],[[12,80],[88,78]]],
+ '十':[[[12,46],[88,45]],[[50,12],[50,90]]],
+ '人':[[[52,12],[48,40],[32,70],[12,88]],[[50,40],[66,66],[88,86]]],
+ '入':[[[44,22],[40,48],[26,72],[12,88]],[[30,12],[44,22],[60,56],[88,88]]],
+ '八':[[[40,24],[36,52],[24,76],[12,86]],[[58,26],[68,56],[88,84]]],
+ '大':[[[14,38],[86,37]],[[50,12],[48,42],[34,70],[12,88]],[[52,46],[68,70],[88,86]]],
+ '小':[[[50,10],[50,84],[42,78]],[[32,38],[20,64]],[[68,38],[82,62]]],
+ '口':[[[22,24],[24,80]],[[22,24],[78,24],[76,80]],[[24,78],[76,78]]],
+ '山':[[[50,12],[50,78]],[[18,36],[18,80],[82,80]],[[82,36],[82,80]]],
+ '日':[[[26,14],[27,86]],[[26,14],[74,14],[73,86]],[[28,50],[72,50]],[[28,84],[72,84]]],
+ '月':[[[30,14],[30,60],[24,80],[14,90]],[[30,14],[74,14],[74,82],[64,90]],[[32,38],[72,38]],[[32,60],[72,60]]],
+ '木':[[[12,34],[88,33]],[[50,10],[50,90]],[[48,36],[34,60],[12,80]],[[52,38],[68,60],[88,78]]],
+ '上':[[[46,12],[46,84]],[[48,46],[76,46]],[[12,86],[88,85]]],
+ '下':[[[12,18],[88,17]],[[46,18],[46,90]],[[52,40],[66,56]]],
+ '土':[[[20,42],[80,41]],[[50,14],[50,82]],[[12,84],[88,83]]],
+ '中':[[[18,30],[19,66]],[[18,30],[82,30],[81,66]],[[20,64],[80,64]],[[50,10],[50,92]]],
+ '手':[[[74,10],[50,18],[28,22]],[[22,38],[78,37]],[[16,60],[84,59]],[[50,20],[50,84],[40,90],[32,86]]],
+ '目':[[[28,10],[29,90]],[[28,10],[72,10],[71,90]],[[30,34],[70,34]],[[30,60],[70,60]],[[30,88],[70,88]]],
+ '田':[[[18,14],[19,86]],[[18,14],[82,14],[81,86]],[[20,50],[80,50]],[[50,15],[50,85]],[[20,84],[80,84]]],
+ '天':[[[24,24],[76,23]],[[12,50],[88,49]],[[50,12],[48,52],[32,76],[12,90]],[[52,54],[68,74],[88,88]]],
+ '王':[[[20,18],[80,17]],[[24,50],[76,49]],[[50,18],[50,82]],[[12,84],[88,83]]],
+ '水':[[[50,10],[50,84],[40,90],[32,84]],[[18,36],[40,36],[30,60],[12,78]],[[80,28],[60,44]],[[52,40],[68,64],[90,84]]],
+ '火':[[[26,36],[32,52]],[[76,30],[66,50]],[[50,10],[48,48],[34,74],[12,90]],[[52,54],[68,74],[88,88]]],
+ '子':[[[22,18],[74,18],[54,38]],[[52,38],[52,84],[42,90],[34,84]],[[12,54],[88,53]]],
+ '女':[[[46,10],[28,50],[78,84]],[[66,28],[56,60],[28,90]],[[12,48],[88,47]]],
+ '心':[[[20,48],[28,66]],[[30,40],[36,76],[52,86],[78,82],[86,68]],[[48,30],[56,46]],[[72,34],[84,52]]],
+ '牛':[[[40,10],[30,30],[20,44]],[[26,32],[76,31]],[[12,58],[88,57]],[[50,12],[50,92]]],
+ '白':[[[54,6],[44,18]],[[24,22],[25,90]],[[24,22],[76,22],[75,90]],[[26,54],[74,54]],[[26,88],[74,88]]],
+ 'あ':[[[22,30],[72,26]],[[44,12],[42,40],[44,64],[50,88]],[[66,40],[52,66],[38,80],[24,78],[22,64],[38,52],[62,50],[78,60],[76,78],[58,88]]],
+ 'い':[[[24,24],[22,56],[28,80],[36,82],[40,72]],[[66,32],[76,48],[80,66]]],
+ 'う':[[[38,14],[62,18]],[[30,40],[52,34],[70,44],[66,66],[40,90]]],
+ 'え':[[[38,14],[62,18]],[[28,40],[68,36],[30,82],[44,66],[56,82],[80,86]]],
+ 'お':[[[18,32],[66,30]],[[40,12],[40,82],[30,84],[22,74],[34,62],[60,58],[78,66],[76,82],[60,90]],[[68,22],[82,34]]],
+ 'か':[[[16,40],[54,36],[56,62],[50,84],[42,80]],[[36,16],[28,50],[16,84]],[[70,28],[82,56]]],
+ 'き':[[[22,28],[74,24]],[[24,46],[78,42]],[[42,12],[66,70]],[[34,62],[32,78],[48,88],[74,86]]],
+ 'く':[[[66,12],[30,50],[68,88]]],
+ 'け':[[[22,18],[20,60],[24,84],[30,72]],[[40,38],[84,34]],[[64,14],[66,60],[60,82],[44,92]]],
+ 'こ':[[[30,28],[66,26],[56,36]],[[24,70],[40,80],[78,78]]],
+ 'さ':[[[24,32],[76,28]],[[42,12],[64,62]],[[30,66],[38,84],[72,86]]],
+ 'し':[[[36,12],[34,62],[42,84],[60,84],[78,66]]],
+ 'す':[[[14,32],[86,28]],[[52,12],[52,56],[44,62],[40,54],[48,48],[54,58],[50,74],[40,90]]],
+ 'せ':[[[12,40],[88,36]],[[66,16],[66,62],[58,58]],[[34,14],[32,72],[44,86],[76,86]]],
+ 'そ':[[[32,16],[66,14],[30,42],[80,38],[52,58],[50,78],[66,90]]],
+ 'た':[[[20,30],[52,28]],[[40,12],[30,52],[18,86]],[[56,46],[80,44]],[[54,64],[54,82],[66,88],[84,86]]],
+ 'ち':[[[18,30],[78,26]],[[42,12],[34,58],[56,50],[74,58],[74,78],[50,90]]],
+ 'つ':[[[14,40],[56,30],[82,42],[76,66],[48,82]]],
+ 'て':[[[14,28],[60,24],[84,20],[56,42],[46,64],[54,84],[70,90]]],
+ 'と':[[[34,14],[42,42]],[[66,36],[36,52],[28,72],[42,86],[76,86]]],
+ 'な':[[[16,30],[52,28]],[[36,12],[26,46],[14,72]],[[66,24],[84,38]],[[64,40],[62,76],[48,86],[40,78],[54,70],[72,78],[84,90]]],
+ 'に':[[[22,18],[20,58],[24,84],[30,72]],[[44,30],[60,28],[72,34]],[[44,66],[56,80],[80,80]]],
+ 'ぬ':[[[24,24],[50,72]],[[56,14],[34,60],[22,80],[16,70],[32,40],[60,34],[80,52],[74,80],[60,84],[58,72],[74,72],[86,84]]],
+ 'ね':[[[34,10],[34,90]],[[16,32],[44,30],[18,78],[44,44],[70,42],[78,62],[70,82],[58,86],[56,74],[72,74],[86,86]]],
+ 'の':[[[52,24],[40,62],[26,80],[16,64],[26,38],[56,24],[80,38],[80,66],[56,88]]],
+ A:[[[50,10],[16,90]],[[50,10],[84,90]],[[30,62],[70,62]]],
+ B:[[[24,10],[24,90]],[[24,10],[60,10],[74,22],[70,40],[56,48],[24,48]],[[24,48],[66,48],[80,62],[76,82],[60,90],[24,90]]],
+ C:[[[78,22],[60,10],[36,12],[20,32],[18,62],[32,86],[58,90],[78,78]]],
+ D:[[[24,10],[24,90]],[[24,10],[56,12],[76,30],[78,66],[60,86],[24,90]]],
+ E:[[[26,10],[26,90]],[[26,10],[78,10]],[[26,50],[68,50]],[[26,90],[78,90]]],
+ F:[[[26,10],[26,90]],[[26,10],[78,10]],[[26,50],[68,50]]],
+ G:[[[78,22],[60,10],[36,12],[20,32],[18,62],[32,86],[58,90],[78,78],[78,56]],[[56,56],[80,56]]],
+ H:[[[22,10],[22,90]],[[78,10],[78,90]],[[22,50],[78,50]]],
+ I:[[[50,10],[50,90]]],
+ J:[[[64,10],[64,70],[56,88],[40,90],[26,78]]],
+ K:[[[24,10],[24,90]],[[78,10],[24,58]],[[40,44],[80,90]]],
+ L:[[[26,10],[26,90],[78,90]]],
+ M:[[[16,90],[16,10]],[[16,10],[50,64],[84,10]],[[84,10],[84,90]]],
+ N:[[[22,90],[22,10]],[[22,10],[78,90]],[[78,90],[78,10]]],
+ O:[[[50,10],[26,20],[16,50],[26,80],[50,90],[74,80],[84,50],[74,20],[50,10]]],
+ P:[[[26,10],[26,90]],[[26,10],[62,10],[78,24],[76,42],[60,52],[26,52]]],
+ Q:[[[50,10],[26,20],[16,50],[26,80],[50,90],[74,80],[84,50],[74,20],[50,10]],[[56,70],[84,92]]],
+ R:[[[26,10],[26,90]],[[26,10],[62,10],[78,24],[76,42],[60,52],[26,52]],[[46,52],[78,90]]],
+ S:[[[76,22],[58,10],[36,12],[24,26],[34,44],[64,54],[78,70],[68,88],[42,90],[22,78]]],
+ T:[[[14,10],[86,10]],[[50,10],[50,90]]],
+ U:[[[22,10],[22,64],[34,86],[50,90],[66,86],[78,64],[78,10]]],
+ V:[[[16,10],[50,90]],[[50,90],[84,10]]],
+ W:[[[10,10],[30,90]],[[30,90],[50,30]],[[50,30],[70,90]],[[70,90],[90,10]]],
+ X:[[[18,10],[82,90]],[[82,10],[18,90]]],
+ Y:[[[18,10],[50,50]],[[82,10],[50,50]],[[50,50],[50,90]]],
+ Z:[[[20,10],[80,10],[20,90],[80,90]]],
+ a:[[[68,40],[50,32],[34,38],[28,54],[34,70],[50,76],[66,68],[70,54]],[[70,32],[70,76]]],
+ b:[[[30,8],[30,76]],[[30,50],[44,34],[62,34],[72,52],[66,70],[48,76],[30,68]]],
+ c:[[[70,40],[54,32],[36,38],[28,54],[36,70],[54,76],[70,68]]],
+ d:[[[68,40],[50,32],[34,38],[28,54],[34,70],[50,76],[66,68],[70,54]],[[70,8],[70,76]]],
+ e:[[[28,54],[70,54],[66,38],[50,32],[34,38],[28,56],[36,70],[54,76],[70,68]]],
+ f:[[[68,12],[56,6],[46,12],[44,24],[44,76]],[[30,34],[62,34]]],
+ g:[[[68,40],[50,32],[34,38],[28,52],[34,64],[50,68],[66,60],[70,48]],[[70,32],[70,86],[62,96],[44,96],[32,88]]],
+ h:[[[30,8],[30,76]],[[30,50],[42,36],[58,34],[68,44],[68,76]]],
+ i:[[[50,34],[50,76]],[[50,16],[50,19]]],
+ j:[[[58,34],[58,88],[50,96],[36,92]],[[58,16],[58,19]]],
+ k:[[[30,8],[30,76]],[[68,34],[30,58]],[[42,52],[70,76]]],
+ l:[[[50,8],[50,76]]],
+ m:[[[18,32],[18,76]],[[18,48],[28,34],[40,36],[46,48],[46,76]],[[46,48],[58,34],[72,36],[80,48],[80,76]]],
+ n:[[[30,32],[30,76]],[[30,50],[42,36],[58,34],[68,44],[68,76]]],
+ o:[[[50,32],[34,38],[28,54],[34,70],[50,76],[66,70],[72,54],[66,38],[50,32]]],
+ p:[[[30,32],[30,98]],[[30,50],[44,34],[62,34],[72,52],[66,70],[48,76],[30,68]]],
+ q:[[[68,40],[50,32],[34,38],[28,54],[34,70],[50,76],[66,68],[70,54]],[[70,32],[70,98]]],
+ r:[[[34,32],[34,76]],[[34,52],[44,38],[58,32],[70,36]]],
+ s:[[[68,38],[54,32],[38,34],[32,44],[42,52],[60,56],[68,66],[60,76],[42,76],[30,70]]],
+ t:[[[46,14],[46,70],[54,76],[66,74]],[[30,34],[64,34]]],
+ u:[[[30,32],[30,62],[38,74],[52,76],[66,66]],[[68,32],[68,76]]],
+ v:[[[26,32],[50,76]],[[50,76],[74,32]]],
+ w:[[[14,32],[30,76]],[[30,76],[50,40]],[[50,40],[70,76]],[[70,76],[86,32]]],
+ x:[[[28,32],[72,76]],[[72,32],[28,76]]],
+ y:[[[28,32],[50,70]],[[72,32],[40,98]]],
+ z:[[[28,32],[72,32],[28,76],[72,76]]],
+ '0':[[[50,10],[30,22],[24,50],[30,78],[50,90],[70,78],[76,50],[70,22],[50,10]]],
+ '1':[[[38,24],[54,10],[54,90]]],
+ '2':[[[26,28],[38,12],[60,10],[74,24],[70,42],[26,90],[78,90]]],
+ '3':[[[26,18],[46,10],[68,14],[72,32],[52,46],[72,58],[74,78],[54,90],[26,84]]],
+ '4':[[[60,10],[20,64],[82,64]],[[60,30],[60,90]]],
+ '5':[[[32,10],[28,46],[54,40],[72,54],[70,76],[50,90],[26,84]],[[32,10],[72,10]]],
+ '6':[[[66,12],[40,24],[26,54],[34,82],[54,90],[72,76],[70,58],[52,48],[30,58]]],
+ '7':[[[22,12],[78,12],[42,90]]],
+ '8':[[[68,22],[50,10],[30,20],[34,38],[66,58],[72,78],[50,90],[28,78],[34,58],[66,38],[70,22]]],
+ '9':[[[70,30],[54,12],[34,16],[28,34],[40,48],[62,46],[70,30],[66,60],[54,90]]],
+ '10':[[[24,24],[34,10],[34,90]],[[66,10],[52,22],[48,50],[52,78],[66,90],[80,78],[84,50],[80,22],[66,10]]],
+ 'p-h':[[[14,25],[86,25]],[[14,50],[86,50]],[[14,75],[86,75]]],
+ 'p-v':[[[25,14],[25,86]],[[50,14],[50,86]],[[75,14],[75,86]]],
+ 'p-d1':[[[16,16],[84,84]]],
+ 'p-d2':[[[84,16],[16,84]]],
+ 'p-x':[[[16,16],[84,84]],[[84,16],[16,84]]],
+ 'p-o':[[[50,14],[28,22],[16,50],[28,78],[50,86],[72,78],[84,50],[72,22],[50,14]]],
+ 'p-arc':[[[10,78],[24,40],[50,24],[76,40],[90,78]]],
+ 'p-hill':[[[10,80],[30,24],[50,80],[70,24],[90,80]]],
+ 'p-wave':[[[8,50],[22,30],[36,50],[50,70],[64,50],[78,30],[92,50]]],
+ 'p-sp':[[[50,50],[56,44],[60,52],[52,60],[40,52],[44,36],[62,32],[72,52],[62,70],[40,72],[26,54],[32,28],[56,18],[80,30],[86,56]]]
+};
+const PATN={'p-h':['橫線','lines'],'p-v':['直線','lines'],'p-d1':['斜線','slide'],'p-d2':['斜線','slide'],'p-x':['叉叉','cross'],'p-o':['圓圈圈','circle'],'p-arc':['彩虹','rainbow'],'p-hill':['小山','mountains'],'p-wave':['波浪','waves'],'p-sp':['蝸牛殼','snail shell']};
+const CNW={一:'一個',二:'兩個',三:'三個',十:'十個',人:'大人',入:'入口',八:'八個',大:'大小',小:'小狗',口:'口水',山:'高山',日:'日出',月:'月亮',木:'木頭',上:'上面',下:'下面',土:'泥土',中:'中間',手:'小手',目:'目光',田:'田地',天:'天空',王:'國王',水:'喝水',火:'火車',子:'帽子',女:'女生',心:'開心',牛:'小牛',白:'白色'};
+const JPW={あ:['あり','🐜'],い:['いぬ','🐶'],う:['うさぎ','🐰'],え:['えんぴつ','✏️'],お:['おにぎり','🍙'],か:['かさ','☂️'],き:['きつね','🦊'],く:['くま','🐻'],け:['けむし','🐛'],こ:['こども','🧒'],さ:['さかな','🐟'],し:['しか','🦌'],す:['すいか','🍉'],せ:['せんせい','🧑‍🏫'],そ:['そら','☁️'],た:['たこ','🐙'],ち:['ちず','🗺️'],つ:['つき','🌙'],て:['て','✋'],と:['とり','🐦'],な:['なす','🍆'],に:['にんじん','🥕'],ぬ:['ぬいぐるみ','🧸'],ね:['ねこ','🐱'],の:['のこぎり','🪚']};
+const WSETS={AM:[...'ABCDEFGHIJKLM'],NZ:[...'NOPQRSTUVWXYZ'],am:[...'abcdefghijklm'],nz:[...'nopqrstuvwxyz'],c1:[...'一二三十人入八大小口'],c2:[...'山日月木上下土中手目'],c3:[...'田天王水火子女心牛白'],j1:[...'あいうえおかきくけこ'],j2:[...'さしすせそたちつてと'],j3:[...'なにぬねの'],n1:['1','2','3','4','5'],n2:['6','7','8','9','10'],pl:['p-h','p-v'],pd:['p-d1','p-d2','p-x'],po:['p-o','p-arc','p-hill'],pw:['p-wave','p-hill','p-sp']};
+const wkind=g=>g.startsWith('p-')?'pat':/^[0-9]+$/.test(g)?'num':/^[A-Za-z]$/.test(g)?'en':/[぀-ゟ]/.test(g)?'jp':'cn';
+
+/* ---------- writing engine ---------- */
+function cr(pts,seg=10){if(pts.length<3)return pts.map(p=>[...p]);const out=[],P=[pts[0],...pts,pts[pts.length-1]];
+ for(let i=1;i<P.length-2;i++){const[p0,p1,p2,p3]=[P[i-1],P[i],P[i+1],P[i+2]];for(let t=0;t<seg;t++){const s=t/seg,s2=s*s,s3=s2*s;
+  out.push([0,1].map(k=>.5*(2*p1[k]+(-p0[k]+p2[k])*s+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*s2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*s3)))}}
+ out.push([...pts[pts.length-1]]);return out}
+const plen=p=>p.reduce((a,c,i)=>i?a+Math.hypot(c[0]-p[i-1][0],c[1]-p[i-1][1]):0,0);
+function resample(p,n){const L=plen(p);if(L===0)return Array(n).fill(p[0]);const step=L/(n-1),out=[p[0]];let acc=0,prev=p[0],i=1;
+ while(i<p.length&&out.length<n){const c=p[i],d=Math.hypot(c[0]-prev[0],c[1]-prev[1]);if(acc+d>=step){const t=(step-acc)/d,q=[prev[0]+t*(c[0]-prev[0]),prev[1]+t*(c[1]-prev[1])];out.push(q);prev=q;acc=0}else{acc+=d;prev=c;i++}}
+ while(out.length<n)out.push(p[p.length-1]);return out}
+function wmatch(u,ref,thr,rev){const r=cr(ref),rl=plen(r),ul=plen(u);
+ if(rl<8){const c=u.reduce((a,p)=>[a[0]+p[0]/u.length,a[1]+p[1]/u.length],[0,0]),rc=r.reduce((a,p)=>[a[0]+p[0]/r.length,a[1]+p[1]/r.length],[0,0]);return ul<30&&Math.hypot(c[0]-rc[0],c[1]-rc[1])<thr+4}
+ if(ul<rl*.4)return false;const N=24,a=resample(u,N),b=resample(r,N),md=(x,y)=>x.reduce((s,p,i)=>s+Math.hypot(p[0]-y[i][0],p[1]-y[i][1]),0)/N;
+ let d=md(a,b);if(rev)d=Math.min(d,md(a,[...b].reverse()));return d<thr}
+const WR={};
+const wc1=$('#wc1'),wc2=$('#wc2'),x1=wc1.getContext('2d'),x2=wc2.getContext('2d');
+function wsize(){const pad=$('#wpad'),s=pad.clientWidth,dpr=window.devicePixelRatio||1;[wc1,wc2].forEach(c=>{c.width=s*dpr;c.height=s*dpr;c.style.width=c.style.height=s+'px'});[x1,x2].forEach(x=>x.setTransform(dpr*s/100,0,0,dpr*s/100,0,0));WR.s=s}
+function wline(x,pts,w,col){if(!pts.length)return;x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(pts[0][0],pts[0][1]);if(pts.length===1)x.lineTo(pts[0][0]+.1,pts[0][1]);pts.forEach(p=>x.lineTo(p[0],p[1]));x.stroke()}
+const WCOL={ink:'#173a5e',ok:'#1b9aaa',ghost:'rgba(23,58,94,.13)',hint:'#ff8a3c',user:'#ef6f9c'};
+function wbase(){const x=x1,g=WR.g;x.clearRect(0,0,100,100);x.fillStyle='#fffdf6';x.fillRect(0,0,100,100);
+ x.save();x.setLineDash([2,2]);x.strokeStyle='rgba(231,76,60,.28)';x.lineWidth=.5;x.beginPath();
+ if(WR.kind==='pat'){}else if(WR.kind==='en'||WR.kind==='num'){[10,32,76,98].forEach(y=>{x.moveTo(0,y);x.lineTo(100,y)})}else{x.moveTo(50,0);x.lineTo(50,100);x.moveTo(0,50);x.lineTo(100,50);x.moveTo(0,0);x.lineTo(100,100);x.moveTo(100,0);x.lineTo(0,100)}
+ x.stroke();x.restore();x.strokeStyle='rgba(231,76,60,.45)';x.lineWidth=.8;x.strokeRect(.5,.5,99,99);
+ const W=WR.kind==='pat'?6:WR.kind==='cn'||WR.kind==='jp'?8:7;
+ g.forEach(s=>wline(x,cr(s),W+3,WCOL.ghost));
+ g.forEach((s,i)=>{if(WR.done[i])wline(x,cr(s),W,WCOL.ok)});
+ if(!WR.busy&&WR.strict&&WR.si<g.length){const p=g[WR.si][0];x.fillStyle='#2fb36b';x.beginPath();x.arc(p[0],p[1],4.2,0,7);x.fill();x.fillStyle='#fff';x.font='bold 5px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(WR.si+1,p[0],p[1]+.3)}
+}
+function wanim(idx,col,ms,done){WR.busy=1;wbase();let k=0;const W=WR.kind==='pat'?6:WR.kind==='cn'||WR.kind==='jp'?8:7;
+ const next=()=>{if(k>=idx.length||WR.stop){x2.clearRect(0,0,100,100);WR.busy=0;wbase();done&&!WR.stop&&done();return}
+  const pts=cr(WR.g[idx[k]]),t0=performance.now();
+  const step=now=>{if(WR.stop)return next();const f=Math.min(1,(now-t0)/ms),n=Math.max(1,Math.round(pts.length*f));x2.clearRect(0,0,100,100);
+   for(let j=0;j<k;j++)wline(x2,cr(WR.g[idx[j]]),W,col);wline(x2,pts.slice(0,n),W,col);const h=pts[n-1];x2.fillStyle=col;x2.beginPath();x2.arc(h[0],h[1],3.2,0,7);x2.fill();
+   if(f<1)requestAnimationFrame(step);else{k++;setTimeout(next,ms>300?160:60)}};
+  requestAnimationFrame(step)};
+ next()}
+function wlabel(gl){const k=wkind(gl);return k==='pat'?PATN[gl][0]:gl}
+function wsay(gl,q){const k=wkind(gl);
+ if(k==='en')say(gl,'en-US',q);else if(k==='num')T(gl,gl,q);else if(k==='cn')say(`${gl}，${CNW[gl]||''}的${gl}`,'zh-TW',q);else if(k==='jp')say(`${gl}。${JPW[gl][0]}`,'ja-JP',q);else T(`畫${PATN[gl][0]}`,`Draw the ${PATN[gl][1]}`,q)}
+function startWrite(i){const lv=W().lv[i],set=WSETS[lv.set];R={i,lv,n:0,score:0,used:new Set(),write:1};
+ WR.list=shuffle(set).slice(0,5);while(WR.list.length<5)WR.list.push(pick(set));WR.lulu=cur==='lulu';show('write');requestAnimationFrame(()=>{wsize();nextGlyph()})}
+function nextGlyph(){if(R.n>=5)return finish();const gl=WR.list[R.n];R.n++;
+ Object.assign(WR,{gl,g:WG[gl],kind:wkind(gl),si:0,done:[],miss:0,smiss:0,stop:0,busy:0});
+ WR.strict=WR.kind==='cn'||WR.kind==='jp';WR.thr=WR.lulu?24:WR.strict?15:17;
+ $('#wdots').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('');
+ const k=WR.kind;$('#wtext').textContent=k==='pat'?`畫畫看：${PATN[gl][0]}`:`寫寫看：${gl}`;
+ $('#wword').innerHTML=k==='jp'?`<span class="big2">${JPW[gl][1]}</span><b>${JPW[gl][0]}</b>`:k==='cn'?`<b>${CNW[gl]||''}</b>`:k==='pat'?'':`<b style="font-size:64px">${gl}</b>`;
+ $('#wmsg').textContent=WR.strict?'照著綠色號碼的順序寫':'照著淡淡的線描描看';
+ wbase();T(k==='pat'?'一起來畫畫！':'一起來寫字！',k==='pat'?"Let's draw!":"Let's write!");wsay(gl,true);
+ setTimeout(()=>{if(screen==='write'&&WR.gl===gl)wanim(WR.g.map((_,i)=>i),WCOL.hint,WR.lulu?700:520)},600)}
+let wpts=null;
+wc2.addEventListener('pointerdown',e=>{if(WR.busy||screen!=='write')return;e.preventDefault();const r=wc2.getBoundingClientRect();wpts=[[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]];try{wc2.setPointerCapture(e.pointerId)}catch(_){}});
+wc2.addEventListener('pointermove',e=>{if(!wpts)return;const r=wc2.getBoundingClientRect();wpts.push([(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]);x2.clearRect(0,0,100,100);wline(x2,wpts,WR.kind==='cn'||WR.kind==='jp'?7:6,WCOL.user)});
+['pointerup','pointercancel'].forEach(ev=>wc2.addEventListener(ev,()=>{if(!wpts)return;const u=wpts;wpts=null;x2.clearRect(0,0,100,100);if(u.length<2)u.push([u[0][0]+.5,u[0][1]+.5]);wjudge(u)}));
+function wjudge(u){const g=WR.g;let hit=-1;
+ if(WR.strict){if(wmatch(u,g[WR.si],WR.thr,false))hit=WR.si;
+  else{const later=g.findIndex((s,i)=>i>WR.si&&wmatch(u,s,WR.thr,false));if(later>=0){wmiss('筆順不對喔！先寫綠色的第 '+(WR.si+1)+' 筆','Wrong order! Write stroke number '+(WR.si+1)+' first.');return}}}
+ else hit=g.findIndex((s,i)=>!WR.done[i]&&wmatch(u,s,WR.thr,true));
+ if(hit<0){wmiss('再試一次，照著線寫','Try again. Follow the line.');return}
+ WR.done[hit]=1;WR.smiss=0;tone(560+hit*70,.12);
+ if(WR.strict)WR.si++;
+ if(g.every((_,i)=>WR.done[i])){WR.busy=1;wbase();ding();if(WR.miss<=1)R.score++;
+  $('#wmsg').textContent=WR.miss===0?'完美！一次就寫對了！':'寫完了，好棒！';praise();wsay(WR.gl,true);
+  setTimeout(()=>{if(screen==='write')wanim(g.map((_,i)=>i),'#2fb36b',260,()=>setTimeout(()=>screen==='write'&&nextGlyph(),500))},900);return}
+ $('#wmsg').textContent=WR.strict?`很好！接下來寫第 ${WR.si+1} 筆`:'很好！繼續寫';wbase()}
+function wmiss(zh,en){WR.miss++;WR.smiss++;boop();const p=$('#wpad');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
+ $('#wmsg').textContent=zh;
+ if(WR.smiss>=2){WR.smiss=0;T('看橘色的線怎麼寫','Watch the orange line.');const nx=WR.strict?[WR.si]:[WR.g.findIndex((_,i)=>!WR.done[i])];setTimeout(()=>wanim(nx,WCOL.hint,700),300)}else T(zh,en)}
+$('#wdemo').onclick=()=>{if(WR.busy)return;const left=WR.g.map((_,i)=>i);wanim(left,WCOL.hint,500)};
+$('#wclear').onclick=()=>{if(WR.busy)return;WR.done=[];WR.si=0;wbase();$('#wmsg').textContent='重新寫一次'};
+$('#wsay').onclick=()=>wsay(WR.gl);
+$('#quitW').onclick=()=>{WR.stop=1;renderHub();show('hub')};
+window.addEventListener('resize',()=>{if(screen==='write'){wsize();wbase()}});
+
 
 /* ---------- speaking (record & replay) ---------- */
 let rec=null,recURL=null,recT=0;
@@ -805,7 +1160,8 @@ async function recToggle(){const b=$('#sR');
 function stopRec(){try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}}
 
 /* ---------- result ---------- */
-function finish(){const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,id=R.lv.id;
+function adapt(ok){if(cur!=='lulu')return;if(ok){R.okRun=(R.okRun||0)+1;R.badRun=0;if(R.easy&&R.okRun>=2){R.easy=0;R.okRun=0}}else{R.badRun=(R.badRun||0)+1;R.okRun=0;if(R.badRun>=2){R.easy=1;R.badRun=0}}}
+function finish(){if(cur==='lulu'&&R.lv){const kk=K();kk.easy=kk.easy||{};kk.easy[R.lv.id]=R.easy?1:0}const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,id=R.lv.id;
  k.best[id]=Math.max(k.best[id]||0,got);k.stars+=got;k.earned+=got;save();
  const grew=stageOf(k)>before;scene($('#resScene'),k);
  $('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
@@ -899,8 +1255,8 @@ $('#toHub').onclick=()=>{renderHub();show('hub')};
 function drawTime(){if(!cur)return;const k=K(),tot=S.minutes*60,p=Math.max(0,Math.min(1,k.left/tot));
  $$('.tbar').forEach(t=>{t.querySelector('i').style.width=(p*100)+'%';t.querySelector('i').style.setProperty('--g',p>.5?'#4cc27a':p>.2?'#f5b82e':'#ff6f59');
   t.querySelector('b').textContent=k.left>=60?`還剩 ${Math.ceil(k.left/60)} 分鐘`:`還剩 ${k.left} 秒`})}
-function sleep(){stopRec();P.run=false;const k=K();scene($('#sleepScene'),k,true);$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
-setInterval(()=>{if(!cur||modal||document.hidden||!['hub','quiz','result','pop'].includes(screen))return;const k=K();
+function sleep(){stopRec();P.run=false;WR.stop=1;const k=K();scene($('#sleepScene'),k,true);$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
+setInterval(()=>{if(!cur||modal||document.hidden||!['hub','quiz','result','pop','write'].includes(screen))return;const k=K();
  k.left=Math.max(0,k.left-1);if(k.left===60)T('還剩一分鐘喔','One minute left!');if(k.left%5===0)save();drawTime();if(k.left<=0){save();sleep()}},1000);
 
 /* ---------- modals & parent gate ---------- */
