@@ -2038,8 +2038,8 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
     if(!up||!up.length)continue;CL.rev=row.rev+1}else CL.rev=row.rev;
    CL.base=merged;const now=strip(S),fin=same(now,snap)?merged:merge3(snap,now,merged);
    if(!same(fin,now)){applyState(fin);changed=true}if(!same(fin,merged))syncAgain=true;break}
-  CL.last=Date.now();clSave();setCS('ok');if(changed)cloudRefresh()}
- catch(e){setCS(e.status===401?'login':'off');if(e.status===401)clSave()}
+  CL.last=Date.now();delete CL.err;clSave();setCS('ok');if(changed)cloudRefresh()}
+ catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
  if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene()}
@@ -2055,9 +2055,9 @@ function cloudHTML(){if(!SB_URL||!SB_KEY)return '<div class="srow"><span>雲端�
  <div class="clrow"><button class="btn" id="clSync">立即同步</button><button class="btn warn" id="clOut">登出這台裝置</button></div><p class="hint" id="clMsg" style="text-align:start"></p></div>`}
 $('#setBody').addEventListener('click',async e=>{const li=e.target.closest('#clLogin'),sy=e.target.closest('#clSync'),lo=e.target.closest('#clOut');if(!li&&!sy&&!lo)return;e.stopPropagation();const msg=$('#clMsg');
  if(lo){cloudLogout();renderSet();return}
- if(sy){msg.textContent='同步中…';await syncNow();msg.textContent=CS==='ok'?'同步完成！':'同步失敗，請確認網路。';return}
+ if(sy){msg.textContent='同步中…';await syncNow();msg.textContent=CS==='ok'?'同步完成！':'同步失敗：'+(CL.err||'請確認網路');return}
  const em=$('#clEmail').value.trim(),pw=$('#clPw').value;if(!em||!pw){msg.textContent='請輸入 Email 和密碼';return}
- li.disabled=true;msg.textContent='登入中…';try{await cloudLogin(em,pw);renderSet();const m2=$('#clMsg');if(m2)m2.textContent=CS==='ok'?'登入成功，已同步！':'已登入，但同步失敗，連上網路後會再試。'}
+ li.disabled=true;msg.textContent='登入中…';try{await cloudLogin(em,pw);renderSet();const m2=$('#clMsg');if(m2)m2.textContent=CS==='ok'?'登入成功，已同步！':'已登入，但同步失敗：'+(CL.err||'請確認網路')}
  catch(er){li.disabled=false;msg.textContent=er.status===400?'Email 或密碼不對':'登入失敗：'+er.message}},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 window.addEventListener('online',()=>syncNow());

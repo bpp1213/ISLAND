@@ -59,6 +59,11 @@ drop trigger if exists family_state_history on public.family_state;
 create trigger family_state_history after insert or update on public.family_state
   for each row execute function public.capture_play_history();
 
+-- 3) 權限：讓登入的家庭帳號可以讀寫（新的 Supabase 專案不會自動給，沒有這段會出現 permission denied）
+grant usage on schema public to authenticated;
+grant select, insert, update on public.family_state to authenticated;
+grant select on public.play_history to authenticated;
+
 -- 查詢範例（SQL Editor 裡執行）：
 --   select kid, island, sum(plays) plays, round(100.0*sum(correct)/nullif(sum(questions),0)) pct, sum(seconds)/60 minutes
 --   from play_history where day >= current_date - 30 group by kid, island order by kid, minutes desc;
