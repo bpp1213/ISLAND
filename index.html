@@ -407,6 +407,13 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .rep th{font-size:13px;opacity:.7;font-weight:700}
 .rep tr+tr td{border-top:1px solid #eef2f4}
 .sel{font:inherit;font-size:17px;border-radius:12px;padding:8px 10px;border:2px solid #dfe6e9;background:#fff;color:var(--ink)}
+/* cloud */
+.cloudS{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));font-size:14px;opacity:.8}
+.cloudS.login,.cloudS.off{opacity:1;color:#c0392b}
+.cloudbox{background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cloudbox b{font-size:20px}
+.clrow{display:flex;gap:10px}.clrow .btn{flex:1}
+.tin{font:inherit;font-size:18px;border:2px solid #dfe6e9;border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -417,6 +424,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
   <p class="sub">點自己的寵物，開始冒險！</p>
   <div class="kids" id="kids"></div>
   <button class="duelbtn" id="duelBtn"></button>
+  <span class="cloudS" id="cloudS"></span>
   <div class="gear" id="gear"><span>家長：長按 3 秒</span><button class="ib" aria-label="家長設定" id="gearBtn"></button></div>
 </section>
 
@@ -512,6 +520,11 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 <div class="mod" id="shop"><div class="card"><h3 id="shopT">寵物商店</h3><div class="shop" id="shopList"></div><button class="btn" data-close>關閉</button></div></div>
 
 <script>
+/* 雲端同步設定：Supabase → Project Settings → API（Data API）。只填 Project URL 和 anon／publishable key，絕對不要填 service_role／secret key。 */
+window.ISLAND_SB_URL='https://udnlqtlnbisvqopwbzqx.supabase.co';
+window.ISLAND_SB_KEY='sb_publishable_6pAqoaJSKW9goVNKUSiFrA_R9INGSEX';
+</script>
+<script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ico=(p,f)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -572,7 +585,7 @@ let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.kids)S={minutes:10,kids:{alvin:blank('Alvin'),lulu:blank('LuLu')}};
 S.faces=S.faces||{};if(!S.voice)S.voice='en';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof cloudDirty==='function')cloudDirty()};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let cur=null,screen='home',R=null,modal=false;
 const K=()=>S.kids[cur];
@@ -1716,7 +1729,7 @@ $('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.
  $('#gateA').textContent=gIn};
 let confirmReset=false;
 function renderSet(){
- $('#setBody').innerHTML=`<div class="srow"><span>說明語音</span><div class="stp"><button class="btn${S.voice==='en'?' on':''}" data-v="en" style="width:auto">English</button><button class="btn${S.voice==='zh'?' on':''}" data-v="zh" style="width:auto">中文</button></div></div>
+ $('#setBody').innerHTML=`${cloudHTML()}<div class="srow" style="margin-top:12px"><span>說明語音</span><div class="stp"><button class="btn${S.voice==='en'?' on':''}" data-v="en" style="width:auto">English</button><button class="btn${S.voice==='zh'?' on':''}" data-v="zh" style="width:auto">中文</button></div></div>
  <p class="hint" style="text-align:start">注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
  <div class="srow" style="margin-top:12px"><span>兄妹對戰每天最多</span><div class="stp"><button data-dm="-1">−</button><b>${S.duelMax||5} 場</b><button data-dm="1">+</button></div></div>
  <div class="srow" style="margin-top:12px"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
@@ -1742,7 +1755,7 @@ $('#setBody').onclick=e=>{const m=e.target.closest('[data-m]'),r=e.target.closes
  if(m){const old=S.minutes;S.minutes=Math.max(5,Math.min(60,S.minutes+ +m.dataset.m));const d=(S.minutes-old)*60;
   Object.values(S.kids).forEach(k=>{refreshDay(k);k.left=Math.max(0,Math.min(S.minutes*60,k.left+d))})}
  if(r){const k=S.kids[r.dataset.r];k.date=today();k.left=S.minutes*60}
- if(w){if(confirmReset){S.kids={alvin:blank('Alvin'),lulu:blank('LuLu')};confirmReset=false;cur=null;show('home')}else confirmReset=true}
+ if(w){if(confirmReset){S.kids={alvin:blank('Alvin'),lulu:blank('LuLu')};S.resetAt=Date.now();confirmReset=false;cur=null;show('home')}else confirmReset=true}
  save();renderSet()};
 
 /* ---------- Q-version avatars: Alvin & LuLu ---------- */
@@ -1953,7 +1966,103 @@ function renderPass(){const k=K(),ws=WORLDS[cur];passI=Math.min(passI,ws.length-
  pg.innerHTML=`<div class="phead"><b>${em} ${w.n}</b><span>${gold?`集滿了！一共蓋了 ${ps.length} 個章`:`再 ${7-ps.length} 個章就集滿`}</span></div><div class="pgrid">${Array.from({length:7},(_,j)=>ps[j]?`<span class="pst">${stampSVG(cur,w.k,ps[j])}</span>`:'<span class="pst empty"></span>').join('')}<span class="pst prize">${gold?'🏅':'🎁'}</span></div><p class="hint">${gold?'這座島插上了金色旗子！':'在這座島過一關，就能蓋一個章（每座島每天一個）'}</p>`}
 $('#passTabs').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;passI=+b.dataset.pi;renderPass();tone(600,.08,'triangle');const w=WORLDS[cur][passI];T(w.n,w.e)};
 
-renderHome();
+/* ---------- cloud sync (Supabase, no library) ---------- */
+// 填入 Supabase 專案的 Project URL 與 anon/publishable key（這把 key 本來就設計成放在網頁裡，靠資料表的 RLS 保護）
+const SB_URL=(window.ISLAND_SB_URL||'').trim().replace(/\/+$/,'').replace(/\/(rest|auth)\/v1$/,''),SB_KEY=window.ISLAND_SB_KEY||'';
+const CK='islandGame.cloud';
+let CL={};try{CL=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+const clSave=()=>{try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}};
+const cloudOn=()=>!!(SB_URL&&SB_KEY&&CL.rt);
+const jstr=JSON.stringify,same=(a,b)=>jstr(a)===jstr(b);
+const strip=s=>{const o=JSON.parse(jstr(s));delete o.faces;return o};
+async function sbFetch(path,o={}){const h={apikey:SB_KEY,'Content-Type':'application/json',...(o.headers||{})};if(o.auth!==false&&CL.at)h.Authorization='Bearer '+CL.at;
+ const r=await fetch(SB_URL+path,{method:o.method||'GET',headers:h,body:o.body?jstr(o.body):undefined,cache:'no-store'});let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('HTTP '+r.status));e.status=r.status;throw e}return j}
+function setSess(j){CL.at=j.access_token;CL.rt=j.refresh_token;CL.exp=Date.now()+(j.expires_in||3600)*1000;if(j.user){CL.uid=j.user.id;CL.email=j.user.email}clSave()}
+async function sbToken(){if(CL.at&&Date.now()<CL.exp-60e3)return;
+ try{setSess(await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:CL.rt},auth:false}))}
+ catch(e){if(e.status===400||e.status===401){CL.at=CL.rt=null;clSave();e.status=401}throw e}}
+
+/* three-way merge: base = last state both sides agreed on */
+const nz=v=>typeof v==='number'&&isFinite(v)?v:0;
+const add3=(b,l,r)=>Math.max(0,nz(l)+nz(r)-nz(b));
+const dnum=s=>{const p=String(s||'0-0-0').split('-').map(Number);return (p[0]||0)*1e4+(p[1]||0)*100+(p[2]||0)};
+const newer=(l,r)=>!l?r:!r?l:dnum(r.date)>dnum(l.date)?r:l;
+function pick3(b,l,r){return same(l,r)||!same(l,b)?(l===undefined?r:l):r}
+function unionDates(l,r){const o={};for(const m of [r||{},l||{}])for(const k in m)o[k]=[...new Set([...(o[k]||[]),...(m[k]||[])])].sort((a,b)=>dnum(a)-dnum(b));return o}
+function mergeLog(b,l,r){b=b||{};l=l||{};r=r||{};const o={};
+ for(const d of new Set([...Object.keys(l),...Object.keys(r)])){o[d]={};const bd=b[d]||{},ld=l[d]||{},rd=r[d]||{};
+  for(const is of new Set([...Object.keys(ld),...Object.keys(rd)])){const x=bd[is]||{},y=ld[is],z=rd[is];
+   o[d][is]=!y?z:!z?y:{p:add3(x.p,y.p,z.p),c:add3(x.c,y.c,z.c),q:add3(x.q,y.q,z.q),s:add3(x.s,y.s,z.s)}}}return o}
+function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
+ for(const k of new Set([...Object.keys(l),...Object.keys(r)]))o[k]=pick3(b[k],l[k],r[k]);
+ o.stars=add3(b.stars,l.stars,r.stars);o.earned=add3(b.earned,l.earned,r.earned);o.love=add3(b.love,l.love,r.love);
+ o.popBest=Math.max(nz(l.popBest),nz(r.popBest));
+ o.best={...(r.best||{})};for(const id in l.best||{})o.best[id]=Math.max(nz(l.best[id]),nz(o.best[id]));
+ o.owned=[...new Set([...(r.owned||[]),...(l.owned||[])])];
+ o.read={...(r.read||{}),...(l.read||{})};
+ o.pass=unionDates(l.pass,r.pass);o.log=mergeLog(b.log,l.log,r.log);
+ o.pet=l.pet||r.pet;if(l.pet&&r.pet&&l.pet!==r.pet)o.pet=same(l.pet,b.pet)?r.pet:l.pet;
+ if(l.fed||r.fed)o.fed=Math.max(nz(l.fed),nz(r.fed));
+ if(l.date===r.date){const M=(S.minutes||10)*60,bl=b.date===l.date?nz(b.left):M;o.date=l.date;o.left=Math.max(0,Math.min(M,nz(l.left)+nz(r.left)-bl))}
+ else{const w=dnum(r.date)>dnum(l.date)?r:l;o.date=w.date;o.left=w.left}
+ o.fun=l.fun&&r.fun&&l.fun.date===r.fun.date?{date:l.fun.date,keys:[...new Set([...(l.fun.keys||[]),...(r.fun.keys||[])])]}:newer(l.fun,r.fun);
+ o.tr=l.tr&&r.tr&&l.tr.date===r.tr.date?{date:l.tr.date,got:l.tr.got||r.tr.got}:newer(l.tr,r.tr);
+ const art=[],seen=new Set();for(const a of [...(l.art||[]),...(r.art||[])]){const s=jstr(a);if(!seen.has(s)){seen.add(s);art.push(a)}}if(art.length)o.art=art.slice(0,12);
+ for(const k in o)if(o[k]===undefined)delete o[k];return o}
+function merge3(b,l,r){b=b||{kids:{}};const lr=nz(l.resetAt),rr=nz(r.resetAt),br=nz(b.resetAt);
+ if(lr!==rr&&Math.max(lr,rr)>br){const w=lr>rr?l:r,o=merge3({...b,resetAt:w.resetAt},{...l,resetAt:w.resetAt},{...r,resetAt:w.resetAt});o.kids=JSON.parse(jstr(w.kids));return o}
+ const o={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){if(k==='kids'||k==='faces')continue;o[k]=pick3(b[k],l[k],r[k]);if(o[k]===undefined)delete o[k]}
+ if(l.duel&&r.duel&&l.duel.date===r.duel.date){const bn=b.duel&&b.duel.date===l.duel.date?nz(b.duel.n):0;o.duel={date:l.duel.date,n:Math.max(0,nz(l.duel.n)+nz(r.duel.n)-bn)}}else if(l.duel||r.duel)o.duel=newer(l.duel,r.duel);
+ o.kids={};const bk=b.kids||{},lk=l.kids||{},rk=r.kids||{};for(const id of new Set([...Object.keys(lk),...Object.keys(rk)]))o.kids[id]=mergeKid(bk[id],lk[id],rk[id]);
+ return o}
+const hasProgress=s=>Object.values(s.kids||{}).some(k=>k&&(k.pet||nz(k.earned)>0));
+const blankState=()=>({kids:{alvin:{...blank('Alvin'),date:''},lulu:{...blank('LuLu'),date:''}}});
+function applyState(m){const faces=S.faces;
+ for(const id in m.kids){if(S.kids[id]){const k=S.kids[id];for(const x of Object.keys(k))if(!(x in m.kids[id]))delete k[x];Object.assign(k,m.kids[id])}else S.kids[id]=m.kids[id]}
+ for(const x of Object.keys(S))if(x!=='kids'&&x!=='faces'&&!(x in m))delete S[x];for(const x in m)if(x!=='kids')S[x]=m[x];
+ S.faces=faces||{};try{localStorage.setItem(KEY,jstr(S))}catch(e){}}
+
+/* sync loop */
+let syncing=false,syncAgain=false,syncT=0,CS=cloudOn()?'ok':'';
+function setCS(s){CS=s;const el=$('#cloudS');if(!el)return;el.textContent=cloudOn()||s==='login'?({ok:'☁️ 已同步',sync:'☁️ 同步中…',off:'☁️ 離線，連上網路後會自動同步',login:'☁️ 請家長重新登入'}[s]||''):'';el.className='cloudS '+s}
+function cloudDirty(){if(!cloudOn()||syncT)return;syncT=setTimeout(()=>{syncT=0;syncNow()},5000)}
+async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}syncing=true;clearTimeout(syncT);syncT=0;setCS('sync');let changed=false;
+ try{await sbToken();
+  for(let tries=0;tries<4;tries++){const snap=strip(S),rows=await sbFetch('/rest/v1/family_state?select=data,rev'),row=rows&&rows[0];
+   if(!row){try{await sbFetch('/rest/v1/family_state',{method:'POST',headers:{Prefer:'return=minimal'},body:{data:snap,rev:1}})}catch(e){if(e.status===409)continue;throw e}
+    CL.rev=1;CL.base=snap;break}
+   const base=CL.base||(hasProgress(snap)?blankState():null);
+   const merged=base?merge3(base,snap,row.data):row.data;
+   if(!same(merged,row.data)){const up=await sbFetch(`/rest/v1/family_state?user_id=eq.${CL.uid}&rev=eq.${row.rev}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:{data:merged,rev:row.rev+1,updated_at:new Date().toISOString()}});
+    if(!up||!up.length)continue;CL.rev=row.rev+1}else CL.rev=row.rev;
+   CL.base=merged;const now=strip(S),fin=same(now,snap)?merged:merge3(snap,now,merged);
+   if(!same(fin,now)){applyState(fin);changed=true}if(!same(fin,merged))syncAgain=true;break}
+  CL.last=Date.now();clSave();setCS('ok');if(changed)cloudRefresh()}
+ catch(e){setCS(e.status===401?'login':'off');if(e.status===401)clSave()}
+ finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
+function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
+ if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene()}
+async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
+ if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
+function cloudLogout(){CL={};clSave();setCS('')}
+function cloudHTML(){if(!SB_URL||!SB_KEY)return '<div class="srow"><span>雲端同步</span><span class="hint">尚未設定</span></div>';
+ if(!CL.rt)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b><p class="hint" style="text-align:start">登入後，每台 iPad／手機上兩個孩子的進度都會一樣。每台裝置只要登入一次。</p>
+ <input class="tin" id="clEmail" type="email" autocomplete="username" placeholder="Email" value="${CL.email||''}"><input class="tin" id="clPw" type="password" autocomplete="current-password" placeholder="密碼">
+ <button class="btn" id="clLogin">登入並同步</button><p class="hint" id="clMsg" style="text-align:start">${CS==='login'?'登入已過期，請重新登入。':''}</p></div>`;
+ const t=CL.last?new Date(CL.last):null;
+ return `<div class="cloudbox"><b>雲端同步</b><p class="hint" style="text-align:start">已登入 ${CL.email||''}${t?`　上次同步 ${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:''}</p>
+ <div class="clrow"><button class="btn" id="clSync">立即同步</button><button class="btn warn" id="clOut">登出這台裝置</button></div><p class="hint" id="clMsg" style="text-align:start"></p></div>`}
+$('#setBody').addEventListener('click',async e=>{const li=e.target.closest('#clLogin'),sy=e.target.closest('#clSync'),lo=e.target.closest('#clOut');if(!li&&!sy&&!lo)return;e.stopPropagation();const msg=$('#clMsg');
+ if(lo){cloudLogout();renderSet();return}
+ if(sy){msg.textContent='同步中…';await syncNow();msg.textContent=CS==='ok'?'同步完成！':'同步失敗，請確認網路。';return}
+ const em=$('#clEmail').value.trim(),pw=$('#clPw').value;if(!em||!pw){msg.textContent='請輸入 Email 和密碼';return}
+ li.disabled=true;msg.textContent='登入中…';try{await cloudLogin(em,pw);renderSet();const m2=$('#clMsg');if(m2)m2.textContent=CS==='ok'?'登入成功，已同步！':'已登入，但同步失敗，連上網路後會再試。'}
+ catch(er){li.disabled=false;msg.textContent=er.status===400?'Email 或密碼不對':'登入失敗：'+er.message}},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+window.addEventListener('online',()=>syncNow());
+
+renderHome();setCS(CS);if(cloudOn())setTimeout(syncNow,800);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
