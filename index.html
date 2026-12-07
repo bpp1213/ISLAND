@@ -521,8 +521,8 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 
 <script>
 /* 雲端同步設定：Supabase → Project Settings → API（Data API）。只填 Project URL 和 anon／publishable key，絕對不要填 service_role／secret key。 */
-window.ISLAND_SB_URL='';
-window.ISLAND_SB_KEY='';
+window.ISLAND_SB_URL='https://udnlqtlnbisvqopwbzqx.supabase.co';
+window.ISLAND_SB_KEY='sb_publishable_6pAqoaJSKW9goVNKUSiFrA_R9INGSEX';
 </script>
 <script>
 {
@@ -1968,7 +1968,7 @@ $('#passTabs').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;pa
 
 /* ---------- cloud sync (Supabase, no library) ---------- */
 // 填入 Supabase 專案的 Project URL 與 anon/publishable key（這把 key 本來就設計成放在網頁裡，靠資料表的 RLS 保護）
-const SB_URL=(window.ISLAND_SB_URL||'').replace(/\/$/,''),SB_KEY=window.ISLAND_SB_KEY||'';
+const SB_URL=(window.ISLAND_SB_URL||'').trim().replace(/\/+$/,'').replace(/\/(rest|auth)\/v1$/,''),SB_KEY=window.ISLAND_SB_KEY||'';
 const CK='islandGame.cloud';
 let CL={};try{CL=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
 const clSave=()=>{try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}};
