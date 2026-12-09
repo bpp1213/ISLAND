@@ -1995,11 +1995,12 @@ function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);
  DECO.forEach(d=>{h+=d.t==='cloud'?`<button class="gi deco cloud" data-deco="cloud" aria-label="雲朵">${CLOUD}</button>`:`<button class="gi deco ${d.t}" data-deco="${d.t}" aria-label="${d.t==='star'?'星星':'海洋動物'}">${d.t==='whale'?`<span class="sw">${d.e}</span>`:d.e}</button>`});
  ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}${ch?'，有寶藏':''}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span>${islandSVG(c,islStage(k,w),{night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:ch})}${ch?'<span class="tglow"></span><span class="tspark">✨</span>':''}</button>`});
  h+=`<button class="gpl p${op}" aria-label="飛去${PL[op].n}"><span class="gpo">${PL[op].ic}${trO?'<i class="gplt">✨</i>':''}</span><small>${PL[op].n}</small></button>`;
- gw.innerHTML=h;gw.insertBefore(cv,gw.children[1]);const els=[...gw.querySelectorAll('.gi')];
- G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:iA(i),lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))];
+ // only rebuild when something changed: rebuilding restarts the CSS animations and redraws the emoji, which shows as a flash
+ if(!(soft&&h===G.h)){G.h=h;gw.innerHTML=h;gw.insertBefore(cv,gw.children[1]);const els=[...gw.querySelectorAll('.gi')];
+ G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:iA(i),lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))]}
  if(soft){G.idx=Math.min(G.idx,G.n-1)}
  else{const i0=Math.max(0,G.list.indexOf(wi[cur]));G.yaw=G.ty=iA(i0);G.pitch=G.tp=ISL_LAT[i0%ISL_LAT.length]+TILT;G.vy=G.vp=0;G.idx=i0;G.free=true;G.auto=!RM;G.spin=0;G.mood='';G.settled=true;G.still=performance.now()}
- $('#gList').innerHTML=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch" data-c="${i}" style="--ic:${c}" aria-label="${w.n}"><span class="cb${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');
+const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch" data-c="${i}" style="--ic:${c}" aria-label="${w.n}"><span class="cb${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
  gResize();gPlate();$('#gWal').innerHTML=star(1)+k.stars;
  const pn=WORLDS[cur].reduce((a,w)=>a+Math.min(7,stampsOf(k,w.k).length),0);$('#gPassN').textContent=`護照 ${pn}`;
  if(!soft){setMood(baseMood());$('#gBub').textContent=dp==='night'?'天黑了，星星出來囉！':`${k.name}，要去哪個島？`}
