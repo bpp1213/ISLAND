@@ -327,7 +327,22 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .gi{position:absolute;left:0;top:0;padding:0;line-height:1;visibility:hidden;will-change:transform,opacity}
 .gcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .isl{width:34cqw;display:block}
-.isl .ibadge{transition:opacity .25s}.isl.far .ibadge{opacity:0}
+.tglow{position:absolute;left:49%;top:72%;width:46%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,140,0) 30%,rgba(255,226,90,.85) 44%,rgba(255,210,60,.35) 56%,rgba(255,205,60,0) 70%);animation:tg 1.4s ease-in-out infinite;pointer-events:none}
+.tspark{position:absolute;left:62%;top:48%;font-size:7cqw;font-style:normal;animation:tw 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes tg{50%{opacity:.5;transform:scale(.82)}}@keyframes tw{50%{opacity:.3;transform:scale(.6) rotate(25deg)}}
+.isl svg{position:relative}
+.pl1 .ocean{box-shadow:0 0 0 1.4cqw rgba(255,255,255,.45),0 0 8cqw rgba(255,170,235,.9)}
+.night .pl1 .ocean{box-shadow:0 0 0 1.4cqw rgba(255,190,240,.3),0 0 9cqw rgba(220,140,255,.75)}
+.gpl{position:absolute;right:-2%;top:-3%;width:25cqw;min-width:80px;display:flex;flex-direction:column;align-items:center;gap:.6cqw;z-index:600;padding:0}
+.gpo{position:relative;width:17cqw;min-width:56px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:8.5cqw;line-height:1;animation:gfl 3.2s ease-in-out infinite;box-shadow:0 0 0 .8cqw #fff,0 0 5cqw rgba(255,255,255,.8)}
+.gpl.p1 .gpo{background:radial-gradient(circle at 35% 30%,#ffe3f6,#d58ae8 55%,#7b3fb8)}
+.gpl.p0 .gpo{background:radial-gradient(circle at 35% 30%,#c4f3ff,#3fb4e4 55%,#0f5f94)}
+.gpo::after{content:'';position:absolute;inset:38% -22%;border:.9cqw solid rgba(255,255,255,.85);border-radius:50%;rotate:-16deg;pointer-events:none}
+.gplt{position:absolute;right:-10%;top:-12%;font-style:normal;font-size:6cqw;animation:tw 1.1s ease-in-out infinite}
+.gpl small{background:#fff;color:var(--ink);border-radius:99px;padding:.6cqw 2.2cqw;font-size:max(12px,3.6cqw);font-weight:800;white-space:nowrap;box-shadow:0 .6cqw 0 rgba(0,0,0,.12)}
+.gpl:active .gpo{scale:.92}
+@keyframes gfl{50%{transform:translateY(-1.6cqw)}}
+.isl .ibadge{transition:opacity .25s;z-index:1}.isl.far .ibadge{opacity:0}
 .isl svg{width:100%;display:block;overflow:visible}
 .ibadge{position:absolute;left:50%;top:-5cqw;translate:-50% 0;width:10cqw;height:10cqw;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:5.8cqw;line-height:1;box-shadow:0 .8cqw 0 rgba(0,0,0,.15)}
 .ibadge.tx{font-weight:800;color:#173a5e}
@@ -1836,7 +1851,7 @@ function islandSVG(c,st,o){const nt=o.night;let s=`<svg viewBox="0 0 120 100" ar
  if(st>=3)s+=`${nt?'<circle cx="68" cy="42" r="14" fill="#ffe066" opacity=".35"/>':''}<rect x="58" y="34" width="20" height="15" fill="#fff4e2"/><path d="M55 35L68 23.5L81 35Z" fill="#e85d4a"/><rect x="65" y="40" width="6" height="9" fill="#9a6232"/><rect x="60" y="37" width="4" height="4" fill="${nt?'#ffe066':'#8fd3ff'}"/><rect x="73" y="37" width="4" height="4" fill="${nt?'#ffe066':'#8fd3ff'}"/>`;
  if(st>=4)s+=`${nt?'<path d="M98 31L124 20V42Z" fill="#fff3a0" opacity=".6"/>':''}<path d="M87 62L89 34H97L99 62Z" fill="#fff"/><path d="M88 52.5H98M88.6 43H97.4" stroke="#e85d4a" stroke-width="4"/><rect x="88" y="28" width="10" height="7" rx="2" fill="#ffd23f"/><path d="M86 28.5L93 22L100 28.5Z" fill="#e85d4a"/>`;
  if(o.gold)s+='<path d="M20 70V42" stroke="#8a6d1d" stroke-width="2.4" stroke-linecap="round"/><path d="M20 42L37 47L20 52Z" fill="#ffc93c" stroke="#e0a100" stroke-width="1.5"/>';
- if(o.chest)s+='<g class="chest"><rect x="49" y="63" width="20" height="13" rx="2" fill="#a0612b"/><path d="M49 67Q59 56 69 67Z" fill="#c07a36"/><rect x="49" y="66" width="20" height="2.8" fill="#ffd23f"/><rect x="57.5" y="66" width="3" height="5.5" rx="1" fill="#ffd23f"/><text x="72" y="62" font-size="11">✨</text></g>';
+ if(o.chest)s+='<g class="chest" transform="translate(59 70) scale(1.4) translate(-59 -70)"><rect x="49" y="63" width="20" height="13" rx="2" fill="#a0612b"/><path d="M49 67Q59 56 69 67Z" fill="#c07a36"/><rect x="49" y="66" width="20" height="2.8" fill="#ffd23f"/><rect x="57.5" y="66" width="3" height="5.5" rx="1" fill="#ffd23f"/><text x="72" y="62" font-size="11">✨</text></g>';
  return s+'</svg>'}
 function stampSVG(id,key,date){const [em,c]=imeta(id,key),p=date.split('-'),r=(hsh(date+key)%17)-8;
  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><circle cx="50" cy="50" r="45" fill="${c}" opacity=".25"/><circle cx="50" cy="50" r="45" fill="none" stroke="${c}" stroke-width="4.5"/><circle cx="50" cy="50" r="37" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="50" font-size="30" font-weight="800" fill="#173a5e" text-anchor="middle" dominant-baseline="middle">${em}</text><text x="50" y="80" font-size="12" font-weight="800" text-anchor="middle" fill="#173a5e">${+p[1]}/${+p[2]}</text></g><svg x="62" y="0" width="38" height="38" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#fff"/>${avG(id,'happy')}</svg></svg>`}
@@ -1884,7 +1899,7 @@ function baseMood(){const k=K(),h=hourNow();return (k&&k.left<=90)||h>=20||h<6?'
 /* ---------- the globe: canvas sphere + transform-only sprites ---------- */
 const gw=$('#gw'),FL={on:false},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TILT=.22,SR=.47; // front island sits a little below centre; sphere radius = 47% of the globe box
-const G={yaw:0,pitch:TILT,vy:0,vp:0,ty:0,tp:TILT,raf:0,pid:null,items:[],step:1,n:1,idx:0,mood:'',w:0,dpr:1,cloud:0,last:0,still:0,settled:true};
+const G={pl:0,list:[0],kid:'',free:false,sw:0,yaw:0,pitch:TILT,vy:0,vp:0,ty:0,tp:TILT,raf:0,pid:null,items:[],step:1,n:1,idx:0,mood:'',w:0,dpr:1,cloud:0,last:0,still:0,settled:true};
 const ISL_LAT=[0,.24,-.2,.22,-.24,.16,-.12,.2];
 const DECO=[{t:'whale',a:1.15,lat:.62,e:'🐳'},{t:'whale',a:2.75,lat:-.58,e:'🐢'},{t:'whale',a:4.35,lat:.64,e:'🐠'},{t:'whale',a:5.85,lat:-.6,e:'🐬'},
  {t:'cloud',a:.8,lat:.55},{t:'cloud',a:2.9,lat:.75},{t:'cloud',a:4.9,lat:.48},
@@ -1903,6 +1918,7 @@ const cv=document.createElement('canvas');cv.className='gcv';const cx2=cv.getCon
 function gResize(){const w=gw.clientWidth;if(!w)return;G.w=w;G.dpr=Math.min(window.devicePixelRatio||1,2);cv.width=cv.height=Math.round(w*G.dpr)}
 if(window.ResizeObserver)new ResizeObserver(()=>{gResize();if(screen==='globe')gDraw(performance.now(),true)}).observe(gw);else addEventListener('resize',gResize);
 function gColors(){const n=$('#globe').classList.contains('night');
+ if(G.pl===1)return n?{hi:'#b99be8',mid:'#5d3fa6',lo:'#22124f',land:'rgba(255,214,150,.3)',grat:'rgba(240,220,255,.14)',rim:'rgba(255,190,240,.55)'}:{hi:'#ffe3f6',mid:'#d58ae8',lo:'#7b3fb8',land:'rgba(255,240,160,.55)',grat:'rgba(255,255,255,.22)',rim:'rgba(255,255,255,.75)'};
  return n?{hi:'#7d9de0',mid:'#2f55a3',lo:'#0e1f4c',land:'rgba(150,175,235,.32)',grat:'rgba(210,220,255,.13)',rim:'rgba(190,170,255,.55)'}:{hi:'#c4f3ff',mid:'#3fb4e4',lo:'#0f5f94',land:'rgba(176,238,166,.5)',grat:'rgba(255,255,255,.2)',rim:'rgba(255,255,255,.7)'}}
 function sphere(yaw,pitch){const d=G.dpr,w=G.w*d,c=w/2,R=w*SR,x=cx2,col=G.col;x.clearRect(0,0,w,w);
  const g=x.createRadialGradient(c-R*.35,c-R*.42,R*.05,c,c,R);g.addColorStop(0,col.hi);g.addColorStop(.45,col.mid);g.addColorStop(1,col.lo);
@@ -1925,62 +1941,87 @@ function gDraw(now,force){const sway=!RM&&G.settled&&now-G.still>3500?Math.sin((
   const s=it.t==='cloud'?.7+.3*z:.42+.58*z,sx=s*(.62+.38*z);
   st.transform=`translate3d(${(c+q[0]*R*alt).toFixed(1)}px,${(c-q[1]*R*alt).toFixed(1)}px,0) translate(-50%,-50%) scale(${sx.toFixed(3)},${s.toFixed(3)})`;
   st.opacity=(it.t==='cloud'?op*.95:op).toFixed(2);setSt(it,'zi',(it.t==='cloud'?400:200)+Math.round(z*100));
-  if(it.t==='isl'){setSt(it,'far',z<.55);setSt(it,'front',it.i===G.idx&&z>.9)}}}
+  if(it.t==='isl'){setSt(it,'far',z<.55);setSt(it,'front',it.i===G.idx&&z>.6)}}}
+// free rotation: after a drag the globe coasts and slows down where it is (no snapping back)
+const FRIC=2.6,clampP=p=>Math.max(-1,Math.min(1.1,p));
+function frontIdx(yaw,pitch){let b=0,bz=-9;for(const it of G.items)if(it.t==='isl'){const z=rot(vec(it.lat,it.a),yaw,pitch)[2];if(z>bz){bz=z;b=it.i}}return b}
 function gLoop(now){G.raf=0;if(screen!=='globe'||document.hidden)return;const dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;G.cloud+=dt*.05;
- if(G.pid===null&&RM){G.yaw=G.ty;G.pitch=G.tp;G.vy=G.vp=0}
- if(G.pid===null){const k=40,cd=2*.82*Math.sqrt(k),kp=30,cp=2*.9*Math.sqrt(kp);
-  G.vy+=(k*(G.ty-G.yaw)-cd*G.vy)*dt;G.yaw+=G.vy*dt;G.vp+=(kp*(G.tp-G.pitch)-cp*G.vp)*dt;G.pitch+=G.vp*dt;
-  const rest=Math.abs(G.ty-G.yaw)<.002&&Math.abs(G.vy)<.01&&Math.abs(G.tp-G.pitch)<.002&&Math.abs(G.vp)<.01;
-  if(rest&&!G.settled){G.settled=true;G.still=now;setMood(baseMood())}}
+ if(G.pid===null&&!G.settled){
+  if(G.free){const f=Math.exp(-FRIC*dt);G.yaw+=G.vy*(1-f)/FRIC;G.pitch=clampP(G.pitch+G.vp*(1-f)/FRIC);G.vy*=f;G.vp*=f;
+   if(RM||Math.hypot(G.vy,G.vp)<.02){G.vy=G.vp=0;G.settled=true;G.still=now;setMood(baseMood())}}
+  else if(RM){G.yaw=G.ty;G.pitch=G.tp;G.vy=G.vp=0;G.settled=true;G.still=now;setMood(baseMood())}
+  else{const k=40,cd=2*.82*Math.sqrt(k),kp=30,cp=2*.9*Math.sqrt(kp);
+   G.vy+=(k*(G.ty-G.yaw)-cd*G.vy)*dt;G.yaw+=G.vy*dt;G.vp+=(kp*(G.tp-G.pitch)-cp*G.vp)*dt;G.pitch+=G.vp*dt;
+   if(Math.abs(G.ty-G.yaw)<.002&&Math.abs(G.vy)<.01&&Math.abs(G.tp-G.pitch)<.002&&Math.abs(G.vp)<.01){G.settled=true;G.still=now;setMood(baseMood())}}}
  gDraw(now);G.raf=requestAnimationFrame(gLoop)}
 function gStart(){if(!G.raf){G.last=0;G.raf=requestAnimationFrame(gLoop)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='globe')gStart()});
-function renderGlobe(){const k=K(),ws=WORLDS[cur],dp=dayPart(),tk=trKey(cur),tg=trGot(k);G.n=ws.length;G.step=2*Math.PI/G.n;
- const sc=$('#globe');sc.classList.toggle('night',dp==='night');sc.classList.toggle('dusk',dp==='dusk');G.col=gColors();
+/* two planets: learning islands, and the play planet with 遊樂園 + 點點樂 */
+const PLAY=['fun','pop'],PL=[{n:'知識星球',e:'Knowledge Planet',ic:'📚'},{n:'歡樂星球',e:'Fun Planet',ic:'🎡'}];
+const plOf=(id,i)=>PLAY.includes(WORLDS[id][i].k)?1:0;
+const plList=(id,p)=>WORLDS[id].map((w,i)=>i).filter(i=>plOf(id,i)===p);
+const gW=()=>WORLDS[cur][G.list[G.idx]];
+// island longitude: spread round the globe, or side by side on the front when a planet has only a few
+const iA=i=>G.n<=3?(i-(G.n-1)/2)*G.step:i*G.step;
+// pl given: build that planet fresh. No pl and already on the globe: refresh in place (cloud sync, closing a dialog) without moving it.
+function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);
+ const soft=pl===undefined&&screen==='globe'&&G.kid===cur&&G.items.length>0;
+ if(pl===undefined)pl=soft?G.pl:plOf(cur,wi[cur]);
+ G.kid=cur;G.pl=pl;G.list=plList(cur,pl);const ws=G.list.map(i=>WORLDS[cur][i]);G.n=ws.length;G.step=G.n<=3?.85:2*Math.PI/G.n;
+ const sc=$('#globe');sc.classList.toggle('night',dp==='night');sc.classList.toggle('dusk',dp==='dusk');gw.classList.toggle('pl1',pl===1);G.col=gColors();
+ const op=1-pl,trO=plList(cur,op).some(i=>trHere(cur,WORLDS[cur][i].k));
  let h='<div class="ocean"></div>';
  DECO.forEach(d=>{h+=d.t==='cloud'?`<button class="gi deco cloud" data-deco="cloud" aria-label="雲朵">${CLOUD}</button>`:`<button class="gi deco ${d.t}" data-deco="${d.t}" aria-label="${d.t==='star'?'星星':'海洋動物'}">${d.e}</button>`});
- ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k);h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span>${islandSVG(c,islStage(k,w),{night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:tk===w.k&&!tg})}</button>`});
+ ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}${ch?'，有寶藏':''}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span>${islandSVG(c,islStage(k,w),{night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:ch})}${ch?'<span class="tglow"></span><span class="tspark">✨</span>':''}</button>`});
+ h+=`<button class="gpl p${op}" aria-label="飛去${PL[op].n}"><span class="gpo">${PL[op].ic}${trO?'<i class="gplt">✨</i>':''}</span><small>${PL[op].n}</small></button>`;
  gw.innerHTML=h;gw.insertBefore(cv,gw.children[1]);const els=[...gw.querySelectorAll('.gi')];
- G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:i*G.step,lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))];
- const i0=wi[cur];G.yaw=G.ty=i0*G.step;G.pitch=G.tp=ISL_LAT[i0%ISL_LAT.length]+TILT;G.vy=G.vp=0;G.idx=i0;G.mood='';G.settled=true;G.still=performance.now();
+ G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:iA(i),lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))];
+ if(soft){G.idx=Math.min(G.idx,G.n-1)}
+ else{const i0=Math.max(0,G.list.indexOf(wi[cur]));G.yaw=G.ty=iA(i0);G.pitch=G.tp=ISL_LAT[i0%ISL_LAT.length]+TILT;G.vy=G.vp=0;G.idx=i0;G.free=false;G.mood='';G.settled=true;G.still=performance.now()}
  gResize();gPlate();$('#gWal').innerHTML=star(1)+k.stars;
- const pn=ws.reduce((a,w)=>a+Math.min(7,stampsOf(k,w.k).length),0);$('#gPassN').textContent=`護照 ${pn}`;
- setMood(baseMood());$('#gBub').textContent=dp==='night'?'天黑了，星星出來囉！':`${k.name}，要去哪個島？`;
+ const pn=WORLDS[cur].reduce((a,w)=>a+Math.min(7,stampsOf(k,w.k).length),0);$('#gPassN').textContent=`護照 ${pn}`;
+ if(!soft){setMood(baseMood());$('#gBub').textContent=dp==='night'?'天黑了，星星出來囉！':`${k.name}，要去哪個島？`}
  requestAnimationFrame(()=>{gResize();gDraw(performance.now(),true);gStart()})}
-const idxOf=r=>((Math.round(r/G.step)%G.n)+G.n)%G.n;
-function gPlate(){const k=K(),w=WORLDS[cur][G.idx],[em,c]=imeta(cur,w.k),ch=trHere(cur,w.k);
+function gPlate(){const w=gW(),[em,c]=imeta(cur,w.k);
  $('#gGo').style.setProperty('--ic',c);
- $('#gGo').innerHTML=`<span class="ibadge${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${ch?`<span class="cs">${chestSVG()}</span>`:''}<i>✈️<span class="gol"> 出發</span></i>`;
+ $('#gGo').innerHTML=`<span class="ibadge${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b><i>✈️<span class="gol"> 出發</span></i>`;
  $('#gGo').setAttribute('aria-label',`出發去${w.n}`)}
-function gSay(){const w=WORLDS[cur][G.idx],ch=trHere(cur,w.k);
+function gSay(){const w=gW(),ch=trHere(cur,w.k);
  T(w.n+(ch?'！這裡有寶藏喔！':'！'),w.e+(ch?'! There is treasure here!':'!'));
  $('#gBub').textContent=ch?'這裡有寶藏！':`${w.n}！`}
-// aim the spring at island slot t (any multiple of step); the pitch settles back so that island sits upright in front
-function gGoTo(t,speak){G.ty=t;G.idx=idxOf(t);G.tp=ISL_LAT[G.idx%ISL_LAT.length]+TILT;G.settled=false;gPlate();if(speak)gSay();setMood('curious');gStart()}
-function gToIsland(i){const a=i*G.step;let d=(a-G.ty)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;gGoTo(G.ty+d,true)}
+// arrows and island taps still turn the globe to that island
+function gGoTo(t,speak,i){G.ty=t;G.idx=i;G.tp=ISL_LAT[G.idx%ISL_LAT.length]+TILT;G.free=false;G.settled=false;gPlate();if(speak)gSay();setMood('curious');gStart()}
+function gToIsland(i){const base=G.free?G.yaw:G.ty;let d=(iA(i)-base)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;gGoTo(base+d,true,i)}
 function setMood(m){if(G.mood===m)return;G.mood=m;$('#gAv').innerHTML=avatarSVG(cur,m)}
-function gArrow(dir){if(FL.on||screen!=='globe')return;if(Math.abs(G.ty-G.yaw)>2.2*G.step)return;gGoTo(Math.round(G.ty/G.step)*G.step+dir*G.step,true);tone(dir>0?560:500,.08,'triangle')}
+function gArrow(dir){if(FL.on||G.sw||screen!=='globe')return;if(!G.free&&Math.abs(G.ty-G.yaw)>2.2*G.step)return;gToIsland((G.idx+dir+G.n)%G.n);tone(dir>0?560:500,.08,'triangle')}
 $('#gL').onclick=()=>gArrow(-1);$('#gR').onclick=()=>gArrow(1);
-$('#gGo').onclick=()=>{if(FL.on)return;if(!G.settled){G.yaw=G.ty;G.pitch=G.tp;G.vy=G.vp=0}depart(G.idx)};
-$('#gPass').onclick=()=>{if(FL.on)return;passI=G.idx;renderPass();openMod('pass');T('這是你的飛行護照！','This is your flight passport!')};
+$('#gGo').onclick=()=>{if(FL.on||G.sw)return;depart(G.list[G.idx])};
+$('#gPass').onclick=()=>{if(FL.on)return;passI=G.list[G.idx];renderPass();openMod('pass');T('這是你的飛行護照！','This is your flight passport!')};
 $('#gAv').onclick=()=>{if(FL.on||!fxOK())return;setMood('happy');const k=K();T(`我是${k.name}！`,`I am ${k.name}!`);tone(660,.1);tone(990,.15,'sine',.1);clearTimeout(G.mt);G.mt=setTimeout(()=>{G.mood='';setMood(baseMood())},1400)};
-gw.addEventListener('pointerdown',e=>{if(FL.on||G.pid!==null)return;G.pid=e.pointerId;G.x0=G.px=e.clientX;G.y0=G.py=e.clientY;G.mv=false;G.down=e.target;
- G.hist=[[e.timeStamp,G.yaw,G.pitch]];G.vy=G.vp=0;G.ty=G.yaw;G.tp=G.pitch;G.settled=false;try{gw.setPointerCapture(e.pointerId)}catch(_){}gStart()});
+function gSwitch(){if(FL.on||G.sw)return;G.sw=1;const np=1-G.pl,p=PL[np];
+ T(`飛到${p.n}囉！`,`Off to ${p.e}!`);sweep(400,1000,.45);tone(784,.15,'sine',.3);
+ const done=()=>{renderGlobe(np);const tr=G.list.find(i=>trHere(cur,WORLDS[cur][i].k));if(tr!==undefined){G.idx=G.list.indexOf(tr);G.yaw=G.ty=iA(G.idx);G.pitch=G.tp=ISL_LAT[G.idx%ISL_LAT.length]+TILT;gPlate()}
+  $('#gBub').textContent=`${p.ic} ${p.n}`;G.sw=0};
+ if(RM||!gw.animate)return done();
+ const a=gw.animate([{transform:'none',opacity:1},{transform:'scale(.35) rotate(-25deg)',opacity:0}],{duration:300,easing:'ease-in',fill:'forwards'});
+ a.onfinish=()=>{done();const b=gw.animate([{transform:'scale(.35) rotate(25deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.35,.4,1)'});a.cancel();b.onfinish=()=>{}}}
+gw.addEventListener('click',e=>{if(e.target.closest('.gpl'))gSwitch()});
+gw.addEventListener('pointerdown',e=>{if(FL.on||G.sw||G.pid!==null||e.target.closest('.gpl'))return;G.pid=e.pointerId;G.x0=G.px=e.clientX;G.y0=G.py=e.clientY;G.mv=false;G.down=e.target;
+ G.hist=[[e.timeStamp,G.yaw,G.pitch]];G.coast=G.free&&!G.settled&&Math.hypot(G.vy,G.vp)>.3;G.vy=G.vp=0;G.free=true;G.settled=false;try{gw.setPointerCapture(e.pointerId)}catch(_){}gStart()});
 gw.addEventListener('pointermove',e=>{if(e.pointerId!==G.pid)return;
  if(!G.mv){if(Math.hypot(e.clientX-G.x0,e.clientY-G.y0)<10)return;G.mv=true;setMood('curious')}
- const k=1/((G.w||300)*SR);G.yaw-=(e.clientX-G.px)*k;G.pitch=Math.max(-1,Math.min(1.1,G.pitch+(e.clientY-G.py)*k));G.px=e.clientX;G.py=e.clientY;G.ty=G.yaw;G.tp=G.pitch;
+ const k=1/((G.w||300)*SR);G.yaw-=(e.clientX-G.px)*k;G.pitch=clampP(G.pitch+(e.clientY-G.py)*k);G.px=e.clientX;G.py=e.clientY;
  G.hist.push([e.timeStamp,G.yaw,G.pitch]);while(G.hist.length>2&&e.timeStamp-G.hist[0][0]>120)G.hist.shift();
- const i=idxOf(G.yaw);if(i!==G.idx){G.idx=i;gPlate()}});
+ const i=frontIdx(G.yaw,G.pitch);if(i!==G.idx){G.idx=i;gPlate()}});
 function gUp(e,cancel){if(e.pointerId!==G.pid)return;G.pid=null;
- if(G.mv||cancel){const h=G.hist,a=h[0],b=h[h.length-1],dt=Math.max(.016,(b[0]-a[0])/1000);
+ if(G.mv||cancel){const h=G.hist,b=h[h.length-1],a=h.find(x=>b[0]-x[0]<=100)||h[0],dt=Math.max(.016,(b[0]-a[0])/1000),old=G.idx,held=e.timeStamp-b[0]>80;if(held)cancel=1;
   G.vy=cancel?0:Math.max(-12,Math.min(12,(b[1]-a[1])/dt));G.vp=cancel?0:Math.max(-6,Math.min(6,(b[2]-a[2])/dt));
-  let t=Math.round((G.yaw+G.vy*.28)/G.step)*G.step;const base=Math.round(G.yaw/G.step)*G.step;t=Math.max(base-2*G.step,Math.min(base+2*G.step,t));
-  gGoTo(t,!cancel);return}
+  // where the coast will stop (exponential slow-down), so the name is said now while the finger is still a gesture
+  G.idx=frontIdx(G.yaw+G.vy/FRIC,clampP(G.pitch+G.vp/FRIC));gPlate();if(G.idx!==old||Math.hypot(G.vy,G.vp)>.3)gSay();if(G.idx===old&&Math.hypot(G.vy,G.vp)<.3)setMood(baseMood());return}
  const t=G.down&&G.down.closest?G.down:null,d=t&&t.closest('[data-deco]'),is=t&&t.closest('.isl');
- G.ty=Math.round(G.yaw/G.step)*G.step;
- if(d){decoTap(d);return gGoTo(G.ty,false)}
- if(is){const i=+is.dataset.i;if(i===G.idx&&Math.abs(G.yaw-G.ty)<.06)return depart(i);return gToIsland(i)}
- if(fxOK())splash();gGoTo(G.ty,false)}
+ if(d)return decoTap(d);
+ if(is){const i=+is.dataset.i;if(i===G.idx&&!G.coast)return depart(G.list[i]);return gToIsland(i)}
+ if(fxOK())splash()}
 gw.addEventListener('pointerup',e=>gUp(e));gw.addEventListener('pointercancel',e=>gUp(e,1));
 gw.oncontextmenu=e=>e.preventDefault();
 
