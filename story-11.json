@@ -1,0 +1,106 @@
+{
+ "id": "s11",
+ "zh": "花園鰻的聖誕禮物",
+ "en": "The Eel's Christmas Gift",
+ "cover": "#eel",
+ "bg": "#E8F6FF",
+ "pages": [
+  {
+   "s": "#eel 🌊 🎄",
+   "zh": "聖誕節快到了，花園鰻好開心。",
+   "en": "Christmas is coming. The eel is happy."
+  },
+  {
+   "s": "#eel 🐟 🦀 🐙",
+   "zh": "牠想送禮物給好朋友：小魚、螃蟹和章魚。",
+   "en": "It wants to give gifts to its friends."
+  },
+  {
+   "s": "#eel 🐚 🤔",
+   "zh": "可是花園鰻只有一顆貝殼。怎麼辦呢？",
+   "en": "But the eel has only one shell. What can it do?"
+  },
+  {
+   "ch": {
+    "zh": "貝殼要先給誰看呢？",
+    "en": "Who should see the shell first?",
+    "o": [
+     [
+      "小魚",
+      "The fish",
+      "🐟",
+      {
+       "s": "#eel 🐟 🐚",
+       "zh": "小魚說：哇，好漂亮！我們一起找更多貝殼吧！",
+       "en": "The fish says: Wow, so pretty! Let's find more shells!"
+      }
+     ],
+     [
+      "螃蟹",
+      "The crab",
+      "🦀",
+      {
+       "s": "#eel 🦀 🐚",
+       "zh": "螃蟹說：謝謝你！我知道哪裡有更多貝殼！",
+       "en": "The crab says: Thank you! I know where to find more shells!"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "s": "🐚 🐚 🐚 🐚",
+   "zh": "大家一起找，一、二、三、四，四顆貝殼！",
+   "en": "They look together. One, two, three, four shells!"
+  },
+  {
+   "s": "#eel 🐟 🦀 🐙 💖",
+   "zh": "大家都說：謝謝！花園鰻笑了：一起分享，就是最棒的禮物。",
+   "en": "Everyone says: Thank you! The eel smiles. Sharing is the best gift."
+  }
+ ],
+ "quiz": [
+  [
+   "花園鰻一開始有幾顆貝殼？",
+   "How many shells did the eel have at first?",
+   [
+    [
+     "一顆",
+     "One",
+     "1️⃣"
+    ],
+    [
+     "三顆",
+     "Three",
+     "3️⃣"
+    ],
+    [
+     "五顆",
+     "Five",
+     "5️⃣"
+    ]
+   ]
+  ],
+  [
+   "收到禮物要說什麼？",
+   "What do we say when we get a gift?",
+   [
+    [
+     "謝謝",
+     "Thank you",
+     "🙏"
+    ],
+    [
+     "再見",
+     "Goodbye",
+     "👋"
+    ],
+    [
+     "晚安",
+     "Good night",
+     "🌙"
+    ]
+   ]
+  ]
+ ]
+}
