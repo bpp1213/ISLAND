@@ -481,7 +481,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 @media (orientation:landscape){.pfield{width:min(100%,calc((100vh - 270px)*1.6),1000px)}}
 @media (orientation:portrait){.pfield{aspect-ratio:5/6;--ps:19%}}
 .pfhouse{position:absolute;left:3%;top:3%;width:26%;aspect-ratio:1;z-index:5}
-.pfpond{position:absolute;right:2%;bottom:2%;width:46%;aspect-ratio:4/3;z-index:4}
+.pfpond{position:absolute;right:2%;bottom:2%;width:42%;aspect-ratio:4/3;z-index:4}
 @media (orientation:portrait){.pfhouse{width:40%}.pfpond{width:66%}}
 .pfhouse svg,.pfpond svg{width:100%;height:100%;display:block;overflow:visible}
 .pfield .lot{border:4px dashed rgba(74,46,27,.35);border-radius:20px;display:grid;place-items:center;text-align:center;font-weight:900;color:#5d4a2e;background:rgba(255,255,255,.3);font-size:clamp(13px,1.8vw,18px);cursor:pointer}
@@ -520,6 +520,8 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .jet{stroke-dasharray:8 6;animation:jet .6s linear infinite}@keyframes jet{to{stroke-dashoffset:-14}}
 .jet2{animation:pbob .8s ease-in-out infinite}
 .fall path{stroke-dasharray:10 8;animation:fall .5s linear infinite}@keyframes fall{to{stroke-dashoffset:-18}}
+.mist{animation:mist 2.4s ease-in-out infinite}@keyframes mist{50%{transform:translateY(-3px);opacity:.3}}
+.rip2{transform-box:fill-box;transform-origin:center;animation:rip2 2s ease-out infinite}@keyframes rip2{from{transform:scale(.6);opacity:.8}to{transform:scale(1.15);opacity:0}}
 .pft{margin:0;text-align:center;font-size:17px;opacity:.8}
 .pfshop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pfc{background:#fff;border-radius:22px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 rgba(0,0,0,.08)}
@@ -538,6 +540,21 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .ado .scene{display:block;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden}
 .ado .scene svg{width:100%;height:100%}
 .ado strong{font-size:18px}
+/* playground toys */
+.pftoy{position:absolute;z-index:5}.pftoy svg{width:100%;height:100%;display:block;overflow:visible}
+.pftoy.built{animation:pop .6s}
+#pfTower{right:3%;top:13%;width:12%;aspect-ratio:120/220}
+#pfSlide{left:2%;bottom:3%;width:27%;aspect-ratio:200/140}
+#pfSee{left:36%;top:12%;width:25%;aspect-ratio:200/110}
+@media (orientation:portrait){#pfTower{width:19%;top:21%}#pfSlide{left:2%;bottom:2%;width:32%}#pfSee{left:4%;top:40%;width:38%}}
+.plank{transition:transform .8s ease-in-out;transform-origin:100px 68px}
+.pzs{width:100%;height:100%;position:relative}
+.pz.fly .pzs{animation:sway 1.5s ease-in-out infinite;transform-origin:50% -40%}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.chute{position:absolute;left:-35%;width:170%;bottom:48%;pointer-events:none;transform-origin:50% 100%;animation:chuteOpen .45s ease-out}
+.chute svg{width:100%;display:block}
+@keyframes chuteOpen{from{transform:scale(.2,.1);opacity:.4}}
+.pfa svg{max-height:110px}
 /* home: compact kid cards */
 .kid.hk{flex-direction:row;justify-content:flex-start;gap:clamp(12px,2.4vw,22px);padding:14px 18px;border-radius:30px;text-align:left}
 .hv{position:relative;flex:none;width:clamp(104px,17vw,160px);aspect-ratio:1}
@@ -2881,11 +2898,11 @@ function renderTown(){const k=K(),f=FA(),hp=$('.home-pet');
 /* ===== pet farm: grown pets live here, play together; house & pond upgrades ===== */
 const PFH=[null,{n:'草屋',p:60},{n:'木屋',p:120},{n:'磚屋',p:200},{n:'城堡',p:350}];
 const PFW=[null,{n:'小水池',p:100},{n:'漂亮的池塘',p:180},{n:'噴水池',p:280},{n:'瀑布大水池',p:400}];
-const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);return f.pk};
+const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);for(const t of ['p','s','k'])f.pk[t]=f.pk[t]?1:0;return f.pk};
 const HB='stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',HB2='stroke="#4a2e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 /* anchors in svg units: house 200x200, pond 240x180 */
 const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[77,189],top:[104,44],win:[128,117,5]}];
-const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[72,20],base:[72,118]}];
+const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[71,30],base:[72,113]}];
 const lg=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const hl2=(d,w)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w||3}" stroke-linecap="round" opacity=".45"/>`;
 function houseSVG(l){if(l===4)return castleSVG();const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
@@ -2957,16 +2974,26 @@ function pondSVG(l){const u='p'+(++U2),G=n=>`url(#${u}${n})`;let g='';
   <path d="M92 76A28 8 0 0 0 148 76V82A28 8 0 0 1 92 82Z" fill="${G('st')}" ${HB2}/><ellipse cx="120" cy="76" rx="28" ry="8" fill="#f2f5f6" ${HB2}/><ellipse cx="120" cy="77" rx="21" ry="5" fill="${G('wl')}"/>
   <g class="jet" fill="none" stroke-linecap="round"><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#7fd0f0" stroke-width="6"/><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#fff" stroke-width="2"/></g>
   <g class="jet2" fill="#d6f3ff" ${HB2}><circle cx="88" cy="74" r="3"/><circle cx="152" cy="74" r="3"/><circle cx="120" cy="26" r="3"/></g>`;
- if(l===4)g=`<g opacity=".75" fill="none" stroke-width="5"><path class="rbw" d="M150 96A62 62 0 0 1 238 60" stroke="#ff7a7a"/><path d="M156 98A56 56 0 0 1 236 68" stroke="#ffd34d"/><path d="M162 100A50 50 0 0 1 234 76" stroke="#7cc35a"/><path d="M168 102A44 44 0 0 1 232 84" stroke="#6cb4ff"/></g>
-  <path d="M4 122L8 46Q16 10 52 6Q96 0 114 26L124 122Z" fill="${G('rk')}" ${HB}/>
-  <path d="M8 70L30 60L46 72M96 34L112 46L116 76M14 104L36 96L50 108" fill="none" stroke="#6e5249" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M10 46L30 60L8 70Z" fill="#fff" opacity=".18"/><path d="M52 6Q24 12 16 32L36 26Z" fill="#fff" opacity=".25"/>
-  <path d="M30 22q8-12 20-6q8-10 20 0q4-6 10 0" fill="${G('mo')}" ${HB2}/><path d="M92 22q8-8 16 2" fill="${G('mo')}" ${HB2}/>
+ if(l===4)g=`<defs>${lg(u+'rf','#cfb9ae','#8d7065')}${lg(u+'rs','#a08479','#6e5249',1)}${lg(u+'rt','#b8e59c','#7cc35a')}${lg(u+'ff','#e6f9ff','#8fd8f7')}</defs>
+  <g opacity=".7" fill="none" stroke-width="5"><path d="M150 96A62 62 0 0 1 238 60" stroke="#ff7a7a"/><path d="M156 98A56 56 0 0 1 236 68" stroke="#ffd34d"/><path d="M162 100A50 50 0 0 1 234 76" stroke="#7cc35a"/><path d="M168 102A44 44 0 0 1 232 84" stroke="#6cb4ff"/></g>
+  <path d="M112 30L128 14Q136 50 132 74Q138 90 134 98L118 112Q122 90 116 72Q120 50 112 30Z" fill="${G('rs')}" ${HB}/>
+  <path d="M8 40Q9 34 14 34L112 30Q120 50 116 72Q122 90 118 112Q60 122 4 118Q8 100 4 84Q10 62 8 40Z" fill="${G('rf')}" ${HB}/>
+  <path d="M14 62L30 56L40 66M96 52L108 60L110 84M16 92L32 86L44 96M100 96L112 92" fill="none" stroke="#6e5249" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 36L40 34L20 58Z" fill="#fff" opacity=".18"/>
+  <path d="M8 40Q14 26 28 20Q76 8 128 14Q122 24 112 30Z" fill="${G('rt')}" ${HB}/><path d="M14 36q10-6 20-2q8-5 16-1" fill="none" stroke="#5aa845" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 14Q72 12.5 84 13.5L92 31Q71 34.5 50 32Z" fill="${G('wl')}" ${HB2}/><path d="M66 18Q72 17 78 18" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <circle cx="24" cy="25" r="7" fill="${G('mo')}" ${HB2}/><circle cx="33" cy="22" r="5.5" fill="${G('mo')}" ${HB2}/><circle cx="116" cy="19" r="6" fill="${G('mo')}" ${HB2}/>
   <ellipse cx="134" cy="136" rx="106" ry="44" fill="#000" opacity=".08"/>${water(134,134,100,40)}
-  <path d="M54 14H90V120H54Z" fill="${G('fa')}" ${HB2}/>${hl2('M60 20V112',3)}
-  <g class="fall" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M64 20v18M73 32v22M82 24v16M64 58v22M78 68v20M68 94v14M84 86v18"/></g>
-  <g fill="#fff" ${HB2}><circle cx="56" cy="122" r="7"/><circle cx="70" cy="126" r="8"/><circle cx="86" cy="121" r="6.5"/></g><circle cx="66" cy="120" r="3" fill="#d6f3ff"/>
-  ${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(40,150,9)}${sto(228,146,8)}${tuft(28,140)}`;
+  <g class="rip2" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"><ellipse cx="72" cy="122" rx="34" ry="7"/></g>
+  <path d="M50 32Q45 40 47 50L45 110Q71 117 99 110L95 50Q97 40 92 31Q71 35.5 50 32Z" fill="${G('ff')}" ${HB2}/>
+  <path d="M51 35Q47.5 42 49 52L47.5 106M91 34Q94 42 93 52L96 106" fill="none" stroke="#5fb8e0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M52 33.5Q71 38 90 33" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <g class="fall" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M57 44v20M66 52v26M75 42v18M84 50v24M60 80v22M71 74v26M82 84v18M90 70v20"/></g>
+  <g class="mist" fill="#fff" opacity=".55"><circle cx="40" cy="100" r="9"/><circle cx="104" cy="98" r="8"/><circle cx="72" cy="98" r="11"/></g>
+  <g fill="#fff" ${HB2}><circle cx="44" cy="111" r="7"/><circle cx="57" cy="115" r="8.5"/><circle cx="71" cy="113" r="9.5"/><circle cx="85" cy="115" r="8.5"/><circle cx="99" cy="111" r="7"/></g>
+  <g fill="#d6f3ff"><circle cx="57" cy="113" r="3.5"/><circle cx="72" cy="110" r="4"/><circle cx="86" cy="113" r="3.5"/></g>
+  <path d="M0 96L10 86H38L30 96Z" fill="${G('rt')}" ${HB2}/><path d="M0 96H30L34 124Q16 128 0 124Z" fill="${G('rf')}" ${HB2}/><path d="M30 96L38 86L40 116L34 124Z" fill="${G('rs')}" ${HB2}/>
+  <path d="M106 104L112 98H128L122 104Z" fill="${G('rt')}" ${HB2}/><path d="M106 104H122L124 122Q112 126 104 122Z" fill="${G('rf')}" ${HB2}/><path d="M122 104L128 98L130 116L124 122Z" fill="${G('rs')}" ${HB2}/>${sto(40,124,7)}${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(228,146,8)}${tuft(26,142)}`;
  return `<svg viewBox="0 0 240 180" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
 function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
  const DX=46,DY=-14,P=(x,y,d)=>[+(x+DX*d).toFixed(1),+(y+DY*d).toFixed(1)],pt=a=>a.join(' ');
@@ -3021,34 +3048,121 @@ function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
  /* front towers at the corners, bases on the front line */
  g+=tower(FL,BY,86,19,34,'tw','r','#7fd0f0',1)+tower(FR,BY,86,19,34,'tw','r','#ff7aa8',1);
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+/* ===== playground toys (single purchase) ===== */
+const PFT={p:{n:'降落傘塔',e:'🪂',p:150,id:'pfTower'},s:{n:'溜滑梯',e:'🛝',p:80,id:'pfSlide'},k:{n:'蹺蹺板',e:'⚖️',p:100,id:'pfSee'}};
+const pbar=(x1,y1,x2,y2,c,w)=>{w=w||5;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#4a2e1b" stroke-width="${w+4}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+function towerSVG(){const u='t'+(++U2),G=n=>`url(#${u}${n})`;
+ const d=lg(u+'pt','#ffc2b8','#ff8a78')+lg(u+'p','#ff7a66','#d9442f')+lg(u+'sg','#fff4c4','#ffcf5c');
+ let g=`<ellipse cx="64" cy="212" rx="54" ry="7" fill="#000" opacity=".12"/>`;
+ /* back frame */
+ g+=pbar(36,40,36,206,'#3f7fc8')+pbar(100,40,100,206,'#3f7fc8')+pbar(36,120,100,120,'#3f7fc8',4);
+ /* right side braces */
+ g+=pbar(86,70,100,150,'#4b8ad6',4)+pbar(100,64,86,156,'#4b8ad6',4);
+ /* back + side railings */
+ g+=pbar(26,36,26,18,'#ffd34d',3)+pbar(68,36,68,18,'#ffd34d',3)+pbar(110,36,110,18,'#ffd34d',3)+pbar(26,18,110,18,'#ffd34d',3)+pbar(12,24,26,18,'#ffd34d',3)+pbar(96,24,110,18,'#ffd34d',3);
+ /* platform */
+ g+=`<path d="M12 42L26 36H110L96 42Z" fill="${G('pt')}" ${HB}/><path d="M96 42L110 36V45L96 51Z" fill="#b8392a" ${HB}/><path d="M12 42H96V51H12Z" fill="${G('p')}" ${HB}/>${hl2('M18 46H90',2)}`;
+ /* front legs + braces */
+ g+=pbar(22,48,22,212,'#5aa0ee')+pbar(86,48,86,212,'#5aa0ee')+pbar(22,130,86,130,'#5aa0ee',4)+pbar(22,140,86,204,'#5aa0ee',4)+pbar(86,140,22,204,'#5aa0ee',4);
+ g+=hl2('M20 60V200',2)+hl2('M84 60V200',2);
+ /* front railings with a gap for the ladder */
+ g+=pbar(12,42,12,24,'#ffd34d',3)+pbar(40,42,40,24,'#ffd34d',3)+pbar(70,42,70,24,'#ffd34d',3)+pbar(96,42,96,24,'#ffd34d',3)+pbar(12,24,40,24,'#ffd34d',3)+pbar(70,24,96,24,'#ffd34d',3);
+ /* ladder */
+ let r='';for(let y=66;y<=206;y+=16)r+=pbar(46,y,64,y,'#ffd34d',3);
+ g+=pbar(46,50,46,212,'#ffb703',4)+pbar(64,50,64,212,'#ffb703',4)+r;
+ /* flag + sign */
+ g+=`<path d="M12 24V3" ${HB2}/><path class="flg" d="M12 3L30 7.5L12 12Z" fill="#ff7aa8" ${HB2}/>
+  <circle cx="54" cy="92" r="11" fill="${G('sg')}" ${HB2}/><text x="54" y="97" font-size="13" text-anchor="middle">🪂</text>`;
+ return `<svg viewBox="0 0 120 220" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+const SLN=[[72,46],[110,50],[140,122],[178,124]];
+const bz=(P,t)=>{const u=1-t;return [0,1].map(k=>u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k])};
+function slideSVG(){const u='s'+(++U2),G=n=>`url(#${u}${n})`;
+ const d=lg(u+'c','#fff3a8','#f5b301')+lg(u+'pt','#ffc2b8','#ff8a78')+lg(u+'p','#ff7a66','#d9442f');
+ const N=SLN,F=N.map(([x,y])=>[x+12,y-4]),cs=P=>`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`;
+ let g=`<ellipse cx="110" cy="133" rx="90" ry="7" fill="#000" opacity=".12"/>`;
+ g+=pbar(36,128,48,40,'#3f7fc8',4)+pbar(56,128,68,40,'#3f7fc8',4)+pbar(142,120,142,128,'#c23a2c',4)+pbar(118,80,118,124,'#c23a2c',4);
+ g+=pbar(34,44,34,28,'#ffd34d',3)+pbar(46,40,46,24,'#ffd34d',3)+pbar(34,28,46,24,'#ffd34d',3);
+ g+=`<path d="M34 44L46 40H84L72 44Z" fill="${G('pt')}" ${HB}/><path d="M34 44H72V50H34Z" fill="${G('p')}" ${HB}/>`;
+ g+=`<path d="${cs(N)}L${F[3]}C${F[2]} ${F[1]} ${F[0]}Z" fill="${G('c')}" ${HB}/>
+  <path d="${cs(N)}L178 131C140 129 110 57 72 53Z" fill="#e09a00" ${HB}/>
+  <path d="M80 44C116 48 146 118 182 120" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="${cs(F)}" fill="none" stroke="#4a2e1b" stroke-width="7" stroke-linecap="round"/><path d="${cs(F)}" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
+  <path d="${cs(N)}" fill="none" stroke="#4a2e1b" stroke-width="7" stroke-linecap="round"/><path d="${cs(N)}" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>`;
+ let r='';for(let i=1;i<6;i++){const t=i/6,y=132-88*t;r+=pbar(24+12*t,y,44+12*t,y,'#ffd34d',3)}
+ g+=pbar(24,132,36,44,'#5aa0ee',4)+pbar(44,132,56,44,'#5aa0ee',4)+r+pbar(96,60,96,128,'#ff6b6b',4)+pbar(160,118,160,130,'#ff6b6b',4);
+ return `<svg viewBox="0 0 200 140" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+function seesawSVG(){const u='k'+(++U2),G=n=>`url(#${u}${n})`;
+ const d=lg(u+'f','#ff8a78','#d9442f')+lg(u+'pt','#f6d2a2','#e3ad6a')+lg(u+'pf','#d9a066','#b5763c');
+ let g=`<ellipse cx="104" cy="104" rx="86" ry="6" fill="#000" opacity=".12"/>
+  <path d="M100 70L110 66L126 100L116 104Z" fill="#b8392a" ${HB}/><path d="M84 104L100 70L116 104Z" fill="${G('f')}" ${HB}/>${hl2('M90 98L99 78',2.5)}
+  <g class="plank" style="transform:rotate(-12deg)">
+   <path d="M16 64L24 61H188L180 64Z" fill="${G('pt')}" ${HB}/><path d="M16 64H180V72H16Z" fill="${G('pf')}" ${HB}/>${hl2('M24 66H170',2)}
+   <path d="M18 64V58H46V64Z" fill="#ff7aa8" ${HB2}/><path d="M18 58L22 56H50L46 58Z" fill="#ffb3cd" ${HB2}/>
+   <path d="M150 64V58H178V64Z" fill="#7fd0f0" ${HB2}/><path d="M150 58L154 56H182L178 58Z" fill="#bfeaff" ${HB2}/>
+   ${pbar(56,61,56,46,'#ffd34d',3)}${pbar(50,46,62,46,'#ffd34d',3)}${pbar(144,61,144,46,'#ffd34d',3)}${pbar(138,46,150,46,'#ffd34d',3)}
+   <circle cx="100" cy="68" r="4" fill="#ffd34d" ${HB2}/></g>`;
+ return `<svg viewBox="0 0 200 110" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+const CHC=[['#ff7a7a','#ffd34d','#7fd0f0','#7cc35a'],['#ff9cc0','#fff','#b39bff','#fff'],['#ffb347','#ff6b6b','#ffd34d','#6cb4ff']];
+function chuteSVG(i){const u='ch'+(++U2),c=CHC[i%CHC.length];
+ const st=c.map((x,j)=>`<stop offset="${j/4}" stop-color="${x}"/><stop offset="${(j+1)/4}" stop-color="${x}"/>`).join('');
+ return `<svg viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" x2="1" y1="0" y2="0">${st}</linearGradient></defs>
+  <path d="M8 38L42 80M50 38L50 80M92 38L58 80" stroke="#4a2e1b" stroke-width="1.6" opacity=".7"/>
+  <path d="M6 38Q50 -8 94 38Q83 31 72 38Q61 31 50 38Q39 31 28 38Q17 31 6 38Z" fill="url(#${u})" ${HB2}/>${hl2('M18 24Q32 10 50 7',2.5)}</svg>`}
+const TOYART={p:towerSVG,s:slideSVG,k:seesawSVG};
+async function pfChute(a,t){const T=$('#pfTower');if(!T||PF.use.p)return;PF.use.p=1;
+ const base=pfLoc(T,120,220,55,214),top=pfLoc(T,120,220,56,40);
+ await pfMove(a,base.x,base.y,9,t);a.el.classList.add('up');await pfMove(a,top.x,top.y,5.5,t);
+ a.el.classList.remove('fl');pfAnim(a,'hop',600);pfFx(top.x,pfHead(a),'😄','up');await pfW(1000,t);
+ const land=pfSpot();pfAnim(a,'hop',500);await pfW(250,t);PF.use.p=0;await pfMove(a,top.x+(land.x<top.x?-6:6),top.y+11,26,t);
+ const ch=document.createElement('div');ch.className='chute';ch.innerHTML=chuteSVG(PF.A.indexOf(a));a.el.querySelector('.pzs').appendChild(ch);a.el.classList.add('fly');pfFx(a.x,pfHead(a)-8,'✨','up');await pfW(350,t);
+ const d=Math.hypot(land.x-a.x,(land.y-a.y)*.7);await pfMove(a,land.x,land.y,Math.max(4,d/4.2),t);
+ a.el.classList.remove('fly','up');ch.remove();pfFx(a.x,pfHead(a),'🎉','up');pfAnim(a,'hop',600);await pfW(900,t)}
+async function pfSlideGo(a,t){const S=$('#pfSlide');if(!S||PF.use.s)return;PF.use.s=1;const L=(x,y)=>pfLoc(S,200,140,x,y);
+ const base=L(34,134),top=L(54,42),st=L(80,44);
+ await pfMove(a,base.x,base.y,9,t);a.el.classList.add('up');await pfMove(a,top.x,top.y,4,t);await pfMove(a,st.x,st.y,6,t);PF.use.s=0;
+ a.el.classList.remove('fl');pfFx(a.x,pfHead(a),'😆','up');a.el.classList.add('slide');
+ for(const tt of [.3,.55,.8,1]){const [x,y]=bz(SLN,tt),p=L(x+6,y-2);await pfMove(a,p.x,p.y,24,t)}
+ a.el.classList.remove('slide','up');pfAnim(a,'hop',600);pfFx(a.x,pfHead(a),'💨','up');await pfW(700,t);const s=pfSpot();await pfMove(a,s.x,s.y,9,t)}
+function pfGlide(a,p,ms){a.el.style.transition=`left ${ms}ms ease-in-out,top ${ms}ms ease-in-out`;a.el.style.left=p.x+'%';a.el.style.top=p.y+'%';a.x=p.x;a.y=p.y}
+async function pfSeesaw(a,b,t){const E=$('#pfSee');if(!E||PF.use.k)return false;PF.use.k=1;const pl=E.querySelector('.plank');
+ const seat=(sx,th)=>{const r=th*Math.PI/180,dx=sx-100,dy=-10;return pfLoc(E,200,110,100+dx*Math.cos(r)-dy*Math.sin(r),68+dx*Math.sin(r)+dy*Math.cos(r))};
+ let th=-12;const L0=seat(31,th),R0=seat(167,th);
+ await Promise.all([pfMove(a,L0.x,L0.y,9,t),pfMove(b,R0.x,R0.y,9,t)]);
+ [a,b].forEach(x=>{x.el.classList.add('up');x.el.style.zIndex=260});a.el.classList.remove('fl');b.el.classList.add('fl');
+ for(let i=0;i<6;i++){th=-th;pl.style.transform=`rotate(${th}deg)`;pfGlide(a,seat(31,th),800);pfGlide(b,seat(167,th),800);await pfW(850,t);
+  const hi=th>0?a:b;pfFx(hi.x,pfHead(hi),i%2?'🎵':'😆','up')}
+ if(th!==-12){th=-12;pl.style.transform=`rotate(${th}deg)`;pfGlide(a,seat(31,th),800);pfGlide(b,seat(167,th),800);await pfW(850,t)}
+ PF.use.k=0;[a,b].forEach(x=>x.el.classList.remove('up'));pfAnim(a,'hop',600);pfAnim(b,'hop',600);await pfW(500,t);
+ const s1=pfSpot(),s2=pfSpot();await Promise.all([pfMove(a,s1.x,s1.y,9,t),pfMove(b,s2.x,s2.y,9,t)]);return true}
 let U2=0;
-var PF={t:0,A:[],busy:0};
+var PF={t:0,A:[],busy:0,use:{}};
 const pfW=(ms,t)=>new Promise(res=>setTimeout(()=>{if(PF.t===t)res()},ms));/* a stopped run just never resumes */
-function pfStop(){PF.t++;PF.A=[]}
+function pfStop(){PF.t++;PF.A=[];PF.use={}}
 function pfCan(k){const y=k.yard||[],left=PETS.filter(p=>p!==k.pet&&!y.some(o=>o.p===p));return {left,can:stageOf(k)>=3&&left.length>0}}
 function renderPFarm(){const k=K(),f=FA(),pk=PFK(),y=k.yard||[],st=stageOf(k),{left,can}=pfCan(k);
  const tip=!left.length?'所有的動物都是你的好朋友了！':st<3?`${PETN[k.pet]}再拿 ${GROW[3]-grown(k)} 顆星星長到最大，就能領養新朋友！`:'長到最大了！可以領養一隻新朋友囉！';
  const card=(key,T0,e,nm,art)=>{const lv=pk[key],nx=T0[lv+1];return `<div class="pfc"><div class="pfa">${art(nx?lv+1:lv)}${nx&&lv?'<span class="pfnx">下一級</span>':''}</div><div class="pfi"><b>${e} ${lv?T0[lv].n:nm}</b><small>${lv?`等級 ${lv} / 4`:'還沒蓋'}</small>${nx?`<button class="btn main${f.c<nx.p?' poor':''}" data-pfb="${key}">${lv?'升級成':'蓋'}${nx.n}<span class="pfp">${FM.coin}${nx.p}</span></button>`:'<span class="pfmax">已經是最高級了！</span>'}</div></div>`};
  $('#townPF').innerHTML=`<div class="pfh"><h3>🏡 寵物農場 <small>${y.length+1} 隻</small></h3>${can?'<button class="btn bgo" id="adoptBtn">＋ 領養新寵物</button>':''}</div>
- <div class="pfield" id="pfField"><div class="pfhouse${pk.h?'':' lot'}" id="pfHouse">${pk.h?houseSVG(pk.h):'<span>🪧 小屋空地</span>'}</div><div class="pfpond${pk.w?'':' lot'}" id="pfPond">${pk.w?pondSVG(pk.w):'<span>🪧 水池空地</span>'}</div></div>
- <p class="pft">${tip}</p><div class="pfshop">${card('h',PFH,'🏠','小屋',houseSVG)}${card('w',PFW,'💧','水池',pondSVG)}</div>`;
+ <div class="pfield" id="pfField"><div class="pfhouse${pk.h?'':' lot'}" id="pfHouse">${pk.h?houseSVG(pk.h):'<span>🪧 小屋空地</span>'}</div><div class="pfpond${pk.w?'':' lot'}" id="pfPond">${pk.w?pondSVG(pk.w):'<span>🪧 水池空地</span>'}</div>${Object.keys(PFT).map(k=>pk[k]?`<div class="pftoy" id="${PFT[k].id}">${TOYART[k]()}</div>`:'').join('')}</div>
+ <p class="pft">${tip}</p><div class="pfshop">${card('h',PFH,'🏠','小屋',houseSVG)}${card('w',PFW,'💧','水池',pondSVG)}${Object.keys(PFT).map(k=>{const o=PFT[k];return `<div class="pfc"><div class="pfa">${TOYART[k]()}</div><div class="pfi"><b>${o.e} ${o.n}</b><small>${pk[k]?'蓋好了，動物會自己去玩':'遊樂設施'}</small>${pk[k]?'<span class="pfmax">已經蓋好了！</span>':`<button class="btn main${f.c<o.p?' poor':''}" data-pfb="${k}">蓋${o.n}<span class="pfp">${FM.coin}${o.p}</span></button>`}</div></div>`}).join('')}</div>`;
  requestAnimationFrame(()=>pfStart())}
 /* geometry: element-local svg coords -> field % */
 function pfLoc(el,vw,vh,x,y){const F=$('#pfField');return {x:(el.offsetLeft+x/vw*el.offsetWidth)/F.clientWidth*100,y:(el.offsetTop+y/vh*el.offsetHeight)/F.clientHeight*100}}
 function pfBox(el){const F=$('#pfField'),w=F.clientWidth/100,h=F.clientHeight/100;return {l:el.offsetLeft/w,t:el.offsetTop/h,r:(el.offsetLeft+el.offsetWidth)/w,b:(el.offsetTop+el.offsetHeight)/h}}
 function pfSpot(){const hb=pfBox($('#pfHouse')),pb=pfBox($('#pfPond')),inb=(p,b,m)=>p.x>b.l-m&&p.x<b.r+m&&p.y>b.t-m&&p.y<b.b+m*.4;
- for(let i=0;i<40;i++){const p={x:8+Math.random()*84,y:34+Math.random()*60};if(!inb(p,hb,4)&&!inb(p,pb,4))return p}return {x:50,y:70}}
+ const tb=[...$$('#pfField .pftoy')].map(pfBox);
+ for(let i=0;i<50;i++){const p={x:8+Math.random()*84,y:34+Math.random()*60};if(!inb(p,hb,4)&&!inb(p,pb,4)&&!tb.some(b=>inb(p,b,3)))return p}return {x:50,y:70}}
 function pfPut(a,x,y){a.el.style.transition='none';a.el.style.left=x+'%';a.el.style.top=y+'%';a.el.style.zIndex=10+Math.round(y);a.x=x;a.y=y;void a.el.offsetWidth}
 async function pfMove(a,x,y,sp,t){const dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy*.7),dur=Math.max(.25,d/(sp||9));if(Math.abs(dx)>1)a.el.classList.toggle('fl',dx<0);
- a.el.classList.add('walk');a.el.style.transition=`left ${dur}s linear,top ${dur}s linear`;a.el.style.left=x+'%';a.el.style.top=y+'%';const hi=a.el.classList.contains('swim')||a.el.classList.contains('slide');a.el.style.zIndex=hi?260:10+Math.round(Math.max(y,a.y));a.x=x;a.y=y;
+ a.el.classList.add('walk');a.el.style.transition=`left ${dur}s linear,top ${dur}s linear`;a.el.style.left=x+'%';a.el.style.top=y+'%';const hi=a.el.classList.contains('swim')||a.el.classList.contains('slide')||a.el.classList.contains('up');a.el.style.zIndex=hi?260:10+Math.round(Math.max(y,a.y));a.x=x;a.y=y;
  await pfW(dur*1000,t);if(!hi)a.el.style.zIndex=10+Math.round(y);a.el.classList.remove('walk')}
 function pfFx(x,y,txt,cls){const f=$('#pfField');if(!f)return;const s=document.createElement('span');s.className='pfx '+(cls||'');s.textContent=txt;s.style.left=x+'%';s.style.top=y+'%';f.appendChild(s);setTimeout(()=>s.remove(),1600)}
 function pfAnim(a,c,ms){a.el.classList.remove(c);void a.el.offsetWidth;a.el.classList.add(c);setTimeout(()=>a.el.classList.remove(c),ms)}
 const pfHead=a=>a.y-(a.el.offsetHeight/$('#pfField').clientHeight*100)*.9;
 function pfStart(){pfStop();const fd=$('#pfField');if(!fd||screen!=='town'||TW.pane!=='pfarm')return;const t=PF.t,k=K(),pk=PFK();
  const list=[{p:k.pet,st:stageOf(k),w:k.wear||{},cur:1},...(k.yard||[]).map(o=>({p:o.p,st:3,w:o.wear||{}}))];
- const H=$('#pfHouse'),Pd=$('#pfPond');H.style.zIndex=pk.h?9+Math.round(pfLoc(H,200,200,...HA[pk.h].door).y):5;Pd.style.zIndex=pk.w?10+Math.round(pfBox(Pd).t+(pfBox(Pd).b-pfBox(Pd).t)*.45):4;
- PF.A=list.map((o,i)=>{const w={...o.w};delete w.bg;const el=document.createElement('div');el.className='pz'+(o.cur?' cur':'');el.dataset.i=i;el.innerHTML=`<div class="pzf"><div class="pzw">${PET.svg(o.p,o.st,w,'')}</div></div>`;fd.appendChild(el);
+ const H=$('#pfHouse'),Pd=$('#pfPond');H.style.zIndex=pk.h?9+Math.round(pfLoc(H,200,200,...HA[pk.h].door).y):5;Pd.style.zIndex=pk.w?10+Math.round(pfBox(Pd).t+(pfBox(Pd).b-pfBox(Pd).t)*.45):4;$$('#pfField .pftoy').forEach(e=>{const b=pfBox(e);e.style.zIndex=9+Math.round(e.id==='pfSee'?b.t+(b.b-b.t)*.6:b.b-2)});
+ PF.A=list.map((o,i)=>{const w={...o.w};delete w.bg;const el=document.createElement('div');el.className='pz'+(o.cur?' cur':'');el.dataset.i=i;el.innerHTML=`<div class="pzs"><div class="pzf"><div class="pzw">${PET.svg(o.p,o.st,w,'')}</div></div></div>`;fd.appendChild(el);
   const a={...o,el,busy:0,fixed:0};
   if(o.p==='eel'&&pk.w>=2){const L=pfLoc($('#pfPond'),240,180,...PA[pk.w].eel);a.fixed=1;el.classList.add('eelp');pfPut(a,L.x,L.y);el.style.zIndex=255}else{const s=pfSpot();pfPut(a,s.x,s.y)}
   return a});
@@ -3057,13 +3171,13 @@ async function pfDirector(t){try{await pfW(600,t);while(PF.t===t){const free=PF.
   if(free.length>=2&&Math.random()<.4){const s=free.sort(()=>Math.random()-.5);pfTask([s[0],s[1]],pfPair,t)}
   else free.forEach(a=>{if(Math.random()<.45)pfTask([a],pfSolo,t)});
   await pfW(900,t)}}catch(e){}}
-async function pfTask(as,fn,t){as.forEach(a=>a.busy=1);try{await fn(...as,t)}catch(e){}finally{as.forEach(a=>{a.busy=0;if(a.el){a.el.classList.remove('swim','nap','slide','in','walk')}})}}
-async function pfSolo(a,t){const pk=PFK(),r=Math.random();
- if(pk.h&&r<.2)return pfHouse(a,t,pk.h);
- if(pk.w&&r<.45)return pfPond(a,t,pk.w);
- if(r<.55){await pfW(1500+Math.random()*2000,t);return}
+async function pfTask(as,fn,t){as.forEach(a=>a.busy=1);try{await fn(...as,t)}catch(e){}finally{as.forEach(a=>{a.busy=0;if(a.el){a.el.classList.remove('swim','nap','slide','in','walk','up','fly');const c=a.el.querySelector('.chute');if(c)c.remove()}})}}
+async function pfSolo(a,t){const pk=PFK(),o=[];if(pk.h)o.push(['h',2]);if(pk.w)o.push(['w',2]);if(pk.p&&!PF.use.p)o.push(['p',2.6]);if(pk.s&&!PF.use.s)o.push(['s',2.2]);o.push(['i',1.3],['m',3.5]);
+ let r=Math.random()*o.reduce((s,x)=>s+x[1],0),c='m';for(const [k,w] of o){if((r-=w)<0){c=k;break}}
+ if(c==='h')return pfHouse(a,t,pk.h);if(c==='w')return pfPond(a,t,pk.w);if(c==='p')return pfChute(a,t);if(c==='s')return pfSlideGo(a,t);
+ if(c==='i'){await pfW(1500+Math.random()*2000,t);return}
  const s=pfSpot();await pfMove(a,s.x,s.y,6+Math.random()*5,t);await pfW(400+Math.random()*1400,t)}
-async function pfPair(a,b,t){const r=Math.random(),m=pfSpot();
+async function pfPair(a,b,t){if(PFK().k&&!PF.use.k&&Math.random()<.35&&await pfSeesaw(a,b,t))return;const r=Math.random(),m=pfSpot();
  if(r<.3){await Promise.all([pfMove(a,m.x-5,m.y,9,t),pfMove(b,m.x+5,m.y,9,t)]);a.el.classList.remove('fl');b.el.classList.add('fl');pfFx(m.x,pfHead(a)-2,'💗','up');pfAnim(a,'hop',600);await pfW(250,t);pfAnim(b,'hop',600);await pfW(700,t);pfFx(m.x+2,pfHead(a)-4,'💗','up');await pfW(1200,t);return}
  if(r<.55){for(let i=0;i<3;i++){const p=pfSpot(),pr={x:a.x,y:a.y},ma=pfMove(a,p.x,p.y,17,t);await pfW(350,t);await Promise.all([ma,pfMove(b,pr.x,pr.y,17,t)])}
   await pfMove(b,a.x+(a.x>50?-6:6),a.y,17,t);pfFx((a.x+b.x)/2,pfHead(a),'😆','up');pfAnim(a,'hop',600);pfAnim(b,'hop',600);await pfW(1000,t);return}
@@ -3087,10 +3201,14 @@ async function pfPond(a,t,l){const P=$('#pfPond'),A=PA[l],[cx,cy,rx,ry]=A.w,edge
  await pfMove(a,edge.x,edge.y,9,t);
  if(swimmer){await swim(2+(Math.random()*2|0));return}
  a.el.classList.add('drink');await pfW(1400,t);a.el.classList.remove('drink');pfAnim(a,'hop',600);pfFx(a.x,pfHead(a),'💦','up');await pfW(800,t)}
-function pfBuy(key){const f=FA(),pk=PFK(),T0=key==='h'?PFH:PFW,lv=pk[key],nx=T0[lv+1];if(!nx)return;
+function pfCheer(el){if(!el)return;el.classList.add('built');setTimeout(()=>{const b=pfBox(el);for(let i=0;i<6;i++)setTimeout(()=>pfFx(b.l+Math.random()*(b.r-b.l),b.t+Math.random()*(b.b-b.t)*.6,['🎉','✨','⭐'][i%3],'up'),i*140)},60)}
+function pfBuy(key){const f=FA(),pk=PFK();if(PFT[key]){const o=PFT[key];if(pk[key])return;
+  if(f.c<o.p){boop();T(`還差 ${o.p-f.c} 個金幣，去農場種菜賺錢吧！`,`You need ${o.p-f.c} more coins.`);return}
+  f.c-=o.p;pk[key]=1;blog(cur,o.e,`蓋${o.n}`,-o.p,'c');save();ding();renderTown();pfCheer($('#'+o.id));T(`${o.n}蓋好了！看看誰先去玩！`,'The new toy is ready!');return}
+ const T0=key==='h'?PFH:PFW,lv=pk[key],nx=T0[lv+1];if(!nx)return;
  if(f.c<nx.p){boop();T(`還差 ${nx.p-f.c} 個金幣，去農場種菜賺錢吧！`,`You need ${nx.p-f.c} more coins.`);return}
  f.c-=nx.p;pk[key]=lv+1;blog(cur,key==='h'?'🏠':'💧',`${lv?'升級':'蓋'}${nx.n}`,-nx.p,'c');save();ding();renderTown();
- const el=$(key==='h'?'#pfHouse':'#pfPond');if(el){el.classList.add('built');setTimeout(()=>{const b=pfBox(el);for(let i=0;i<6;i++)setTimeout(()=>pfFx(b.l+Math.random()*(b.r-b.l),b.t+Math.random()*(b.b-b.t)*.6,['🎉','✨','⭐'][i%3],'up'),i*140)},60)}
+ pfCheer($(key==='h'?'#pfHouse':'#pfPond'));
  T(`${nx.n}${lv?'升級好了':'蓋好了'}！`,key==='h'?'The house is ready!':'The pond is ready!')}
 document.addEventListener('click',e=>{
  const pa=e.target.closest('#pfField .pz');if(pa){const a=PF.A[+pa.dataset.i];if(!a)return;if(!a.el.classList.contains('swim'))pfAnim(a,'hop',600);pfFx(a.x,pfHead(a),'💗','up');ding();const nm=a.cur?STN[a.p][a.st]:PETN[a.p];T(`我是${nm}！`,`I am the ${PETE[a.p]}!`);return}
