@@ -520,6 +520,8 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .jet{stroke-dasharray:8 6;animation:jet .6s linear infinite}@keyframes jet{to{stroke-dashoffset:-14}}
 .jet2{animation:pbob .8s ease-in-out infinite}
 .fall path{stroke-dasharray:10 8;animation:fall .5s linear infinite}@keyframes fall{to{stroke-dashoffset:-18}}
+.mist{animation:mist 2.4s ease-in-out infinite}@keyframes mist{50%{transform:translateY(-3px);opacity:.3}}
+.rip2{transform-box:fill-box;transform-origin:center;animation:rip2 2s ease-out infinite}@keyframes rip2{from{transform:scale(.6);opacity:.8}to{transform:scale(1.15);opacity:0}}
 .pft{margin:0;text-align:center;font-size:17px;opacity:.8}
 .pfshop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pfc{background:#fff;border-radius:22px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 rgba(0,0,0,.08)}
@@ -2900,7 +2902,7 @@ const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>
 const HB='stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',HB2='stroke="#4a2e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 /* anchors in svg units: house 200x200, pond 240x180 */
 const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[77,189],top:[104,44],win:[128,117,5]}];
-const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[72,20],base:[72,118]}];
+const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[71,30],base:[72,113]}];
 const lg=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const hl2=(d,w)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w||3}" stroke-linecap="round" opacity=".45"/>`;
 function houseSVG(l){if(l===4)return castleSVG();const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
@@ -2972,16 +2974,26 @@ function pondSVG(l){const u='p'+(++U2),G=n=>`url(#${u}${n})`;let g='';
   <path d="M92 76A28 8 0 0 0 148 76V82A28 8 0 0 1 92 82Z" fill="${G('st')}" ${HB2}/><ellipse cx="120" cy="76" rx="28" ry="8" fill="#f2f5f6" ${HB2}/><ellipse cx="120" cy="77" rx="21" ry="5" fill="${G('wl')}"/>
   <g class="jet" fill="none" stroke-linecap="round"><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#7fd0f0" stroke-width="6"/><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#fff" stroke-width="2"/></g>
   <g class="jet2" fill="#d6f3ff" ${HB2}><circle cx="88" cy="74" r="3"/><circle cx="152" cy="74" r="3"/><circle cx="120" cy="26" r="3"/></g>`;
- if(l===4)g=`<g opacity=".75" fill="none" stroke-width="5"><path class="rbw" d="M150 96A62 62 0 0 1 238 60" stroke="#ff7a7a"/><path d="M156 98A56 56 0 0 1 236 68" stroke="#ffd34d"/><path d="M162 100A50 50 0 0 1 234 76" stroke="#7cc35a"/><path d="M168 102A44 44 0 0 1 232 84" stroke="#6cb4ff"/></g>
-  <path d="M4 122L8 46Q16 10 52 6Q96 0 114 26L124 122Z" fill="${G('rk')}" ${HB}/>
-  <path d="M8 70L30 60L46 72M96 34L112 46L116 76M14 104L36 96L50 108" fill="none" stroke="#6e5249" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M10 46L30 60L8 70Z" fill="#fff" opacity=".18"/><path d="M52 6Q24 12 16 32L36 26Z" fill="#fff" opacity=".25"/>
-  <path d="M30 22q8-12 20-6q8-10 20 0q4-6 10 0" fill="${G('mo')}" ${HB2}/><path d="M92 22q8-8 16 2" fill="${G('mo')}" ${HB2}/>
+ if(l===4)g=`<defs>${lg(u+'rf','#cfb9ae','#8d7065')}${lg(u+'rs','#a08479','#6e5249',1)}${lg(u+'rt','#b8e59c','#7cc35a')}${lg(u+'ff','#e6f9ff','#8fd8f7')}</defs>
+  <g opacity=".7" fill="none" stroke-width="5"><path d="M150 96A62 62 0 0 1 238 60" stroke="#ff7a7a"/><path d="M156 98A56 56 0 0 1 236 68" stroke="#ffd34d"/><path d="M162 100A50 50 0 0 1 234 76" stroke="#7cc35a"/><path d="M168 102A44 44 0 0 1 232 84" stroke="#6cb4ff"/></g>
+  <path d="M112 30L128 14Q136 50 132 74Q138 90 134 98L118 112Q122 90 116 72Q120 50 112 30Z" fill="${G('rs')}" ${HB}/>
+  <path d="M8 40Q9 34 14 34L112 30Q120 50 116 72Q122 90 118 112Q60 122 4 118Q8 100 4 84Q10 62 8 40Z" fill="${G('rf')}" ${HB}/>
+  <path d="M14 62L30 56L40 66M96 52L108 60L110 84M16 92L32 86L44 96M100 96L112 92" fill="none" stroke="#6e5249" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 36L40 34L20 58Z" fill="#fff" opacity=".18"/>
+  <path d="M8 40Q14 26 28 20Q76 8 128 14Q122 24 112 30Z" fill="${G('rt')}" ${HB}/><path d="M14 36q10-6 20-2q8-5 16-1" fill="none" stroke="#5aa845" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 14Q72 12.5 84 13.5L92 31Q71 34.5 50 32Z" fill="${G('wl')}" ${HB2}/><path d="M66 18Q72 17 78 18" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <circle cx="24" cy="25" r="7" fill="${G('mo')}" ${HB2}/><circle cx="33" cy="22" r="5.5" fill="${G('mo')}" ${HB2}/><circle cx="116" cy="19" r="6" fill="${G('mo')}" ${HB2}/>
   <ellipse cx="134" cy="136" rx="106" ry="44" fill="#000" opacity=".08"/>${water(134,134,100,40)}
-  <path d="M54 14H90V120H54Z" fill="${G('fa')}" ${HB2}/>${hl2('M60 20V112',3)}
-  <g class="fall" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M64 20v18M73 32v22M82 24v16M64 58v22M78 68v20M68 94v14M84 86v18"/></g>
-  <g fill="#fff" ${HB2}><circle cx="56" cy="122" r="7"/><circle cx="70" cy="126" r="8"/><circle cx="86" cy="121" r="6.5"/></g><circle cx="66" cy="120" r="3" fill="#d6f3ff"/>
-  ${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(40,150,9)}${sto(228,146,8)}${tuft(28,140)}`;
+  <g class="rip2" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"><ellipse cx="72" cy="122" rx="34" ry="7"/></g>
+  <path d="M50 32Q45 40 47 50L45 110Q71 117 99 110L95 50Q97 40 92 31Q71 35.5 50 32Z" fill="${G('ff')}" ${HB2}/>
+  <path d="M51 35Q47.5 42 49 52L47.5 106M91 34Q94 42 93 52L96 106" fill="none" stroke="#5fb8e0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M52 33.5Q71 38 90 33" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <g class="fall" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M57 44v20M66 52v26M75 42v18M84 50v24M60 80v22M71 74v26M82 84v18M90 70v20"/></g>
+  <g class="mist" fill="#fff" opacity=".55"><circle cx="40" cy="100" r="9"/><circle cx="104" cy="98" r="8"/><circle cx="72" cy="98" r="11"/></g>
+  <g fill="#fff" ${HB2}><circle cx="44" cy="111" r="7"/><circle cx="57" cy="115" r="8.5"/><circle cx="71" cy="113" r="9.5"/><circle cx="85" cy="115" r="8.5"/><circle cx="99" cy="111" r="7"/></g>
+  <g fill="#d6f3ff"><circle cx="57" cy="113" r="3.5"/><circle cx="72" cy="110" r="4"/><circle cx="86" cy="113" r="3.5"/></g>
+  <path d="M0 96L10 86H38L30 96Z" fill="${G('rt')}" ${HB2}/><path d="M0 96H30L34 124Q16 128 0 124Z" fill="${G('rf')}" ${HB2}/><path d="M30 96L38 86L40 116L34 124Z" fill="${G('rs')}" ${HB2}/>
+  <path d="M106 104L112 98H128L122 104Z" fill="${G('rt')}" ${HB2}/><path d="M106 104H122L124 122Q112 126 104 122Z" fill="${G('rf')}" ${HB2}/><path d="M122 104L128 98L130 116L124 122Z" fill="${G('rs')}" ${HB2}/>${sto(40,124,7)}${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(228,146,8)}${tuft(26,142)}`;
  return `<svg viewBox="0 0 240 180" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
 function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
  const DX=46,DY=-14,P=(x,y,d)=>[+(x+DX*d).toFixed(1),+(y+DY*d).toFixed(1)],pt=a=>a.join(' ');
