@@ -46,3 +46,11 @@ where day >= current_date - 30
 group by kid, island
 order by kid, 分鐘 desc;
 ```
+
+## 自動測試
+
+```
+node tests/merge.test.js   # 雲端同步三方合併（不需安裝任何套件）
+node tests/pics.test.js    # 每張著色圖的每一塊都點得到、塗得上（需要 Playwright）
+node tests/gift.test.js    # 送禮物的收支紀錄（需要 Playwright）
+```
