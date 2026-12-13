@@ -364,6 +364,11 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .lhead .ptg{min-height:56px}.lhead .ptg b{font-size:38px}
 .pa2{margin-top:6px}
 .lx2{position:absolute;top:70px;left:50%;translate:-50% 0;background:#ffc93c;border-radius:99px;padding:2px 14px;font-weight:800;display:none;z-index:2}
+.lanes.solo{grid-template-columns:1fr}
+.duopp{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-radius:18px;padding:4px 16px;margin:6px auto 0;font-weight:800;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.08);max-width:100%;--c:#ef6f9c}.duopp[hidden]{display:none}.duopp small{font-size:14px;opacity:.6}.duopp .on{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duopp b{font-size:30px;color:#ef6f9c;min-width:1.6em;text-align:center}.duopp b.lost{font-size:18px;color:#999}
+.netbtns{display:grid;gap:12px;margin:10px 0}.netbtns .act{min-height:64px;font-size:21px}
+.ncode{font-size:64px;font-weight:900;letter-spacing:14px;text-align:center;margin:8px 0;color:var(--c)}
+.npad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}.npad .act{min-height:58px;font-size:24px}
 .dures{display:flex;gap:30px;justify-content:center}.dures>div{display:flex;flex-direction:column;align-items:center}.dsc{font-size:40px;font-weight:800}
 #duRes .eggbox h2{font-size:36px}
 @media (orientation:portrait){.cpad{width:min(92vw,calc(100vh - 430px),760px)}.cpk{width:74px;font-size:13px}.cpk svg{width:54px;height:54px}.cbox{flex-direction:column}.cside{width:100%;max-width:600px}.cpal{grid-template-columns:repeat(6,1fr)}.cbtns{grid-template-columns:repeat(3,1fr)}.lhead{flex-wrap:wrap}}
@@ -967,6 +972,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 </section>
 <section class="scr" id="duel">
   <div class="top"><button class="ib" id="duQuit" aria-label="離開"></button><h2 style="flex:1">⚔️ 對戰</h2><div class="pstat"><span>秒</span><b id="duT">60</b></div></div>
+  <div class="duopp" id="duOpp" hidden></div>
   <div class="lanes"><div class="lane" id="lane0"><div class="lhead"><span class="lname"></span><div class="ptg ltg"></div><div class="pstat"><span>分數</span><b class="lsc">0</b></div></div><div class="lx2">分數兩倍！</div><div class="pa pa2"></div></div><div class="lane" id="lane1"><div class="lhead"><span class="lname"></span><div class="ptg ltg"></div><div class="pstat"><span>分數</span><b class="lsc">0</b></div></div><div class="lx2">分數兩倍！</div><div class="pa pa2"></div></div></div>
   <div class="pcd" id="duCd"></div>
   <div class="eggshow" id="duRes"></div>
@@ -1026,6 +1032,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <div class="mod" id="rBuy"><div class="fmcard"><h3>🐣 要養哪一種動物？</h3><div id="rBuyBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="bDep"><div class="fmcard"><h3>🐷 存金幣到小豬</h3><div id="bDepBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="bTr"><div class="fmcard" id="bTrBody"></div></div>
+<div class="mod" id="netd"><div class="card"><h3>⚔️ 一起對戰</h3><div id="netBody"></div><button class="btn" id="netX">取消</button></div></div>
 <div class="mod" id="kPick"><div class="fmcard"><h3 id="kPickT"></h3><div class="kpick" id="kPickBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="fQ"><div class="fmcard" id="fQBody"></div></div>
 
@@ -1546,7 +1553,7 @@ function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));scre
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
-function renderHome(){const dl=duelLeft(),ids=KIDS();const db=$('#duelBtn');if(db){db.hidden=ids.length<2;db.innerHTML=`⚔️ 一起對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
+function renderHome(){const dl=duelLeft(),ids=KIDS();const db=$('#duelBtn');if(db){db.hidden=ids.length<2&&!netOK();db.innerHTML=`⚔️ 一起對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
  $('#kids').classList.toggle('n1',ids.length===1);$('#kids').classList.toggle('many',ids.length>2);
  $('#kids').innerHTML=ids.map(id=>{const k=S.kids[id];refreshDay(k);
   const sl=k.pet&&k.left<=0,av=avPet(id)?'':`<span class="av">${avatarSVG(id,sl?'sleep':'smile')}</span>`,yn=(k.yard||[]).length,
@@ -1561,9 +1568,10 @@ function kpRender(){$('#kPickBody').innerHTML=KP.ids.map(id=>{const k=S.kids[id]
 $('#kPickBody').onclick=e=>{const b=e.target.closest('[data-kp]');if(!b||b.disabled)return;const id=b.dataset.kp;tone(600,.06);
  if(KP.sel.includes(id))KP.sel=KP.sel.filter(x=>x!==id);else KP.sel.push(id);
  if(KP.sel.length>=KP.n){const s=KP.sel.slice(),cb=KP.cb;closeMods();cb(s)}else kpRender()};
-$('#duelBtn').onclick=()=>{const ids=KIDS();if(ids.length<2)return;if(ids.length===2)return startDuel(ids);
+$('#duelBtn').onclick=()=>duChoose();
+function duSame(){const ids=KIDS();if(ids.length<2)return;if(ids.length===2)return startDuel(ids);
  if(duelLeft()<=0){boop();T('今天的對戰次數用完了，明天再來！','No more battles today. See you tomorrow!');return}
- kpick('⚔️ 選兩個人對戰',ids,2,s=>startDuel(s),id=>S.kids[id].pet?true:'還沒選寵物');T('誰要對戰？點兩個人','Who wants to battle? Tap two people.')};
+ kpick('⚔️ 選兩個人對戰',ids,2,s=>startDuel(s),id=>S.kids[id].pet?true:'還沒選寵物');T('誰要對戰？點兩個人','Who wants to battle? Tap two people.')}
 $('#kids').onclick=e=>{const b=e.target.closest('.kid');if(!b)return;enterKid(b.dataset.k)};
 function enterKid(id){cur=id;const k=K();refreshDay(k);migrate(k);save();
  if(!k.pet||k.repick){$('#pickT').textContent=`${k.name}，選一隻你的寵物！`;
@@ -2650,15 +2658,17 @@ function duelTarget(L,i){if(L){if(i%2===0){const n=rnd(1,10);return{show:n+'',va
  if(k===1){const ab='abdefghmnpqrtuwy',s2=pick([...ab]),d=shuffle([...ab].filter(c=>c!==s2)).slice(0,4);return{show:s2,val:s2,d:()=>pick(d),z:'找字母'}}
  if(k===2){const n=rnd(1,20),d=[n-1,n+1,n>10?n-10:n+10].filter(x=>x>0&&x<=20);return{show:n+'',val:n+'',d:()=>(d.length?pick(d):rnd(1,20))+'',z:`找數字 ${n}`}}
  const g=pick(GEO),d=shuffle(GEO.filter(x=>x!==g)).slice(0,4).map(x=>x.f);return{show:g.f,val:g.f,d:()=>pick(d),z:`找${g.zh}的國旗`,pic:1}}
-function startDuel(ids){ids=ids&&ids.length===2?ids:DU.ids&&DU.ids.every(i=>S.kids[i])?DU.ids:KIDS().slice(0,2);if(ids.length<2)return goHome();DU.ids=ids;if(duelLeft()<=0){boop();T('今天的對戰次數用完了，明天再來！','No more battles today. See you tomorrow!');return}
- if(!ids.every(i=>S.kids[i].pet)){boop();T('兩個人都要先選好寵物喔！','Both of you need to pick a pet first!');return}
- S.duel.n++;save();cur=null;show('duel');$('#duRes').classList.remove('on');
+function startDuel(ids,opp){DU.net=!!opp;if(!DU.net){ids=ids&&ids.length===2?ids:DU.ids&&DU.ids.every(i=>S.kids[i])?DU.ids:KIDS().slice(0,2);if(ids.length<2)return goHome();DU.ids=ids}else if(!ids||!S.kids[ids[0]])return goHome();if(duelLeft()<=0){boop();T('今天的對戰次數用完了，明天再來！','No more battles today. See you tomorrow!');return}
+ if(!ids.every(i=>S.kids[i].pet)){boop();T(DU.net?'要先選好寵物喔！':'兩個人都要先選好寵物喔！',DU.net?'Pick a pet first!':'Both of you need to pick a pet first!');return}
+ S.duel.n++;save();cur=null;show('duel');$('#duRes').classList.remove('on');clearTimeout(DU.endT);$('.lanes').classList.toggle('solo',DU.net);$('#lane1').style.display=DU.net?'none':'';$('#lane1 .pa2').innerHTML='';
+ DU.opp=DU.net?{...opp,score:0,done:false,lost:false}:null;DU.againMe=DU.againPeer=DU.waitEnd=false;duOppDraw();
+ if(DU.net){clearInterval(NET.iv);NET.last=Date.now();NET.iv=setInterval(()=>{if(!DU.run||!DU.lanes[0])return;netSend('sc',{s:DU.lanes[0].score});if(Date.now()-NET.last>7000&&DU.opp&&!DU.opp.lost&&!DU.opp.done){DU.opp.lost=true;duOppDraw()}},500)}
  DU.lanes=ids.map((id,ix)=>{const el=$('#lane'+ix),k=S.kids[id];el.querySelector('.lname').innerHTML=`<span class="lp">${petSVG(k,false,1,true)}</span>${k.name}`;el.querySelector('.pa2').innerHTML='';
   return{id,L:PRE(id),el,area:el.querySelector('.pa2'),score:0,mult:1,multT:0,items:[],next:.4,petNext:rnd(7,10),faceNext:rnd(5,8),tgi:rnd(0,3),tgT:0}});
  DU.t=60;let n=3;const o=$('#duCd');o.style.display='grid';o.textContent=n;tone(520,.15);T('對戰開始，準備好了嗎？','Battle time! Ready?');
  const iv=setInterval(()=>{if(screen!=='duel'){clearInterval(iv);return}n--;if(n>0){o.textContent=n;tone(520,.15)}else{clearInterval(iv);o.style.display='none';tone(880,.25);DU.lanes.forEach(l=>newLaneTarget(l,true));sayTargets();DU.run=true;DU.last=performance.now();requestAnimationFrame(duelLoop)}},800)}
 function newLaneTarget(l,quiet){l.tg=duelTarget(l.L,l.tgi++);l.tgT=12;const t=l.el.querySelector('.ltg');t.innerHTML=`<small>目標</small><b>${l.tg.show}</b>`;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
-function sayTargets(){const [a,b]=DU.lanes;say(`${KN(a.id)}，${a.tg.z}。${KN(b.id)}，${b.tg.z}`,'zh-TW')}
+function sayTargets(){const [a,b]=DU.lanes;say(b?`${KN(a.id)}，${a.tg.z}。${KN(b.id)}，${b.tg.z}`:`${KN(a.id)}，${a.tg.z}`,'zh-TW')}
 function laneSpawn(l,kind){const H=l.area.clientHeight,Wd=l.area.clientWidth,sz=Math.round(Math.min(l.L?120:92,Wd/3.2));const el=document.createElement('button');el.className='pi '+kind;el.style.width=el.style.height=sz+'px';el.style.fontSize=sz+'px';let val='';
  if(kind==='n'){const hit=Math.random()<(l.L?.5:.42);val=hit?l.tg.val:l.tg.d();if(l.tg.pic){el.style.background='#fff';el.innerHTML=`<b style="font-size:.62em;text-shadow:none">${val}</b>`}else{el.style.background=pick(BUB);el.innerHTML=`<b>${val}</b>`}}
  else if(kind==='pet')el.innerHTML=petSVG(S.kids[l.id],false,1,true);else el.innerHTML=faceHTML(pick(['dad','mom']));
@@ -2683,12 +2693,71 @@ function laneHit(l,el){const it=l.items.find(i=>i.el===el);if(!it||it.dead||!DU.
  else if(it.kind==='pet'){l.mult=2;l.multT=5;bst('×2','#e0a100');ding();kill2()}
  else{l.score=Math.max(0,l.score-1);bst('-1','#e74c3c');boop();kill2()}}
 DU.lanes0=[0,1].forEach(ix=>{const area=$('#lane'+ix+' .pa2');area.addEventListener('pointerdown',e=>{e.preventDefault();const l=DU.lanes[ix];if(!l)return;try{e.target.releasePointerCapture&&e.target.releasePointerCapture(e.pointerId)}catch(_){}const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('.pi');if(b&&area.contains(b))laneHit(l,b)})});
-function endDuel(){DU.run=false;DU.lanes.forEach(l=>{l.items.forEach(i=>i.el.remove());l.items=[]});const [a,b]=DU.lanes,ka=S.kids[a.id],kb=S.kids[b.id];
+function endDuel(){DU.run=false;DU.lanes.forEach(l=>{l.items.forEach(i=>i.el.remove());l.items=[]});if(DU.net)return netEnd();const [a,b]=DU.lanes,ka=S.kids[a.id],kb=S.kids[b.id];
  const win=a.score===b.score?null:a.score>b.score?a.id:b.id;[[a.id,a],[b.id,b]].forEach(([id,l])=>{const k=S.kids[id];if(!k)return;const g=!win||win===id?2:1;k.stars+=g;blog(id,'⚔️',`跟 ${KN(id===a.id?b.id:a.id)} 對戰`,g,'s');k.earned+=g});save();
  $('#duRes').innerHTML=`<div class="eggbox"><h2>${win?`🏆 ${S.kids[win].name} 贏了！`:'🤝 平手！'}</h2><div class="dures">${[[ka,a,a.id],[kb,b,b.id]].map(([k,l,id])=>`<div><span class="lp big">${petSVG(k,false,2,true)}</span><b>${k.name}</b><span class="dsc">${l.score} 分</span><small>拿到 ${!win||win===id?2:1} ⭐</small></div>`).join('')}</div><p>今天還可以玩 ${duelLeft()} 場</p><div class="row2"><button class="act" id="duAgain" ${duelLeft()?'':'disabled'}>再玩一次</button><button class="act main" id="duHome">回首頁</button></div></div>`;
  $('#duRes').classList.add('on');ding();T(win?`${S.kids[win].name}贏了！兩個人都好棒！`:'平手！兩個人都好棒！',win?`${S.kids[win].name} wins! Great job, both of you!`:'It is a tie! Great job!');
  $('#duAgain').onclick=()=>startDuel(DU.ids);$('#duHome').onclick=goHome}
-$('#duQuit').onclick=()=>{DU.run=false;DU.lanes.forEach(l=>{l.items.forEach(i=>i.el.remove());l.items=[]});goHome()};
+$('#duQuit').onclick=()=>{if(DU.net){clearTimeout(DU.endT);netClose()}DU.run=false;DU.lanes.forEach(l=>{l.items.forEach(i=>i.el.remove());l.items=[]});goHome()};
+
+/* ---------- 兩台對戰：同一個房間碼，透過 Supabase 即時頻道只互傳「名字、寵物、分數」 ---------- */
+const NET={ws:null,ref:1,sid:'',topic:'',peer:null,role:'',kid:null,cb:null,hb:0,iv:0,ji:0,exp:0,last:0};
+const netOK=()=>!!(window.ISLAND_SB_URL&&window.ISLAND_SB_KEY&&window.WebSocket);
+const hx=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const netMe=id=>{const k=S.kids[id];return {n:String(k.name).slice(0,12),pet:k.pet,st:stageOf(k)}};
+const netKid=p=>({name:String(p.n||'?').slice(0,12),pet:PETN[p.pet]?p.pet:'cat',st:Math.max(0,Math.min(GROW.length-1,p.st|0))});
+function netSend(ev,p){const w=NET.ws;if(!w||w.readyState!==1)return;w.send(jstr({topic:NET.topic,event:'broadcast',payload:{type:'broadcast',event:ev,payload:{...(p||{}),sid:NET.sid}},ref:String(++NET.ref),join_ref:'1'}))}
+function netClose(){clearInterval(NET.hb);clearInterval(NET.iv);clearInterval(NET.ji);clearTimeout(NET.exp);const w=NET.ws;if(w&&w.readyState===1)netSend('bye',{});NET.ws=null;NET.cb=null;NET.peer=null;if(w)try{w.close()}catch(e){}}
+function netJoin(code,cb){netClose();NET.sid=Math.random().toString(36).slice(2,10);NET.topic='realtime:island-duel-'+(BETA?'beta-':'')+code;
+ return new Promise((res,rej)=>{if(!netOK())return rej(new Error('nocfg'));let ws,ok=false;try{ws=new WebSocket(SB_URL.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0')}catch(e){return rej(e)}
+  NET.ws=ws;NET.cb=cb;const to=setTimeout(()=>{if(!ok){rej(new Error('timeout'));if(NET.ws===ws)netClose()}},9000);
+  ws.onopen=()=>ws.send(jstr({topic:NET.topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}},ref:'1',join_ref:'1'}));
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(NET.ws!==ws)return;
+   if(m.event==='phx_reply'&&m.ref==='1'){clearTimeout(to);if(m.payload&&m.payload.status==='ok'){ok=true;NET.hb=setInterval(()=>{if(ws.readyState===1)ws.send(jstr({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++NET.ref)}))},25000);res()}else{rej(new Error('join'));netClose()}return}
+   const b=m.event==='broadcast'&&m.payload,p=b&&m.payload.payload;if(!p||typeof p!=='object'||p.sid===NET.sid)return;NET.last=Date.now();NET.cb&&NET.cb(String(m.payload.event),p)};
+  ws.onclose=()=>{clearTimeout(to);if(NET.ws!==ws)return;NET.ws=null;if(!ok)rej(new Error('closed'));else NET.cb&&NET.cb('_close',{sid:NET.peer&&NET.peer.sid})};ws.onerror=()=>{}})}
+function netUI(h){$('#netBody').innerHTML=h;if(!$('#netd').classList.contains('on'))openMod('netd')}
+$('#netX').onclick=()=>{netClose();closeMods()};
+function duChoose(){if(duelLeft()<=0){boop();T('今天的對戰次數用完了，明天再來！','No more battles today. See you tomorrow!');return}
+ if(KIDS().length<2)return netGate();if(!netOK())return duSame();
+ netUI(`<p class="hint">要怎麼對戰？</p><div class="netbtns"><button class="act" id="nSame">👫 同一台，兩個人一起玩</button><button class="act main" id="nTwo">📱 用兩台：手機、iPad 或別的家庭</button></div>`);
+ $('#nSame').onclick=()=>{closeMods();duSame()};$('#nTwo').onclick=netGate}
+function netGate(){closeMods();T('請爸爸媽媽來確認一下','Ask Mom or Dad to check.');openGate(netPickKid)}
+function netPickKid(){const ids=KIDS();if(!ids.some(id=>S.kids[id].pet)){boop();T('要先選好寵物喔！','Pick a pet first!');return}
+ if(ids.length===1)return netMenu(ids[0]);kpick('⚔️ 這台由誰來玩？',ids,1,s=>netMenu(s[0]),id=>S.kids[id].pet?true:'還沒選寵物')}
+function netMenu(id){NET.kid=id;
+ netUI(`<p class="hint">這台由 <b>${hx(S.kids[id].name)}</b> 來玩</p><div class="netbtns"><button class="act main" id="nHost">🏠 開房間</button><button class="act" id="nJoin">🔢 輸入房間號碼</button></div><p class="hint">兩台都要連上網路。對方只會看到名字、寵物和分數。</p>`);
+ $('#nHost').onclick=netHost;$('#nJoin').onclick=()=>netPad('')}
+function netFail(){netClose();netUI('<p class="hint">連不上，請確認這台有網路，再試一次。</p>')}
+async function netHost(){const code=String(rnd(1000,9999));NET.role='host';netUI('<p class="hint">連線中…</p>');
+ try{await netJoin(code,netOnMsg)}catch(e){return netFail()}
+ netUI(`<p class="hint">在另一台按「⚔️ 一起對戰 → 用兩台 → 輸入房間號碼」</p><div class="ncode" id="nCode">${code}</div><p class="hint">等對方加入…（10 分鐘內有效）</p>`);
+ NET.exp=setTimeout(()=>{if(NET.peer)return;netClose();netUI('<p class="hint">房間過期了，再開一次吧！</p>')},600e3)}
+function netPad(v){netUI(`<p class="hint">輸入另一台畫面上的 4 位數號碼</p><div class="ncode">${(v+'····').slice(0,4)}</div><div class="npad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(x=>`<button class="act${x==='OK'?' main':''}" data-np="${x}">${x}</button>`).join('')}</div>`);
+ $$('#netBody [data-np]').forEach(b=>b.onclick=()=>{const x=b.dataset.np;if(x==='⌫')return netPad(v.slice(0,-1));if(x==='OK'){if(v.length===4)netGuest(v);else boop();return}if(v.length<4)netPad(v+x)})}
+async function netGuest(code){NET.role='guest';netUI('<p class="hint">連線中…</p>');try{await netJoin(code,netOnMsg)}catch(e){return netFail()}
+ netUI(`<p class="hint">正在找房間 ${code}…</p>`);let n=0;const hi=()=>netSend('join',{me:netMe(NET.kid)});hi();
+ NET.ji=setInterval(()=>{if(NET.peer)return clearInterval(NET.ji);if(++n>7){netClose();netUI(`<p class="hint">找不到房間 ${code}，請確認號碼再試一次。</p><div class="netbtns"><button class="act" id="nRe">重新輸入</button></div>`);$('#nRe').onclick=()=>netPad('');return}hi()},1200)}
+function netStart(){closeMods();if(!NET.peer||!NET.kid||!S.kids[NET.kid])return;if(duelLeft()<=0){boop();T('今天的對戰次數用完了，明天再來！','No more battles today. See you tomorrow!');netClose();return goHome()}startDuel([NET.kid],NET.peer)}
+function netOnMsg(ev,p){
+ if(ev==='join'&&NET.role==='host'){if(NET.peer&&NET.peer.sid!==p.sid)return netSend('full',{to:p.sid});const first=!NET.peer;if(first){NET.peer={sid:p.sid,...netKid(p.me||{})};clearTimeout(NET.exp)}netSend('go',{to:p.sid,me:netMe(NET.kid)});if(first)netStart();return}
+ if(ev==='go'&&NET.role==='guest'&&p.to===NET.sid){if(!NET.peer){NET.peer={sid:p.sid,...netKid(p.me||{})};clearInterval(NET.ji);netStart()}return}
+ if(ev==='full'&&p.to===NET.sid&&!NET.peer){netClose();netUI('<p class="hint">這個房間已經有人在玩了。</p>');return}
+ if(!NET.peer||p.sid!==NET.peer.sid)return;const o=DU.net&&DU.opp;
+ if(ev==='sc'&&o){o.score=Math.max(0,p.s|0);duOppDraw()}
+ else if(ev==='end'&&o){o.score=Math.max(0,p.s|0);o.done=true;duOppDraw();if(DU.waitEnd)netResult()}
+ else if(ev==='again'){DU.againPeer=true;if(DU.againMe)netStart()}
+ else if(ev==='bye'||ev==='_close'){if(o){o.lost=true;duOppDraw();if(DU.waitEnd)netResult();const b=$('#duAgain');if(b&&!DU.run){b.disabled=true;b.textContent='對方離開了'}}else{netClose();netUI('<p class="hint">對方離開了。</p>')}}}
+function duOppDraw(){const e=$('#duOpp'),o=DU.net&&DU.opp;e.hidden=!o;if(!o)return;e.innerHTML=`<small>對手</small><span class="lp">${PET.svg(o.pet,o.st,{},'')}</span><span class="on">${hx(o.name)}</span><b class="${o.lost&&!o.done?'lost':''}">${o.lost&&!o.done?'斷線了':o.score}</b>`}
+function netEnd(){netSend('end',{s:DU.lanes[0].score});DU.waitEnd=true;if(DU.opp.done||DU.opp.lost)return netResult();
+ $('#duRes').innerHTML=`<div class="eggbox"><h2>⏳ 等 ${hx(DU.opp.name)} 打完…</h2></div>`;$('#duRes').classList.add('on');DU.endT=setTimeout(()=>{DU.opp.lost=true;netResult()},6000)}
+function netResult(){if(!DU.waitEnd)return;DU.waitEnd=false;clearTimeout(DU.endT);clearInterval(NET.iv);const a=DU.lanes[0],o=DU.opp,me=S.kids[a.id],gone=o.lost&&!o.done;
+ const r=gone?1:a.score===o.score?0:a.score>o.score?1:-1,g=r>=0?2:1;me.stars+=g;me.earned+=g;blog(a.id,'⚔️',`跟 ${hx(o.name)} 用兩台對戰`,g,'s');save();
+ const h=gone?'📡 對方斷線了':r===0?'🤝 平手！':`🏆 ${hx(r>0?me.name:o.name)} 贏了！`;
+ $('#duRes').innerHTML=`<div class="eggbox"><h2>${h}</h2><div class="dures"><div><span class="lp big">${petSVG(me,false,2,true)}</span><b>${hx(me.name)}</b><span class="dsc">${a.score} 分</span><small>拿到 ${g} ⭐</small></div><div><span class="lp big">${PET.svg(o.pet,o.st,{},'')}</span><b>${hx(o.name)}</b><span class="dsc">${gone?'—':o.score+' 分'}</span><small>另一台</small></div></div><p>今天還可以玩 ${duelLeft()} 場</p><div class="row2"><button class="act" id="duAgain" ${duelLeft()&&!o.lost?'':'disabled'}>${o.lost?'對方離開了':'再玩一次'}</button><button class="act main" id="duHome">回首頁</button></div></div>`;
+ $('#duRes').classList.add('on');ding();T(gone?'對方斷線了，這場算你贏！':r===0?'平手！兩個人都好棒！':`${r>0?me.name:o.name}贏了！兩個人都好棒！`,gone?'The other player left.':r===0?'It is a tie!':`${r>0?me.name:o.name} wins!`);
+ $('#duAgain').onclick=()=>{DU.againMe=true;const b=$('#duAgain');b.disabled=true;b.textContent='等對方按…';netSend('again',{});if(DU.againPeer)netStart()};
+ $('#duHome').onclick=()=>{netClose();goHome()}}
 
 /* ---------- speaking (record & replay) ---------- */
 let rec=null,recURL=null,recT=0;

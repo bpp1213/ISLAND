@@ -61,6 +61,8 @@ const OLD = { minutes: 15, voice: 'en', kids: {
   r = await ev(p, () => ({ cards: document.querySelectorAll('#kids .kid').length, duel: !document.getElementById('duelBtn').hidden }));
   check('首頁 4 張卡、對戰按鈕在', r.cards === 4 && r.duel, r);
   await click(p, '#duelBtn');
+  check('先問同一台或用兩台', await ev(p, () => !!document.getElementById('nSame')));
+  await click(p, '#nSame');
   r = await ev(p, () => ({ on: document.getElementById('kPick').classList.contains('on'), n: document.querySelectorAll('#kPickBody .kpb').length, dis: [...document.querySelectorAll('#kPickBody .kpb:disabled')].map(x => x.dataset.kp) }));
   check('跳出選人視窗，4 個頭像', r.on && r.n === 4, r);
   check('還沒選寵物的不能選', r.dis.length === 1 && r.dis[0] === k4, r.dis);
@@ -103,7 +105,10 @@ const OLD = { minutes: 15, voice: 'en', kids: {
   check('刪除紀錄 3 筆（同步時不會被加回來）', r.gone === 3, r);
   await ev(p, () => TT.closeMods());
   r = await ev(p, () => ({ duel: document.getElementById('duelBtn').hidden, one: document.getElementById('kids').classList.contains('n1') }));
-  check('只有 1 位：對戰按鈕隱藏', r.duel && r.one, r);
+  check('只有 1 位：對戰按鈕還在（可以用兩台對戰）', !r.duel && r.one, r);
+  await click(p, '#duelBtn');
+  check('只有 1 位：按對戰直接進家長確認', await ev(p, () => document.getElementById('gate').classList.contains('on')));
+  await ev(p, () => TT.closeMods());
   r = await ev(p, () => { TT.enterKid('alvin'); TT.openBank('mail'); return { tabs: [...document.querySelectorAll('#bTabs .btab')].map(x => x.dataset.tab), tab: TT.BK.tab } });
   check('只有 1 位：銀行沒有交易信箱', r.tabs.join() === 'pig' && r.tab === 'pig', r);
   await ev(p, () => TT.goHome());
