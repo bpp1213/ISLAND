@@ -54,14 +54,16 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .scene{border-radius:32px;position:relative;display:grid;place-items:center;overflow:hidden}
 .scene.cat{background:radial-gradient(circle at 50% 30%,#fff6e3,#ffd8a1)}
 .scene.eel{background:linear-gradient(#9be0ee,#3aa6c4)}
+.scene.dog{background:radial-gradient(circle at 50% 30%,#f3fbf8,#cdeee5)}.scene.rabbit{background:radial-gradient(circle at 50% 30%,#f2f9fd,#c6e3f3)}.scene.hamster{background:radial-gradient(circle at 50% 30%,#fff8ee,#fbdfbd)}.scene.penguin{background:radial-gradient(circle at 50% 30%,#f3f8fd,#cfe2f6)}.scene.duck{background:radial-gradient(circle at 50% 30%,#fffbea,#ffecaa)}.scene.bear{background:radial-gradient(circle at 50% 30%,#fbf5ee,#ead8c3)}
+#pick h1{font-size:clamp(28px,5vw,48px)}#pickOpts{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;gap:clamp(10px,2vw,20px)}#pickOpts .kid{border-radius:26px;padding:10px 10px 14px}#pickOpts .kid strong{font-size:clamp(20px,3vw,30px)}#pickOpts .pv{border-radius:20px}
 .pet{width:100%;height:100%;display:block}
 /* hub */
 .hub{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;padding:14px 0 6px}
 .home-pet{display:flex;flex-direction:column;gap:12px}
 .home-pet .scene{aspect-ratio:1;max-height:56vh}
 .pname{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 14px;font-weight:700}
-.grow{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:16px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.scene.cat .grow{color:var(--ink);text-shadow:none}
+.grow{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:max-content;max-width:92%;text-align:center;font-size:16px;color:var(--ink);background:rgba(255,255,255,.85);border-radius:99px;padding:2px 12px}
+.scene:not(.eel) .grow{color:var(--ink);text-shadow:none}
 .acts{display:flex;gap:12px}
 .act{flex:1;background:#fff;border-radius:22px;min-height:64px;font-size:22px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;gap:8px}
 .act svg{width:24px}
@@ -121,10 +123,11 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .pad button,.btn{background:#fff;border-radius:18px;min-height:60px;font-size:26px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .disp{text-align:center;font-size:40px;font-weight:800;min-height:56px;background:#fff;border-radius:16px}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:20px}
+@media (max-width:520px){.srow{flex-wrap:wrap;font-size:18px;row-gap:8px}.srow>span{flex:1 1 auto;line-height:1.35}.srow>.stp,.srow>.btn,.srow>.sel{margin-inline-start:auto}.stp b{font-size:26px}.stp button{width:50px;height:50px}}
 .stp{display:flex;align-items:center;gap:10px}.stp b{font-size:30px;min-width:3.4em;text-align:center}
 .stp button{width:56px;height:56px;border-radius:16px;background:#fff;font-size:30px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .btn{font-size:19px;padding:0 16px;min-height:52px}
-.stp .btn.on{background:#1b9aaa;color:#fff}
+.stp .btn{width:auto;height:auto;font-size:19px;min-height:50px;padding:0 18px}.stp .btn.on{background:#1b9aaa;color:#fff}
 .btn.warn{color:#c0392b}
 .shop{display:grid;gap:12px}
 .item{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:20px;padding:12px 16px;font-size:22px;font-weight:700}
@@ -154,7 +157,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .pi.face{background:#fff;border:5px solid #e74c3c}
 .pi.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pi .ff{font-size:.45em;font-weight:800;color:#e74c3c}
-.pi.popd{scale:1.5;opacity:0}
+.pi.popd{scale:1.5;opacity:0;pointer-events:none}
 .pi.wob{animation:wob .35s}
 .burst{position:absolute;font-size:44px;font-weight:800;pointer-events:none;animation:up 1s ease-out forwards;text-shadow:0 2px 0 #fff}
 .trail{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;opacity:.8;pointer-events:none;animation:fade .35s forwards}
@@ -315,7 +318,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
  .home-pet .scene{max-height:40vh;aspect-ratio:auto;height:40vh}
  .map{padding-bottom:40px}
 }
-@media (max-width:480px){.kids{grid-template-columns:minmax(0,1fr)}.kid .pv{aspect-ratio:auto;height:28vh}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:120px}}
+@media (max-width:480px){.kids{grid-template-columns:minmax(0,1fr)}.kid .pv{aspect-ratio:auto;height:28vh}#pickOpts{grid-template-columns:repeat(2,minmax(0,1fr))}#pickOpts .pv{aspect-ratio:1;height:auto}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{min-height:120px}}
 /* ---------- globe ---------- */
 #globe{overflow:hidden}
 #globe.dusk{background:linear-gradient(#ffb38a,#ffd9ad 45%,#cdb9ec)}
@@ -626,10 +629,13 @@ const ZW=[['貓','🐱','ㄇㄠ',1],['狗','🐶','ㄍㄡ',3],['牛','🐮','ㄋ
 const TM=['','','ˊ','ˇ','ˋ'],INIT='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ';
 const ZG=['ㄅㄆㄇㄈ','ㄉㄊㄋㄌ','ㄍㄎㄏ','ㄐㄑㄒ','ㄓㄔㄕㄖ','ㄗㄘㄙ','ㄚㄛㄜㄝ','ㄞㄟㄠㄡ','ㄢㄣㄤㄥㄦ','ㄧㄨㄩ'],ZALL=ZG.join('');
 const ini=w=>INIT.includes(w.z[0])?w.z[0]:'',fin=w=>w.z.slice(ini(w).length),zyT=w=>w.z+TM[w.t];
-const PETN={cat:'貓咪',eel:'花園鰻'},PETE={cat:'kitty',eel:'garden eel'};
+const PETS=['cat','dog','rabbit','eel','hamster','penguin','duck','bear'],grp=p=>p==='eel'?'eel':'cat';
+const PETN={cat:'貓咪',dog:'柴犬',rabbit:'兔子',eel:'花園鰻',hamster:'倉鼠',penguin:'企鵝',duck:'小鴨',bear:'小熊'},PETE={cat:'kitty',dog:'shiba puppy',rabbit:'bunny',eel:'garden eel',hamster:'hamster',penguin:'penguin',duck:'duckling',bear:'bear cub'};
 const GROW=[0,5,15,30];
 const stageOf=k=>GROW.filter(g=>k.earned>=g).length-1;
-const STN={cat:['小小貓','小貓咪','大貓咪','貓咪國王'],eel:['花園鰻 1 隻','花園鰻 2 隻','花園鰻 3 隻','花園鰻一大家族']};
+const STN={cat:['小小貓','小貓咪','大貓咪','貓咪國王'],dog:['小小柴','小柴犬','大柴犬','柴犬隊長'],rabbit:['小小兔','小兔子','大兔子','兔子公主'],eel:['花園鰻 1 隻','花園鰻 2 隻','花園鰻 3 隻','花園鰻 4 隻家族'],hamster:['小小鼠','小倉鼠','大倉鼠','倉鼠大王'],penguin:['企鵝寶寶','小企鵝','大企鵝','企鵝國王'],duck:['鴨寶寶','小鴨子','大鴨子','鴨鴨隊長'],bear:['熊寶寶','小熊熊','大熊熊','熊熊大王']};
+/* 點寵物時的叫聲：[中文, 英文, 音高] */
+const PSND={cat:['喵～','Meow!',150],dog:['汪汪！','Woof woof!',220],rabbit:['蹦蹦跳！','Hop hop!',520],hamster:['吱吱！','Squeak!',900],penguin:['搖搖擺擺！','Waddle waddle!',300],duck:['呱呱！','Quack quack!',380],bear:['抱抱！','Hug!',130]};
 const NUMC=['#ef6f9c','#1b9aaa','#f39c12','#6c5ce7','#27ae60'];
 const PRAISE=['答對了！','好棒！','太厲害了！','你好聰明！'],PRAISE_E=['Great job!','Correct!','Awesome!','You are so smart!','Well done!'];
 const EN={'聽一聽，是哪一個？':'Listen. Which one is it?','這是哪個英文單字？':'Which word is this?','第一個字母是什麼？':'What is the first letter?','跟我一起唸！':'Say it with me!','數一數，有幾個？':"Let's count. How many are there?",'哪一邊比較多？':'Which side has more?','再多一個，現在有幾個？':'One more. How many now?','少了哪個字母？':'Which letter is missing?','聽一聽，是哪個單字？':'Listen. Which word is it?','照順序拼出單字！':'Spell the word!','聽一聽，是哪一組？':'Listen. Which group is it?','開頭的聲母是哪一個？':'Which zhuyin comes first?','後面的韻母是哪一個？':'Which zhuyin comes next?','這個注音是哪一個？':'Which picture matches this zhuyin?','聽一聽，注音怎麼拼？':'Listen. How do you spell it in zhuyin?','是第幾聲？':'Which tone is it?','照順序拼出注音！':'Spell it in zhuyin!','點點看，是哪一個？':'Tap the right one!','點點看，是哪個顏色？':'Tap the right color!'};
@@ -641,10 +647,13 @@ let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.kids)S={minutes:10,kids:{alvin:blank('Alvin'),lulu:blank('LuLu')}};
 S.faces=S.faces||{};if(!S.voice)S.voice='en';
+for(const id in S.kids){const k=S.kids[id];if(k&&!k.voice)k.voice=S.voice}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof cloudDirty==='function')cloudDirty()};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let cur=null,screen='home',R=null,modal=false;
 const K=()=>S.kids[cur];
+/* 語音語言：選了孩子就用那個孩子的設定，首頁／兄妹對戰用 S.voice */
+const V=()=>(cur&&S.kids[cur]&&S.kids[cur].voice)||S.voice||'en';
 function refreshDay(k){if(k.date!==today()){k.date=today();k.left=S.minutes*60}}
 
 /* ---------- sound ---------- */
@@ -664,8 +673,8 @@ function say(text,lang='zh-TW',queue){
   if(v)u.voice=v;synth.speak(u);
  }catch(e){}
 }
-function T(zh,en,q){if(S.voice==='zh')say(zh,'zh-TW',q);else say(en,'en-US',q)}
-function praise(q){cheer();S.voice==='zh'?say(pick(PRAISE),'zh-TW',q):say(pick(PRAISE_E),'en-US',q)}
+function T(zh,en,q){if(V()==='zh')say(zh,'zh-TW',q);else say(en,'en-US',q)}
+function praise(q){cheer();V()==='zh'?say(pick(PRAISE),'zh-TW',q):say(pick(PRAISE_E),'en-US',q)}
 let ac=null;
 function tone(f,d,type='sine',w=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const ding=()=>{tone(660,.15);tone(880,.3,'sine',.12)}, boop=()=>tone(200,.25,'triangle');
@@ -688,10 +697,16 @@ const ITEMS={cat:[
  ['reef','珊瑚礁','coral reef','🐠',10,'bg'],['wreck','沉船','shipwreck','🚢',15,'bg'],['castle','海底城堡','sea castle','🏰',20,'bg'],['deep','深海螢光','glowing deep sea','✨',25,'bg']]};
 for(const p in ITEMS)ITEMS[p]=ITEMS[p].map(([id,n,e,i,pr,s])=>({id,n,e,i,p:pr,s}));
 const FOOD={cat:[{n:'小魚乾',en:'dried fish',e:'🐟',p:1},{n:'牛奶',en:'milk',e:'🥛',p:1},{n:'貓罐頭',en:'cat food',e:'🥫',p:2},{n:'小蛋糕',en:'cake',e:'🍰',p:3,fav:1}],
- eel:[{n:'浮游生物',en:'plankton',e:'🦠',p:1},{n:'小蝦',en:'shrimp',e:'🦐',p:1},{n:'小魚',en:'little fish',e:'🐟',p:2},{n:'海鮮大餐',en:'seafood feast',e:'🍱',p:3,fav:1}]};
+ eel:[{n:'浮游生物',en:'plankton',e:'🦠',p:1},{n:'小蝦',en:'shrimp',e:'🦐',p:1},{n:'小魚',en:'little fish',e:'🐟',p:2},{n:'海鮮大餐',en:'seafood feast',e:'🍱',p:3,fav:1}],
+ dog:[{n:'骨頭',en:'bone',e:'🦴',p:1},{n:'牛奶',en:'milk',e:'🥛',p:1},{n:'狗罐頭',en:'dog food',e:'🥫',p:2},{n:'小蛋糕',en:'cake',e:'🍰',p:3,fav:1}],
+ rabbit:[{n:'紅蘿蔔',en:'carrot',e:'🥕',p:1},{n:'青菜',en:'greens',e:'🥬',p:1},{n:'蘋果',en:'apple',e:'🍎',p:2},{n:'草莓',en:'strawberry',e:'🍓',p:3,fav:1}],
+ hamster:[{n:'瓜子',en:'sunflower seeds',e:'🌻',p:1},{n:'玉米',en:'corn',e:'🌽',p:1},{n:'花生',en:'peanuts',e:'🥜',p:2},{n:'起司',en:'cheese',e:'🧀',p:3,fav:1}],
+ penguin:[{n:'小蝦',en:'shrimp',e:'🦐',p:1},{n:'小魚',en:'little fish',e:'🐟',p:1},{n:'魷魚',en:'squid',e:'🦑',p:2},{n:'海鮮大餐',en:'seafood feast',e:'🍱',p:3,fav:1}],
+ duck:[{n:'麵包',en:'bread',e:'🍞',p:1},{n:'玉米',en:'corn',e:'🌽',p:1},{n:'青菜',en:'greens',e:'🥬',p:2},{n:'西瓜',en:'watermelon',e:'🍉',p:3,fav:1}],
+ bear:[{n:'莓果',en:'berries',e:'🫐',p:1},{n:'蘋果',en:'apple',e:'🍎',p:1},{n:'小魚',en:'fish',e:'🐟',p:2},{n:'蜂蜜',en:'honey',e:'🍯',p:3,fav:1}]};
 const TRICKS=[[10,'r-spin','轉圈圈','spin'],[25,'r-jump','跳高高','jump'],[50,'r-dance','跳舞','dance']];
 const hungry=k=>k.fed&&Date.now()-k.fed>24*3600e3;
-function migrate(k){if(!k.pet)return;if(!k.wear){k.wear={};(k.owned||[]).forEach(id=>{const it=ITEMS[k.pet].find(i=>i.id===id);if(it&&!k.wear[it.s])k.wear[it.s]=id})}if(!k.fed)k.fed=Date.now();if(k.love==null)k.love=0}
+function migrate(k){if(!k.pet)return;if(!k.wear){k.wear={};(k.owned||[]).forEach(id=>{const it=ITEMS[grp(k.pet)].find(i=>i.id===id);if(it&&!k.wear[it.s])k.wear[it.s]=id})}if(!k.fed)k.fed=Date.now();if(k.love==null)k.love=0}
 const CA={
  party:'<path d="M84 54L100 14 116 54z" fill="#6c5ce7"/><path d="M90 40h20M87 48h26" stroke="#ffd23f" stroke-width="4"/><circle cx="100" cy="13" r="5.5" fill="#ff6f8f"/>',
  cap:'<path d="M63 62Q65 30 100 28Q135 30 137 62z" fill="#e74c3c"/><path d="M130 60q24 2 32 10q-16 3-36 0z" fill="#c0392b"/><circle cx="100" cy="29" r="4" fill="#c0392b"/>',
@@ -733,47 +748,131 @@ const EH={
  esun:(x,y)=>`<rect x="${x}" y="${y-4.5}" width="10" height="6" rx="2" fill="#222"/>`,
  ecrown:(x,y)=>`<path d="M${x-7} ${y-6}l1-10 4 5 3-8 3 8 4-5 1 10z" fill="#ffc93c" stroke="#e0a100" stroke-width="1.2"/>`
 };
-function catSVG(st,w,mode){w=w&&!Array.isArray(w)?w:{};const s=[.62,.76,.9,1][st],sl=mode==='sleep',hu=mode==='hungry';
- const eyes=sl?'<path d="M78 88q7 6 14 0M108 88q7 6 14 0" stroke="#173a5e" stroke-width="3.2" fill="none" stroke-linecap="round"/>':'<ellipse cx="85" cy="86" rx="6" ry="8" fill="#173a5e"/><circle cx="87.5" cy="83" r="2.2" fill="#fff"/><ellipse cx="115" cy="86" rx="6" ry="8" fill="#173a5e"/><circle cx="117.5" cy="83" r="2.2" fill="#fff"/>'+(hu?'<path d="M77 81h16M107 81h16" stroke="#f6a24a" stroke-width="7"/>':'');
- const mouth=hu?'<path d="M91 107q9-7 18 0" stroke="#173a5e" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'<path d="M100 102q-5 7-10 2M100 102q5 7 10 2" stroke="#173a5e" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
- return `<svg class="pet" viewBox="0 0 200 200" aria-hidden="true">${w.bg?CA[w.bg]||'':''}<ellipse cx="100" cy="186" rx="66" ry="9" fill="#000" opacity=".12"/>${w.toy?CA[w.toy]||'':''}
- <g class="petg"><g transform="translate(100 186) scale(${s}) translate(-100 -186)">
- <path d="M138 160C178 160 180 118 160 104" stroke="#e8893a" stroke-width="15" fill="none" stroke-linecap="round"/>
- <ellipse cx="100" cy="148" rx="46" ry="37" fill="#f6a24a"/><ellipse cx="100" cy="158" rx="25" ry="22" fill="#ffe2bd"/>
- <ellipse cx="78" cy="182" rx="15" ry="8" fill="#f6a24a"/><ellipse cx="122" cy="182" rx="15" ry="8" fill="#f6a24a"/>
- <path d="M64 72L69 28 99 56z" fill="#f6a24a"/><path d="M136 72L131 28 101 56z" fill="#f6a24a"/>
- <path d="M71 62L73 40 89 55z" fill="#ffb3a7"/><path d="M129 62L127 40 111 55z" fill="#ffb3a7"/>
- <circle cx="100" cy="88" r="40" fill="#f6a24a"/>
- <path d="M92 52l3 12M100 50v13M108 52l-3 12" stroke="#e07b2c" stroke-width="4" stroke-linecap="round"/>
- <ellipse cx="78" cy="101" rx="8" ry="5" fill="#ff8a8a" opacity=".45"/><ellipse cx="122" cy="101" rx="8" ry="5" fill="#ff8a8a" opacity=".45"/>
- ${eyes}<path d="M95.5 97h9l-4.5 5z" fill="#ff7a8a"/>${mouth}
- <path d="M68 99H46M68 105l-20 5M132 99h22M132 105l20 5" stroke="#173a5e" stroke-width="2" stroke-linecap="round" opacity=".7"/>
- ${w.neck?CA[w.neck]||'':''}${w.face?CA[w.face]||'':''}${w.ear?CA[w.ear]||'':''}${w.head?CA[w.head]||'':''}
- </g></g>${sl?'<text x="140" y="44" font-size="30" font-weight="800" fill="#173a5e" opacity=".6">Z z</text>':''}${hu?'<g><ellipse cx="160" cy="36" rx="26" ry="18" fill="#fff"/><circle cx="140" cy="58" r="4.5" fill="#fff"/><text x="160" y="44" font-size="22" text-anchor="middle">🐟</text></g>':''}</svg>`;
-}
-function eelSVG(st,w,mode){w=w&&!Array.isArray(w)?w:{};const sl=mode==='sleep',hu=mode==='hungry';
- const n=[1,2,3,5][st],xs={1:[100],2:[78,124],3:[58,102,144],5:[40,72,102,132,160]}[n],hs=[92,104,80,98,86];
- const b=(p0,p1,p2,p3,t)=>{const u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3};
- let eels='';
- xs.forEach((x,i)=>{
-  const h=sl?20:hu?hs[i]*.5:hs[i],spot=i%2==0,col=spot?'#f8f5ec':'#ff9b42',X=[x,x-10,x+16,x+5],Y=[176,176-h*.4,176-h*.72,176-h];
-  let deco='';
-  if(!sl)[.25,.45,.65].forEach(t=>{const cx=b(...X,t),cy=b(...Y,t);deco+=spot?`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2" fill="#173a5e"/>`:`<path d="M${(cx-6.5).toFixed(1)} ${cy.toFixed(1)}h13" stroke="#fff" stroke-width="3"/>`});
-  const hx=X[3]+4,hy=Y[3];
-  eels+=`<path d="M${X[0]} ${Y[0]+8}L${X[0]} ${Y[0]}C${X[1]} ${Y[1]} ${X[2]} ${Y[2]} ${X[3]} ${Y[3]}" stroke="${col}" stroke-width="13" fill="none" stroke-linecap="round"/>${deco}
-  <ellipse cx="${hx}" cy="${hy}" rx="10" ry="8.5" fill="${col}"/>${sl?`<path d="M${hx+1} ${hy}h6" stroke="#173a5e" stroke-width="2.4" stroke-linecap="round"/>`:`<circle cx="${hx+4}" cy="${hy-1}" r="3" fill="#173a5e"/><circle cx="${hx+5}" cy="${hy-2}" r="1" fill="#fff"/>${hu?`<path d="M${hx} ${hy-4}h9" stroke="${col}" stroke-width="3"/>`:''}`}${!sl&&w.head&&EH[w.head]?EH[w.head](hx,hy):''}`;
- });
- return `<svg class="pet" viewBox="0 0 200 200" aria-hidden="true">${w.bg?EA[w.bg]||'':''}
- <g fill="none" stroke="#fff" stroke-width="2" opacity=".6"><circle cx="30" cy="40" r="5"/><circle cx="40" cy="22" r="3"/><circle cx="168" cy="56" r="4"/><circle cx="176" cy="36" r="2.5"/></g>
- ${w.left?EA[w.left]||'':''}
- <path d="M0 176Q50 162 100 172T200 170V200H0z" fill="#f2d38b"/>
- ${xs.map(x=>`<ellipse cx="${x}" cy="176" rx="10" ry="4" fill="#b48d4a"/>`).join('')}
- <svg x="0" y="0" width="200" height="178" overflow="hidden"><g class="petg eels">${eels}</g></svg>
- <path d="M0 186Q60 178 120 186T200 184V200H0z" fill="#e7c173"/>
- ${w.right?EA[w.right]||'':''}
- ${sl?'<text x="128" y="44" font-size="30" font-weight="800" fill="#fff" opacity=".8">Z z</text>':''}${hu?'<g><ellipse cx="160" cy="36" rx="26" ry="18" fill="#fff"/><circle cx="140" cy="58" r="4.5" fill="#fff"/><text x="160" y="44" font-size="22" text-anchor="middle">🦐</text></g>':''}</svg>`;
-}
-const petSVG=(k,sl,st,nobg)=>{const w={...(k.wear||{})};if(nobg)delete w.bg;return (k.pet==='cat'?catSVG:eelSVG)(st??stageOf(k),w,sl?'sleep':hungry(k)?'hungry':'')};
+/* 可愛版寵物：8 種、4 個成長階段、平常／開心／肚子餓／睡覺 */
+const PET=(()=>{
+ const B='#4a2e1b',S5=`stroke="${B}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`,S3=`stroke="${B}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`,OL=`stroke="${B}" stroke-width="2.4" stroke-linejoin="round"`;
+ let U=0;
+ const grad=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const hl=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>`;
+ const zz=(x,y)=>`<text x="${x}" y="${y}" font-size="22" font-weight="900" fill="#6f9fd8" font-family="sans-serif">z</text><text x="${x+16}" y="${y-16}" font-size="15" font-weight="900" fill="#6f9fd8" font-family="sans-serif">z</text>`;
+ const drop=(x,y)=>`<path d="M${x} ${y}q-7 11 0 15q7-4 0-15z" fill="#aee0ff" stroke="#4f97cf" stroke-width="2.5" stroke-linejoin="round"/>`;
+ function eyes(y,m,dx=24,cx=100){const P=[cx-dx,cx+dx];
+  if(m==='happy')return P.map(x=>`<path d="M${x-8} ${y+3}q8-12 16 0" fill="none" ${S5}/>`).join('');
+  if(m==='sleep')return P.map(x=>`<path d="M${x-8} ${y}q8 8 16 0" fill="none" ${S5}/>`).join('')+zz(cx+dx+38,y-30);
+  let s=P.map(x=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="11" fill="#3d2314"/><circle cx="${x-3}" cy="${y-4.2}" r="3.8" fill="#fff"/><circle cx="${x+3.2}" cy="${y+4}" r="1.8" fill="#fff"/>`).join('');
+  if(m==='hungry')s+=`<path d="M${P[0]-10} ${y-15}l15-5M${P[1]+10} ${y-15}l-15-5" fill="none" ${S3}/>`+drop(cx+dx+24,y-30);
+  return s}
+ function mouth(y,m,cx=100){
+  if(m==='hungry')return `<ellipse cx="${cx}" cy="${y+4}" rx="4" ry="5" fill="#c4505f" ${S3}/>`;
+  if(m==='sleep')return `<path d="M${cx-5} ${y}q2.5 3 5 0q2.5 3 5 0" fill="none" ${S3}/>`;
+  const s=`<path d="M${cx-9} ${y}q4.5 6 9 0q4.5 6 9 0" fill="none" ${S3}/>`;
+  return m==='happy'?`<path d="M${cx-8} ${y+1}q8 13 16 0z" fill="#e8697a" ${S3}/>`+s:s}
+ const blush=(y,dx=24)=>`<ellipse cx="${100-dx-16}" cy="${y+13}" rx="10" ry="6" fill="#ff8fa3" opacity=".6"/><ellipse cx="${100+dx+16}" cy="${y+13}" rx="10" ry="6" fill="#ff8fa3" opacity=".6"/>`;
+ const face=(ey,my,m)=>blush(ey)+eyes(ey,m)+mouth(my,m);
+ const nose=y=>`<path d="M95 ${y-2}h10l-5 6z" fill="#ff8fa3" ${S3}/>`;
+ const collar=(y,w=34)=>`<path d="M${100-w} ${y}Q100 ${y+13} ${100+w} ${y}" fill="none" stroke="${B}" stroke-width="12" stroke-linecap="round"/><path d="M${100-w} ${y}Q100 ${y+13} ${100+w} ${y}" fill="none" stroke="#e8574e" stroke-width="6" stroke-linecap="round"/>`;
+ const seat=(g,belly)=>`<path d="M56 186C50 160 62 128 100 126C138 128 150 160 144 186Z" fill="url(#${g})" ${S5}/><path d="M80 184C76 162 84 140 100 138C116 140 124 162 120 184Z" fill="${belly}"/><ellipse cx="78" cy="183" rx="15" ry="9" fill="${belly}" ${S5}/><ellipse cx="122" cy="183" rx="15" ry="9" fill="${belly}" ${S5}/>`;
+ const arms=g=>`<ellipse cx="85" cy="164" rx="9" ry="11" fill="url(#${g})" ${S5}/><ellipse cx="115" cy="164" rx="9" ry="11" fill="url(#${g})" ${S5}/>`;
+ const sstar=(cx,cy,r,f='#ff9a62')=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.48:r;p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${f}" ${S3}/>`};
+ const weed=d=>`<path d="${d}" fill="none" stroke="${B}" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6cc070" stroke-width="5" stroke-linecap="round"/>`;
+ // a: 配件錨點（top 頭頂、eye 眼睛高度、neck 脖子、ns 脖子寬度倍率、ear 耳朵裝飾位置）
+ const PD={
+ cat:{a:{top:40,eye:96,neck:128,ear:[128,54]},draw:(m,u,nk)=>`<defs>${grad('g'+u,'#ffdcb0','#f2a259')}</defs>
+  <path d="M136 176C172 178 180 148 168 126C162 116 150 122 156 132C164 148 158 162 138 165" fill="url(#g${u})" ${S5}/>
+  ${seat('g'+u,'#fff6ea')}${arms('g'+u)}
+  <path d="M52 72L48 30L88 48Z" fill="url(#g${u})" ${S5}/><path d="M148 72L152 30L112 48Z" fill="url(#g${u})" ${S5}/>
+  <path d="M58 61L56 42L76 51Z" fill="#ffb8c4"/><path d="M142 61L144 42L124 51Z" fill="#ffb8c4"/>
+  <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/><ellipse cx="100" cy="112" rx="30" ry="17" fill="#fff6ea"/>
+  <path d="M89 44l2 11M100 42v12M111 44l-2 11" stroke="#d9823c" stroke-width="4.5" stroke-linecap="round"/>
+  ${hl('M56 68Q62 52 80 45')}${face(96,108,m)}${nose(103)}
+  <path d="M46 104h-14M46 112l-13 4M154 104h14M154 112l13 4" ${S3}/>
+  ${nk?'':collar(128)+`<circle cx="100" cy="141" r="7" fill="#ffd23f" ${S3}/><path d="M96 142h8" ${S3}/>`}`},
+ dog:{a:{top:40,eye:96,neck:128,ear:[128,56]},draw:(m,u,nk)=>`<defs>${grad('g'+u,'#ffd49c','#e8924a')}</defs>
+  <path d="M62 170C34 172 28 142 46 132C60 126 70 140 60 148C54 152 48 146 52 140" fill="none" stroke="${B}" stroke-width="21" stroke-linecap="round"/>
+  <path d="M62 170C34 172 28 142 46 132C60 126 70 140 60 148C54 152 48 146 52 140" fill="none" stroke="url(#g${u})" stroke-width="12" stroke-linecap="round"/>
+  <path d="M46 150C40 144 44 136 50 136" fill="none" stroke="#fff3e0" stroke-width="4" stroke-linecap="round"/>
+  ${seat('g'+u,'#fff3e0')}${arms('g'+u)}
+  <path d="M50 74L54 28L90 50Z" fill="url(#g${u})" ${S5}/><path d="M150 74L146 28L110 50Z" fill="url(#g${u})" ${S5}/>
+  <path d="M58 62L60 42L76 53Z" fill="#fff3e0"/><path d="M142 62L140 42L124 53Z" fill="#fff3e0"/>
+  <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/>
+  <path d="M45 100C50 124 74 131 100 131C126 131 150 124 155 100C144 108 132 108 124 101C118 112 108 116 100 116C92 116 82 112 76 101C68 108 56 108 45 100Z" fill="#fff3e0"/>
+  <ellipse cx="76" cy="78" rx="6" ry="4" fill="#fff3e0"/><ellipse cx="124" cy="78" rx="6" ry="4" fill="#fff3e0"/>
+  ${hl('M56 68Q62 52 80 45')}${face(96,109,m)}<ellipse cx="100" cy="104" rx="6.5" ry="5" fill="#3d2314"/><circle cx="98" cy="102.5" r="1.6" fill="#fff"/>
+  ${nk?'':collar(128)+`<g transform="translate(100 142)"><path d="M-7-3h14M-7 3h14" stroke="${B}" stroke-width="9" stroke-linecap="round"/>${[[-9,-3],[-9,3],[9,-3],[9,3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${B}"/>`).join('')}<rect x="-9" y="-3" width="18" height="6" fill="#f6f6f6"/>${[[-9,-3],[-9,3],[9,-3],[9,3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#f6f6f6"/>`).join('')}</g>`}`},
+ rabbit:{a:{top:44,eye:98,neck:130,ear:[124,58]},draw:(m,u)=>`<defs>${grad('g'+u,'#ffffff','#f1e2d6')}${grad('c'+u,'#ffb36b','#f07a2c')}</defs>
+  <circle cx="146" cy="172" r="12" fill="#fff" ${S5}/>${seat('g'+u,'#fffaf6')}
+  <path d="M80 52C72 22 74 4 87 4C100 6 97 32 93 54Z" fill="url(#g${u})" ${S5}/><path d="M83 46C78 24 80 13 87 13C93 15 91 34 89 48Z" fill="#ffc2cc"/>
+  <path d="M110 54C116 28 130 14 146 22C155 28 148 38 137 36C128 36 125 46 123 58Z" fill="url(#g${u})" ${S5}/><path d="M116 48C121 32 131 23 141 27C146 31 141 33 135 31C126 31 122 41 120 50Z" fill="#ffc2cc"/>
+  <ellipse cx="100" cy="88" rx="57" ry="45" fill="url(#g${u})" ${S5}/>
+  ${hl('M56 70Q62 54 80 47')}${face(98,108,m)}${nose(104)}
+  ${m==='sleep'||m==='hungry'?'':`<rect x="96" y="112" width="8" height="6" rx="1.5" fill="#fff" ${S3}/>`}
+  <path d="M88 178C82 162 98 144 114 140C124 140 122 154 106 168Z" fill="url(#c${u})" ${S5}/><path d="M96 160l7 3M101 152l6 3" ${S3}/>
+  <path d="M114 141C106 126 114 120 120 131C124 119 136 122 126 137Z" fill="#6cc070" ${S3}/>
+  <ellipse cx="84" cy="164" rx="8" ry="8" fill="#fff" ${S5}/><ellipse cx="120" cy="154" rx="8" ry="8" fill="#fff" ${S5}/>`},
+ hamster:{a:{top:40,eye:100,neck:134,ns:1.3,ear:[140,60]},draw:(m,u)=>`<defs>${grad('g'+u,'#ffe6c2','#eeac68')}</defs>
+  <circle cx="58" cy="54" r="15" fill="url(#g${u})" ${S5}/><circle cx="58" cy="54" r="7" fill="#ffb8c4"/><circle cx="142" cy="54" r="15" fill="url(#g${u})" ${S5}/><circle cx="142" cy="54" r="7" fill="#ffb8c4"/>
+  <path d="M100 40C152 40 172 82 168 124C164 166 136 186 100 186C64 186 36 166 32 124C28 82 48 40 100 40Z" fill="url(#g${u})" ${S5}/>
+  <path d="M100 118C132 118 146 140 142 160C138 178 120 182 100 182C80 182 62 178 58 160C54 140 68 118 100 118Z" fill="#fff6ea"/>
+  <ellipse cx="56" cy="116" rx="21" ry="17" fill="#fff6ea"/><ellipse cx="144" cy="116" rx="21" ry="17" fill="#fff6ea"/>
+  ${hl('M50 76Q58 56 80 48')}${face(100,112,m)}${nose(107)}
+  <path d="M100 128C111 136 109 152 100 156C91 152 89 136 100 128Z" fill="#6a564a" ${S3}/><path d="M100 134v16" stroke="#e8dccb" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="87" cy="146" rx="9" ry="8" fill="url(#g${u})" ${S5}/><ellipse cx="113" cy="146" rx="9" ry="8" fill="url(#g${u})" ${S5}/>
+  <ellipse cx="78" cy="184" rx="13" ry="7" fill="#ffc2cc" ${S5}/><ellipse cx="122" cy="184" rx="13" ry="7" fill="#ffc2cc" ${S5}/>`},
+ penguin:{a:{top:32,eye:98,neck:128,ns:1.4,ear:[138,50]},draw:(m,u)=>`<defs>${grad('g'+u,'#6684c2','#3b5998')}${grad('w'+u,'#ffffff','#eef1f6')}</defs>
+  <path d="M46 108C28 124 28 148 40 154C48 144 52 128 52 112Z" fill="url(#g${u})" ${S5}/><path d="M154 108C172 124 172 148 160 154C152 144 148 128 148 112Z" fill="url(#g${u})" ${S5}/>
+  <ellipse cx="80" cy="184" rx="15" ry="7" fill="#ffc23c" ${S5}/><ellipse cx="120" cy="184" rx="15" ry="7" fill="#ffc23c" ${S5}/>
+  <path d="M100 32C150 32 164 78 162 118C160 164 136 184 100 184C64 184 40 164 38 118C36 78 50 32 100 32Z" fill="url(#g${u})" ${S5}/>
+  <path d="M100 72C108 62 136 60 142 84C148 110 140 132 132 150C124 168 112 176 100 176C88 176 76 168 68 150C60 132 52 110 58 84C64 60 92 62 100 72Z" fill="url(#w${u})"/>
+  ${hl('M54 74Q60 50 82 40')}${blush(98)}${eyes(98,m)}
+  ${m==='hungry'?`<ellipse cx="100" cy="122" rx="4" ry="5" fill="#c4505f" ${S3}/>`:''}<path d="M90 106L110 106L100 117Z" fill="#ffc23c" ${S3}/>`},
+ duck:{a:{top:34,eye:94,neck:132,ns:1.15,ear:[134,48]},draw:(m,u)=>`<defs>${grad('g'+u,'#fff2a8','#ffd43a')}</defs>
+  <ellipse cx="100" cy="156" rx="46" ry="30" fill="url(#g${u})" ${S5}/>
+  <path d="M54 150C42 140 44 126 56 128C64 132 64 144 60 154Z" fill="url(#g${u})" ${S5}/><path d="M146 150C158 140 156 126 144 128C136 132 136 144 140 154Z" fill="url(#g${u})" ${S5}/>
+  <ellipse cx="80" cy="184" rx="14" ry="6" fill="#ff9f43" ${S5}/><ellipse cx="120" cy="184" rx="14" ry="6" fill="#ff9f43" ${S5}/>
+  <path d="M96 36C90 20 96 12 103 18M104 36C106 20 118 18 118 28" fill="none" stroke="${B}" stroke-width="9" stroke-linecap="round"/><path d="M96 36C90 20 96 12 103 18M104 36C106 20 118 18 118 28" fill="none" stroke="#ffe066" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="84" rx="56" ry="50" fill="url(#g${u})" ${S5}/>
+  ${hl('M54 70Q60 50 80 42')}${blush(94)}${eyes(94,m)}
+  <path d="M82 108C90 101 110 101 118 108C114 119 86 119 82 108Z" fill="#ff9f43" ${S5}/><path d="M86 109q14 4 28 0" fill="none" ${S3}/>`},
+ bear:{a:{top:40,eye:96,neck:128,ear:[140,62]},draw:(m,u)=>`<defs>${grad('g'+u,'#d6a070','#b5794b')}</defs>
+  ${seat('g'+u,'#f3dcc0')}
+  <circle cx="54" cy="50" r="18" fill="url(#g${u})" ${S5}/><circle cx="54" cy="50" r="9" fill="#f3dcc0"/><circle cx="146" cy="50" r="18" fill="url(#g${u})" ${S5}/><circle cx="146" cy="50" r="9" fill="#f3dcc0"/>
+  <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/><ellipse cx="100" cy="112" rx="19" ry="14" fill="#f3dcc0" ${S3}/>
+  ${hl('M56 68Q62 52 80 45')}${blush(96)}${eyes(96,m)}${mouth(111,m)}<ellipse cx="100" cy="105" rx="6.5" ry="4.8" fill="#3d2314"/>
+  <path d="M100 146C90 132 70 140 80 156Q90 166 100 172Q110 166 120 156C130 140 110 132 100 146Z" fill="#ff7f9c" ${S5}/>
+  <ellipse cx="78" cy="150" rx="10" ry="12" fill="url(#g${u})" ${S5}/><ellipse cx="122" cy="150" rx="10" ry="12" fill="url(#g${u})" ${S5}/>`}
+ };
+ // 花園鰻：階段 0~3 = 1~4 隻
+ const rep=(a,b,end)=>{const o=[];let t=0;while(t+a+b<end){o.push(a,b);t+=a+b}o.push(0,200);return o.join(' ')};
+ const DOTS=rep(0,9,86),STRP=rep(4.5,5.5,86);
+ const EELS=[
+  {d:'M98 198C94 152 114 128 104 98C98 80 104 62 118 60',e:[118,60],r:1,t:'spot'},
+  {d:'M58 198C54 160 72 140 64 112C60 98 52 90 40 92',e:[40,92],r:-1,t:'stripe'},
+  {d:'M146 198C150 166 134 150 142 128C146 118 156 114 166 116',e:[166,116],r:1,t:'spot'},
+  {d:'M186 198C188 182 180 172 182 162C183 156 180 152 172 152',e:[172,152],r:-1,t:'stripe'}];
+ function eelOne(E,m,i,w){const col=E.t==='spot'?'#fffdf8':'#ffa65c',[x,y]=E.e,r=E.r,ex=x+2*r,ey=y-3;
+  const eye=m==='happy'?`<path d="M${ex-4.5} ${ey+2}q4.5-7 9 0" fill="none" ${S3}/>`:m==='sleep'?`<path d="M${ex-4.5} ${ey}q4.5 5 9 0" fill="none" ${S3}/>`:`<ellipse cx="${ex}" cy="${ey}" rx="4.6" ry="5.6" fill="#3d2314"/><circle cx="${ex-1.6}" cy="${ey-2.2}" r="2" fill="#fff"/><circle cx="${ex+1.6}" cy="${ey+2}" r="1" fill="#fff"/>`;
+  const hat=w.head&&EH[w.head]?`<g transform="translate(${x} 0) scale(${r} 1) translate(${-x} 0)">${EH[w.head](x,y)}</g>`:'';
+  return `<path d="${E.d}" fill="none" stroke="${B}" stroke-width="30" stroke-linecap="round"/><path d="${E.d}" fill="none" stroke="${col}" stroke-width="20" stroke-linecap="round"/>
+  ${E.t==='spot'?`<path d="${E.d}" fill="none" stroke="#3d3d55" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="${DOTS}"/>`:`<path d="${E.d}" fill="none" stroke="#fff6ea" stroke-width="20" pathLength="100" stroke-dasharray="${STRP}"/>`}
+  <circle cx="${x}" cy="${y}" r="10.5" fill="${col}"/><ellipse cx="${x+7*r}" cy="${y+5}" rx="4" ry="2.6" fill="#ff8fa3" opacity=".7"/>${eye}
+  <path d="M${x+3*r} ${y+6}q${3*r} 3 ${6*r} 0" fill="none" stroke="${B}" stroke-width="2.5" stroke-linecap="round"/>${hat}
+  ${i===0&&m==='hungry'?drop(x+16*r,y-20):''}${i===0&&m==='sleep'?zz(x+14,y-12):''}`}
+ const bub=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e9fbff" fill-opacity=".45" stroke="#fff" stroke-width="1.6"/>`;
+ function svg(p,st,w,mode){w=w&&!Array.isArray(w)?w:{};const u=++U;st=Math.max(0,Math.min(3,st|0));mode=mode||'';
+  const food=(FOOD[p]||FOOD.cat)[0].e;
+  const bubble=mode==='hungry'?`<g><ellipse cx="160" cy="34" rx="25" ry="17" fill="#fff" ${S3}/><circle cx="138" cy="56" r="4.5" fill="#fff" ${S3}/><text x="160" y="42" font-size="21" text-anchor="middle">${food}</text></g>`:'';
+  if(p==='eel')return `<svg class="pet" viewBox="0 0 200 200" aria-hidden="true">${w.bg?EA[w.bg]||'':''}${bub(30,30,7)+bub(170,24,5)+bub(150,60,4)+bub(20,80,3.5)}${w.left?EA[w.left]||'':''}<defs>${grad('s'+u,'#ffeaa8','#f2c35e')}</defs>
+   <g class="petg eels">${weed('M30 184C22 168 36 160 28 144')}${EELS.slice(0,st+1).map((E,i)=>[E,i]).reverse().map(([E,i])=>eelOne(E,mode,i,w)).join('')}</g>
+   <path d="M-8 210V176Q50 160 100 168Q150 176 208 160V210Z" fill="url(#s${u})" ${S5}/>${sstar(46,188,10)}${sstar(158,186,8,'#ff8aa0')}${w.right?EA[w.right]||'':''}${bubble}</svg>`;
+  const D=PD[p]||PD.cat,a=D.a,sc=[.6,.72,.84,.92][st];
+  const wr=(k,tf)=>w[k]&&CA[w[k]]?`<g transform="${tf}">${CA[w[k]]}</g>`:'';
+  const wear=wr('neck',`translate(100 ${a.neck}) scale(${a.ns||1}) translate(-100 -123)`)+wr('face',`translate(100 ${a.eye}) scale(1.6) translate(-100 -86)`)+wr('ear',`translate(${a.ear[0]} ${a.ear[1]}) scale(1.2) translate(-131 -60)`)+wr('head',`translate(100 ${a.top+10}) scale(1.2) translate(-100 -55)`);
+  return `<svg class="pet" viewBox="0 0 200 200" aria-hidden="true">${w.bg?CA[w.bg]||'':''}<ellipse cx="100" cy="189" rx="60" ry="7" fill="#000" opacity=".1"/>${w.toy&&CA[w.toy]?`<g ${OL}>${CA[w.toy]}</g>`:''}
+  <g class="petg"><g transform="translate(100 188) scale(${sc}) translate(-100 -188)">${D.draw(mode,u,!!w.neck)}<g ${OL}>${wear}</g></g></g>${bubble}</svg>`}
+ return {svg};
+})();
+const catSVG=(st,w,m)=>PET.svg('cat',st,w,m),eelSVG=(st,w,m)=>PET.svg('eel',st,w,m);
+const petSVG=(k,sl,st,nobg)=>{const w={...(k.wear||{})};if(nobg)delete w.bg;return PET.svg(k.pet,st??stageOf(k),w,sl?'sleep':hungry(k)?'hungry':'')};
 const scene=(el,k,sl)=>{el.className='scene '+k.pet+((k.wear||{}).bg?' hasbg':'');el.innerHTML=petSVG(k,sl)};
 
 /* ---------- navigation ---------- */
@@ -790,13 +889,13 @@ function renderHome(){const dl=duelLeft();const db=$('#duelBtn');if(db){db.inner
 $('#duelBtn').onclick=()=>startDuel();
 $('#kids').onclick=e=>{const b=e.target.closest('.kid');if(!b)return;enterKid(b.dataset.k)};
 function enterKid(id){cur=id;const k=K();refreshDay(k);migrate(k);save();
- if(!k.pet){$('#pickT').textContent=`${k.name}，選一隻你的寵物！`;
-  $('#pickOpts').innerHTML=['cat','eel'].map(p=>`<button class="kid ${id}" data-p="${p}"><div class="pv scene ${p}">${(p==='cat'?catSVG:eelSVG)(1,[],false)}</div><strong>${PETN[p]}</strong></button>`).join('');
-  show('pick');T(`${k.name}，你想養貓咪，還是花園鰻？`,`${k.name}, do you want a cat or a garden eel?`);return}
+ if(!k.pet||k.repick){$('#pickT').textContent=`${k.name}，選一隻你的寵物！`;
+  $('#pickOpts').innerHTML=PETS.map(p=>`<button class="kid ${id}" data-p="${p}"><div class="pv scene ${p}">${PET.svg(p,k.repick?stageOf(k):1,{},'')}</div><strong>${PETN[p]}</strong></button>`).join('');
+  show('pick');T(`${k.name}，你想養哪一隻寵物？`,`${k.name}, which pet do you want?`);return}
  if(k.left<=0)return sleep();
  renderGlobe();show('globe');T(`${k.name}，歡迎回來！`,`Welcome back, ${k.name}!`);if(hungry(k))setTimeout(()=>T('我肚子餓了…','I am hungry...',true),300);
 }
-$('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;Object.assign(K(),{pet:b.dataset.p,wear:{},fed:Date.now(),love:0});save();ding();T(`你選了${PETN[K().pet]}！拿星星讓牠長大吧！`,`You picked the ${PETE[K().pet]}! Collect stars to help it grow!`);renderGlobe();show('globe')};
+$('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const k0=K(),np=b.dataset.p;if(k0.repick&&k0.pet){if(grp(k0.pet)!==grp(np))k0.wear={};Object.assign(k0,{pet:np,repick:0,fed:Date.now()})}else Object.assign(k0,{pet:np,repick:0,wear:{},fed:Date.now(),love:0});save();ding();T(`你選了${PETN[K().pet]}！拿星星讓牠長大吧！`,`You picked the ${PETE[K().pet]}! Collect stars to help it grow!`);renderGlobe();show('globe')};
 
 /* ---------- hub ---------- */
 const faceHTML=w=>S.faces[w]?`<img src="${S.faces[w]}" alt="">`:`<span class="ff">${w==='dad'?'爸':'媽'}</span>`;
@@ -827,13 +926,13 @@ function heartsFx(n){const h=$('#hearts');if(!h)return;for(let i=0;i<n;i++){cons
 const chomp=()=>{tone(320,.07,'square');tone(260,.07,'square',.13);tone(340,.07,'square',.26)};
 function feed(f){const k=K();if(k.stars<f.p){boop();T('星星不夠喔，去闖關拿星星吧！','Not enough stars. Play a level to get more!');return}
  const before=unlocked(k).length;k.stars-=f.p;k.fed=Date.now();k.love=(k.love||0)+f.p+(f.fav?2:0);save();
- drawHubScene();chomp();heartsFx(f.fav?8:4);react(f.fav?(k.pet==='cat'?'r-roll':'r-dance'):'r-bounce');
- if(f.fav)T(k.pet==='cat'?'喵！這是我最愛吃的！':'哇！是我最愛的大餐！',k.pet==='cat'?'Meow! This is my favorite!':'Wow! My favorite feast!');
+ drawHubScene();chomp();heartsFx(f.fav?8:4);react(f.fav?(k.pet==='eel'?'r-dance':'r-roll'):'r-bounce');
+ if(f.fav)T(k.pet==='cat'?'喵！這是我最愛吃的！':k.pet==='eel'?'哇！是我最愛的大餐！':'哇！這是我最愛吃的！',k.pet==='cat'?'Meow! This is my favorite!':k.pet==='eel'?'Wow! My favorite feast!':'Yum! This is my favorite!');
  else{const i=rnd(0,2);T(['好好吃！','謝謝你！','嗯～真好吃！'][i],['Yummy!','Thank you!','So tasty!'][i])}
  const now=unlocked(k);if(now.length>before){const t=now[now.length-1];setTimeout(()=>{if(screen!=='hub')return;T(`學會新動作：${t[2]}！點點我看看！`,`I learned to ${t[3]}! Tap me to see!`,true);react(t[1])},1600)}
 }
-$('#hubScene').onclick=()=>{const k=K();if(!k||!k.pet)return;const pool=[k.pet==='cat'?'r-bounce':'r-hide',...unlocked(k).map(t=>t[1])];react(pick(pool));
- if(k.pet==='cat'){tone(150,.25,'triangle');tone(140,.25,'triangle',.28);T('喵～','Meow!')}else{tone(700,.1);tone(900,.12,'sine',.5);T('躲起來囉！','Peekaboo!')}};
+$('#hubScene').onclick=()=>{const k=K();if(!k||!k.pet)return;const pool=[k.pet==='eel'?'r-hide':'r-bounce',...unlocked(k).map(t=>t[1])];react(pick(pool));
+ const ps=PSND[k.pet];if(ps){tone(ps[2],.25,'triangle');tone(ps[2]*.93,.25,'triangle',.28);T(ps[0],ps[1])}else{tone(700,.1);tone(900,.12,'sine',.5);T('躲起來囉！','Peekaboo!')}};
 let drag=null;
 $('#tray').addEventListener('pointerdown',e=>{const b=e.target.closest('.food');if(!b)return;e.preventDefault();try{b.releasePointerCapture(e.pointerId)}catch(_){}
  const f=FOOD[K().pet][+b.dataset.f],g=document.createElement('div');g.className='ghost';g.textContent=f.e;document.body.appendChild(g);
@@ -849,22 +948,22 @@ window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;c
  setTimeout(()=>{d.g.remove();feed(d.f)},470)});
 $('#shopBtn').onclick=()=>{renderShop();openMod('shop')};
 let shopTab='head';
-function renderShop(){const k=K(),its=ITEMS[k.pet],slots=SLOTS[k.pet];if(!slots[shopTab])shopTab='head';
+function renderShop(){const k=K(),its=ITEMS[grp(k.pet)],slots=SLOTS[grp(k.pet)];if(!slots[shopTab])shopTab='head';
  const un=its.filter(i=>!k.owned.includes(i.id));
  $('#shopT').innerHTML=`${PETN[k.pet]}商店 <span class="wallet sm">${star(1)}${k.stars}</span>`;
  $('#shopList').innerHTML=`<div class="shoptop"><div class="scene ${k.pet} sp">${petSVG(k,false)}</div>
  <button class="egg" id="egg" ${k.stars<5||!un.length?'disabled':''}><span class="eg">🥚</span><b>驚喜蛋</b><small>${un.length?'隨機開出一樣新東西':'全部都收集到了！'}</small><span class="pr">5${star(1)}</span></button></div>
  <div class="stabs">${Object.entries(slots).map(([s,n])=>`<button class="tab${s===shopTab?' on':''}" data-s="${s}">${n}</button>`).join('')}</div>
- <div class="sgrid">${its.filter(i=>i.s===shopTab).map(i=>{const o=k.owned.includes(i.id),on=k.wear[i.s]===i.id,wr=WEARABLE.includes(i.s)&&k.pet==='cat'||i.s==='head';
+ <div class="sgrid">${its.filter(i=>i.s===shopTab).map(i=>{const o=k.owned.includes(i.id),on=k.wear[i.s]===i.id,wr=WEARABLE.includes(i.s)&&k.pet!=='eel'||i.s==='head';
   return `<div class="sitem${on?' on':''}"><span class="si">${i.i}</span><b>${i.n}</b>${o?`<button class="btn" data-w="${i.id}">${on?(wr?'脫下':'收起'):(wr?'穿上':'放上')}</button>`:`<button class="btn" data-b="${i.id}" ${k.stars<i.p?'disabled':''}>${star(1)}${i.p}</button>`}</div>`}).join('')}</div>`;
 }
 $('#shopList').onclick=e=>{const k=K(),s=e.target.closest('[data-s]'),b=e.target.closest('[data-b]'),w=e.target.closest('[data-w]'),eg=e.target.closest('#egg');
  if(s){shopTab=s.dataset.s;renderShop();return}
- if(b&&!b.disabled){const it=ITEMS[k.pet].find(i=>i.id===b.dataset.b);k.stars-=it.p;k.owned.push(it.id);k.wear[it.s]=it.id;save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
- if(w){const it=ITEMS[k.pet].find(i=>i.id===w.dataset.w);if(k.wear[it.s]===it.id)delete k.wear[it.s];else k.wear[it.s]=it.id;save();tone(600,.1);renderShop();drawHubScene();return}
+ if(b&&!b.disabled){const it=ITEMS[grp(k.pet)].find(i=>i.id===b.dataset.b);k.stars-=it.p;k.owned.push(it.id);k.wear[it.s]=it.id;save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
+ if(w){const it=ITEMS[grp(k.pet)].find(i=>i.id===w.dataset.w);if(k.wear[it.s]===it.id)delete k.wear[it.s];else k.wear[it.s]=it.id;save();tone(600,.1);renderShop();drawHubScene();return}
  if(eg&&!eg.disabled)openEgg();
 };
-function openEgg(){const k=K(),un=ITEMS[k.pet].filter(i=>!k.owned.includes(i.id));if(k.stars<5||!un.length)return;
+function openEgg(){const k=K(),un=ITEMS[grp(k.pet)].filter(i=>!k.owned.includes(i.id));if(k.stars<5||!un.length)return;
  const it=pick(un);k.stars-=5;k.owned.push(it.id);k.wear[it.s]=it.id;save();
  const o=$('#eggshow');o.innerHTML='<div class="eggbox"><span class="bigegg">🥚</span><p>搖一搖…</p></div>';o.classList.add('on');
  T('驚喜蛋！會開出什麼呢？','Surprise egg! What will it be?');[0,.3,.6,.9].forEach(d=>tone(500+d*300,.1,'triangle',d));
@@ -992,7 +1091,7 @@ function makeQ2(t,lv){
   return{zh:`「${a}」的相反是什麼？`,ze:'What is the opposite?',zw:`${a}的相反`,stage:`<span class="big" style="font-weight:800">${a}</span>`,opts:shuffle([b,...ot]).map(x=>({html:x,val:x,zy:1})),ans:b,after:`${a}的相反是${b}`,al:'zh-TW'}}
  /* LuLu */
  if(t==='shape'||t==='lshape'){const s=pick(SHAPES),ot=shuffle(SHAPES.filter(x=>x!==s)).slice(0,o-1),cols=shuffle(['#ef6f9c','#1b9aaa','#f39c12','#6c5ce7','#2fb36b']);
-  return{zh:`找到${s[1]}！`,ze:`Find the ${s[0]}!`,en:t==='lshape'&&S.voice==='zh'?s[0]:'',stage:'',opts:shuffle([s,...ot]).map((x,i)=>({html:shapeSVG(x[0],cols[i]),val:x[0]})),ans:s[0],after:s[0]}}
+  return{zh:`找到${s[1]}！`,ze:`Find the ${s[0]}!`,en:t==='lshape'&&V()==='zh'?s[0]:'',stage:'',opts:shuffle([s,...ot]).map((x,i)=>({html:shapeSVG(x[0],cols[i]),val:x[0]})),ans:s[0],after:s[0]}}
  if(t==='size'){const e=pick(THINGS),big=rnd(0,1);return{zh:big?'哪一個比較大？':'哪一個比較小？',ze:big?'Which one is bigger?':'Which one is smaller?',stage:'',cls:'panels',opts:shuffle([{html:`<span style="font-size:120px">${e}</span>`,val:'b'},{html:`<span style="font-size:46px">${e}</span>`,val:'s'}]),ans:big?'b':'s'}}
  if(t==='pattern'){const [a,b]=shuffle(THINGS).slice(0,2),seq=[a,b,a,b,a];return{zh:'下一個是什麼？',ze:'What comes next?',stage:seq.map(x=>`<span class="it">${x}</span>`).join('')+'<span class="it new">❓</span>',opts:shuffle([a,b]).map(x=>({html:x,val:x})),ans:b}}
  if(t==='same'){const e=pick(THINGS),ot=shuffle(THINGS.filter(x=>x!==e)).slice(0,2);return{zh:'找一樣的！',ze:'Find the same one!',stage:`<span class="big">${e}</span>`,opts:shuffle([e,...ot]).map(x=>({html:x,val:x})),ans:e}}
@@ -1102,7 +1201,7 @@ function makeQ3(t,lv){
  if(t==='phon'){let w,i=0;do{w=pick(PHON)}while(R.used.has(w[0])&&i++<20);R.used.add(w[0]);const v=w[0][1];
   return{zh:'中間是哪個母音？',ze:'Which vowel is in the middle?',en:w[0],stage:`<span class="big">${w[1]}</span><span class="word" id="fw">${w[0][0]}<u>?</u>${w[0][2]}</span>`,cls:'letters',opts:[...'aeiou'].map(c=>({html:c,val:c,say:c})),ans:v,onok:()=>{$('#fw').textContent=w[0]},after:w[0]}}
  if(t==='rhyme'){const f=pick(RHY),[a,b]=shuffle(f).slice(0,2),ot=shuffle(RHY.filter(x=>x!==f)).slice(0,2).map(x=>pick(x));
-  return{zh:`哪個字和 ${a} 押韻？`,ze:`Which word rhymes with ${a}?`,en:S.voice==='zh'?a:'',stage:`<span class="word">${a}</span>`,opts:shuffle([b,...ot]).map(x=>({html:x,val:x,txt:1,say:x})),ans:b,after:`${a}, ${b}`}}
+  return{zh:`哪個字和 ${a} 押韻？`,ze:`Which word rhymes with ${a}?`,en:V()==='zh'?a:'',stage:`<span class="word">${a}</span>`,opts:shuffle([b,...ot]).map(x=>({html:x,val:x,txt:1,say:x})),ans:b,after:`${a}, ${b}`}}
  if(t==='sight'){let w,i=0;do{w=pick(SIGHT)}while(R.used.has(w)&&i++<20);R.used.add(w);return{zh:'聽一聽，是哪個字？',ze:'Listen. Which word is it?',en:w,stage:'',opts:shuffle([w,...shuffle(SIGHT.filter(x=>x!==w)).slice(0,2)]).map(x=>({html:x,val:x,txt:1,say:x})),ans:w,after:w}}
  if(t==='psent'){let s,i=0;do{s=pick(PSENT)}while(R.used.has(s[1])&&i++<20);R.used.add(s[1]);
   return{zh:'哪一個句子和圖一樣？',ze:'Which sentence matches the picture?',stage:`<span class="big">${s[0]}</span>`,cls:'sentences',opts:shuffle([s,...shuffle(PSENT.filter(x=>x!==s)).slice(0,2)]).map(x=>({html:x[1],val:x[1],txt:1,say:x[1]})),ans:s[1]}}
@@ -1402,6 +1501,7 @@ $('#wclear').onclick=()=>{if(WR.busy)return;WR.done=[];WR.si=0;wbase();$('#wmsg'
 $('#wsay').onclick=()=>wsay(WR.gl);
 $('#quitW').onclick=()=>{WR.stop=1;renderHub();show('hub')};
 window.addEventListener('resize',()=>{if(screen==='write'){wsize();wbase()}});
+if(window.ResizeObserver)new ResizeObserver(()=>{const w=$('#wpad').clientWidth;if(screen==='write'&&w&&w!==WR.s){wsize();wbase()}}).observe($('#wpad'));
 
 
 /* ---------- stories (zh + en) ---------- */
@@ -1490,11 +1590,16 @@ const STORIES=[
 
 /* ---------- fun: rewards ---------- */
 function funReward(key,n,msg){const k=K();if(!k)return 0;if(W().k==='fun'){const s0=islStage(k,W()),X=islandDone(s0,null);if(X.stamp)setTimeout(()=>stampFx(cur,'fun',X),900)}k.fun=k.fun&&k.fun.date===today()?k.fun:{date:today(),keys:[]};if(k.fun.keys.includes(key))return 0;k.fun.keys.push(key);k.stars+=n;k.earned+=n;save();return n}
-function seq(items,onDone){if(!synth){onDone&&onDone();return}try{synth.cancel()}catch(e){}let i=0;const go=()=>{if(i>=items.length){onDone&&onDone();return}const [txt,lang,el]=items[i++];
+function seq(items,onDone){const t0=performance.now(),done=()=>onDone&&onDone(performance.now()-t0);if(!synth){done();return}try{synth.cancel()}catch(e){}let i=0;const go=()=>{if(i>=items.length){done();return}const [txt,lang,el]=items[i++];
  try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=lang.startsWith('en')?.82:.92;const v=bestVoice(lang);if(v)u.voice=v;u.onstart=()=>{$$('.rd').forEach(x=>x.classList.remove('rd'));el&&el.classList.add('rd')};u.onend=()=>{el&&el.classList.remove('rd');go()};u.onerror=()=>go();synth.speak(u)}catch(e){go()}};go()}
 /* ---------- stories ---------- */
 let STX=[],stLoaded=false;const ST={};
-async function loadExtraStories(){if(stLoaded)return;stLoaded=true;for(let n=11;n<200;n++){try{const r=await fetch(`story-${n}.json`,{cache:'no-cache'});if(!r.ok)break;const j=await r.json();if(j&&j.pages){j.id=j.id||'s'+n;STX.push(j)}else break}catch(e){break}}renderStoryList()}
+let stBusy=false;
+/* 讀到 404 才算讀完；離線或伺服器錯誤就先停，下次打開故事島再從沒讀到的那本接著讀 */
+async function loadExtraStories(){if(stLoaded||stBusy)return;stBusy=true;
+ try{for(let n=11+STX.length;;n++){if(n>=200){stLoaded=true;break}let r;try{r=await fetch(`story-${n}.json`,{cache:'no-cache'})}catch(e){break}
+  if(r.status===404){stLoaded=true;break}if(!r.ok)break;let j=null;try{j=await r.json()}catch(e){}if(j&&j.pages){j.id=j.id||'s'+n;STX.push(j)}else{stLoaded=true;break}}}
+ finally{stBusy=false}renderStoryList()}
 const allStories=()=>[...STORIES,...STX];
 function sceneHTML(s){return `<div class="sscene">${s.split(' ').filter(Boolean).map((t,i)=>t==='#cat'||t==='#eel'?`<span class="spet">${(t==='#cat'?catSVG:eelSVG)(t==='#cat'?2:1,{},'')}</span>`:`<span class="sem" style="animation-delay:${i*.15}s">${t}</span>`).join('')}</div>`}
 function openStory(){show('story');$('#stList').style.display='';$('#stRead').style.display='none';renderStoryList();loadExtraStories();T('選一個故事吧！','Pick a story!')}
@@ -1507,7 +1612,7 @@ function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');$('#stProg').style
  if(p.ch){box.innerHTML=`<div class="stq"><p class="zh">${p.ch.zh}</p><p class="en">${p.ch.en}</p><div class="stopts">${p.ch.o.map((o,i)=>`<button class="stopt" data-c="${i}"><span>${o[2]}</span><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div></div>`;
   seq(lineItems(p.ch.zh,p.ch.en,box))}
  else{box.innerHTML=sceneHTML(p.s)+`<div class="sttext"><p class="zh">${p.zh}</p><p class="en">${p.en}</p></div>`;
-  seq(lineItems(p.zh,p.en,box),()=>{if(ST.auto&&screen==='story'&&ST.pages[ST.p]===p)setTimeout(()=>{if(ST.pages[ST.p]===p&&screen==='story'){ST.p++;renderPage()}},900)})}
+  seq(lineItems(p.zh,p.en,box),el=>{if(ST.auto&&screen==='story'&&ST.pages[ST.p]===p)setTimeout(()=>{if(ST.pages[ST.p]===p&&screen==='story'){ST.p++;renderPage()}},Math.max(900,4000-el))})}
  $('#stPrev').disabled=ST.p===0}
 function lineItems(zh,en,box){const m=stMode(),a=[];if(m!=='en')a.push([zh,'zh-TW',box.querySelector('.zh')]);if(m!=='zh')a.push([en,'en-US',box.querySelector('.en')]);return a}
 $('#stBody').onclick=e=>{const b=e.target.closest('.stopt');if(!b)return;const p=ST.pages[ST.p],o=p.ch.o[+b.dataset.c];ding();ST.pages.splice(ST.p+1,0,o[3]);ST.pages.splice(ST.p,1);renderPage()};
@@ -1783,10 +1888,12 @@ $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(x=>`<button data-x="${x
 $('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;
  if(x==='⌫')gIn=gIn.slice(0,-1);else if(x==='OK'){if(+gIn===gA){$('#gate').classList.remove('on');renderSet();openMod('set')}else{gIn='';boop()}}else if(gIn.length<3)gIn+=x;
  $('#gateA').textContent=gIn};
-let confirmReset=false;
+let confirmReset=false,cpConfirm='';
 function renderSet(){
- $('#setBody').innerHTML=`${cloudHTML()}<div class="srow" style="margin-top:12px"><span>說明語音</span><div class="stp"><button class="btn${S.voice==='en'?' on':''}" data-v="en" style="width:auto">English</button><button class="btn${S.voice==='zh'?' on':''}" data-v="zh" style="width:auto">中文</button></div></div>
- <p class="hint" style="text-align:start">注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
+ $('#setBody').innerHTML=`${cloudHTML()}${['alvin','lulu'].map(id=>{const v=S.kids[id].voice||S.voice||'en';return `<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 的說明語音</span><div class="stp"><button class="btn${v==='en'?' on':''}" data-v="${id}:en" style="width:auto">English</button><button class="btn${v==='zh'?' on':''}" data-v="${id}:zh" style="width:auto">中文</button></div></div>`}).join('')}
+ <p class="hint" style="text-align:start">每個孩子可以選不同語言。注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
+ ${['alvin','lulu'].map(id=>{const k=S.kids[id];return k.pet?`<div class="srow" style="margin-top:12px"><span>${k.name} 的寵物：${PETN[k.pet]}${k.repick?'（下次進來重選）':''}</span><button class="btn" data-cp="${id}">${k.repick?'取消重選':cpConfirm===id?'確定要換？':'換寵物'}</button></div>`:''}).join('')}
+ <p class="hint" style="text-align:start">換寵物會保留星星和成長階段；同類的衣服配件也會保留。</p>
  <div class="srow" style="margin-top:12px"><span>兄妹對戰每天最多</span><div class="stp"><button data-dm="-1">−</button><b>${S.duelMax||5} 場</b><button data-dm="1">+</button></div></div>
  <div class="srow" style="margin-top:12px"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
  ${['alvin','lulu'].map(id=>{const k=S.kids[id];refreshDay(k);return `<div class="srow" style="margin-top:12px"><span>${k.name}：今天剩 ${Math.ceil(k.left/60)} 分</span><button class="btn" data-r="${id}">重設今天時間</button></div>`}).join('')}
@@ -1805,13 +1912,14 @@ $('#setBody').onchange=e=>{const tp=e.target.closest('[data-tp]');if(tp){S.trPre
   try{S.faces[who]=c.toDataURL('image/jpeg',.82)}catch(er){}URL.revokeObjectURL(u);save();renderSet()};img.src=u};
 $('#setBody').onclick=e=>{const m=e.target.closest('[data-m]'),r=e.target.closest('[data-r]'),w=e.target.closest('#wipe'),fc=e.target.closest('#fclr');
  if(fc){S.faces={};save();renderSet();return}
- const vb=e.target.closest('[data-v]');if(vb){S.voice=vb.dataset.v;save();renderSet();T('已改成中文語音','Voice is now English');return}
+ const vb=e.target.closest('[data-v]');if(vb){const [id,v]=vb.dataset.v.split(':');S.kids[id].voice=v;save();renderSet();v==='zh'?say(`${S.kids[id].name} 改成中文語音`,'zh-TW'):say(`${S.kids[id].name}'s voice is now English`,'en-US');return}
+ const cp=e.target.closest('[data-cp]');if(cp){const k=S.kids[cp.dataset.cp];if(k.repick){k.repick=0;cpConfirm=''}else if(cpConfirm===cp.dataset.cp){k.repick=1;cpConfirm=''}else cpConfirm=cp.dataset.cp;save();renderSet();return}
  const dm=e.target.closest('[data-dm]');if(dm){S.duelMax=Math.max(1,Math.min(20,(S.duelMax||5)+ +dm.dataset.dm));save();renderSet();return}
  if(!m&&!r&&!w)return;
  if(m){const old=S.minutes;S.minutes=Math.max(5,Math.min(60,S.minutes+ +m.dataset.m));const d=(S.minutes-old)*60;
   Object.values(S.kids).forEach(k=>{refreshDay(k);k.left=Math.max(0,Math.min(S.minutes*60,k.left+d))})}
  if(r){const k=S.kids[r.dataset.r];k.date=today();k.left=S.minutes*60}
- if(w){if(confirmReset){S.kids={alvin:blank('Alvin'),lulu:blank('LuLu')};S.resetAt=Date.now();confirmReset=false;cur=null;show('home')}else confirmReset=true}
+ if(w){if(confirmReset){const vo={alvin:S.kids.alvin.voice,lulu:S.kids.lulu.voice};S.kids={alvin:blank('Alvin'),lulu:blank('LuLu')};for(const id in vo)if(vo[id])S.kids[id].voice=vo[id];S.duel={date:today(),n:0};S.resetAt=Date.now();confirmReset=false;cur=null;show('home');save();renderSet();if(typeof syncNow==='function')syncNow();return}else confirmReset=true}
  save();renderSet()};
 
 /* ---------- Q-version avatars: Alvin & LuLu ---------- */
