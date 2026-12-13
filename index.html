@@ -632,6 +632,54 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .rmbtn{background:linear-gradient(#ffe08a,#f5b021);box-shadow:0 6px 0 #b8800a;color:#4a2e1b}
 @media (max-width:400px){.rem{display:none}}
 @media (orientation:portrait){.rwrap{grid-template-columns:1fr;justify-items:center}.rfield{width:min(94vw,58vh)}}
+/* bank */
+#bank{background:linear-gradient(#fff4d6,#ffe9f0 70%)}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bkmbtn{background:linear-gradient(#ffb3c8,#ff6f9a);box-shadow:0 6px 0 #c4416a}
+.mbtn{position:relative}
+.tdot{position:absolute;top:-8px;right:-6px;min-width:28px;height:28px;padding:0 6px;border-radius:99px;background:#e2463c;color:#fff;font-style:normal;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;animation:fBob2 1.2s ease-in-out infinite}
+@keyframes fBob2{50%{transform:translateY(-3px)}}
+.act{position:relative}
+.bwrap>#bBody{display:flex;flex-direction:column;gap:12px}
+.bwrap{flex:1;min-height:0;width:min(100%,1000px);margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:10px 0 20px;overflow-y:auto}
+.btabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btab{position:relative;background:#fff;border-radius:20px;padding:12px;font-size:22px;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.08);white-space:nowrap;border:4px solid transparent}
+.btab.on{border-color:#ff6f9a;background:#fff0f5}
+.bexp{margin:0;background:#fff;border-radius:18px;padding:10px 16px;font-size:18px;line-height:1.5}
+.pigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pigc{position:relative;background:#fff;border-radius:24px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.08);border:3px solid #ffe0ea}
+.pigc.empty{opacity:.85;border-style:dashed}.pigc.empty .pigart{opacity:.5}
+.pigc.ready{border-color:#f5b021;background:#fffbe8}.pigc.ready .pigart{animation:pigShake 1.2s ease-in-out infinite}
+@keyframes pigShake{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-3deg)}}
+.pigc.crack .pigart{animation:pigPop .6s forwards}@keyframes pigPop{40%{transform:scale(1.15)}100%{transform:scale(.2);opacity:0}}
+.pigart{width:min(100%,170px)}.pigart svg{width:100%;display:block}
+.pigam{display:flex;align-items:center;gap:4px;font-size:24px;flex-wrap:wrap;justify-content:center}.pigam svg{width:24px}.pigam small{font-size:15px;color:#2f9e5b}
+.pbar{position:relative;left:auto;right:auto;bottom:auto;width:90%;height:14px}
+.pigt{font-size:15px;color:#7a6a58;text-align:center}
+.pigc .btn{width:100%;justify-content:center}
+.btn.main{background:linear-gradient(#ffd34d,#f5a700);color:#4a2e1b;box-shadow:0 4px 0 #b8800a}.btn.main svg{width:22px}
+.btn.bsoft{background:#f4efe7;font-size:16px}
+.btn:disabled{opacity:.45}
+.tact{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mbtn.gift{background:linear-gradient(#b9a8ff,#7c63e6);box-shadow:0 6px 0 #4f3bb0}
+.bh{margin:6px 0 0;font-size:22px}
+.toff{background:#fff;border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 5px 0 rgba(0,0,0,.08);border:3px solid #ffe0ea}
+.toff.mine{border-color:#e4ecf7}
+.tside small{font-size:15px;color:#7a6a58}
+.toff .ssaw,.toff .tbt{grid-column:1/-1}
+.tbt{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.tbt .btn{flex:0 1 auto;min-width:130px;justify-content:center}.tbt .hint{flex:1}
+.tnotes{display:flex;flex-direction:column;gap:6px}.tnote{background:#fff;border-radius:14px;padding:8px 14px;font-size:17px}.tnote.new{background:#fff7d1;font-weight:900}
+.ssaw{display:flex;flex-direction:column;align-items:center}.ssaw svg{width:min(100%,320px)}
+.sslab{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:16px}.sslab span{display:flex;align-items:center;gap:2px}.sslab svg{width:18px}.sslab b{font-size:19px;color:#c2410c}.sslab b.fair{color:#2f9e5b}
+.dam{display:flex;align-items:center;justify-content:center;gap:8px}.dam b{font-size:36px;display:flex;align-items:center;gap:4px;min-width:110px;justify-content:center}.dam b svg{width:34px}.dam .btn{flex:0 0 auto;min-width:58px;justify-content:center}
+.dterm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dtb{background:#fff;border:4px solid #efe6d6;border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center}.dtb b{font-size:22px}.dtb small{font-size:15px;color:#2f9e5b}.dtb.on{border-color:#ff6f9a;background:#fff0f5}
+.dsum{font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}.dsum svg{width:30px}.dsum b{color:#c2410c}
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:start}.tcols.one{grid-template-columns:1fr}
+.tcol{background:#fff;border-radius:18px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}.tcol h4{margin:0;font-size:18px}
+.trow{display:flex;align-items:center;gap:6px}.tic svg{width:34px;height:34px;display:block}.tnm{flex:1;font-size:17px;font-weight:900;display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}.tnm small{font-size:13px;font-weight:400;opacity:.7}
+.trow .btn{flex:0 0 auto;width:42px;min-height:42px;padding:0;font-size:22px;justify-content:center}.trow b{min-width:26px;text-align:center;font-size:20px}
+@media (max-width:700px){.pigs{grid-template-columns:1fr 1fr 1fr;gap:8px}.pigc{padding:8px}.pigam{font-size:18px}.pigc .btn{font-size:14px;min-height:44px;padding:0 6px}.tcols{grid-template-columns:1fr}.toff{grid-template-columns:1fr}}
+@media (max-width:520px){.pigs{grid-template-columns:1fr}.pigc{display:grid;grid-template-columns:110px 1fr;text-align:left;align-items:center;column-gap:10px}.pigc .pigart{grid-row:span 4}.pigam{justify-content:flex-start}.tact .mbtn{font-size:18px;padding:12px 6px}.btab{font-size:18px}}
 </style>
 </head>
 <body>
@@ -748,7 +796,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
       <div class="ftools" id="fTools"></div>
       <div class="fbox"><h3>🧺 我的倉庫</h3><div class="finv" id="fInv"></div></div>
       <button class="mbtn" id="fMarket"></button>
-      <button class="mbtn rmbtn" id="fRanch">🐔 動物牧場</button>
+      <div class="frow2"><button class="mbtn rmbtn" id="fRanch">🐔 牧場</button><button class="mbtn bkmbtn" id="fBank">🏦 銀行</button></div>
     </div>
   </div>
 </section>
@@ -763,14 +811,20 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
     </div>
   </div>
 </section>
+<section class="scr" id="bank">
+  <div class="top"><button class="ib" id="bkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏦 小島</span>銀行</div><div class="wallet fwal" id="bWal"></div></div>
+  <div class="bwrap"><div class="btabs" id="bTabs"></div><div id="bBody"></div></div>
+</section>
 <section class="scr" id="market">
-  <div class="top"><button class="ib" id="mkBack" aria-label="回農場"></button><div class="ftitle">🏪 菜市場</div><div class="wallet fwal" id="mWal"></div></div>
+  <div class="top"><button class="ib" id="mkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏪 菜</span>市場</div><div class="wallet fwal" id="mWal"></div></div>
   <button class="mnews" id="mNews"></button>
   <div class="mgrid" id="mGrid"></div>
   <div class="mfoot"><span id="mNext"></span><span class="mex">金幣不夠嗎？<button class="btn" id="mEx"></button></span></div>
 </section>
 <div class="mod" id="fSeed"><div class="fmcard"><h3>🌱 要種什麼呢？</h3><div id="fSeedBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="rBuy"><div class="fmcard"><h3>🐣 要養哪一種動物？</h3><div id="rBuyBody"></div><button class="btn" data-close>取消</button></div></div>
+<div class="mod" id="bDep"><div class="fmcard"><h3>🐷 存金幣到小豬</h3><div id="bDepBody"></div><button class="btn" data-close>取消</button></div></div>
+<div class="mod" id="bTr"><div class="fmcard" id="bTrBody"></div></div>
 <div class="mod" id="fQ"><div class="fmcard" id="fQBody"></div></div>
 
 <section class="scr" id="sleep">
@@ -1185,7 +1239,7 @@ $('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;con
 
 /* ---------- hub ---------- */
 const faceHTML=w=>S.faces[w]?`<img src="${S.faces[w]}" alt="">`:`<span class="ff">${w==='dad'?'爸':'媽'}</span>`;
-function renderHub(){const k=K(),w=W();drawHubScene();
+function renderHub(){setTimeout(tradeBadge);const k=K(),w=W();drawHubScene();
  {const [em,c]=imeta(cur,w.k),tr=trHere(cur,w.k);$('#tabs').innerHTML=`<div class="ihead" style="--ic:${c}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${tr?`<span class="chip gold">${chestSVG()} 寶藏：過一關就打開！</span>`:''}</div>`}
  $('#shopBtn').innerHTML=`${IC.bag}商店`;
  if(w.k==='fun'){$('#map').innerHTML=`<div class="funcards"><button class="fcard" data-f="story"><span>📖</span><b>故事島</b><small>中英雙語有聲故事</small></button><button class="fcard" data-f="color"><span>🎨</span><b>著色本</b><small>塗顏色、認識顏色</small></button><button class="fcard" data-f="music"><span>🎹</span><b>音樂島</b><small>彈琴、打鼓</small></button></div>`;return}
@@ -2230,7 +2284,7 @@ function fgrow(pl,now){const C=CROPS[pl.c],dur=C.h*FH,w=pl.w||[],cl=(pl.cl||[]).
  const m=(w.includes(fday(now))?1.3:1)*(pest?.5:1);
  return {p,pest,left:(1-p)*dur/m,wet:w.includes(fday(now))}}
 const fstage=p=>p>=1?5:FSTG.findIndex((v,i)=>p<FSTG[i+1]);
-const FA=()=>{const k=K();if(!k.farm)k.farm={c:30,p:Array(9).fill(null),inv:{}};const f=k.farm;if(!Array.isArray(f.p)||f.p.length!==9)f.p=Array(9).fill(null);f.inv=f.inv||{};f.c=nz(f.c);return f};
+const FA=()=>FAk(cur);
 const F={tool:null,from:'hub',busy:0,pull:{}};
 const fleft=ms=>{if(ms<30*60e3)return['快好了！','Almost ready!','✨'];if(ms>8*FH)return['睡一覺就好了','Ready after a good sleep','🌙'];const h=Math.floor(ms/FH),mi=Math.round((ms%FH)/60e3/10)*10;return[h?`還要 ${h} 小時${mi?` ${mi} 分`:''}`:`還要 ${mi} 分鐘`,h?`${h} hour${h>1?'s':''}${mi?` ${mi} minutes`:''} to go`:`${mi} minutes to go`,'⏰']};
 const fdur=h=>h%24?`${Math.floor(h/24)?Math.floor(h/24)+' 天':''}${h%24===12?'半':h%24+' 小時'}`:`${h/24} 天`;
@@ -2239,7 +2293,7 @@ function openFarm(from){F.from=from||screen;F.tool=null;FA();save();show('farm')
 function plotHTML(pl,i,now){if(!pl)return `<button class="fplot empty" data-i="${i}" aria-label="空地"><svg viewBox="0 0 100 100">${FM.soil()}<path d="M50 63v12M44 69h12" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg></button>`;
  const g=fgrow(pl,now),st=fstage(g.p),lo=FSTG[st],hi=FSTG[Math.min(5,st+1)],sub=st>=5?1:(g.p-lo)/(hi-lo),sc=(.86+.14*sub).toFixed(3);
  return `<button class="fplot${st===5?' ripe':''}${g.pest?' pest':''}" data-i="${i}" aria-label="${CROPS[pl.c].n}"><svg viewBox="0 0 100 100">${FM.soil(g.wet)}<g class="fpl" style="transform:scale(${sc})">${FM.plant(pl.c,st)}</g>${g.pest==='weed'?FM.weed:''}${g.pest==='bug'?FM.bug:''}${g.wet&&st<5?FM.drop(18,46)+FM.drop(82,40):''}${st===5?FM.spark(14,20)+FM.spark(86,26,.8):''}</svg>${st<5?`<i class="fbar${g.pest?' slow':''}"><b style="width:${Math.max(4,g.p*100).toFixed(1)}%"></b>${g.pest?'<em>🐌</em>':''}</i>`:`<span class="fready">可以收成！</span>`}</button>`}
-function renderFarm(){const k=K(),f=FA(),now=Date.now();
+function renderFarm(){setTimeout(tradeBadge);const k=K(),f=FA(),now=Date.now();
  $('#fTitle').textContent=`${k.name} 的農場`;
  $('#fWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
  $('#fGrid').innerHTML=f.p.map((pl,i)=>plotHTML(pl,i,now)).join('')+'<div class="fbfly">'+`<svg viewBox="-16 -14 32 24">${FM.fly}</svg>`+'</div>';
@@ -2535,7 +2589,127 @@ $('#rBuy').addEventListener('click',e=>{const k=K(),f=FA(),r=RAN();
  T(t==='chicken'?'買了一顆雞蛋，等等就會孵出小雞喔！':`新的${A.n}來了！`,t==='chicken'?'You got an egg. A chick will hatch soon!':`A new ${A.en} is here!`)});
 $('#rkBack').onclick=()=>{show('farm');renderFarm()};
 setInterval(()=>{if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g&&!document.hidden)renderRanch()},30e3);
+/* ---------- 小島銀行：定存小豬＋交易信箱 ---------- */
+const BTERM=[{d:1,r:.03,n:'1 天'},{d:3,r:.12,n:'3 天'},{d:7,r:.3,n:'7 天'}];
+const BCAP=100,DAY=24*FH,TEXP=DAY;
+const bint=(a,d)=>{const T=BTERM.find(x=>x.d===d)||BTERM[0];return Math.max(1,Math.ceil(a*T.r))};
+const FAk=id=>{const k=S.kids[id];if(!k.farm)k.farm={c:30,p:Array(9).fill(null),inv:{}};const f=k.farm;if(!Array.isArray(f.p)||f.p.length!==9)f.p=Array(9).fill(null);f.inv=f.inv||{};f.c=nz(f.c);
+ if(!Array.isArray(f.bk)||f.bk.length!==3)f.bk=[0,1,2].map(i=>(f.bk||[])[i]||null);f.out=Array.isArray(f.out)?f.out:[];f.nt=Array.isArray(f.nt)?f.nt:[];return f};
+const OTH=()=>Object.keys(S.kids).find(i=>i!==cur);
+const KN=id=>S.kids[id].name;
+const TKEYS=()=>[...CROPK,...PRODK];
+const tval=o=>Object.entries(o||{}).reduce((s,[c,n])=>s+(c==='coin'?n:mprice(c)*n),0);
+const tchips=o=>{const e=Object.entries(o||{}).filter(([,n])=>n>0);return e.length?e.map(([c,n])=>`<span class="fi">${c==='coin'?FM.coin:ricon(c)}×${n}</span>`).join(''):'<span class="hint">（沒有東西）</span>'};
+const tnames=o=>Object.entries(o||{}).filter(([,n])=>n>0).map(([c,n])=>c==='coin'?`${n} 個金幣`:`${n} 個${IT(c).n}`).join('、')||'什麼都沒有';
+const tnamesEn=o=>Object.entries(o||{}).filter(([,n])=>n>0).map(([c,n])=>c==='coin'?`${n} coins`:`${n} ${IT(c).en}${n>1?'s':''}`).join(', ')||'nothing';
+function tadd(f,o,sign){for(const [c,n] of Object.entries(o||{})){if(!n)continue;if(c==='coin')f.c+=sign*n;else f.inv[c]=Math.max(0,(f.inv[c]||0)+sign*n)}}
+const thas=(f,o)=>Object.entries(o||{}).every(([c,n])=>!n||(c==='coin'?f.c:(f.inv[c]||0))>=n);
+const note=(id,zh,en)=>{const f=FAk(id);f.nt.push({t:Date.now(),zh,en});f.nt=f.nt.slice(-12)};
+/* 過期的交換：東西退回給送出的人 */
+function tradeTick(){const now=Date.now();let ch=0;
+ for(const id of Object.keys(S.kids)){const f=FAk(id);f.out=f.out.filter(o=>{if(now-o.t<TEXP)return true;tadd(f,o.give,1);note(id,`送給 ${KN(o.to)} 的交換過期了，東西已經退回來。`,`Your trade with ${KN(o.to)} expired. Your things came back.`);ch=1;return false})}
+ if(ch)save()}
+const tIn=()=>{const o=OTH();return o?FAk(o).out.filter(x=>x.to===cur&&Date.now()-x.t<TEXP):[]};
+const tBadge=()=>{if(!cur||!S.kids[cur])return 0;return tIn().length+FAk(cur).nt.filter(n=>!n.r).length};
+function tradeBadge(){const n=tBadge();for(const s of ['#farmBtn','#fBank']){const b=$(s);if(!b)continue;let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}}}
+/* 小豬 */
+const PIG=(fill,ready,sleep)=>`<svg viewBox="0 0 130 110" aria-hidden="true"><g transform="translate(65 100) scale(${(.82+.2*fill).toFixed(3)}) translate(-65 -100)" stroke="#4a2e1b" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="32" y="78" width="14" height="20" rx="5" fill="#ff9fba"/><rect x="78" y="78" width="14" height="20" rx="5" fill="#ff9fba"/>
+ <path d="M18 56q-12-2-8 8q4 4 8-2" fill="none" stroke-width="3.4"/>
+ <ellipse cx="62" cy="60" rx="46" ry="32" fill="url(#r-pk)"/>
+ <path d="M40 34l-6-16 18 9z" fill="#ff9fba"/><path d="M78 30l8-15 6 18z" fill="#ff9fba"/>
+ <rect x="50" y="27" width="24" height="6" rx="3" fill="#4a2e1b"/>
+ <ellipse cx="104" cy="62" rx="11" ry="13" fill="#ffc0d2"/><ellipse cx="101" cy="58" rx="2.4" ry="3.4" fill="#4a2e1b" stroke="none"/><ellipse cx="107" cy="66" rx="2.4" ry="3.4" fill="#4a2e1b" stroke="none"/>
+ ${sleep?`<path d="M78 50q4 4 8 0" fill="none" stroke-width="3"/>`:`<circle cx="82" cy="49" r="4.2" fill="#3d2314" stroke="none"/><circle cx="83.4" cy="47.4" r="1.6" fill="#fff" stroke="none"/>`}
+ <ellipse cx="86" cy="66" rx="5" ry="3" fill="#ff7f9f" stroke="none" opacity=".7"/></g>
+ ${ready?FM.spark(20,22)+FM.spark(112,24,.8):''}</svg>`;
+const BK={tab:'pig',am:20,d:3,slot:0,brk:-1};
+function openBank(tab){tradeTick();BK.tab=tab||(tBadge()?'mail':'pig');BK.brk=-1;show('bank');renderBank();T('歡迎來到小島銀行！','Welcome to the island bank!')}
+function renderBank(){const k=K(),f=FAk(cur),now=Date.now();
+ $('#bWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
+ const nb=tBadge();$('#bTabs').innerHTML=`<button class="btab${BK.tab==='pig'?' on':''}" data-tab="pig">🐷 定存小豬</button><button class="btab${BK.tab==='mail'?' on':''}" data-tab="mail">📮 交易信箱${nb?`<i class="tdot">${nb}</i>`:''}</button>`;
+ if(BK.tab==='pig'){
+  $('#bBody').innerHTML=`<p class="bexp">把金幣放進小豬存起來，放越久，小豬會多送你金幣（這叫做<b>利息</b>）。時間沒到就拿出來，只能拿回原本的金幣喔！</p><div class="pigs">${f.bk.map((d,i)=>{
+   if(!d)return `<div class="pigc empty"><div class="pigart">${PIG(0,0,1)}</div><b>空的小豬</b><button class="btn" data-dep="${i}">存金幣</button></div>`;
+   const end=d.t+d.d*DAY,left=end-now,ready=left<=0,fill=Math.min(1,(now-d.t)/(d.d*DAY)),it=bint(d.a,d.d);
+   const z=ready?'':left>=DAY?`還要${Math.ceil(left/DAY)}天`:fleft(left)[0];
+   return `<div class="pigc${ready?' ready':''}"><div class="pigart">${PIG(fill,ready,0)}</div><b class="pigam">${FM.coin}${d.a}<small>＋利息 ${it}</small></b><div class="fbar pbar"><b style="width:${(fill*100).toFixed(1)}%"></b></div><span class="pigt">${ready?'🎉 到期了！':`⏰ ${d.d} 天定存・${z.replace('還要 ','還要')}`}</span>
+   ${ready?`<button class="btn main" data-brk="${i}">打破小豬 拿 ${FM.coin}${d.a+it}</button>`:`<button class="btn bsoft" data-early="${i}">${BK.brk===i?`確定？只拿回 ${d.a}`:'提早拿出來'}</button>`}</div>`}).join('')}</div>`}
+ else{const inc=tIn(),mine=f.out,nts=f.nt.slice().reverse(),o=OTH();
+  $('#bBody').innerHTML=`<div class="tact"><button class="mbtn" data-new="trade">📦 交換東西</button><button class="mbtn gift" data-new="gift">🎁 送禮物</button></div>
+   ${inc.length?`<h3 class="bh">📬 ${KN(o)} 想跟你交換</h3>`+inc.map(x=>{const ok=thas(f,x.want);return `<div class="toff"><div class="tside"><small>${KN(o)} 給你</small><div class="finv">${tchips(x.give)}</div></div><div class="tside"><small>${KN(o)} 想要</small><div class="finv">${tchips(x.want)}</div></div>${seesaw(x.want,x.give,'你給','你拿')}<div class="tbt"><button class="btn main" data-acc="${x.id}" ${ok?'':'disabled'}>${ok?'好啊！':'你的東西不夠'}</button><button class="btn" data-dec="${x.id}">不要，謝謝</button></div></div>`}).join(''):''}
+   ${mine.length?`<h3 class="bh">📤 我送出的交換</h3>`+mine.map(x=>{const [z]=fleft(x.t+TEXP-now);return `<div class="toff mine"><div class="tside"><small>我給 ${KN(x.to)}</small><div class="finv">${tchips(x.give)}</div></div><div class="tside"><small>我想要</small><div class="finv">${tchips(x.want)}</div></div><div class="tbt"><span class="hint">等 ${KN(x.to)} 回覆中・${z}後退回</span><button class="btn" data-can="${x.id}">取消</button></div></div>`}).join(''):''}
+   ${nts.length?`<h3 class="bh">🔔 消息</h3><div class="tnotes">${nts.map(n=>`<div class="tnote${n.r?'':' new'}">${n.zh}</div>`).join('')}</div>`:''}
+   ${!inc.length&&!mine.length&&!nts.length?`<p class="bexp">信箱是空的。可以拿農場和牧場的東西跟 ${KN(o)} 交換，或送禮物給 ${KN(o)}！</p>`:''}`;
+  if(f.nt.some(n=>!n.r)){const un=f.nt.filter(n=>!n.r);setTimeout(()=>{const l=un[un.length-1];T(l.zh,l.en);un.forEach(n=>n.r=1);save()},300)}}
+ tradeBadge()}
+/* 公平秤：左邊是我給的、右邊是我拿的，按菜市場價格比 */
+function seesaw(L,R,ln,rn){const a=tval(L),b=tval(R),mx=Math.max(a,b,1),ang=Math.max(-14,Math.min(14,(a-b)/mx*14)),diff=Math.abs(a-b)/mx;
+ const msg=a+b===0?'放東西上去看看':diff<=.2?'⚖️ 很公平！':a>b?`${ln}比較多`:`${rn}比較多`;
+ return `<div class="ssaw"><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M150 112l-22-40h44z" fill="url(#r-wd)" stroke="#4a2e1b" stroke-width="4" stroke-linejoin="round"/>
+ <g style="transform:rotate(${(-ang).toFixed(1)}deg);transform-origin:150px 72px;transition:transform .5s"><rect x="20" y="64" width="260" height="12" rx="6" fill="#f3d29a" stroke="#4a2e1b" stroke-width="4"/>
+ <path d="M30 64q0-30 30-30t30 30z" fill="#ffd3df" stroke="#4a2e1b" stroke-width="4"/><path d="M210 64q0-30 30-30t30 30z" fill="#cfe9ff" stroke="#4a2e1b" stroke-width="4"/>
+ <text x="60" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#4a2e1b">${a}</text><text x="240" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#4a2e1b">${b}</text></g></svg>
+ <div class="sslab"><span>${ln} ${FM.coin}${a}</span><b class="${diff<=.2&&a+b?'fair':''}">${msg}</b><span>${rn} ${FM.coin}${b}</span></div></div>`}
+$('#bTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;BK.tab=b.dataset.tab;BK.brk=-1;tone(600,.06);renderBank()};
+$('#bBody').addEventListener('click',e=>{const f=FAk(cur),now=Date.now(),g=a=>e.target.closest(a);let b;
+ if(b=g('[data-dep]')){BK.slot=+b.dataset.dep;BK.am=Math.min(20,f.c,BCAP);if(f.c<1){boop();T('沒有金幣可以存喔','You have no coins to save.');return}openDep();return}
+ if(b=g('[data-brk]')){const i=+b.dataset.brk,d=f.bk[i];if(!d||now<d.t+d.d*DAY)return;const it=bint(d.a,d.d);f.c+=d.a+it;f.bk[i]=null;save();
+  [0,.1,.2,.3,.4].forEach((w,j)=>tone(700+j*150,.1,'triangle',w));const card=b.closest('.pigc'),fl=document.createElement('span');fl.className='ffloat';fl.innerHTML=`+${d.a+it}${FM.coin}`;card.appendChild(fl);card.classList.add('crack');
+  T(`小豬打破了！${d.a} 加 ${it}，一共 ${d.a+it} 個金幣！`,`${d.a} plus ${it} is ${d.a+it} coins!`);setTimeout(renderBank,1200);return}
+ if(b=g('[data-early]')){const i=+b.dataset.early,d=f.bk[i];if(!d)return;if(BK.brk!==i){BK.brk=i;boop();T(`提早拿出來，只能拿回 ${d.a} 個金幣，利息沒有了喔！再按一次確定。`,`If you take it out early, you only get ${d.a} coins back. Tap again to confirm.`);return renderBank()}
+  f.c+=d.a;f.bk[i]=null;BK.brk=-1;save();tone(400,.1);T(`拿回 ${d.a} 個金幣`,`You got ${d.a} coins back.`);return renderBank()}
+ if(b=g('[data-new]')){TR={mode:b.dataset.new,give:{},want:{}};return openTrade()}
+ if(b=g('[data-acc]'))return tgate(()=>tAccept(b.dataset.acc));
+ if(b=g('[data-dec]')){const o=OTH(),fo=FAk(o),x=fo.out.find(x=>x.id===b.dataset.dec);if(!x)return renderBank();fo.out=fo.out.filter(y=>y!==x);tadd(fo,x.give,1);
+  note(o,`${KN(cur)} 說不要這次的交換，東西已經退回來。`,`${KN(cur)} said no thanks. Your things came back.`);save();tone(300,.1);T('好，下次再說！','OK, maybe next time!');return renderBank()}
+ if(b=g('[data-can]')){const x=f.out.find(x=>x.id===b.dataset.can);if(!x)return;f.out=f.out.filter(y=>y!==x);tadd(f,x.give,1);save();tone(300,.1);T('取消了，東西拿回來了','Cancelled. Your things are back.');return renderBank()}});
+function tAccept(id){const o=OTH(),fo=FAk(o),f=FAk(cur),x=fo.out.find(x=>x.id===id);if(!x||Date.now()-x.t>=TEXP)return renderBank();
+ if(!thas(f,x.want)){boop();return renderBank()}
+ tadd(f,x.want,-1);tadd(fo,x.want,1);tadd(f,x.give,1);fo.out=fo.out.filter(y=>y!==x);
+ note(o,`${KN(cur)} 答應交換了！你拿到 ${tnames(x.want)}。`,`${KN(cur)} said yes! You got ${tnamesEn(x.want)}.`);save();
+ [0,.1,.2].forEach((w,j)=>tone(800+j*200,.1,'sine',w));praise();T(`交換成功！你拿到 ${tnames(x.give)}`,`Trade done! You got ${tnamesEn(x.give)}.`);renderBank()}
+/* 家長確認（設定裡可以開關，LuLu 預設開啟） */
+const tNeedGate=id=>{const g=S.tgate||{};return id in g?!!g[id]:id==='lulu'};
+function tgate(fn){if(!tNeedGate(cur))return fn();closeMods();T('請爸爸媽媽來確認一下','Ask Mom or Dad to check.');openGate(fn)}
+/* 存錢 */
+function openDep(){const f=FAk(cur),mx=Math.min(f.c,BCAP);BK.am=Math.max(1,Math.min(BK.am,mx));const it=bint(BK.am,BK.d);
+ $('#bDepBody').innerHTML=`<div class="dam"><button class="btn" data-am="-10">−10</button><button class="btn" data-am="-1">−1</button><b>${FM.coin}${BK.am}</b><button class="btn" data-am="1">+1</button><button class="btn" data-am="10">+10</button></div>
+ <p class="hint">最多可以存 ${mx} 個（每隻小豬最多 ${BCAP} 個）</p>
+ <div class="dterm">${BTERM.map(t=>`<button class="dtb${BK.d===t.d?' on':''}" data-d="${t.d}"><b>${t.n}</b><small>多 ${bint(BK.am,t.d)} 個</small></button>`).join('')}</div>
+ <div class="dsum">${BK.am} ＋ ${it} ＝ <b>${BK.am+it}</b> ${FM.coin}</div><p class="hint">${BK.d} 天後打破小豬，就可以拿到 ${BK.am+it} 個金幣</p>
+ <button class="btn main" id="depOk">放進小豬！</button>`;openMod('bDep')}
+$('#bDep').addEventListener('click',e=>{const f=FAk(cur),g=a=>e.target.closest(a);let b;
+ if(b=g('[data-am]')){BK.am+=+b.dataset.am;tone(500,.04);return openDep()}
+ if(b=g('[data-d]')){BK.d=+b.dataset.d;tone(650,.06);const it=bint(BK.am,BK.d);T(`存 ${BK.d} 天，會多 ${it} 個金幣`,`Save for ${BK.d} day${BK.d>1?'s':''} and get ${it} more coins.`);return openDep()}
+ if(g('#depOk')){const a=BK.am;if(a<1||a>f.c||f.bk[BK.slot])return closeMods();f.c-=a;f.bk[BK.slot]={a,d:BK.d,t:Date.now()};save();closeMods();renderBank();
+  tone(900,.08);tone(1200,.1,'sine',.1);T(`存了 ${a} 個金幣，${BK.d} 天後可以拿 ${a+bint(a,BK.d)} 個！`,`You saved ${a} coins. In ${BK.d} day${BK.d>1?'s':''} you get ${a+bint(a,BK.d)}!`)}});
+/* 交換／送禮物 */
+let TR={mode:'trade',give:{},want:{}};
+function trows(f,o,side){const keys=['coin',...TKEYS().filter(c=>(f.inv[c]||0)>0)];const have=c=>c==='coin'?f.c:(f.inv[c]||0);
+ return keys.map(c=>{const n=o[c]||0,st=c==='coin'?5:1;return `<div class="trow"><span class="tic">${c==='coin'?FM.coin:ricon(c)}</span><span class="tnm">${c==='coin'?'金幣':IT(c).n}<small>有 ${have(c)}</small></span><button class="btn" data-s="${side}:${c}:-${st}" ${n?'':'disabled'}>−</button><b>${n}</b><button class="btn" data-s="${side}:${c}:${st}" ${n+st<=have(c)||(c==='coin'&&n<have(c))?'':'disabled'}>+</button></div>`}).join('')}
+function openTrade(){const o=OTH(),f=FAk(cur),fo=FAk(o),gift=TR.mode==='gift';
+ $('#bTrBody').innerHTML=`<h3>${gift?`🎁 送禮物給 ${KN(o)}`:`📦 跟 ${KN(o)} 交換`}</h3><div class="tcols${gift?' one':''}"><div class="tcol"><h4>我給 ${KN(o)}</h4>${trows(f,TR.give,'g')}</div>
+ ${gift?'':`<div class="tcol"><h4>我想要 ${KN(o)} 的</h4>${trows(fo,TR.want,'w')}</div>`}</div>
+ ${gift?`<p class="bexp">送出去就是 ${KN(o)} 的囉，不用等回覆！</p>`:seesaw(TR.give,TR.want,'我給','我拿')}
+ <div class="tbt"><button class="btn main" id="trGo">${gift?'送出禮物':'寄出交換'}</button><button class="btn" data-close>取消</button></div>`;
+ $('#bTrBody [data-close]').onclick=closeMods;openMod('bTr')}
+$('#bTr').addEventListener('click',e=>{const g=a=>e.target.closest(a);let b;
+ if(b=g('[data-s]')){const [sd,c,d]=b.dataset.s.split(':'),obj=sd==='g'?TR.give:TR.want,f=FAk(sd==='g'?cur:OTH()),have=c==='coin'?f.c:(f.inv[c]||0);obj[c]=Math.max(0,Math.min(have,(obj[c]||0)+ +d));if(!obj[c])delete obj[c];tone(520,.04);return openTrade()}
+ if(g('#trGo')){const gift=TR.mode==='gift',f=FAk(cur);
+  if(!tval(TR.give)&&(gift||!tval(TR.want))){boop();T('先選要放什麼東西喔','Pick something first!');return}
+  if(!gift&&f.out.length>=3){boop();T('最多同時寄 3 個交換喔','You can only send 3 trades at a time.');return}
+  tgate(()=>tSend())}});
+function tSend(){const o=OTH(),f=FAk(cur),gift=TR.mode==='gift';if(!thas(f,TR.give)){boop();return}
+ tadd(f,TR.give,-1);
+ if(gift){tadd(FAk(o),TR.give,1);note(o,`${KN(cur)} 送你禮物：${tnames(TR.give)}！🎁`,`${KN(cur)} sent you a gift: ${tnamesEn(TR.give)}!`);T(`禮物送出去了！${KN(o)} 一定很開心！`,`Gift sent! ${KN(o)} will be so happy!`)}
+ else{f.out.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:o,give:{...TR.give},want:{...TR.want},t:Date.now()});T(`交換寄出去了！等 ${KN(o)} 回覆喔`,`Trade sent! Wait for ${KN(o)} to answer.`)}
+ save();closeMods();ding();BK.tab='mail';renderBank()}
+$('#bkBack').onclick=()=>{show('farm');renderFarm()};
+setInterval(()=>{if(screen==='bank'&&!modal&&!document.hidden){tradeTick();renderBank()}},30e3);
 $('#fMarket').onclick=()=>openMarket();
+$('#fBank').onclick=()=>openBank();
+$('#bkBack').innerHTML=IC.back;
 $('#fRanch').onclick=()=>openRanch();
 $('#rMarket').onclick=()=>openMarket();
 $('#rkBack').innerHTML=IC.back;
@@ -2554,18 +2728,18 @@ setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz',
 
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
-function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();if(screen==='market')renderMarket();if(screen==='ranch')renderRanch();drawTime()}
+function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();if(screen==='market')renderMarket();if(screen==='ranch')renderRanch();if(screen==='bank')renderBank();drawTime()}
 $$('[data-close]').forEach(b=>b.onclick=closeMods);
 let holdT=0;const gear=$('#gear');
 const hold=e=>{e.preventDefault();gear.classList.add('hold');holdT=setTimeout(()=>{gear.classList.remove('hold');openGate()},3000)};
 const unhold=()=>{clearTimeout(holdT);gear.classList.remove('hold')};
 $('#gearBtn').addEventListener('pointerdown',hold);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('#gearBtn').addEventListener(ev,unhold));
 $('#gearBtn').oncontextmenu=e=>e.preventDefault();
-let gA=0,gIn='';
-function openGate(){const a=rnd(6,9),b=rnd(6,9);gA=a*b;gIn='';$('#gateQ').textContent=`${a} × ${b} = ?`;$('#gateA').textContent='';openMod('gate')}
+let gA=0,gIn='',gCb=null;
+function openGate(cb){gCb=typeof cb==='function'?cb:null;const a=rnd(6,9),b=rnd(6,9);gA=a*b;gIn='';$('#gateQ').textContent=`${a} × ${b} = ?`;$('#gateA').textContent='';openMod('gate')}
 $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(x=>`<button data-x="${x}">${x}</button>`).join('');
 $('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;
- if(x==='⌫')gIn=gIn.slice(0,-1);else if(x==='OK'){if(+gIn===gA){$('#gate').classList.remove('on');renderSet();openMod('set')}else{gIn='';boop()}}else if(gIn.length<3)gIn+=x;
+ if(x==='⌫')gIn=gIn.slice(0,-1);else if(x==='OK'){if(+gIn===gA){$('#gate').classList.remove('on');if(gCb){const c=gCb;gCb=null;modal=false;c()}else{renderSet();openMod('set')}}else{gIn='';boop()}}else if(gIn.length<3)gIn+=x;
  $('#gateA').textContent=gIn};
 let confirmReset=false,cpConfirm='';
 function renderSet(){
@@ -2573,7 +2747,8 @@ function renderSet(){
  <p class="hint" style="text-align:start">每個孩子可以選不同語言。注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
  ${['alvin','lulu'].map(id=>{const k=S.kids[id];return k.pet?`<div class="srow" style="margin-top:12px"><span>${k.name} 的寵物：${PETN[k.pet]}${k.repick?'（下次進來重選）':''}</span><button class="btn" data-cp="${id}">${k.repick?'取消重選':cpConfirm===id?'確定要換？':'換寵物'}</button></div>`:''}).join('')}
  <p class="hint" style="text-align:start">換寵物會保留星星和成長階段；同類的衣服配件也會保留。</p>
- <div class="srow" style="margin-top:12px"><span>兄妹對戰每天最多</span><div class="stp"><button data-dm="-1">−</button><b>${S.duelMax||5} 場</b><button data-dm="1">+</button></div></div>
+  ${['alvin','lulu'].map(id=>`<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 交換／送禮要家長確認</span><button class="btn${tNeedGate(id)?' on':''}" data-tg="${id}" style="width:auto">${tNeedGate(id)?'開啟':'關閉'}</button></div>`).join('')}
+  <div class="srow" style="margin-top:12px"><span>兄妹對戰每天最多</span><div class="stp"><button data-dm="-1">−</button><b>${S.duelMax||5} 場</b><button data-dm="1">+</button></div></div>
  <div class="srow" style="margin-top:12px"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
  ${['alvin','lulu'].map(id=>{const k=S.kids[id];refreshDay(k);return `<div class="srow" style="margin-top:12px"><span>${k.name}：今天剩 ${Math.ceil(k.left/60)} 分</span><button class="btn" data-r="${id}">重設今天時間</button></div>`}).join('')}
  <div class="srow" style="margin-top:12px"><span>星星與寵物進度</span><button class="btn warn" id="wipe">${confirmReset?'確定要全部清除？':'重設全部進度'}</button></div>
@@ -2593,6 +2768,7 @@ $('#setBody').onclick=e=>{const m=e.target.closest('[data-m]'),r=e.target.closes
  if(fc){S.faces={};save();renderSet();return}
  const vb=e.target.closest('[data-v]');if(vb){const [id,v]=vb.dataset.v.split(':');S.kids[id].voice=v;save();renderSet();v==='zh'?say(`${S.kids[id].name} 改成中文語音`,'zh-TW'):say(`${S.kids[id].name}'s voice is now English`,'en-US');return}
  const cp=e.target.closest('[data-cp]');if(cp){const k=S.kids[cp.dataset.cp];if(k.repick){k.repick=0;cpConfirm=''}else if(cpConfirm===cp.dataset.cp){k.repick=1;cpConfirm=''}else cpConfirm=cp.dataset.cp;save();renderSet();return}
+ const tg=e.target.closest('[data-tg]');if(tg){const id=tg.dataset.tg;S.tgate=S.tgate||{};S.tgate[id]=tNeedGate(id)?0:1;save();renderSet();return}
  const dm=e.target.closest('[data-dm]');if(dm){S.duelMax=Math.max(1,Math.min(20,(S.duelMax||5)+ +dm.dataset.dm));save();renderSet();return}
  if(!m&&!r&&!w)return;
  if(m){const old=S.minutes;S.minutes=Math.max(5,Math.min(60,S.minutes+ +m.dataset.m));const d=(S.minutes-old)*60;
@@ -2966,7 +3142,7 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
  catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
- if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch()}
+ if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch();else if(screen==='bank'&&!modal)renderBank()}
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
 function cloudLogout(){CL={};clSave();setCS('')}
