@@ -680,6 +680,27 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .trow .btn{flex:0 0 auto;width:42px;min-height:42px;padding:0;font-size:22px;justify-content:center}.trow b{min-width:26px;text-align:center;font-size:20px}
 @media (max-width:700px){.pigs{grid-template-columns:1fr 1fr 1fr;gap:8px}.pigc{padding:8px}.pigam{font-size:18px}.pigc .btn{font-size:14px;min-height:44px;padding:0 6px}.tcols{grid-template-columns:1fr}.toff{grid-template-columns:1fr}}
 @media (max-width:520px){.pigs{grid-template-columns:1fr}.pigc{display:grid;grid-template-columns:110px 1fr;text-align:left;align-items:center;column-gap:10px}.pigc .pigart{grid-row:span 4}.pigam{justify-content:flex-start}.tact .mbtn{font-size:18px;padding:12px 6px}.btab{font-size:18px}}
+/* town */
+#town{background:linear-gradient(#ffe9c7,#fff6e6 60%)}
+.ttabs{display:flex;flex-direction:column;gap:8px;margin-top:10px;flex:none}
+.tt1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ttb{position:relative;background:#fff;border-radius:18px;padding:6px 4px;font-size:20px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.08);border:4px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ttb span{font-size:24px}.ttb.on{border-color:#f5a700;background:#fff7d6}
+.tt2{display:flex;gap:8px;justify-content:center}
+.tts{background:rgba(255,255,255,.7);border-radius:99px;padding:5px 16px;font-size:17px;font-weight:900;border:3px solid transparent;white-space:nowrap}
+.tts.on{background:#fff;border-color:#7cc46a}
+.twrap{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:14px 0 6px}
+#townPet{width:min(100%,900px)}
+#townPet .home-pet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px;align-items:center}
+#townPet .home-pet .scene{max-height:none;height:auto;aspect-ratio:1;width:min(100%,58vh)}
+#town #farmBtn{display:none}
+.gpass.gtown{top:calc(max(14px,env(safe-area-inset-top)) + 186px)}
+.gtown span{font-size:38px}
+.gtown .tdot{top:-10px;right:-12px;min-width:24px;height:24px;font-size:14px;padding:0 4px}
+@media (orientation:portrait){#townPet .home-pet{grid-template-columns:1fr}#townPet .home-pet .scene{width:100%;max-height:44vh;aspect-ratio:auto;height:44vh}}
+@media (max-width:700px){.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:12px;align-items:center;padding-bottom:16px}.gav{grid-row:1/3}.gpass{flex-direction:row;justify-content:flex-start;gap:6px;padding:4px 12px 4px 8px;border-radius:99px}.gpass span{font-size:24px;line-height:1.2}.gpass small{font-size:15px;font-weight:900;white-space:nowrap}.gpass.gtown{position:relative;top:auto}.gtown span{font-size:24px}.ttb{font-size:16px;padding:6px 2px;gap:2px;flex-direction:column}.ttb span{font-size:22px}.tts{font-size:15px;padding:4px 10px}.ttabs{margin-top:6px}}
+@media (max-width:400px){.gpass{padding:4px 10px}.gpass small{font-size:13px}.gpass span{font-size:20px}.ghead{column-gap:6px}}
+@media (max-height:520px) and (orientation:landscape){.gtown span{font-size:28px}.gpass.gtown{top:calc(max(10px,env(safe-area-inset-top)) + 128px)}}
 </style>
 </head>
 <body>
@@ -718,7 +739,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 
 <section class="scr" id="globe">
   <div class="top"><button class="ib" data-go="home" aria-label="回首頁"></button><div class="tbar"><i></i><b></b></div><div class="wallet" id="gWal"></div></div>
-  <div class="ghead"><div class="gav"><button class="avc" id="gAv" aria-label="我的頭像"></button><span class="bub" id="gBub"></span></div><button class="gpass" id="gPass" aria-label="飛行護照"><span>📘</span><small id="gPassN">護照</small></button></div>
+  <div class="ghead"><div class="gav"><button class="avc" id="gAv" aria-label="我的頭像"></button><span class="bub" id="gBub"></span></div><button class="gpass" id="gPass" aria-label="飛行護照"><span>📘</span><small id="gPassN">護照</small></button><button class="gpass gtown" id="gTown" aria-label="我的小鎮"><span>🏡</span><small>我的小鎮</small></button></div>
   <div class="gmain"><div class="gw" id="gw"></div><div class="glist" id="gList"></div><div class="gctl">
   <button class="garr l" id="gL" aria-label="往左轉"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M41 12Q31 21 19 32Q30 42 41 52" stroke="var(--c)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <button class="ggo" id="gGo"></button>
@@ -785,11 +806,17 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <section class="scr" id="result">
   <div class="top"><div class="tbar"><i></i><b></b></div></div>
   <div class="res"><div class="scene" id="resScene"></div><div class="bigstars" id="resStars"></div><h2 id="resT"></h2><p class="sub" id="resS"></p><div class="resx" id="resX"></div>
-    <div class="row2"><button class="act" id="again">再玩一次</button><button class="act main" id="toHub">回小島</button></div></div>
+    <div class="row2"><button class="act" id="again">再玩一次</button><button class="act" id="toTown">🏡 去我的小鎮</button><button class="act main" id="toHub">回小島</button></div></div>
 </section>
 
+<section class="scr" id="town">
+  <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
+  <div class="ttabs"></div>
+  <div class="twrap"><div id="townPet"></div></div>
+</section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
+  <div class="ttabs"></div>
   <div class="fwrap">
     <div class="fgrid" id="fGrid"></div>
     <div class="fside">
@@ -802,6 +829,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 </section>
 <section class="scr" id="ranch">
   <div class="top"><button class="ib" id="rkBack" aria-label="回農場"></button><div class="ftitle" id="rTitle"><span class="rem">🐔 動物</span>牧場</div><div class="wallet fwal" id="rWal"></div></div>
+  <div class="ttabs"></div>
   <div class="rwrap">
     <div class="rfield" id="rField"></div>
     <div class="fside">
@@ -813,10 +841,12 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 </section>
 <section class="scr" id="bank">
   <div class="top"><button class="ib" id="bkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏦 小島</span>銀行</div><div class="wallet fwal" id="bWal"></div></div>
+  <div class="ttabs"></div>
   <div class="bwrap"><div class="btabs" id="bTabs"></div><div id="bBody"></div></div>
 </section>
 <section class="scr" id="market">
   <div class="top"><button class="ib" id="mkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏪 菜</span>市場</div><div class="wallet fwal" id="mWal"></div></div>
+  <div class="ttabs"></div>
   <button class="mnews" id="mNews"></button>
   <div class="mgrid" id="mGrid"></div>
   <div class="mfoot"><span id="mNext"></span><span class="mex">金幣不夠嗎？<button class="btn" id="mEx"></button></span></div>
@@ -829,7 +859,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 
 <section class="scr" id="sleep">
   <div class="res"><div class="scene" id="sleepScene"></div><h2>今天的遊戲時間到囉！</h2><p class="sub" id="sleepS"></p>
-    <div class="row2"><button class="act" id="sleepFarm">🌱 去農場看看</button><button class="act main" data-go="home">回首頁</button></div></div>
+    <div class="row2"><button class="act" id="sleepFarm">🏡 去我的小鎮</button><button class="act main" data-go="home">回首頁</button></div></div>
 </section>
 
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
@@ -1216,7 +1246,7 @@ const scene=(el,k,sl)=>{const key=[k.pet,stageOf(k),JSON.stringify(k.wear||{}),s
  const old=el.dataset.key===key&&el.querySelector(':scope>svg.pet');if(old)[...el.children].forEach(c=>c!==old&&c.remove());else{el.innerHTML=petSVG(k,sl);el.dataset.key=key}};
 
 /* ---------- navigation ---------- */
-function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime();if(id==='globe')gStart()}
+function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='hub')petHome();if(id==='globe')setTimeout(townDot,50);document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime();if(id==='globe')gStart()}
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
@@ -1269,7 +1299,7 @@ function feed(f){const k=K();if(k.stars<f.p){boop();T('星星不夠喔，去闖�
  drawHubScene();chomp();heartsFx(f.fav?8:4);react(f.fav?(k.pet==='eel'?'r-dance':'r-roll'):'r-bounce');
  if(f.fav)T(k.pet==='cat'?'喵！這是我最愛吃的！':k.pet==='eel'?'哇！是我最愛的大餐！':'哇！這是我最愛吃的！',k.pet==='cat'?'Meow! This is my favorite!':k.pet==='eel'?'Wow! My favorite feast!':'Yum! This is my favorite!');
  else{const i=rnd(0,2);T(['好好吃！','謝謝你！','嗯～真好吃！'][i],['Yummy!','Thank you!','So tasty!'][i])}
- const now=unlocked(k);if(now.length>before){const t=now[now.length-1];setTimeout(()=>{if(screen!=='hub')return;T(`學會新動作：${t[2]}！點點我看看！`,`I learned to ${t[3]}! Tap me to see!`,true);react(t[1])},1600)}
+ const now=unlocked(k);if(now.length>before){const t=now[now.length-1];setTimeout(()=>{if(screen!=='hub'&&screen!=='town')return;T(`學會新動作：${t[2]}！點點我看看！`,`I learned to ${t[3]}! Tap me to see!`,true);react(t[1])},1600)}
 }
 $('#hubScene').onclick=()=>{const k=K();if(!k||!k.pet)return;const pool=[k.pet==='eel'?'r-hide':'r-bounce',...unlocked(k).map(t=>t[1])],cls=pick(pool);react(cls);
  const ps=PSND[k.pet];if(ps){tone(ps[2],.25,'triangle');tone(ps[2]*.93,.25,'triangle',.28);T(ps[0],ps[1])}else if(cls==='r-hide'){const n=stageOf(k)+1;tone(520,.09,'triangle');for(let i=0;i<n;i++)tone(820+i*90,.07,'sine',1.05+i*.07);T('躲起來囉！','Peekaboo!')}else{tone(700,.1);tone(900,.12,'sine',.3);T('看我的！','Watch me!')}};
@@ -2289,7 +2319,7 @@ const F={tool:null,from:'hub',busy:0,pull:{}};
 const fleft=ms=>{if(ms<30*60e3)return['快好了！','Almost ready!','✨'];if(ms>8*FH)return['睡一覺就好了','Ready after a good sleep','🌙'];const h=Math.floor(ms/FH),mi=Math.round((ms%FH)/60e3/10)*10;return[h?`還要 ${h} 小時${mi?` ${mi} 分`:''}`:`還要 ${mi} 分鐘`,h?`${h} hour${h>1?'s':''}${mi?` ${mi} minutes`:''} to go`:`${mi} minutes to go`,'⏰']};
 const fdur=h=>h%24?`${Math.floor(h/24)?Math.floor(h/24)+' 天':''}${h%24===12?'半':h%24+' 小時'}`:`${h/24} 天`;
 
-function openFarm(from){F.from=from||screen;F.tool=null;FA();save();show('farm');renderFarm();const k=K();T(`歡迎來到${k.name}的農場！`,`Welcome to ${k.name}'s farm!`)}
+function openFarm(from){if(from)TW.from=from;F.tool=null;FA();save();show('farm');renderFarm();const k=K();T(`歡迎來到${k.name}的農場！`,`Welcome to ${k.name}'s farm!`)}
 function plotHTML(pl,i,now){if(!pl)return `<button class="fplot empty" data-i="${i}" aria-label="空地"><svg viewBox="0 0 100 100">${FM.soil()}<path d="M50 63v12M44 69h12" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg></button>`;
  const g=fgrow(pl,now),st=fstage(g.p),lo=FSTG[st],hi=FSTG[Math.min(5,st+1)],sub=st>=5?1:(g.p-lo)/(hi-lo),sc=(.86+.14*sub).toFixed(3);
  return `<button class="fplot${st===5?' ripe':''}${g.pest?' pest':''}" data-i="${i}" aria-label="${CROPS[pl.c].n}"><svg viewBox="0 0 100 100">${FM.soil(g.wet)}<g class="fpl" style="transform:scale(${sc})">${FM.plant(pl.c,st)}</g>${g.pest==='weed'?FM.weed:''}${g.pest==='bug'?FM.bug:''}${g.wet&&st<5?FM.drop(18,46)+FM.drop(82,40):''}${st===5?FM.spark(14,20)+FM.spark(86,26,.8):''}</svg>${st<5?`<i class="fbar${g.pest?' slow':''}"><b style="width:${Math.max(4,g.p*100).toFixed(1)}%"></b>${g.pest?'<em>🐌</em>':''}</i>`:`<span class="fready">可以收成！</span>`}</button>`}
@@ -2393,7 +2423,7 @@ $('#fQ').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b
  if(b.dataset.o===q.ans){q.done=1;b.classList.add('ok');FA().c+=2;save();praise();if(q.word)setTimeout(()=>say(q.ans,'en-US',true),900);
   $('#fQBody').insertAdjacentHTML('beforeend',`<p class="fqg">答對了！獎勵 ${FM.coin}2</p>`);setTimeout(()=>closeMods(),1600)}
  else{b.classList.add('no');b.disabled=true;boop();T('再想想看！','Try again!')}});
-$('#fBack').onclick=()=>{closeMods();const k=K();if(F.from==='sleep'||k.left<=0)return sleep();renderHub();show('hub')};
+$('#fBack').onclick=leaveTown;
 setInterval(()=>{if(screen==='farm'&&!modal&&!F.busy&&!F.drag&&!document.hidden)renderFarm()},30e3);
 /* ---------- 菜市場：價格每 3 小時變一次，由時間算出來（每台裝置看到的價格都一樣） ---------- */
 const MBASE={carrot:12,strawberry:8,corn:9,tomato:6,pumpkin:40,sunflower:20,egg:6,milk:18,wool:30,honey:25};
@@ -2443,7 +2473,7 @@ $('#mGrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
   msay(n>1?`${n} 個${C.n}，每個 ${p} 元，一共 ${n*p} 個金幣！`:`賣掉一個${C.n}，得到 ${p} 個金幣！`,n>1?`${n} ${C.en}s at ${p} each. That is ${n*p} coins!`:`Sold one ${C.en} for ${p} coins!`)}
  renderMarket()});
 $('#mEx').onclick=()=>{const k=K(),f=FA();if(k.stars<1){boop();return}k.stars-=1;f.c+=10;save();ding();T('換到十個金幣！','You got ten coins!');renderMarket()};
-$('#mkBack').onclick=()=>{show('farm');renderFarm()};
+$('#mkBack').onclick=leaveTown;
 $('#mNews').onclick=()=>{const n=mnews(mslot(Date.now()));T(n.zh,n.en)};
 setInterval(()=>{if(screen==='market'&&!modal&&!document.hidden)renderMarket()},30e3);
 /* ---------- 小島牧場：動物從寶寶長大、照顧越好產量越多，不會生病或死掉 ---------- */
@@ -2587,7 +2617,7 @@ $('#rBuy').addEventListener('click',e=>{const k=K(),f=FA(),r=RAN();
  if(f.c<A.price){boop();T('金幣不夠喔，去菜市場賣東西吧！','Not enough coins. Sell something at the market!');return}
  f.c-=A.price;r.a[i]={t,b:Date.now(),s:(Math.random()*2**31)|0,fd:[],pt:[],cl:[]};save();closeMods();renderRanch();ding();
  T(t==='chicken'?'買了一顆雞蛋，等等就會孵出小雞喔！':`新的${A.n}來了！`,t==='chicken'?'You got an egg. A chick will hatch soon!':`A new ${A.en} is here!`)});
-$('#rkBack').onclick=()=>{show('farm');renderFarm()};
+$('#rkBack').onclick=leaveTown;
 setInterval(()=>{if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g&&!document.hidden)renderRanch()},30e3);
 /* ---------- 小島銀行：定存小豬＋交易信箱 ---------- */
 const BTERM=[{d:1,r:.03,n:'1 天'},{d:3,r:.12,n:'3 天'},{d:7,r:.3,n:'7 天'}];
@@ -2611,7 +2641,7 @@ function tradeTick(){const now=Date.now();let ch=0;
  if(ch)save()}
 const tIn=()=>{const o=OTH();return o?FAk(o).out.filter(x=>x.to===cur&&Date.now()-x.t<TEXP):[]};
 const tBadge=()=>{if(!cur||!S.kids[cur])return 0;return tIn().length+FAk(cur).nt.filter(n=>!n.r).length};
-function tradeBadge(){const n=tBadge();for(const s of ['#farmBtn','#fBank']){const b=$(s);if(!b)continue;let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}}}
+function tradeBadge(){const n=tBadge();for(const b of $$('#farmBtn,#fBank,.ttb[data-tw="bank"]')){let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}}}
 /* 小豬 */
 const PIG=(fill,ready,sleep)=>`<svg viewBox="0 0 130 110" aria-hidden="true"><g transform="translate(65 100) scale(${(.82+.2*fill).toFixed(3)}) translate(-65 -100)" stroke="#4a2e1b" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
  <rect x="32" y="78" width="14" height="20" rx="5" fill="#ff9fba"/><rect x="78" y="78" width="14" height="20" rx="5" fill="#ff9fba"/>
@@ -2705,8 +2735,36 @@ function tSend(){const o=OTH(),f=FAk(cur),gift=TR.mode==='gift';if(!thas(f,TR.gi
  if(gift){tadd(FAk(o),TR.give,1);note(o,`${KN(cur)} 送你禮物：${tnames(TR.give)}！🎁`,`${KN(cur)} sent you a gift: ${tnamesEn(TR.give)}!`);T(`禮物送出去了！${KN(o)} 一定很開心！`,`Gift sent! ${KN(o)} will be so happy!`)}
  else{f.out.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:o,give:{...TR.give},want:{...TR.want},t:Date.now()});T(`交換寄出去了！等 ${KN(o)} 回覆喔`,`Trade sent! Wait for ${KN(o)} to answer.`)}
  save();closeMods();ding();BK.tab='mail';renderBank()}
-$('#bkBack').onclick=()=>{show('farm');renderFarm()};
+$('#bkBack').onclick=leaveTown;
 setInterval(()=>{if(screen==='bank'&&!modal&&!document.hidden){tradeTick();renderBank()}},30e3);
+/* ---------- 🏡 我的小鎮：寵物、農場（田地／牧場／菜市場）、商店、銀行集中在這裡，不算遊戲時間 ---------- */
+const TW={from:'globe'};
+function ttabs(id){const sec=$('#'+id),el=sec&&sec.querySelector('.ttabs');if(!el)return;const fg=['farm','ranch','market'].includes(id),main=id==='town'?'pet':fg?'farm':'bank';
+ el.innerHTML=`<div class="tt1">${[['pet','🐾','寵物'],['farm','🚜','農場'],['shop','🛍️','商店'],['bank','🏦','銀行']].map(([t,e,n])=>`<button class="ttb${main===t?' on':''}" data-tw="${t}"><span>${e}</span>${n}</button>`).join('')}</div>
+ ${fg?`<div class="tt2">${[['farm','🌱','田地'],['ranch','🐔','牧場'],['market','🏪','菜市場']].map(([t,e,n])=>`<button class="tts${id===t?' on':''}" data-tw="${t}">${e} ${n}</button>`).join('')}</div>`:''}`;
+ setTimeout(tradeBadge)}
+function townGo(t){closeMods();tone(600,.06);
+ if(t==='pet'){show('town');renderTown()}else if(t==='shop'){show('town');renderTown();renderShop();openMod('shop')}
+ else if(t==='farm')openFarm();else if(t==='ranch')openRanch();else if(t==='market')openMarket();else if(t==='bank')openBank()}
+document.addEventListener('click',e=>{const b=e.target.closest('.ttabs [data-tw]');if(!b||b.classList.contains('on'))return;townGo(b.dataset.tw)});
+function openTown(from,tab){TW.from=from||screen;if(cur)FA();townGo(tab||'pet');if(!tab||tab==='pet'){const k=K();T(`歡迎來到${k.name}的小鎮！`,`Welcome to ${k.name}'s town!`)}}
+function renderTown(){const k=K(),f=FA(),hp=$('.home-pet');
+ $('#twTitle').innerHTML=`<span class="rem">${k.name} 的</span>小鎮`;$('#twWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
+ if(hp&&hp.parentElement!==$('#townPet'))$('#townPet').appendChild(hp);drawHubScene();$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
+function petHome(){const hp=$('.home-pet'),h=$('#hub .hub');if(hp&&h&&hp.parentElement!==h)h.prepend(hp)}
+function leaveTown(){closeMods();const k=K();if(TW.from==='sleep'||k.left<=0)return sleep();
+ if(TW.from==='hub'){renderHub();show('hub');return}
+ renderGlobe();show('globe');T('回到地球囉！','Back to the globe!')}
+/* 有事情可以做的時候，入口顯示紅點：寵物餓了、作物成熟、動物可以收、有交換或禮物 */
+function townTodo(){if(!cur||!S.kids[cur])return 0;const k=K(),f=FA(),now=Date.now();let n=tBadge();
+ if(k.pet&&hungry(k))n++;
+ if(f.p.some(pl=>pl&&fgrow(pl,now).p>=1))n++;
+ if(((k.ranch||{}).a||[]).some(a=>a&&rstate(a,now).ready))n++;
+ return n}
+function townDot(){const b=$('#gTown');if(!b)return;const n=townTodo();let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent='!';else d.remove()}}
+$('#gTown').onclick=()=>openTown('globe');
+$('#toTown').onclick=()=>openTown('result');
+$('#twBack').innerHTML=IC.back;$('#twBack').onclick=leaveTown;
 $('#fMarket').onclick=()=>openMarket();
 $('#fBank').onclick=()=>openBank();
 $('#bkBack').innerHTML=IC.back;
@@ -2715,7 +2773,7 @@ $('#rMarket').onclick=()=>openMarket();
 $('#rkBack').innerHTML=IC.back;
 $('#mkBack').innerHTML=IC.back;
 $('#farmBtn').onclick=()=>openFarm('hub');
-$('#sleepFarm').onclick=()=>openFarm('sleep');
+$('#sleepFarm').onclick=()=>openTown('sleep');
 $('#fBack').innerHTML=IC.back;
 
 /* ---------- timer ---------- */
@@ -2728,7 +2786,7 @@ setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz',
 
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
-function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();if(screen==='market')renderMarket();if(screen==='ranch')renderRanch();if(screen==='bank')renderBank();drawTime()}
+function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();if(screen==='market')renderMarket();if(screen==='ranch')renderRanch();if(screen==='bank')renderBank();if(screen==='town')renderTown();drawTime()}
 $$('[data-close]').forEach(b=>b.onclick=closeMods);
 let holdT=0;const gear=$('#gear');
 const hold=e=>{e.preventDefault();gear.classList.add('hold');holdT=setTimeout(()=>{gear.classList.remove('hold');openGate()},3000)};
@@ -3142,7 +3200,7 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
  catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
- if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch();else if(screen==='bank'&&!modal)renderBank()}
+ if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub'||screen==='town')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch();else if(screen==='bank'&&!modal)renderBank()}
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
 function cloudLogout(){CL={};clSave();setCS('')}
