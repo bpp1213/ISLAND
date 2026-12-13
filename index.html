@@ -545,13 +545,13 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .pftoy.built{animation:pop .6s}
 #pfTower{right:3%;top:13%;width:12%;aspect-ratio:120/220}
 #pfSlide{left:2%;bottom:3%;width:27%;aspect-ratio:200/140}
-#pfSee{left:31%;top:12%;width:24%;aspect-ratio:200/110}
-@media (orientation:portrait){#pfTower{width:19%;top:21%}#pfSlide{left:2%;bottom:2%;width:32%}#pfSee{left:4%;top:40%;width:38%}}
+#pfSee{left:29%;top:12%;width:23%;aspect-ratio:200/110}
+@media (orientation:portrait){#pfTower{width:19%;top:21%}#pfSlide{left:2%;bottom:2%;width:32%}#pfSee{left:2%;top:38%;width:29%}}
 .plank{transition:transform .8s ease-in-out;transform-origin:100px 68px}
 #pfWheel{left:3%;top:38%;width:17%;aspect-ratio:140/150}
-#pfSwing{left:57%;top:12%;width:27%;aspect-ratio:200/150}
+#pfSwing{left:54%;top:12%;width:31%;aspect-ratio:240/150}
 #pfTramp{left:30%;bottom:3%;width:22%;aspect-ratio:200/120}
-@media (orientation:portrait){#pfWheel{left:44%;top:12%;width:24%}#pfSwing{left:40%;top:35%;width:36%}#pfTramp{left:4%;top:60%;bottom:auto;width:30%}}
+@media (orientation:portrait){#pfWheel{left:44%;top:12%;width:24%}#pfSwing{left:31%;top:35%;width:47%}#pfTramp{left:4%;top:60%;bottom:auto;width:30%}}
 .spk{transform-origin:66px 70px}
 .pftoy.spin .tread{animation:tread .5s linear infinite}.pftoy.spin .spk{animation:spk 1.2s linear infinite}
 .pftoy.spin.fast .tread{animation-duration:.25s}.pftoy.spin.fast .spk{animation-duration:.6s}
@@ -3133,13 +3133,13 @@ function wheelSVG(){const u='r'+(++U2),G=n=>`url(#${u}${n})`;
 function swingSVG(){const u='g'+(++U2),G=n=>`url(#${u}${n})`;
  const sw=(px,c,c2)=>`<g class="swg" style="transform-origin:${px}px 26px"><path d="M${px-12} 26V108M${px+12} 26V108" stroke="#8c5524" stroke-width="2.5"/>
   <path d="M${px-16} 108L${px-12} 104H${px+20}L${px+16} 108Z" fill="${c2}" ${HB2}/><path d="M${px-16} 108H${px+16}V114H${px-16}Z" fill="${c}" ${HB2}/></g>`;
- return `<svg viewBox="0 0 200 150" aria-hidden="true"><defs>${lg(u+'b','#fff0a0','#f5b301')}</defs>
-  <ellipse cx="102" cy="145" rx="92" ry="6" fill="#000" opacity=".12"/>
-  ${pbar(34,24,48,138,'#c23a2c',5)}${pbar(168,24,182,138,'#c23a2c',5)}
-  ${sw(76,'#7fd0f0','#bfeaff')}${sw(126,'#ff9cc0','#ffd0e1')}
-  <path d="M26 20H176V29H26Z" fill="${G('b')}" ${HB}/>${hl2('M32 22H170',2)}
-  <circle cx="64" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="88" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="114" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="138" cy="29" r="2.5" fill="#4a2e1b"/>
-  ${pbar(34,24,16,148,'#ff6b6b',6)}${pbar(168,24,150,148,'#ff6b6b',6)}${hl2('M30 34L20 120',2)}</svg>`}
+ return `<svg viewBox="0 0 240 150" aria-hidden="true"><defs>${lg(u+'b','#fff0a0','#f5b301')}</defs>
+  <ellipse cx="122" cy="145" rx="112" ry="6" fill="#000" opacity=".12"/>
+  ${pbar(34,24,48,138,'#c23a2c',5)}${pbar(206,24,222,138,'#c23a2c',5)}
+  ${sw(70,'#7fd0f0','#bfeaff')}${sw(170,'#ff9cc0','#ffd0e1')}
+  <path d="M26 20H214V29H26Z" fill="${G('b')}" ${HB}/>${hl2('M32 22H208',2)}
+  <circle cx="58" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="82" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="158" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="182" cy="29" r="2.5" fill="#4a2e1b"/>
+  ${pbar(34,24,16,148,'#ff6b6b',6)}${pbar(206,24,188,148,'#ff6b6b',6)}${hl2('M30 34L20 120',2)}</svg>`}
 function trampSVG(){const u='b'+(++U2),G=n=>`url(#${u}${n})`;
  return `<svg viewBox="0 0 200 120" aria-hidden="true"><defs>${lg(u+'r','#8cc8ff','#3b82d6')}${lg(u+'m','#4b5260','#2b2f38')}</defs>
   <ellipse cx="104" cy="113" rx="88" ry="7" fill="#000" opacity=".12"/>
@@ -3156,8 +3156,8 @@ async function pfWheel(a,t){const E=$('#pfWheel');if(!E||PF.use.r)return;PF.use.
  E.classList.remove('spin','fast');a.el.classList.remove('walk');pfFx(a.x,pfHead(a),a.p==='hamster'?'🏆':'😄','up');pfAnim(a,'hop',600);await pfW(700,t);
  await pfMove(a,g.x,g.y,10,t);PF.use.r=0;a.el.classList.remove('up');const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
 async function pfSwing(a,t){const E=$('#pfSwing');if(!E)return;const k=!PF.use.g1?1:!PF.use.g2?2:0;if(!k)return;PF.use['g'+k]=1;
- const px=k===1?76:126,g=E.querySelectorAll('.swg')[k-1];
- const seat=th=>{const r=th*Math.PI/180,dx=2,dy=80;return pfLoc(E,200,150,px+dx*Math.cos(r)-dy*Math.sin(r),26+dx*Math.sin(r)+dy*Math.cos(r))};
+ const px=k===1?70:170,g=E.querySelectorAll('.swg')[k-1];
+ const seat=th=>{const r=th*Math.PI/180,dx=2,dy=80;return pfLoc(E,240,150,px+dx*Math.cos(r)-dy*Math.sin(r),26+dx*Math.sin(r)+dy*Math.cos(r))};
  const rot=(th,ms,ez)=>{g.style.transition=`transform ${ms}ms ${ez}`;g.style.transform=`rotate(${th}deg)`;pfGlide(a,seat(th),ms,ez)};
  const s0=seat(0);await pfMove(a,s0.x,s0.y+8,9,t);a.el.classList.add('up');await pfMove(a,s0.x,s0.y,8,t);a.el.classList.remove('fl');
  let amp=8;for(let i=0;i<8;i++){amp=Math.min(28,amp+5);const dir=i%2?-1:1;rot(dir*amp,450,'ease-out');await pfW(460,t);if(amp>20&&i%2)pfFx(a.x,pfHead(a),i%4===1?'😆':'🎵','up');rot(0,450,'ease-in');await pfW(460,t)}
