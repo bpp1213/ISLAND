@@ -216,5 +216,14 @@ run('18. 交換單寄給第 3 位孩子', () => {
   check('兩張交換單都在、對象正確', out.length === 2 && out.some(x => x.to === 'kid_eeee') && out.some(x => x.to === 'lulu'));
 });
 
+run('19. 睡前故事日期：兩台都讀過，留較新的日期', () => {
+  const B = base(); B.kids.lulu.bedD = '2026-12-10';
+  const L = clone(B), R = clone(B);
+  L.kids.lulu.bedD = '2026-12-12'; R.kids.lulu.bedD = '2026-12-9';
+  check('留 12-12（數字比較，不被字串排序騙）', merge3(B, L, R).kids.lulu.bedD === '2026-12-12');
+  const L2 = clone(B), R2 = clone(B); R2.kids.lulu.bedD = '2026-12-13';
+  check('只有一台讀過也保留', merge3(B, L2, R2).kids.lulu.bedD === '2026-12-13');
+});
+
 console.log(`\n${pass} 通過，${fail} 失敗`);
 process.exit(fail ? 1 : 0);
