@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const a = html.indexOf('/* ---------- cloud sync'), b = html.indexOf('/* sync loop */');
 if (a < 0 || b < 0) throw new Error('找不到 cloud sync 區塊');
-const ctx = { window: {}, localStorage: { getItem: () => null, setItem() {} }, S: { minutes: 15 }, console };
+const ctx = { window: {}, localStorage: { getItem: () => null, setItem() {} }, S: { minutes: 15 }, BETA: false, console };
 vm.createContext(ctx);
 vm.runInContext(html.slice(a, b) + '\nthis.merge3=merge3;this.mergeKid=mergeKid;', ctx);
 const { merge3 } = ctx;
@@ -150,6 +150,70 @@ run('12. 沒有衝突時結果跟單邊一樣（只有一台有改）', () => {
   L.kids.alvin.farm.p[5] = { c: 'corn', t: T0 + 1, w: [], cl: [], s: 5 }; L.kids.alvin.farm.c -= 3;
   const M = merge3(B, L, R);
   check('合併結果等於本機', JSON.stringify(M.kids.alvin.farm) === JSON.stringify(L.kids.alvin.farm), JSON.stringify(M.kids.alvin.farm).slice(0, 200));
+});
+
+/* ---------- 多孩子（Stage 3） ---------- */
+const kid = (name, mode, avatar, extra) => ({ name, mode, avatar, pet: 'cat', stars: 5, earned: 5, date: '2026-12-13', left: 600, farm: { c: 30, p: Array(9).fill(null), inv: {}, sd: {}, bk: [null, null, null], out: [], nt: [], lg: [] }, ...(extra || {}) });
+
+run('13. 一台新增第 3 位孩子，另一台照常玩', () => {
+  const B = base(), L = clone(B), R = clone(B);
+  L.kids.kid_ab12 = kid('小寶', 'preschool', 'pet');
+  R.kids.alvin.stars += 3;
+  const M = merge3(B, L, R).kids;
+  check('新孩子在', !!M.kid_ab12 && M.kid_ab12.name === '小寶');
+  check('新孩子的模式、頭像保留', M.kid_ab12.mode === 'preschool' && M.kid_ab12.avatar === 'pet');
+  check('另一台 Alvin 的星星 +3 有算到', M.alvin.stars === 53);
+});
+
+run('14. 兩台各自新增不同的孩子（共 4 位）', () => {
+  const B = base(), L = clone(B), R = clone(B);
+  L.kids.kid_aaaa = kid('三寶', 'school', 'boy');
+  R.kids.kid_bbbb = kid('四寶', 'preschool', 'girl');
+  const M = merge3(B, L, R).kids;
+  check('4 位孩子都在', ['alvin', 'lulu', 'kid_aaaa', 'kid_bbbb'].every(id => M[id]), Object.keys(M).join(','));
+});
+
+run('15. 一台刪除孩子，另一台那位孩子還在玩：不會被加回來', () => {
+  const B = base(); B.kids.kid_cccc = kid('三寶', 'school', 'boy');
+  const L = clone(B), R = clone(B);
+  delete L.kids.kid_cccc; L.gone = { kid_cccc: T0 + 5000 };
+  R.kids.kid_cccc.stars += 4; R.kids.kid_cccc.date = '2026-12-14';
+  const M = merge3(B, L, R);
+  check('刪掉的孩子沒有復活', !M.kids.kid_cccc);
+  check('刪除紀錄保留（之後同步也不會加回來）', M.gone && M.gone.kid_cccc === T0 + 5000);
+  const B2 = clone(M), R2 = clone(R); R2.kids.alvin.stars += 1;
+  const M2 = merge3(B2, clone(M), R2);
+  check('下一輪同步：舊裝置還留著那位孩子也不會加回來', !M2.kids.kid_cccc);
+});
+
+run('16. 兩台都刪了同一位孩子（時間不同）', () => {
+  const B = base(); B.kids.kid_dddd = kid('三寶', 'school', 'boy');
+  const L = clone(B), R = clone(B);
+  delete L.kids.kid_dddd; L.gone = { kid_dddd: T0 + 1 };
+  delete R.kids.kid_dddd; R.gone = { kid_dddd: T0 + 9 };
+  const M = merge3(B, L, R);
+  check('孩子不在', !M.kids.kid_dddd);
+  check('刪除時間取較晚的', M.gone.kid_dddd === T0 + 9);
+});
+
+run('17. 一台改模式／頭像，另一台改名字', () => {
+  const B = base(); B.kids.lulu.mode = 'preschool'; B.kids.lulu.avatar = 'girl';
+  const L = clone(B), R = clone(B);
+  L.kids.lulu.mode = 'school'; L.kids.lulu.avatar = 'pet';
+  R.kids.lulu.name = '露露';
+  const K = merge3(B, L, R).kids.lulu;
+  check('模式改成學齡', K.mode === 'school');
+  check('頭像改成寵物', K.avatar === 'pet');
+  check('名字改成露露', K.name === '露露');
+});
+
+run('18. 交換單寄給第 3 位孩子', () => {
+  const B = base(); B.kids.kid_eeee = kid('三寶', 'school', 'boy');
+  const L = clone(B), R = clone(B);
+  L.kids.alvin.farm.out.push({ id: 't1', to: 'kid_eeee', give: { carrot: 1 }, want: {}, t: T0 });
+  R.kids.alvin.farm.out.push({ id: 't2', to: 'lulu', give: { egg: 1 }, want: {}, t: T0 + 1 });
+  const out = merge3(B, L, R).kids.alvin.farm.out;
+  check('兩張交換單都在、對象正確', out.length === 2 && out.some(x => x.to === 'kid_eeee') && out.some(x => x.to === 'lulu'));
 });
 
 console.log(`\n${pass} 通過，${fail} 失敗`);
