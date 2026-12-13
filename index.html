@@ -2884,11 +2884,11 @@ const PFW=[null,{n:'小水池',p:100},{n:'漂亮的池塘',p:180},{n:'噴水池'
 const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);return f.pk};
 const HB='stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',HB2='stroke="#4a2e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 /* anchors in svg units: house 200x200, pond 240x180 */
-const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[100,188],top:[100,58],win:[169,112,6]}];
+const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[77,189],top:[104,44],win:[128,117,5]}];
 const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[72,20],base:[72,118]}];
 const lg=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const hl2=(d,w)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w||3}" stroke-linecap="round" opacity=".45"/>`;
-function houseSVG(l){const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
+function houseSVG(l){if(l===4)return castleSVG();const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
  const shadow=rx=>`<ellipse cx="100" cy="187" rx="${rx}" ry="9" fill="#000" opacity=".12"/>`;
  /* 3/4 box house used by levels 2 and 3 */
  const box=(fw,sw,roof,fas,extra)=>`
@@ -2934,21 +2934,6 @@ function houseSVG(l){const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
   <path d="M58 187h42l-3 -4h-36z" fill="#d8cdb8" ${HB2}/>
   <circle cx="28" cy="176" r="12" fill="${G('b')}" ${HB}/><circle cx="174" cy="166" r="11" fill="${G('b')}" ${HB}/><circle cx="160" cy="176" r="9" fill="${G('b')}" ${HB}/>`)+`
   <path d="M152 58L160 55V84L152 88Z" fill="#8f3f30" ${HB}/><path d="M138 62H152V88H138Z" fill="${G('c')}" ${HB}/><path d="M136 56H154L162 53V60L154 63H136Z" fill="#c9644d" ${HB}/>`}
- if(l===4){d=lg(u+'f','#f7f0fc','#dccbe8')+lg(u+'s','#d3c0e2','#b49dcb')+lg(u+'t','#f5eefb','#c3abd8',1)+lg(u+'r','#ffb0cf','#dc4f7c',1)+lg(u+'d','#6b4220','#a06a36')+lg(u+'g','#fff4c4','#ffc94d')+lg(u+'k','#f1e6f8','#d6c3e5');
-  const cren=(x0,x1,y)=>{let p='';for(let x=x0;x<x1-4;x+=12)p+=`<rect x="${x}" y="${y}" width="8" height="9" rx="1.5" fill="${G('f')}" ${HB2}/>`;return p};
-  const tower=(cx,c)=>`<path d="M${cx-19} 72V184A19 6 0 0 0 ${cx+19} 184V72Z" fill="${G('t')}" ${HB}/>
-   ${hl2(`M${cx-13} 82V176`,3)}<path d="M${cx-8} 118V108A8 8 0 0 1 ${cx+8} 108V118Z" fill="${G('g')}" ${HB2}/>
-   <path d="M${cx-23} 74L${cx} 18L${cx+23} 74A23 7 0 0 1 ${cx-23} 74Z" fill="${G('r')}" ${HB}/>${hl2(`M${cx-14} 66L${cx-3} 30`,3)}
-   <path d="M${cx} 18V5" ${HB}/><path class="flg" d="M${cx} 5L${cx+16} 9L${cx} 14Z" fill="${c}" ${HB2}/>`;
-  g=shadow(96)+`
-  <path d="M124 64L138 58V104L124 110Z" fill="${G('s')}" ${HB}/><path d="M76 64H124V110H76Z" fill="${G('k')}" ${HB}/>${cren(76,126,55)}
-  <path d="M93 92V84A7 7 0 0 1 107 84V92Z" fill="${G('g')}" ${HB2}/>
-  <path d="M160 106L176 100V180L160 188Z" fill="${G('s')}" ${HB}/><path d="M40 106H160V188H40Z" fill="${G('f')}" ${HB}/>${cren(40,162,97)}
-  <path d="M50 126q8-3 16 0M120 140q8-3 16 0M56 164q8-3 16 0M128 170q8-3 16 0M90 120q8-3 16 0" fill="none" stroke="#bfa6d4" stroke-width="2" stroke-linecap="round"/>
-  <path d="M74 188V148A26 26 0 0 1 126 148V188Z" fill="#b49dcb" ${HB}/><path d="M80 188V150A20 20 0 0 1 120 150V188Z" fill="${G('d')}" ${HB}/>
-  <path d="M90 134V188M100 130V188M110 134V188M80 156H120M80 172H120" stroke="#4a2e1b" stroke-width="2" opacity=".55"/>
-  <circle cx="100" cy="118" r="6" fill="#ffd34d" ${HB2}/>
-  ${tower(31,'#ffd34d')}${tower(169,'#7fd0f0')}`}
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
 function pondSVG(l){const u='p'+(++U2),G=n=>`url(#${u}${n})`;let g='';
  const d=lg(u+'st','#eef1f3','#9aa6ad')+lg(u+'sd','#fff3d1','#e3c27e')+lg(u+'wd','#2f8fc4','#55b8e6')+lg(u+'wl','#7fd3f5','#b9ecff')+lg(u+'lp','#7fd36a','#3f9a3a')+lg(u+'rk','#c4ada3','#86695e',1)+lg(u+'mo','#9bdc7a','#5aa845')+lg(u+'fa','#e8f9ff','#9fe0ff');
@@ -2983,6 +2968,59 @@ function pondSVG(l){const u='p'+(++U2),G=n=>`url(#${u}${n})`;let g='';
   <g fill="#fff" ${HB2}><circle cx="56" cy="122" r="7"/><circle cx="70" cy="126" r="8"/><circle cx="86" cy="121" r="6.5"/></g><circle cx="66" cy="120" r="3" fill="#d6f3ff"/>
   ${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(40,150,9)}${sto(228,146,8)}${tuft(28,140)}`;
  return `<svg viewBox="0 0 240 180" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
+ const DX=46,DY=-14,P=(x,y,d)=>[+(x+DX*d).toFixed(1),+(y+DY*d).toFixed(1)],pt=a=>a.join(' ');
+ const d=lg(u+'f','#f6eefb','#d9c6e6')+lg(u+'s','#cbb6dc','#a98fc2')+lg(u+'t','#fbf7fe','#e3d4ee')+lg(u+'c','#a8d98a','#86c46a')+lg(u+'tw','#f7f1fc','#b79fcf',1)+lg(u+'tb','#ece2f5','#a88ec2',1)+lg(u+'r','#ffb3d0','#d4466f',1)+lg(u+'rb','#f7a3c3','#c13e66',1)+lg(u+'dr','#6b4220','#a06a36')+lg(u+'g','#fff4c4','#ffc94d')+lg(u+'k','#f3eafa','#d8c5e6')+lg(u+'ks','#c8b2da','#a68bbf');
+ const FL=26,FR=128,BY=188,WT=112;            /* front face of the curtain wall */
+ const tower=(cx,base,top,r,apex,body,roof,flag,win)=>{const m=[];for(let i=0;i<=6;i++){const a=Math.PI*i/6,x=cx-Math.cos(a)*r,y=top+Math.sin(a)*r*.3;m.push(`<rect x="${(x-3.2).toFixed(1)}" y="${(y-7).toFixed(1)}" width="6.4" height="8" rx="1.2" fill="${G(body)}" ${HB2}/>`)}
+  return `<path d="M${cx-r} ${top}V${base}A${r} ${r*.3} 0 0 0 ${cx+r} ${base}V${top}Z" fill="${G(body)}" ${HB}/>${hl2(`M${cx-r*.62} ${top+8}V${base-6}`,2.5)}
+  ${win?`<path d="M${cx-5} ${top+36}V${top+26}A5 5 0 0 1 ${cx+5} ${top+26}V${top+36}Z" fill="${G('g')}" ${HB2}/>`:''}
+  <path d="M${cx-r+1} ${top-3}L${cx} ${apex}L${cx+r-1} ${top-3}A${r-1} ${(r-1)*.3} 0 0 1 ${cx-r+1} ${top-3}Z" fill="${G(roof)}" ${HB}/>${hl2(`M${cx-r*.55} ${top-8}L${cx-2} ${apex+10}`,2.5)}
+  <path d="M${cx} ${apex}V${apex-12}" ${HB2}/><path class="flg" d="M${cx} ${apex-12}L${cx+13} ${apex-8.5}L${cx} ${apex-5}Z" fill="${flag}" ${HB2}/>
+  <ellipse cx="${cx}" cy="${top}" rx="${r}" ry="${r*.3}" fill="none" ${HB2}/>${m.join('')}`};
+ const merF=(x0,x1,y)=>{let s='';for(let x=x0+2;x<x1-6;x+=11)s+=`<rect x="${x}" y="${y-8}" width="7" height="8" rx="1.2" fill="${G('f')}" ${HB2}/>`;return s};
+ const merS=(x,y,d0,d1)=>{let s='';for(let k=d0;k<d1-.05;k+=.2){const a=P(x,y,k),b=P(x,y,k+.12);s+=`<path d="M${pt(a)}L${pt(b)}L${b[0]} ${b[1]-8}L${a[0]} ${a[1]-8}Z" fill="${G('s')}" ${HB2}/>`}return s};
+ /* ground shadow cast to the back-right (light from upper left) */
+ let g=`<path d="M16 192L150 192L196 178L190 170L60 170Z" fill="#000" opacity=".12"/>`;
+ /* back towers: base sits higher (further away) */
+ g+=tower(FL+DX,BY+DY,70,15,24,'tb','rb','#7cc35a',0);
+ /* wall tops: walkway + sunken courtyard */
+ const tl=[FL,WT],tr=[FR,WT],br=P(FR,WT,1),bl=P(FL,WT,1);
+ g+=`<path d="M${pt(tl)}L${pt(bl)}L${pt(br)}L${pt(tr)}Z" fill="${G('t')}" ${HB}/>`;
+ const c1=P(FL+12,WT,.28),c2=P(FR-10,WT,.28),c3=P(FR-10,WT,.82),c4=P(FL+12,WT,.82);
+ g+=`<path d="M${pt(c1)}L${pt(c4)}L${pt(c3)}L${pt(c2)}Z" fill="${G('c')}" ${HB2}/><path d="M${pt(c4)}L${pt(c3)}" stroke="#7d9b6a" stroke-width="2"/>`;
+ /* keep standing in the courtyard */
+ const kL=58,kR=98,kT=50,kd0=.4,kd1=.75,k1=P(kL,kT,kd0),k2=P(kR,kT,kd0),k3=P(kR,kT,kd1),k4=P(kL,kT,kd1),kb=P(kR,WT-2,kd0),kb2=P(kR,WT-2,kd1),kbl=P(kL,WT-2,kd0);
+ g+=`<path d="M${pt(k2)}L${pt(k3)}L${pt(kb2)}L${pt(kb)}Z" fill="${G('ks')}" ${HB}/>
+  <path d="M${pt(k1)}L${pt(k2)}L${pt(kb)}L${pt(kbl)}Z" fill="${G('k')}" ${HB}/>
+  <path d="M${pt(k1)}L${pt(k4)}L${pt(k3)}L${pt(k2)}Z" fill="${G('t')}" ${HB2}/>
+  <path d="M${k1[0]+13} ${k1[1]+30}V${k1[1]+22}A6 6 0 0 1 ${k1[0]+25} ${k1[1]+22}V${k1[1]+30}Z" fill="${G('g')}" ${HB2}/>
+  ${merF(k1[0],k2[0],k1[1])}${merS(k2[0],k2[1],0,(kd1-kd0))}`;
+ /* side face (in shadow) with a skewed window and merlons */
+ g+=`<path d="M${pt(tr)}L${pt(br)}L${pt(P(FR,BY,1))}L${FR} ${BY}Z" fill="${G('s')}" ${HB}/>`;
+ const w1=P(FR,150,.4),w2=P(FR,150,.62);
+ g+=`<path d="M${pt(w1)}L${pt(w2)}L${w2[0]} ${w2[1]-12}A4 4 0 0 0 ${w1[0]} ${w1[1]-13}Z" fill="${G('g')}" ${HB2}/>`;
+ g+=`<path d="M${pt(P(FR,128,.25))}L${pt(P(FR,128,.85))}M${pt(P(FR,170,.3))}L${pt(P(FR,170,.8))}" stroke="#8f74ab" stroke-width="2" stroke-linecap="round"/>`;
+ g+=merS(FR,WT,.1,1);
+ /* back-right tower: in front of the side wall's far end */
+ g+=tower(FR+DX,BY+DY,70,15,24,'tb','rb','#ffd34d',0);
+ /* front face */
+ g+=`<path d="M${FL} ${WT}H${FR}V${BY}H${FL}Z" fill="${G('f')}" ${HB}/>${merF(FL,FR,WT)}
+  <path d="M50 130q8-3 16 0M92 126q8-3 16 0M48 172q8-3 16 0M100 174q8-3 16 0" fill="none" stroke="#c4aed8" stroke-width="2" stroke-linecap="round"/>`;
+ /* gate with depth: opening, inner left jamb, recessed door */
+ const gx=77,gw=16,gs=160;
+ g+=`<defs><clipPath id="${u}cl"><path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}Z"/></clipPath></defs>
+  <path d="M${gx-gw-5} ${BY}V${gs}A${gw+5} ${gw+5} 0 0 1 ${gx+gw+5} ${gs}V${BY}Z" fill="#cdb8de" ${HB}/>
+  <path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}Z" fill="#3b2a1e"/>
+  <g clip-path="url(#${u}cl)"><path d="M${gx-gw} ${BY}V${gs}L${gx-gw+7} ${gs-2.1}V${BY}Z" fill="#9c86b4"/>
+   <path d="M${gx-gw+7} ${BY}V${gs-2}A${gw} ${gw} 0 0 1 ${gx+gw+7} ${gs-2}V${BY}Z" fill="${G('dr')}"/>
+   <path d="M${gx-gw+14} ${gs-14}V${BY}M${gx+3} ${gs-17}V${BY}M${gx+12} ${gs-14}V${BY}M${gx-gw+7} ${gs+4}H${gx+gw+7}M${gx-gw+7} ${gs+16}H${gx+gw+7}" stroke="#4a2e1b" stroke-width="2" opacity=".55"/></g>
+  <path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}" fill="none" ${HB}/>
+  <circle cx="${gx}" cy="${gs-gw-9}" r="5" fill="#ffd34d" ${HB2}/>
+  <path d="M48 150V140A6 6 0 0 1 60 140V150Z" fill="${G('g')}" ${HB2}/><path d="M94 150V140A6 6 0 0 1 106 140V150Z" fill="${G('g')}" ${HB2}/>`;
+ /* front towers at the corners, bases on the front line */
+ g+=tower(FL,BY,86,19,34,'tw','r','#7fd0f0',1)+tower(FR,BY,86,19,34,'tw','r','#ff7aa8',1);
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
 let U2=0;
 var PF={t:0,A:[],busy:0};
 const pfW=(ms,t)=>new Promise(res=>setTimeout(()=>{if(PF.t===t)res()},ms));/* a stopped run just never resumes */
