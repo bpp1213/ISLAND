@@ -54,7 +54,18 @@ node tests/merge.test.js   # 雲端同步三方合併（不需安裝任何套件
 node tests/pics.test.js    # 每張著色圖的每一塊都點得到、塗得上（需要 Playwright）
 node tests/gift.test.js    # 送禮物的收支紀錄（需要 Playwright）
 node tests/kids.test.js    # 1～4 位孩子、模式／頭像、遷移、測試版隔離（需要 Playwright）
+node tests/net.test.js     # 兩台對戰：iPad＋iPhone 開房間、同步分數、斷線（需要 Playwright＋網路）
 ```
+
+## 兩台對戰（手機、iPad、別的家庭）
+
+- 「⚔️ 一起對戰」→「用兩台」→ **家長確認** → 選這台由誰玩 → 一台「開房間」顯示 4 位數號碼，另一台「輸入房間號碼」。
+- 走 Supabase 的即時頻道（Realtime broadcast），**不用建資料表、不用登入**，用頁面上同一把 publishable key。
+- 兩台只互傳：名字（最多 12 字）、寵物種類與階段、分數。收到的名字一律跳脫，不當 HTML。
+- 房間 10 分鐘沒人加入就失效；一個房間只能兩台，第三台會看到「已經有人在玩了」。
+- 對方離開或斷線 7 秒以上，畫面顯示「斷線了」，結果算這台贏。每台只加自己孩子的星星、各扣自己的對戰次數。
+- `?beta=1` 的測試版用不同的頻道，不會跟正式版的人配對。
+- 測試：`node tests/net.test.js`（需要能連到 Supabase）。
 
 ## 孩子人數與測試版
 
