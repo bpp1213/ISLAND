@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="闖關小島">
+<link rel="stylesheet" href="fonts/huninn.css">
 <title>闖關小島</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -18,7 +19,7 @@
 :root{color-scheme:light;--ink:#173a5e;--deep:#0d5b6b;--coral:#ff6f59;--sun:#ffc93c;--paper:#fffdf6;--c:#1b9aaa}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:18px/1.4 "Baloo 2","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:linear-gradient(#8fdcea,#c9f1ef 55%,#ffe7ad);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{margin:0;color:var(--ink);font:18px/1.4 "Huninn","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:linear-gradient(#8fdcea,#c9f1ef 55%,#ffe7ad);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 body[data-kid=lulu]{--c:#ef6f9c;background:linear-gradient(#ffd6e5,#fff1d6 55%,#c9eeb0)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
 button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
@@ -64,8 +65,8 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .pname{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.85);border-radius:99px;padding:4px 14px;font-weight:700}
 .grow{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:max-content;max-width:92%;text-align:center;font-size:16px;color:var(--ink);background:rgba(255,255,255,.85);border-radius:99px;padding:2px 12px}
 .scene:not(.eel) .grow{color:var(--ink);text-shadow:none}
-.acts{display:flex;gap:12px}
-.act{flex:1;background:#fff;border-radius:22px;min-height:64px;font-size:22px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.act{flex:1 1 120px;white-space:nowrap;background:#fff;border-radius:22px;min-height:64px;font-size:22px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;gap:8px}
 .act svg{width:24px}
 .map{display:flex;flex-wrap:wrap;gap:20px 18px;justify-content:center;padding-bottom:30px}
 .stone{width:clamp(118px,15vw,140px);height:clamp(140px,18vw,160px);border-radius:44px 44px 36px 36px;background:#fff;box-shadow:0 9px 0 var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -83,7 +84,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .word{font-size:clamp(58px,9vw,100px);font-weight:800;letter-spacing:.04em;line-height:1}
 .word u{text-decoration:none;color:var(--coral);border-bottom:7px solid;display:inline-block;min-width:.7em;text-align:center}
 .it{font-size:clamp(50px,7vw,74px);line-height:1;padding:4px;position:relative}
-.it.t::after{content:attr(data-n);position:absolute;top:-6px;right:-8px;background:var(--c);color:#fff;border-radius:99px;font:800 22px/34px "Baloo 2",sans-serif;width:34px;height:34px;text-align:center}
+.it.t::after{content:attr(data-n);position:absolute;top:-6px;right:-8px;background:var(--c);color:#fff;border-radius:99px;font:800 22px/34px "Huninn",sans-serif;width:34px;height:34px;text-align:center}
 .it.new{animation:bob 1s ease-in-out infinite}
 .plus{font-size:64px;font-weight:800;color:var(--c);margin:0 6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:980px;width:100%;margin:auto auto 10px}
@@ -172,7 +173,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .opt.zy{font-size:clamp(46px,6.5vw,70px)}
 body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);font-size:clamp(90px,13vw,140px)}
 
-.tray{flex:2.2;display:flex;gap:8px}
+.tray{flex:2.2 1 300px;display:flex;gap:8px}
 .food{flex:1;background:#fff;border-radius:20px;min-height:64px;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;line-height:1.1}
 .food span{font-size:30px;pointer-events:none}.food small{font-size:14px;font-weight:700;display:flex;align-items:center;gap:2px;pointer-events:none}.food small svg{width:14px}
 .ghost{position:fixed;left:0;top:0;font-size:58px;transform:translate(-50%,-50%);pointer-events:none;z-index:30;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
@@ -513,6 +514,9 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .clrow{display:flex;gap:10px}.clrow .btn{flex:1}
 .tin{font:inherit;font-size:18px;border:2px solid #dfe6e9;border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 文字換行：標題平均分行，避免只剩一個字掉到下一行 */
+h1,h2,h3,.sub,.grow,.pname,small{text-wrap:balance}p{text-wrap:pretty}
+button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 /* farm */
 #farm{background:linear-gradient(#cdeffd,#e9f9e4 60%)}
 .fwrap{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:14px 0 6px}
@@ -552,7 +556,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .fi{background:#f6efe2;border-radius:14px;padding:4px 10px;font-size:20px;font-weight:900;display:flex;align-items:center;gap:4px}.fi svg{width:30px;height:30px}
 .fsoon{background:#eee6da;border-radius:22px;padding:12px 16px;font-size:18px;color:#8a7a68;border:3px dashed #c7b8a3;text-align:center}
 .fwal{display:flex;gap:10px}.fw{display:flex;align-items:center;gap:4px}.fw svg{width:26px}
-.ftitle{flex:1;font-size:clamp(20px,3vw,30px);font-weight:900;text-align:center}
+.ftitle{flex:1;min-width:0;font-size:clamp(18px,3vw,30px);font-weight:900;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ffx{position:fixed;z-index:20;pointer-events:none}.ffx svg{width:100%;height:100%;overflow:visible}
 .ffx .crumbs{animation:fCr .7s ease-out forwards;transform-box:view-box;transform-origin:50px 60px}@keyframes fCr{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
 .ffx .snip{animation:fSnip .45s ease-in-out}@keyframes fSnip{50%{transform:translate(58px,36px) rotate(-25deg)}}

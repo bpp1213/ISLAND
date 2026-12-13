@@ -1,7 +1,7 @@
-const C='island-v21',SC='island-stories';const F=['./','index.html','manifest.json','icon-512.png'];
+const C='island-v22',SC='island-stories',FC='island-fonts';const F=['./','index.html','manifest.json','icon-512.png','fonts/huninn.css'];
 // install: always download fresh copies (cache:'reload' skips the browser's HTTP cache)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(f=>fetch(new Request(f,{cache:'reload'})).then(r=>{if(r.ok)return c.put(f,r)}))))) ;self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==SC).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==SC&&x!==FC).map(x=>caches.delete(x)))));self.clients.claim()});
 // the page itself: try the network first (so a new version shows up on the next open), fall back to the cache after 3 s or offline
 function page(req){const fromCache=()=>caches.match('index.html');
  const net=fetch(req,{cache:'no-cache'}).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put('index.html',c))}return r});
@@ -10,4 +10,5 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
  if(e.request.method!=='GET'||u.origin!==location.origin)return;
  if(e.request.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)){e.respondWith(page(e.request));return}
  if(/story-\d+\.json$/.test(u.pathname)){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const c=res.clone();caches.open(SC).then(x=>x.put(e.request,c))}return res}).catch(()=>caches.match(e.request).then(r=>r||new Response('',{status:503,statusText:'offline'}))));return}
+ if(/\/fonts\/huninn\/[^/]+\.woff2$/.test(u.pathname)){e.respondWith(caches.open(FC).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res.ok)c.put(e.request,res.clone());return res}))));return}
  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
