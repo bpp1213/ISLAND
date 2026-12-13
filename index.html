@@ -513,6 +513,65 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .clrow{display:flex;gap:10px}.clrow .btn{flex:1}
 .tin{font:inherit;font-size:18px;border:2px solid #dfe6e9;border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* farm */
+#farm{background:linear-gradient(#cdeffd,#e9f9e4 60%)}
+.fwrap{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:14px 0 6px}
+.fgrid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#8bc47a;border:5px solid #4a2e1b;border-radius:28px;padding:10px;width:min(66vh,56vw);aspect-ratio:1;overflow:hidden}
+.fplot{position:relative;background:none;padding:0;border-radius:18px;touch-action:none;-webkit-user-select:none;user-select:none}
+.fplot svg{width:100%;height:100%;display:block;overflow:visible}
+.fpl{transform-origin:50px 66px;transform-box:view-box;transition:transform .6s}
+.fplot.ripe .fpl{animation:fRipe 1.6s ease-in-out infinite}
+@keyframes fRipe{50%{filter:brightness(1.12)}}
+.fspark{animation:fTw 1.4s ease-in-out infinite}
+@keyframes fTw{50%{opacity:.3}}
+.fbar{position:absolute;left:22%;right:22%;bottom:4%;height:9%;background:#fff;border:2px solid #4a2e1b;border-radius:99px}
+.fbar b{display:block;height:100%;background:#7cc46a;border-radius:99px}
+.fbar.slow b{background:#f5a042}.fbar em{position:absolute;right:-4px;top:50%;transform:translate(100%,-50%);font-style:normal;font-size:16px}
+.fready{position:absolute;left:50%;top:2%;transform:translateX(-50%);background:#fff;border:3px solid #4a2e1b;border-radius:14px;padding:1px 8px;font-size:clamp(11px,1.6vw,16px);font-weight:900;white-space:nowrap;animation:fBob 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes fBob{50%{transform:translate(-50%,-4px)}}
+.fbub{position:absolute;left:50%;top:6%;transform:translateX(-50%);background:#fff;border:3px solid #4a2e1b;border-radius:14px;padding:2px 10px;font-size:clamp(12px,1.7vw,17px);font-weight:900;white-space:nowrap;z-index:3;pointer-events:none}
+.fbub.time{background:#e8f4ff}
+.ffloat{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-weight:900;font-size:20px;color:#c2410c;display:flex;align-items:center;gap:2px;animation:fUp 1.2s ease-out forwards;z-index:3;pointer-events:none}.ffloat svg{width:22px}
+@keyframes fUp{to{transform:translate(-50%,-50px);opacity:0}}
+.fplot.watered svg{animation:fWet .6s}@keyframes fWet{40%{transform:scale(1.04)}}
+.fplot.planted .fpl{animation:pop .4s}
+.go-weed{animation:fWeed .8s ease-in forwards}@keyframes fWeed{30%{transform:translateY(-6px)}100%{transform:translateY(-40px);opacity:0}}
+.go-bug{animation:fBug .9s ease-in forwards}@keyframes fBug{100%{transform:translate(30px,-70px);opacity:0}}
+.fbfly{position:absolute;width:44px;top:20%;left:-60px;pointer-events:none;animation:fFly 26s linear infinite}
+.fbfly svg{width:100%;animation:fFlap .35s ease-in-out infinite alternate}
+@keyframes fFly{0%{transform:translate(0,0)}25%{transform:translate(25vw,-30px)}50%{transform:translate(50vw,40px)}100%{transform:translate(110vw,-20px)}}
+@keyframes fFlap{to{transform:scaleY(.6)}}
+.fside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ftools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ftool{background:#fff;border-radius:20px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.ftool svg{width:clamp(40px,6vw,60px);height:clamp(40px,6vw,60px)}
+.ftool.on{background:#fff3c4;outline:4px solid #f5b021}
+.fbox{background:#fff;border-radius:22px;padding:12px 16px;box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.fbox h3{margin:0 0 8px;font-size:20px}
+.finv{display:flex;flex-wrap:wrap;gap:8px;min-height:40px;align-items:center}
+.fi{background:#f6efe2;border-radius:14px;padding:4px 10px;font-size:20px;font-weight:900;display:flex;align-items:center;gap:4px}.fi svg{width:30px;height:30px}
+.fsoon{background:#eee6da;border-radius:22px;padding:12px 16px;font-size:18px;color:#8a7a68;border:3px dashed #c7b8a3;text-align:center}
+.fwal{display:flex;gap:10px}.fw{display:flex;align-items:center;gap:4px}.fw svg{width:26px}
+.ftitle{flex:1;font-size:clamp(20px,3vw,30px);font-weight:900;text-align:center}
+.ffx{position:fixed;z-index:20;pointer-events:none}.ffx svg{width:100%;height:100%;overflow:visible}
+.ffx .crumbs{animation:fCr .7s ease-out forwards;transform-box:view-box;transform-origin:50px 60px}@keyframes fCr{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+.ffx .snip{animation:fSnip .45s ease-in-out}@keyframes fSnip{50%{transform:translate(58px,36px) rotate(-25deg)}}
+.flab{position:absolute;left:50%;top:-6%;transform:translateX(-50%);background:#fff3c4;border:3px solid #4a2e1b;border-radius:12px;padding:1px 8px;font-size:16px;white-space:nowrap;color:#c2410c}
+.fmcard{background:#fffdf6;border-radius:30px;padding:22px 24px;max-width:640px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;max-height:92vh;overflow-y:auto}
+.fmcard h3{margin:0;font-size:28px}
+.fseeds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fseed{background:#fff;border:3px solid #efe6d6;border-radius:20px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fseed svg{width:54px;height:54px}.fseed b{font-size:20px}.fseed small{font-size:13px;opacity:.75}
+.fseed.no{opacity:.45}.fpr{display:flex;align-items:center;gap:3px;font-weight:900;font-size:18px}.fpr svg{width:20px}
+.fx{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:17px;margin-top:12px}.fx .btn{display:flex;align-items:center;gap:4px}.fx svg{width:20px}
+.fwal2{display:flex;justify-content:center;gap:16px;font-weight:900;font-size:20px;margin-top:8px}
+.fqh{margin:0;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900}.fqh svg{width:30px}
+.fqs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:80px;align-items:center}.fqs svg{width:clamp(50px,9vw,80px);height:clamp(50px,9vw,80px)}
+.fsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.fsum svg{width:clamp(36px,6vw,54px)!important;height:clamp(36px,6vw,54px)!important}.fsum em{font-style:normal;font-size:40px;font-weight:900;margin:0 6px}
+.fqo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fqo .btn{font-size:28px;min-height:70px}
+.fqo .btn.ok{background:#7cc46a;color:#fff}.fqo .btn.no{opacity:.4}
+.fqg{margin:0;font-weight:900;color:#2f9e5b;display:flex;align-items:center;justify-content:center;gap:4px}.fqg svg{width:24px}
+@media (orientation:portrait){.fwrap{grid-template-columns:1fr;justify-items:center}.fgrid{width:min(92vw,56vh)}.fside{width:min(92vw,640px)}}
 </style>
 </head>
 <body>
@@ -530,6 +589,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
  <linearGradient id="ga-wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d08a4a"/><stop offset="1" stop-color="#9a5a26"/></linearGradient>
  <linearGradient id="ga-gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d2db"/><stop offset="1" stop-color="#8d99a6"/></linearGradient>
  <linearGradient id="ga-dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a5c"/><stop offset="1" stop-color="#121218"/></linearGradient>
+<linearGradient id="f-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8703f"/><stop offset="1" stop-color="#7a4a22"/></linearGradient><linearGradient id="f-soilw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d4f2a"/><stop offset="1" stop-color="#55331a"/></linearGradient><linearGradient id="f-lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe07a"/><stop offset="1" stop-color="#3fae55"/></linearGradient><linearGradient id="f-lf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ec8e"/><stop offset="1" stop-color="#5cc062"/></linearGradient><linearGradient id="f-car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb05a"/><stop offset="1" stop-color="#f0701f"/></linearGradient><linearGradient id="f-stw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a86"/><stop offset="1" stop-color="#e2353f"/></linearGradient><linearGradient id="f-tom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a6a"/><stop offset="1" stop-color="#e0402c"/></linearGradient><linearGradient id="f-pum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb24d"/><stop offset="1" stop-color="#f07a12"/></linearGradient><linearGradient id="f-corn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#f5b021"/></linearGradient><linearGradient id="f-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#f5a700"/></linearGradient><linearGradient id="f-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f08a"/><stop offset="1" stop-color="#7cc44a"/></linearGradient><linearGradient id="f-can" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#3b8fe0"/></linearGradient><linearGradient id="f-bag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c48a"/><stop offset="1" stop-color="#b8834a"/></linearGradient>
 </defs></svg>
 
 <section class="scr on" id="home">
@@ -561,7 +621,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
   <div class="top"><button class="ib" id="hubBack" aria-label="回地球"></button><div class="tbar"><i></i><b></b></div><div class="wallet" id="wal"></div></div>
   <div class="hub">
     <div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="shopBtn"></button></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button></div></div>
     <div><div class="tabs" id="tabs"></div><div class="map" id="map" style="margin-top:18px"></div></div>
   </div>
 </section>
@@ -619,9 +679,24 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
     <div class="row2"><button class="act" id="again">再玩一次</button><button class="act main" id="toHub">回小島</button></div></div>
 </section>
 
+<section class="scr" id="farm">
+  <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
+  <div class="fwrap">
+    <div class="fgrid" id="fGrid"></div>
+    <div class="fside">
+      <div class="ftools" id="fTools"></div>
+      <div class="fbox"><h3>🧺 我的倉庫</h3><div class="finv" id="fInv"></div></div>
+      <div class="fsoon">🏪 菜市場（可以買賣）　即將開放</div>
+      <div class="fsoon">🐔🐄 動物牧場　即將開放</div>
+    </div>
+  </div>
+</section>
+<div class="mod" id="fSeed"><div class="fmcard"><h3>🌱 要種什麼呢？</h3><div id="fSeedBody"></div><button class="btn" data-close>取消</button></div></div>
+<div class="mod" id="fQ"><div class="fmcard" id="fQBody"></div></div>
+
 <section class="scr" id="sleep">
   <div class="res"><div class="scene" id="sleepScene"></div><h2>今天的遊戲時間到囉！</h2><p class="sub" id="sleepS"></p>
-    <div class="row2"><button class="act main" data-go="home">回首頁</button></div></div>
+    <div class="row2"><button class="act" id="sleepFarm">🌱 去農場看看</button><button class="act main" data-go="home">回首頁</button></div></div>
 </section>
 
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
@@ -1997,6 +2072,199 @@ function endPop(){P.run=false;clearPop();const k=K(),before=stageOf(k),L=P.L,sc=
 }
 $('#toHub').onclick=()=>{renderHub();show('hub')};
 
+/* ---------- 小島農場：每個孩子一塊 3×3 田，不算遊戲時間 ---------- */
+const FH=3600e3;
+const CROPS={
+ carrot:{n:'紅蘿蔔',en:'carrot',h:24,seed:5,y:1,ug:1},
+ strawberry:{n:'草莓',en:'strawberry',h:36,seed:10,y:3,re:1},
+ corn:{n:'玉米',en:'corn',h:48,seed:5,y:2},
+ tomato:{n:'番茄',en:'tomato',h:36,seed:6,y:3,re:1},
+ pumpkin:{n:'南瓜',en:'pumpkin',h:72,seed:16,y:1},
+ sunflower:{n:'向日葵',en:'sunflower',h:48,seed:9,y:1}
+};
+const CROPK=Object.keys(CROPS);
+const FSTG=[0,.08,.2,.4,.65,1];
+const FM=(()=>{const B='#4a2e1b',S=`stroke="${B}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
+ const leaf=(x,y,a,s=1,f='url(#f-lf)')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C-9-6-9-20 0-28C9-20 9-6 0 0Z" fill="${f}" ${S}/><path d="M0-3V-22" stroke="#2f8a45" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+ const soil=w=>`<rect x="6" y="56" width="88" height="38" rx="12" fill="url(#f-soil${w?'w':''})" ${S}/><path d="M16 70h20M46 66h14M68 72h18M24 82h16M54 84h22" stroke="${w?'#3d2412':'#5e3819'}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`;
+ const spark=(x,y,s=1)=>`<path class="fspark" transform="translate(${x} ${y}) scale(${s})" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="#fff59d" stroke="${B}" stroke-width="1.6" stroke-linejoin="round"/>`;
+ const drop=(x,y)=>`<path d="M${x} ${y}q-5 8 0 11q5-3 0-11z" fill="#aee0ff" stroke="#3b8fe0" stroke-width="1.8"/>`;
+ const stem=h=>`<path d="M50 66V${66-h}" stroke="${B}" stroke-width="6.5" stroke-linecap="round"/><path d="M50 66V${66-h}" stroke="#4fb35a" stroke-width="3" stroke-linecap="round"/>`;
+ const FR={
+  carrot:st=>st===5?`<path d="M41 67Q41 58 50 57Q59 58 59 67Z" fill="url(#f-car)" ${S}/><path d="M45 63h4" stroke="#c4521a" stroke-width="1.8" stroke-linecap="round"/>`:'',
+  strawberry:st=>st<4?'':[[34,50],[64,46],[50,56]].map(([x,y])=>`<path d="M${x} ${y-8}q-9 2-8 9 2 9 8 12 6-3 8-12 1-7-8-9z" fill="${st===4?'url(#f-gr)':'url(#f-stw)'}" ${S}/><path d="M${x-5} ${y-8}l5 3 5-3" stroke="#2f8a45" stroke-width="2.4" fill="none" stroke-linecap="round"/>${st===5?`<circle cx="${x-2}" cy="${y+1}" r="1" fill="#ffe680"/><circle cx="${x+3}" cy="${y-2}" r="1" fill="#ffe680"/>`:''}`).join(''),
+  tomato:st=>st<4?'':[[36,40],[62,32],[56,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${st===4?'url(#f-gr)':'url(#f-tom)'}" ${S}/><path d="M${x-3} ${y-7}l3 2 3-2" stroke="#2f8a45" stroke-width="2.2" fill="none"/><path d="M${x-4} ${y-3}q1-2 3-2" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/>`).join(''),
+  pumpkin:st=>{if(st<3)return'';const s=[0,0,0,.45,.7,1][st];return `<g transform="translate(58 66) scale(${s})"><ellipse cx="0" cy="-12" rx="20" ry="15" fill="url(#f-pum)" ${S}/><path d="M-7-26Q-11-12-7 2M7-26Q11-12 7 2M0-27V3" stroke="${B}" stroke-width="2" fill="none" opacity=".55"/><path d="M0-27q1-6 5-8" stroke="${B}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-13-20q3-4 7-5" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></g>`},
+  corn:st=>st<4?'':`<g transform="translate(56 30)"><ellipse rx="6.5" ry="15" fill="${st===4?'url(#f-gr)':'url(#f-corn)'}" ${S}/>${[-8,-3,2,7].map(y=>`<path d="M-4 ${y}h8" stroke="${st===4?'#5c9a2e':'#d99a10'}" stroke-width="1.6"/>`).join('')}<path d="M-5 14Q-12 0-6-16M5 14Q12 0 6-16" fill="none" stroke="#4fb35a" stroke-width="3" stroke-linecap="round"/></g>${st===5?`<path d="M56 14q-3-8 0-12M58 14q4-7 2-12" stroke="#c98a2a" stroke-width="2" fill="none"/>`:''}`,
+  sunflower:st=>{if(st<3)return'';if(st===3)return `<circle cx="50" cy="20" r="6" fill="url(#f-gr)" ${S}/>`;const s=st===4?.6:1;return `<g transform="translate(50 20) scale(${s})">${[...Array(10)].map((_,i)=>`<ellipse rx="4.5" ry="9" fill="url(#f-sun)" ${S} transform="rotate(${i*36}) translate(0 -12)"/>`).join('')}<circle r="9" fill="#8a5a2b" ${S}/><circle cx="-3" cy="-3" r="1.4" fill="#d9a066"/><circle cx="3" cy="1" r="1.4" fill="#d9a066"/></g>`}
+ };
+ const TALL={corn:[0,4,14,28,38,40],sunflower:[0,4,14,26,36,40],tomato:[0,4,10,18,24,26]};
+ /* plant only (no soil); st 0..5 */
+ function plant(c,st){let g='';
+  if(st===0)return `<ellipse cx="50" cy="64" rx="13" ry="5" fill="#8c5a2e" ${S}/><ellipse cx="45" cy="62" rx="2.4" ry="1.6" fill="#f3d9a4"/><ellipse cx="53" cy="63" rx="2.4" ry="1.6" fill="#f3d9a4"/>`;
+  const tall=TALL[c];if(tall&&st>=2)g+=stem(tall[st]);
+  if(st===1)return g+leaf(50,66,-35,.45,'url(#f-lf2)')+leaf(50,66,35,.45,'url(#f-lf2)');
+  const s=[0,0,.62,.8,.92,1][st],top=tall?66-tall[st]*.55:66;
+  if(c==='pumpkin')g+=leaf(36,66,-60,s)+leaf(64,66,60,s*.9)+leaf(44,66,-20,s);
+  else if(c==='strawberry')g+=leaf(50,66,-45,s)+leaf(50,66,45,s)+leaf(50,66,-10,s*.9)+leaf(50,66,15,s*.9);
+  else if(c==='carrot'){const k=[0,0,.6,.82,1,1.12][st];
+   if(st>=4)g+=`<ellipse cx="50" cy="67" rx="${st===4?15:18}" ry="6" fill="#b07a45" ${S} stroke-width="2.6"/>`;
+   g+=[[-32,1],[0,1.08],[32,1]].concat(st>=3?[[-55,.8],[55,.8]]:[]).concat(st>=5?[[-14,1.02],[16,1.02]]:[]).map(([a,m])=>leaf(50,64,a,k*m)).join('')}
+  else if(tall)g+=leaf(50,top+6,-55,s*.8)+leaf(50,top,55,s*.8)+(st>=3?leaf(50,top-8,-40,s*.7):'');
+  if(st===3&&c==='strawberry')g+=`<circle cx="66" cy="34" r="4" fill="#fff" ${S}/><circle cx="66" cy="34" r="1.6" fill="#ffd23f"/>`;
+  if(st===3&&c==='tomato')g+=`<circle cx="38" cy="38" r="3.5" fill="#ffe14d" ${S}/>`;
+  return g+FR[c](st)}
+ const weed=`<g class="fweed"><path d="M18 74q-3-11 2-17M20 74q4-9 10-11M18 74q-7-6-11-6" stroke="${B}" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M18 74q-3-11 2-17M20 74q4-9 10-11M18 74q-7-6-11-6" stroke="#6cbf3f" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>`;
+ const bug=`<g class="fbug"><g transform="translate(76 50)"><circle cx="-8" cy="2" r="4.6" fill="#9ad65a" ${S} stroke-width="2.2"/><circle cx="-2" cy="0" r="5" fill="#9ad65a" ${S} stroke-width="2.2"/><circle cx="5" cy="-2" r="5.6" fill="#b6e46e" ${S} stroke-width="2.2"/><circle cx="6.5" cy="-3.5" r="1.3" fill="${B}"/><path d="M5-7l-1-4M8-7l2-4" stroke="${B}" stroke-width="1.6" stroke-linecap="round"/></g></g>`;
+ const whole=(s=1)=>`<g transform="scale(${s})">${[-30,0,30].map(a=>leaf(0,-22,a,.95)).join('')}<path d="M-12-24Q-11 4 0 22Q11 4 12-24Q0-30-12-24Z" fill="url(#f-car)" ${S}/><path d="M-7-12h5M2-4h6M-4 6h4" stroke="#c4521a" stroke-width="1.8" stroke-linecap="round"/></g>`;
+ const icon=c=>`<svg viewBox="0 0 40 40" aria-hidden="true">${({
+  carrot:`<g transform="translate(20 12)"><path d="M0-2Q-6-10-4-12M0-2Q0-12 2-13M0-2Q6-9 6-11" stroke="#3fae55" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-7 0Q-6 16 0 24Q6 16 7 0Q0-4-7 0Z" fill="url(#f-car)" ${S} stroke-width="2.4"/></g>`,
+  strawberry:`<path d="M20 10q-12 2-11 12 2 11 11 15 9-4 11-15 1-10-11-12z" fill="url(#f-stw)" ${S} stroke-width="2.4"/><path d="M13 10l7 4 7-4" stroke="#2f8a45" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="22" r="1.3" fill="#ffe680"/><circle cx="23" cy="26" r="1.3" fill="#ffe680"/><circle cx="21" cy="19" r="1.3" fill="#ffe680"/>`,
+  corn:`<path d="M14 34Q8 22 13 8M26 34Q32 22 27 8" fill="url(#f-lf)" ${S} stroke-width="2.4"/><ellipse cx="20" cy="18" rx="7" ry="13" fill="url(#f-corn)" ${S} stroke-width="2.4"/><path d="M16 14h8M16 19h8M16 24h8" stroke="#d99a10" stroke-width="1.4"/>`,
+  tomato:`<circle cx="20" cy="22" r="12" fill="url(#f-tom)" ${S} stroke-width="2.4"/><path d="M14 11l6 4 6-4M20 15V9" stroke="#2f8a45" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M13 18q2-3 5-3" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`,
+  pumpkin:`<ellipse cx="20" cy="24" rx="15" ry="11" fill="url(#f-pum)" ${S} stroke-width="2.4"/><path d="M15 14Q12 24 15 34M25 14Q28 24 25 34" stroke="${B}" stroke-width="1.8" fill="none" opacity=".5"/><path d="M20 13q1-5 5-7" stroke="${B}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
+  sunflower:`<g transform="translate(20 20)">${[...Array(10)].map((_,i)=>`<ellipse rx="3.6" ry="7" fill="url(#f-sun)" ${S} stroke-width="1.8" transform="rotate(${i*36}) translate(0 -9)"/>`).join('')}<circle r="7" fill="#8a5a2b" ${S} stroke-width="2"/></g>`})[c]}</svg>`;
+ const coin=`<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="url(#ga-gd)" stroke="${B}" stroke-width="2.4"/><path d="M15 9v12M12 12h5a2 2 0 010 4h-4a2 2 0 000 4h5" stroke="${B}" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
+ const tools={
+  water:`<svg viewBox="0 0 60 60"><path d="M40 30L54 18" stroke="${B}" stroke-width="8" stroke-linecap="round"/><path d="M40 30L54 18" stroke="#3b8fe0" stroke-width="4" stroke-linecap="round"/><rect x="10" y="22" width="32" height="28" rx="8" fill="url(#f-can)" ${S}/><path d="M18 22q8-12 16 0" fill="none" ${S}/>${drop(56,26)}</svg>`,
+  weed:`<svg viewBox="0 0 60 60"><path d="M30 50q-8-16 0-30M30 50q10-14 20-16M30 50q-12-8-20-8" stroke="${B}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 50q-8-16 0-30M30 50q10-14 20-16M30 50q-12-8-20-8" stroke="#6cc04a" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>`,
+  net:`<svg viewBox="0 0 60 60"><g transform="translate(36 22) rotate(30)"><path d="M0 34V8" stroke="${B}" stroke-width="7" stroke-linecap="round"/><path d="M0 34V8" stroke="#d08a4a" stroke-width="3.6" stroke-linecap="round"/><ellipse rx="13" ry="11" fill="#e8f4ff" ${S}/><path d="M-9-6L9 6M-9 6L9-6M0-11V11" stroke="#9cc4e8" stroke-width="1.4"/></g></svg>`,
+  seed:`<svg viewBox="0 0 60 60"><path d="M14 22Q12 52 30 52Q48 52 46 22Z" fill="url(#f-bag)" ${S}/><path d="M16 22Q30 14 44 22" fill="none" ${S}/><path d="M22 14q8 6 16 0" fill="none" ${S}/><circle cx="26" cy="36" r="3" fill="#f3d9a4" ${S} stroke-width="2"/><circle cx="35" cy="40" r="3" fill="#f3d9a4" ${S} stroke-width="2"/></svg>`};
+ const scis=`<g><circle cx="-6" cy="8" r="4" fill="#fff" ${S} stroke-width="2.2"/><circle cx="6" cy="8" r="4" fill="#fff" ${S} stroke-width="2.2"/><path d="M-4 5L4-12M4 5L-4-12" ${S} stroke-width="3"/></g>`;
+ const fly=`<g><path d="M0 0C-10-12-16 2-4 4M0 0C10-12 16 2 4 4" fill="#ffb3d1" ${S} stroke-width="2"/><path d="M0 0C-8 10-12 2-3 4M0 0C8 10 12 2 3 4" fill="#ffd6e7" ${S} stroke-width="2"/><path d="M0-4V6" stroke="${B}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+ return {soil,plant,spark,drop,weed,bug,whole,icon,coin,tools,scis,fly}})();
+
+const fhash=(s,h)=>{let x=(Math.imul(s|0,2654435761)^Math.imul(h|0,40503))>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;return (x>>>0)/4294967296};
+const fday=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+/* 進度只由「種下時間、澆水日、清除時間」算出來，不會因為開著畫面而改存檔（雲端同步不衝突） */
+function fgrow(pl,now){const C=CROPS[pl.c],dur=C.h*FH,w=pl.w||[],cl=(pl.cl||[]).slice().sort((a,b)=>a-b);
+ let p=pl.p0||0,t=pl.t,pest=null,ci=0,n=0;
+ while(ci<cl.length&&cl[ci]<=t)ci++;
+ while(t<now&&p<1&&n++<800){
+  const hb=pl.t+(Math.floor((t-pl.t)/FH)+1)*FH;let end=Math.min(now,hb);
+  if(pest&&ci<cl.length&&cl[ci]<end)end=Math.max(t,cl[ci]);
+  const m=(w.includes(fday(t))?1.3:1)*(pest?.5:1);p+=(end-t)*m/dur;t=end;
+  if(p>=1){p=1;break}
+  if(pest&&ci<cl.length&&cl[ci]<=t){pest=null;ci++}else if(!pest)while(ci<cl.length&&cl[ci]<=t)ci++;
+  if(t===hb&&!pest&&p>.08){const r=fhash(pl.s,Math.round((t-pl.t)/FH));pest=r<.03?'weed':r<.05?'bug':null}}
+ if(p>=1)pest=null;
+ const m=(w.includes(fday(now))?1.3:1)*(pest?.5:1);
+ return {p,pest,left:(1-p)*dur/m,wet:w.includes(fday(now))}}
+const fstage=p=>p>=1?5:FSTG.findIndex((v,i)=>p<FSTG[i+1]);
+const FA=()=>{const k=K();if(!k.farm)k.farm={c:30,p:Array(9).fill(null),inv:{}};const f=k.farm;if(!Array.isArray(f.p)||f.p.length!==9)f.p=Array(9).fill(null);f.inv=f.inv||{};f.c=nz(f.c);return f};
+const F={tool:null,from:'hub',busy:0,pull:{}};
+const fleft=ms=>{if(ms<30*60e3)return['快好了！','Almost ready!','✨'];if(ms>8*FH)return['睡一覺就好了','Ready after a good sleep','🌙'];const h=Math.floor(ms/FH),mi=Math.round((ms%FH)/60e3/10)*10;return[h?`還要 ${h} 小時${mi?` ${mi} 分`:''}`:`還要 ${mi} 分鐘`,h?`${h} hour${h>1?'s':''}${mi?` ${mi} minutes`:''} to go`:`${mi} minutes to go`,'⏰']};
+const fdur=h=>h%24?`${Math.floor(h/24)?Math.floor(h/24)+' 天':''}${h%24===12?'半':h%24+' 小時'}`:`${h/24} 天`;
+
+function openFarm(from){F.from=from||screen;F.tool=null;FA();save();show('farm');renderFarm();const k=K();T(`歡迎來到${k.name}的農場！`,`Welcome to ${k.name}'s farm!`)}
+function plotHTML(pl,i,now){if(!pl)return `<button class="fplot empty" data-i="${i}" aria-label="空地"><svg viewBox="0 0 100 100">${FM.soil()}<path d="M50 63v12M44 69h12" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg></button>`;
+ const g=fgrow(pl,now),st=fstage(g.p),lo=FSTG[st],hi=FSTG[Math.min(5,st+1)],sub=st>=5?1:(g.p-lo)/(hi-lo),sc=(.86+.14*sub).toFixed(3);
+ return `<button class="fplot${st===5?' ripe':''}${g.pest?' pest':''}" data-i="${i}" aria-label="${CROPS[pl.c].n}"><svg viewBox="0 0 100 100">${FM.soil(g.wet)}<g class="fpl" style="transform:scale(${sc})">${FM.plant(pl.c,st)}</g>${g.pest==='weed'?FM.weed:''}${g.pest==='bug'?FM.bug:''}${g.wet&&st<5?FM.drop(18,46)+FM.drop(82,40):''}${st===5?FM.spark(14,20)+FM.spark(86,26,.8):''}</svg>${st<5?`<i class="fbar${g.pest?' slow':''}"><b style="width:${Math.max(4,g.p*100).toFixed(1)}%"></b>${g.pest?'<em>🐌</em>':''}</i>`:`<span class="fready">可以收成！</span>`}</button>`}
+function renderFarm(){const k=K(),f=FA(),now=Date.now();
+ $('#fTitle').textContent=`${k.name} 的農場`;
+ $('#fWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
+ $('#fGrid').innerHTML=f.p.map((pl,i)=>plotHTML(pl,i,now)).join('')+'<div class="fbfly">'+`<svg viewBox="-16 -14 32 24">${FM.fly}</svg>`+'</div>';
+ $('#fTools').innerHTML=[['seed','種子'],['water','澆水'],['weed','拔草'],['net','捕蟲網']].map(([t,n])=>`<button class="ftool${F.tool===t?' on':''}" data-t="${t}">${FM.tools[t]}<b>${n}</b></button>`).join('');
+ const inv=CROPK.filter(c=>f.inv[c]>0);
+ $('#fInv').innerHTML=inv.length?inv.map(c=>`<span class="fi" data-c="${c}">${FM.icon(c)}×${f.inv[c]}</span>`).join(''):'<span class="hint">還沒有收成，快去種東西吧！</span>'}
+function fsave(){save();renderFarm()}
+function fbubble(i,txt,cls=''){const el=$(`#fGrid .fplot[data-i="${i}"]`);if(!el)return;const b=document.createElement('span');b.className='fbub '+cls;b.textContent=txt;el.appendChild(b);setTimeout(()=>b.remove(),3000)}
+function ffloat(i,txt){const el=$(`#fGrid .fplot[data-i="${i}"]`);if(!el)return;const b=document.createElement('span');b.className='ffloat';b.innerHTML=txt;el.appendChild(b);setTimeout(()=>b.remove(),1300)}
+$('#fTools').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;
+ if(t==='seed'){F.tool=null;renderFarm();const i=FA().p.findIndex(x=>!x);if(i<0){boop();T('田都種滿了，等收成吧！','The farm is full. Wait for the harvest!');return}return openSeeds(i)}
+ F.tool=F.tool===t?null:t;tone(600,.08);renderFarm();
+ if(F.tool)T({water:['澆水壺準備好了，點植物澆水！','Tap a plant to water it!'],weed:['點有雜草的地方拔草！','Tap the weeds to pull them!'],net:['點有蟲蟲的地方抓蟲！','Tap the bugs to catch them!']}[t][0],{water:'Tap a plant to water it!',weed:'Tap the weeds to pull them!',net:'Tap the bugs to catch them!'}[t])};
+$('#fGrid').addEventListener('click',e=>{const b=e.target.closest('.fplot');if(!b||F.busy)return;if(Date.now()-(F.pulled||0)<450)return;
+ const i=+b.dataset.i,f=FA(),pl=f.p[i],now=Date.now();
+ if(!pl){if(F.tool&&F.tool!=='water'){boop();return}return openSeeds(i)}
+ const g=fgrow(pl,now),st=fstage(g.p);
+ if(F.tool==='weed'&&g.pest==='weed')return fclear(i,'weed');
+ if(F.tool==='net'&&g.pest==='bug')return fclear(i,'bug');
+ if(st===5)return CROPS[pl.c].ug?fpullTap(i):fcut(i);
+ if(F.tool==='water'){if(g.wet){boop();fbubble(i,'今天澆過水囉');T('今天已經澆過水囉','Already watered today');return}
+  (pl.w=pl.w||[]).push(today());pl.w=pl.w.slice(-6);fsave();const el=$(`#fGrid .fplot[data-i="${i}"]`);el&&el.classList.add('watered');
+  tone(900,.08,'sine');tone(1100,.08,'sine',.08);tone(1300,.1,'sine',.16);T('澆水囉！今天會長快一點！','Watered! It will grow faster today!');return}
+ if(g.pest){boop();const w=g.pest==='weed';fbubble(i,w?'有雜草！用拔草工具':'有蟲蟲！用捕蟲網');T(w?'長雜草了，用拔草工具把它拔掉！':'有蟲蟲！用捕蟲網把牠抓走！',w?'Weeds! Use the weed tool!':'A bug! Use the net!');return}
+ const [z,en,ic]=fleft(g.left);fbubble(i,ic+' '+z,'time');T(z,en)});
+function fclear(i,kind){const f=FA(),pl=f.p[i],now=Date.now();(pl.cl=pl.cl||[]).push(now);pl.cl=pl.cl.slice(-20);f.c+=1;save();
+ const el=$(`#fGrid .fplot[data-i="${i}"]`),g=el&&el.querySelector(kind==='weed'?'.fweed':'.fbug');F.busy=1;
+ if(g)g.classList.add(kind==='weed'?'go-weed':'go-bug');
+ if(kind==='weed'){tone(300,.08,'triangle');tone(520,.12,'triangle',.1);T('拔起來了！','Pulled it out!')}else{tone(700,.08);tone(1000,.1,'sine',.1);tone(1300,.12,'sine',.2);T('抓到了！放牠回家囉！','Got it! Let it go home!')}
+ ffloat(i,`+1${FM.coin}`);setTimeout(()=>{F.busy=0;renderFarm()},900)}
+
+/* 種子 */
+function openSeeds(i){const k=K(),f=FA();F.seedAt=i;
+ $('#fSeedBody').innerHTML=`<div class="fseeds">${CROPK.map(c=>{const C=CROPS[c],ok=f.c>=C.seed;return `<button class="fseed${ok?'':' no'}" data-c="${c}">${FM.icon(c)}<b>${C.n}</b><small>${fdur(C.h)}${C.re?'・會再長':''}${C.ug?'・長在地底':''}</small><span class="fpr">${FM.coin}${C.seed}</span></button>`}).join('')}</div>
+ <div class="fx"><span>金幣不夠嗎？</span><button class="btn" id="fEx" ${k.stars<1?'disabled':''}>${star(1)}1 換 ${FM.coin}10</button><span class="hint">（金幣不能換回星星）</span></div>
+ <div class="fwal2"><span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span></div>`;
+ openMod('fSeed');T('要種什麼呢？','What do you want to plant?')}
+$('#fSeed').addEventListener('click',e=>{const k=K(),f=FA();
+ if(e.target.closest('#fEx')){if(k.stars<1){boop();return}k.stars-=1;f.c+=10;save();ding();T('換到十個金幣！','You got ten coins!');return openSeeds(F.seedAt)}
+ const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,C=CROPS[c];
+ if(f.c<C.seed){boop();T('金幣不夠喔，可以用星星換金幣！','Not enough coins. Trade a star for coins!');return}
+ const i=f.p[F.seedAt]?f.p.findIndex(x=>!x):F.seedAt;if(i<0)return closeMods();
+ f.c-=C.seed;f.p[i]={c,t:Date.now(),w:[],cl:[],s:(Math.random()*2**31)|0};save();closeMods();renderFarm();
+ const el=$(`#fGrid .fplot[data-i="${i}"]`);el&&el.classList.add('planted');tone(500,.1,'triangle');tone(700,.12,'triangle',.1);
+ T(`種下${C.n}了！記得來澆水喔！`,`You planted a ${C.en}! Remember to water it!`)});
+
+/* 收成：地底作物用拉的、地上作物用剪的 */
+function fpullTap(i){const P=F.pull;if(P.i!==i){P.i=i;P.n=0}P.n++;const el=$(`#fGrid .fplot[data-i="${i}"]`),g=el&&el.querySelector('.fpl');
+ if(P.n>=3)return fpop(i);
+ if(g){g.style.transition='transform .15s';g.style.transform=`translateY(${-P.n*5}px) rotate(${P.n%2?-6:6}deg)`;setTimeout(()=>{if(g.isConnected)g.style.transform=`translateY(${-P.n*4}px)`},160)}
+ tone(240+P.n*60,.1,'triangle');if(P.n===1){fbubble(i,'👆 按住往上拉！');T('按住，往上拉！','Hold and pull up!')}}
+$('#fGrid').addEventListener('pointerdown',e=>{const b=e.target.closest('.fplot.ripe');if(!b||F.busy)return;const i=+b.dataset.i,pl=FA().p[i];if(!pl||!CROPS[pl.c].ug)return;
+ F.drag={i,y0:e.clientY,g:b.querySelector('.fpl'),h:b.getBoundingClientRect().height,last:0};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+$('#fGrid').addEventListener('pointermove',e=>{const d=F.drag;if(!d)return;const dy=Math.max(0,d.y0-e.clientY),r=dy/d.h;
+ if(d.g){d.g.style.transition='none';d.g.style.transform=`translateY(${-Math.min(r,.35)*60}px) rotate(${Math.sin(dy/6)*7*Math.min(1,r*3)}deg)`}
+ if(Math.floor(dy/14)>d.last){d.last=Math.floor(dy/14);tone(220+d.last*40,.05,'triangle')}
+ if(r>.32){F.drag=null;F.pulled=Date.now();fpop(d.i)}});
+const fdragEnd=()=>{const d=F.drag;if(!d)return;F.drag=null;if(d.last>0)F.pulled=Date.now();if(d.g){d.g.style.transition='transform .3s cubic-bezier(.3,1.6,.5,1)';d.g.style.transform=''}if(d.last>1){fbubble(d.i,'再用力一點！');T('再用力一點！','Pull harder!')}};
+$('#fGrid').addEventListener('pointerup',fdragEnd);$('#fGrid').addEventListener('pointercancel',fdragEnd);
+function fpop(i){const f=FA(),pl=f.p[i],C=CROPS[pl.c],big=fhash(pl.s,999)<.2,n=C.y*(big?2:1);F.busy=1;F.pull={};
+ const el=$(`#fGrid .fplot[data-i="${i}"]`),r=el.getBoundingClientRect();
+ f.p[i]=null;f.inv[pl.c]=(f.inv[pl.c]||0)+n;save();
+ const g=el.querySelector('.fpl');if(g)g.style.opacity='0';
+ const fx=document.createElement('div');fx.className='ffx';fx.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+ fx.innerHTML=`<svg viewBox="0 0 100 100"><g class="crumbs">${[[30,50,3],[70,46,2.6],[24,38,2],[78,32,2.2],[40,36,1.8],[62,30,2]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#7a4a22" stroke="#4a2e1b" stroke-width="1.4"/>`).join('')}</g><g class="vg"><g transform="translate(50 60)">${FM.whole(big?1.2:.95)}</g></g><text x="72" y="22" class="pop" font-size="17" font-weight="900" fill="#e0463c" stroke="#fff" stroke-width="3" paint-order="stroke">啵！</text></svg>`;
+ document.body.appendChild(fx);
+ tone(180,.12,'square');tone(520,.08,'sine',.12);tone(980,.12,'sine',.18);
+ fly(fx,()=>{F.busy=0;renderFarm();fquiz(pl.c,n,big)},big?'超大顆！':'')}
+function fcut(i){const f=FA(),pl=f.p[i],C=CROPS[pl.c],n=C.y;F.busy=1;
+ const el=$(`#fGrid .fplot[data-i="${i}"]`),r=el.getBoundingClientRect();
+ const sc=document.createElement('div');sc.className='ffx';sc.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+ sc.innerHTML=`<svg viewBox="0 0 100 100"><g class="snip" transform="translate(64 30)">${FM.scis}</g><text x="8" y="22" font-size="16" font-weight="900" fill="#3b8fe0" stroke="#fff" stroke-width="3" paint-order="stroke" class="pop">咔嚓！</text></svg>`;document.body.appendChild(sc);
+ tone(1500,.04,'square');tone(1200,.05,'square',.12);
+ setTimeout(()=>{sc.remove();
+  if(C.re){const keepW=(pl.w||[]).includes(today())?[today()]:[];f.p[i]={c:pl.c,t:Date.now(),p0:.4,w:keepW,cl:[],s:(Math.random()*2**31)|0}}else f.p[i]=null;
+  f.inv[pl.c]=(f.inv[pl.c]||0)+n;save();renderFarm();
+  const el2=$(`#fGrid .fplot[data-i="${i}"]`),r2=el2.getBoundingClientRect();
+  const fx=document.createElement('div');fx.className='ffx';fx.style.cssText=`left:${r2.left}px;top:${r2.top}px;width:${r2.width}px;height:${r2.height}px`;
+  fx.innerHTML=`<svg viewBox="0 0 100 100"><g class="vg">${[...Array(Math.min(n,3))].map((_,j)=>`<g transform="translate(${30+j*20} ${40-(j%2)*10}) scale(.7) translate(-20 -20)">${FM.icon(pl.c).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('')}</g></svg>`;
+  document.body.appendChild(fx);tone(700,.08);tone(900,.08,'sine',.08);tone(1100,.1,'sine',.16);
+  fly(fx,()=>{F.busy=0;renderFarm();fquiz(pl.c,n,false)},C.re?'會再長一次':'')},450)}
+function fly(fx,done,label){const inv=$('#fInv').getBoundingClientRect(),r=fx.getBoundingClientRect(),dx=inv.left+inv.width/2-(r.left+r.width/2),dy=inv.top+inv.height/2-(r.top+r.height/2);
+ if(label){const l=document.createElement('b');l.className='flab';l.textContent=label;fx.appendChild(l)}
+ const vg=fx.querySelector('.vg');
+ const h=r.height;const a1=vg.animate([{transform:'translateY(0)'},{transform:`translateY(${-h*.3}px)`,offset:.45},{transform:`translateY(${-h*.24}px)`}],{duration:650,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'forwards'});
+ a1.onfinish=()=>{const a2=fx.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:.6}],{duration:600,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards',delay:label?450:150});a2.onfinish=()=>{fx.remove();tone(1200,.08);done()}}}
+
+/* 收成小題目：LuLu 數數、Alvin 英文單字或加法 */
+function fquiz(c,n,big){const C=CROPS[c],L=cur==='lulu';let q;
+ if(L){const m=rnd(1,5);q={zh:`數一數，有幾個${C.n}？`,en:`How many ${C.en}s?`,show:Array(m).fill(FM.icon(c)).join(''),ans:String(m),opts:shuffle([m,...shuffle([1,2,3,4,5].filter(x=>x!==m)).slice(0,2)]).map(String)}}
+ else if(Math.random()<.5){q={zh:'這是哪個英文單字？',en:'Which word is this?',show:FM.icon(c),ans:C.en,opts:shuffle([C.en,...shuffle(CROPK.filter(x=>x!==c)).slice(0,2).map(x=>CROPS[x].en)]),word:1}}
+ else{const a=rnd(1,5),b=rnd(1,4);q={zh:`${a} 加 ${b} 等於多少？`,en:`What is ${a} plus ${b}?`,show:`<span class="fsum">${Array(a).fill(FM.icon(c)).join('')}<em>+</em>${Array(b).fill(FM.icon(c)).join('')}</span>`,ans:String(a+b),opts:shuffle([a+b,...shuffle([2,3,4,5,6,7,8,9].filter(x=>x!==a+b)).slice(0,2)]).map(String)}}
+ F.q=q;$('#fQBody').innerHTML=`<p class="fqh">收成 ${FM.icon(c)}×${n}${big?'　超大顆！':''}</p><h3>${q.zh}</h3><div class="fqs">${q.show}</div><div class="fqo">${q.opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div>`;
+ openMod('fQ');T(q.zh,q.en)}
+$('#fQ').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||!F.q||F.q.done)return;const q=F.q;
+ if(b.dataset.o===q.ans){q.done=1;b.classList.add('ok');FA().c+=2;save();praise();if(q.word)setTimeout(()=>say(q.ans,'en-US',true),900);
+  $('#fQBody').insertAdjacentHTML('beforeend',`<p class="fqg">答對了！獎勵 ${FM.coin}2</p>`);setTimeout(()=>{closeMods();renderFarm()},1600)}
+ else{b.classList.add('no');b.disabled=true;boop();T('再想想看！','Try again!')}});
+$('#fBack').onclick=()=>{closeMods();const k=K();if(F.from==='sleep'||k.left<=0)return sleep();renderHub();show('hub')};
+setInterval(()=>{if(screen==='farm'&&!modal&&!F.busy&&!F.drag&&!document.hidden)renderFarm()},30e3);
+$('#farmBtn').onclick=()=>openFarm('hub');
+$('#sleepFarm').onclick=()=>openFarm('sleep');
+$('#fBack').innerHTML=IC.back;
+
 /* ---------- timer ---------- */
 function drawTime(){if(!cur)return;const k=K(),tot=S.minutes*60,p=Math.max(0,Math.min(1,k.left/tot));
  $$('.tbar').forEach(t=>{t.querySelector('i').style.transform=`scaleX(${p.toFixed(4)})`;t.querySelector('i').style.setProperty('--g',p>.5?'#4cc27a':p>.2?'#f5b82e':'#ff6f59');
@@ -2007,7 +2275,7 @@ setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz',
 
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
-function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();drawTime()}
+function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();drawTime()}
 $$('[data-close]').forEach(b=>b.onclick=closeMods);
 let holdT=0;const gear=$('#gear');
 const hold=e=>{e.preventDefault();gear.classList.add('hold');holdT=setTimeout(()=>{gear.classList.remove('hold');openGate()},3000)};
@@ -2419,7 +2687,7 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
  catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
- if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene()}
+ if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm()}
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
 function cloudLogout(){CL={};clSave();setCS('')}
