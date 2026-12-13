@@ -545,9 +545,19 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .pftoy.built{animation:pop .6s}
 #pfTower{right:3%;top:13%;width:12%;aspect-ratio:120/220}
 #pfSlide{left:2%;bottom:3%;width:27%;aspect-ratio:200/140}
-#pfSee{left:36%;top:12%;width:25%;aspect-ratio:200/110}
+#pfSee{left:31%;top:12%;width:24%;aspect-ratio:200/110}
 @media (orientation:portrait){#pfTower{width:19%;top:21%}#pfSlide{left:2%;bottom:2%;width:32%}#pfSee{left:4%;top:40%;width:38%}}
 .plank{transition:transform .8s ease-in-out;transform-origin:100px 68px}
+#pfWheel{left:3%;top:38%;width:17%;aspect-ratio:140/150}
+#pfSwing{left:57%;top:12%;width:27%;aspect-ratio:200/150}
+#pfTramp{left:30%;bottom:3%;width:22%;aspect-ratio:200/120}
+@media (orientation:portrait){#pfWheel{left:44%;top:12%;width:24%}#pfSwing{left:40%;top:35%;width:36%}#pfTramp{left:4%;top:60%;bottom:auto;width:30%}}
+.spk{transform-origin:66px 70px}
+.pftoy.spin .tread{animation:tread .5s linear infinite}.pftoy.spin .spk{animation:spk 1.2s linear infinite}
+.pftoy.spin.fast .tread{animation-duration:.25s}.pftoy.spin.fast .spk{animation-duration:.6s}
+@keyframes tread{to{stroke-dashoffset:-24}}@keyframes spk{to{transform:rotate(360deg)}}
+.mat{transform-origin:100px 60px}.pftoy.boing .mat{animation:boing .3s ease-out}@keyframes boing{40%{transform:scale(.95,.7)}}
+.pz.flip .pzw{animation:pflip .78s ease-in-out}@keyframes pflip{to{transform:rotate(360deg)}}
 .pzs{width:100%;height:100%;position:relative}
 .pz.fly .pzs{animation:sway 1.5s ease-in-out infinite;transform-origin:50% -40%}
 @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
@@ -2898,7 +2908,7 @@ function renderTown(){const k=K(),f=FA(),hp=$('.home-pet');
 /* ===== pet farm: grown pets live here, play together; house & pond upgrades ===== */
 const PFH=[null,{n:'草屋',p:60},{n:'木屋',p:120},{n:'磚屋',p:200},{n:'城堡',p:350}];
 const PFW=[null,{n:'小水池',p:100},{n:'漂亮的池塘',p:180},{n:'噴水池',p:280},{n:'瀑布大水池',p:400}];
-const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);for(const t of ['p','s','k'])f.pk[t]=f.pk[t]?1:0;return f.pk};
+const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);for(const t of ['p','s','k','r','g','b'])f.pk[t]=f.pk[t]?1:0;return f.pk};
 const HB='stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',HB2='stroke="#4a2e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 /* anchors in svg units: house 200x200, pond 240x180 */
 const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[77,189],top:[104,44],win:[128,117,5]}];
@@ -3049,7 +3059,7 @@ function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
  g+=tower(FL,BY,86,19,34,'tw','r','#7fd0f0',1)+tower(FR,BY,86,19,34,'tw','r','#ff7aa8',1);
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
 /* ===== playground toys (single purchase) ===== */
-const PFT={p:{n:'降落傘塔',e:'🪂',p:150,id:'pfTower'},s:{n:'溜滑梯',e:'🛝',p:80,id:'pfSlide'},k:{n:'蹺蹺板',e:'⚖️',p:100,id:'pfSee'}};
+const PFT={p:{n:'降落傘塔',e:'🪂',p:150,id:'pfTower'},s:{n:'溜滑梯',e:'🛝',p:80,id:'pfSlide'},k:{n:'蹺蹺板',e:'⚖️',p:100,id:'pfSee'},r:{n:'滾輪',e:'🛞',p:80,id:'pfWheel'},g:{n:'鞦韆',e:'🪢',p:90,id:'pfSwing'},b:{n:'彈跳床',e:'🤸',p:120,id:'pfTramp'}};
 const pbar=(x1,y1,x2,y2,c,w)=>{w=w||5;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#4a2e1b" stroke-width="${w+4}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
 function towerSVG(){const u='t'+(++U2),G=n=>`url(#${u}${n})`;
  const d=lg(u+'pt','#ffc2b8','#ff8a78')+lg(u+'p','#ff7a66','#d9442f')+lg(u+'sg','#fff4c4','#ffcf5c');
@@ -3108,7 +3118,58 @@ function chuteSVG(i){const u='ch'+(++U2),c=CHC[i%CHC.length];
  return `<svg viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" x2="1" y1="0" y2="0">${st}</linearGradient></defs>
   <path d="M8 38L42 80M50 38L50 80M92 38L58 80" stroke="#4a2e1b" stroke-width="1.6" opacity=".7"/>
   <path d="M6 38Q50 -8 94 38Q83 31 72 38Q61 31 50 38Q39 31 28 38Q17 31 6 38Z" fill="url(#${u})" ${HB2}/>${hl2('M18 24Q32 10 50 7',2.5)}</svg>`}
-const TOYART={p:towerSVG,s:slideSVG,k:seesawSVG};
+function wheelSVG(){const u='r'+(++U2),G=n=>`url(#${u}${n})`;
+ const rim=(cx,cy,c,d)=>`<circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="#4a2e1b" stroke-width="12"/><circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="${c}" stroke-width="8"/><circle class="tread" cx="${cx}" cy="${cy}" r="48" fill="none" stroke="${d}" stroke-width="8" stroke-dasharray="3 9"/>`;
+ let sp='';for(let i=0;i<6;i++){const a=Math.PI*i/3,x=(66+Math.cos(a)*44).toFixed(1),y=(70+Math.sin(a)*44).toFixed(1);sp+=`<path d="M66 70L${x} ${y}" stroke="#4a2e1b" stroke-width="6" stroke-linecap="round"/><path d="M66 70L${x} ${y}" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>`}
+ return `<svg viewBox="0 0 140 150" aria-hidden="true"><defs>${lg(u+'h','#fff4c4','#ffb703')}</defs>
+  <ellipse cx="72" cy="145" rx="56" ry="6" fill="#000" opacity=".12"/>
+  ${pbar(76,66,48,140,'#3f7fc8',4)}${pbar(76,66,110,140,'#3f7fc8',4)}
+  ${rim(76,66,'#e8a33a','#c07a1a')}
+  ${pbar(66,22,76,18,'#e8a33a',6)}${pbar(66,118,76,114,'#e8a33a',6)}${pbar(18,70,28,66,'#e8a33a',6)}${pbar(114,70,124,66,'#e8a33a',6)}
+  ${rim(66,70,'#ffd34d','#e8a33a')}
+  <g class="spk">${sp}</g><circle cx="66" cy="70" r="8" fill="${G('h')}" ${HB2}/>
+  ${pbar(66,70,34,146,'#5aa0ee',5)}${pbar(66,70,98,146,'#5aa0ee',5)}${pbar(26,146,106,146,'#5aa0ee',4)}
+  ${hl2('M30 52Q40 30 62 24',2.5)}</svg>`}
+function swingSVG(){const u='g'+(++U2),G=n=>`url(#${u}${n})`;
+ const sw=(px,c,c2)=>`<g class="swg" style="transform-origin:${px}px 26px"><path d="M${px-12} 26V108M${px+12} 26V108" stroke="#8c5524" stroke-width="2.5"/>
+  <path d="M${px-16} 108L${px-12} 104H${px+20}L${px+16} 108Z" fill="${c2}" ${HB2}/><path d="M${px-16} 108H${px+16}V114H${px-16}Z" fill="${c}" ${HB2}/></g>`;
+ return `<svg viewBox="0 0 200 150" aria-hidden="true"><defs>${lg(u+'b','#fff0a0','#f5b301')}</defs>
+  <ellipse cx="102" cy="145" rx="92" ry="6" fill="#000" opacity=".12"/>
+  ${pbar(34,24,48,138,'#c23a2c',5)}${pbar(168,24,182,138,'#c23a2c',5)}
+  ${sw(76,'#7fd0f0','#bfeaff')}${sw(126,'#ff9cc0','#ffd0e1')}
+  <path d="M26 20H176V29H26Z" fill="${G('b')}" ${HB}/>${hl2('M32 22H170',2)}
+  <circle cx="64" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="88" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="114" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="138" cy="29" r="2.5" fill="#4a2e1b"/>
+  ${pbar(34,24,16,148,'#ff6b6b',6)}${pbar(168,24,150,148,'#ff6b6b',6)}${hl2('M30 34L20 120',2)}</svg>`}
+function trampSVG(){const u='b'+(++U2),G=n=>`url(#${u}${n})`;
+ return `<svg viewBox="0 0 200 120" aria-hidden="true"><defs>${lg(u+'r','#8cc8ff','#3b82d6')}${lg(u+'m','#4b5260','#2b2f38')}</defs>
+  <ellipse cx="104" cy="113" rx="88" ry="7" fill="#000" opacity=".12"/>
+  ${pbar(29,73,29,106,'#3f7fc8',4)}${pbar(171,73,171,106,'#3f7fc8',4)}${pbar(100,86,100,112,'#3f7fc8',4)}
+  <path d="M18 60A82 26 0 0 0 182 60L182 69A82 26 0 0 1 18 69Z" fill="#2f6fc0" ${HB}/>
+  <ellipse cx="100" cy="60" rx="82" ry="26" fill="${G('r')}" ${HB}/>
+  <ellipse cx="100" cy="60" rx="75" ry="22.5" fill="none" stroke="#ffd34d" stroke-width="5" stroke-dasharray="14 10"/>
+  <g class="mat"><ellipse cx="100" cy="60" rx="66" ry="19" fill="${G('m')}" ${HB2}/><path d="M60 54Q100 44 140 54" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".35"/></g>
+  ${hl2('M30 52Q60 36 100 34',3)}</svg>`}
+async function pfWheel(a,t){const E=$('#pfWheel');if(!E||PF.use.r)return;PF.use.r=1;const L=(x,y)=>pfLoc(E,140,150,x,y),g=L(66,150),s=L(66,116);
+ await pfMove(a,g.x,g.y,9,t);a.el.classList.add('up');await pfMove(a,s.x,s.y,10,t);
+ const fl=Math.random()<.5;a.el.classList.toggle('fl',fl);E.classList.add('spin');E.classList.toggle('fast',a.p==='hamster');a.el.classList.add('walk');
+ for(let i=0;i<5;i++){pfFx(a.x+(fl?5:-5),a.y-4,'💨','up');await pfW(800,t)}
+ E.classList.remove('spin','fast');a.el.classList.remove('walk');pfFx(a.x,pfHead(a),a.p==='hamster'?'🏆':'😄','up');pfAnim(a,'hop',600);await pfW(700,t);
+ await pfMove(a,g.x,g.y,10,t);PF.use.r=0;a.el.classList.remove('up');const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
+async function pfSwing(a,t){const E=$('#pfSwing');if(!E)return;const k=!PF.use.g1?1:!PF.use.g2?2:0;if(!k)return;PF.use['g'+k]=1;
+ const px=k===1?76:126,g=E.querySelectorAll('.swg')[k-1];
+ const seat=th=>{const r=th*Math.PI/180,dx=2,dy=80;return pfLoc(E,200,150,px+dx*Math.cos(r)-dy*Math.sin(r),26+dx*Math.sin(r)+dy*Math.cos(r))};
+ const rot=(th,ms,ez)=>{g.style.transition=`transform ${ms}ms ${ez}`;g.style.transform=`rotate(${th}deg)`;pfGlide(a,seat(th),ms,ez)};
+ const s0=seat(0);await pfMove(a,s0.x,s0.y+8,9,t);a.el.classList.add('up');await pfMove(a,s0.x,s0.y,8,t);a.el.classList.remove('fl');
+ let amp=8;for(let i=0;i<8;i++){amp=Math.min(28,amp+5);const dir=i%2?-1:1;rot(dir*amp,450,'ease-out');await pfW(460,t);if(amp>20&&i%2)pfFx(a.x,pfHead(a),i%4===1?'😆':'🎵','up');rot(0,450,'ease-in');await pfW(460,t)}
+ rot(6,450,'ease-out');await pfW(460,t);rot(0,450,'ease-in');await pfW(470,t);
+ PF.use['g'+k]=0;a.el.classList.remove('up');pfAnim(a,'hop',600);await pfMove(a,s0.x,s0.y+10,8,t);const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
+async function pfTramp(a,t){const E=$('#pfTramp');if(!E||PF.use.b)return;PF.use.b=1;const L=(x,y)=>pfLoc(E,200,120,x,y),edge=L(100,104),c=L(100,58);
+ await pfMove(a,edge.x,edge.y,9,t);a.el.classList.add('up');pfAnim(a,'hop',500);await pfMove(a,c.x,c.y,12,t);
+ const H=Math.max(8,Math.min(18,c.y-14));
+ for(let i=0;i<5;i++){const h=H*(.6+.1*i);pfGlide(a,{x:c.x,y:c.y-h},380,'cubic-bezier(.2,.8,.4,1)');if(i===3)pfAnim(a,'flip',780);await pfW(390,t);
+  if(i===3)pfFx(c.x,pfHead(a)-2,'✨','up');pfGlide(a,c,380,'cubic-bezier(.6,0,.8,.4)');await pfW(385,t);E.classList.remove('boing');void E.offsetWidth;E.classList.add('boing')}
+ pfFx(c.x,pfHead(a),'🎉','up');await pfW(400,t);await pfMove(a,edge.x,edge.y,12,t);PF.use.b=0;a.el.classList.remove('up');const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
+const TOYART={p:towerSVG,s:slideSVG,k:seesawSVG,r:wheelSVG,g:swingSVG,b:trampSVG};
 async function pfChute(a,t){const T=$('#pfTower');if(!T||PF.use.p)return;PF.use.p=1;
  const base=pfLoc(T,120,220,55,214),top=pfLoc(T,120,220,56,40);
  await pfMove(a,base.x,base.y,9,t);a.el.classList.add('up');await pfMove(a,top.x,top.y,5.5,t);
@@ -3123,7 +3184,7 @@ async function pfSlideGo(a,t){const S=$('#pfSlide');if(!S||PF.use.s)return;PF.us
  a.el.classList.remove('fl');pfFx(a.x,pfHead(a),'😆','up');a.el.classList.add('slide');
  for(const tt of [.3,.55,.8,1]){const [x,y]=bz(SLN,tt),p=L(x+6,y-2);await pfMove(a,p.x,p.y,24,t)}
  a.el.classList.remove('slide','up');pfAnim(a,'hop',600);pfFx(a.x,pfHead(a),'💨','up');await pfW(700,t);const s=pfSpot();await pfMove(a,s.x,s.y,9,t)}
-function pfGlide(a,p,ms){a.el.style.transition=`left ${ms}ms ease-in-out,top ${ms}ms ease-in-out`;a.el.style.left=p.x+'%';a.el.style.top=p.y+'%';a.x=p.x;a.y=p.y}
+function pfGlide(a,p,ms,ez){ez=ez||'ease-in-out';a.el.style.transition=`left ${ms}ms ${ez},top ${ms}ms ${ez}`;a.el.style.left=p.x+'%';a.el.style.top=p.y+'%';a.x=p.x;a.y=p.y}
 async function pfSeesaw(a,b,t){const E=$('#pfSee');if(!E||PF.use.k)return false;PF.use.k=1;const pl=E.querySelector('.plank');
  const seat=(sx,th)=>{const r=th*Math.PI/180,dx=sx-100,dy=-10;return pfLoc(E,200,110,100+dx*Math.cos(r)-dy*Math.sin(r),68+dx*Math.sin(r)+dy*Math.cos(r))};
  let th=-12;const L0=seat(31,th),R0=seat(167,th);
@@ -3151,7 +3212,7 @@ function pfLoc(el,vw,vh,x,y){const F=$('#pfField');return {x:(el.offsetLeft+x/vw
 function pfBox(el){const F=$('#pfField'),w=F.clientWidth/100,h=F.clientHeight/100;return {l:el.offsetLeft/w,t:el.offsetTop/h,r:(el.offsetLeft+el.offsetWidth)/w,b:(el.offsetTop+el.offsetHeight)/h}}
 function pfSpot(){const hb=pfBox($('#pfHouse')),pb=pfBox($('#pfPond')),inb=(p,b,m)=>p.x>b.l-m&&p.x<b.r+m&&p.y>b.t-m&&p.y<b.b+m*.4;
  const tb=[...$$('#pfField .pftoy')].map(pfBox);
- for(let i=0;i<50;i++){const p={x:8+Math.random()*84,y:34+Math.random()*60};if(!inb(p,hb,4)&&!inb(p,pb,4)&&!tb.some(b=>inb(p,b,3)))return p}return {x:50,y:70}}
+ for(let i=0;i<90;i++){const p={x:8+Math.random()*84,y:30+Math.random()*66};if(!inb(p,hb,3)&&!inb(p,pb,3)&&!tb.some(b=>inb(p,b,2)))return p}return {x:44+Math.random()*12,y:54+Math.random()*6}}
 function pfPut(a,x,y){a.el.style.transition='none';a.el.style.left=x+'%';a.el.style.top=y+'%';a.el.style.zIndex=10+Math.round(y);a.x=x;a.y=y;void a.el.offsetWidth}
 async function pfMove(a,x,y,sp,t){const dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy*.7),dur=Math.max(.25,d/(sp||9));if(Math.abs(dx)>1)a.el.classList.toggle('fl',dx<0);
  a.el.classList.add('walk');a.el.style.transition=`left ${dur}s linear,top ${dur}s linear`;a.el.style.left=x+'%';a.el.style.top=y+'%';const hi=a.el.classList.contains('swim')||a.el.classList.contains('slide')||a.el.classList.contains('up');a.el.style.zIndex=hi?260:10+Math.round(Math.max(y,a.y));a.x=x;a.y=y;
@@ -3171,10 +3232,10 @@ async function pfDirector(t){try{await pfW(600,t);while(PF.t===t){const free=PF.
   if(free.length>=2&&Math.random()<.4){const s=free.sort(()=>Math.random()-.5);pfTask([s[0],s[1]],pfPair,t)}
   else free.forEach(a=>{if(Math.random()<.45)pfTask([a],pfSolo,t)});
   await pfW(900,t)}}catch(e){}}
-async function pfTask(as,fn,t){as.forEach(a=>a.busy=1);try{await fn(...as,t)}catch(e){}finally{as.forEach(a=>{a.busy=0;if(a.el){a.el.classList.remove('swim','nap','slide','in','walk','up','fly');const c=a.el.querySelector('.chute');if(c)c.remove()}})}}
-async function pfSolo(a,t){const pk=PFK(),o=[];if(pk.h)o.push(['h',2]);if(pk.w)o.push(['w',2]);if(pk.p&&!PF.use.p)o.push(['p',2.6]);if(pk.s&&!PF.use.s)o.push(['s',2.2]);o.push(['i',1.3],['m',3.5]);
+async function pfTask(as,fn,t){as.forEach(a=>a.busy=1);try{await fn(...as,t)}catch(e){}finally{as.forEach(a=>{a.busy=0;if(a.el){a.el.classList.remove('swim','nap','slide','in','walk','up','fly','flip');const c=a.el.querySelector('.chute');if(c)c.remove()}})}}
+async function pfSolo(a,t){const pk=PFK(),o=[];if(pk.h)o.push(['h',2]);if(pk.w)o.push(['w',2]);if(pk.p&&!PF.use.p)o.push(['p',2.6]);if(pk.s&&!PF.use.s)o.push(['s',2.2]);if(pk.r&&!PF.use.r)o.push(['r',2]);if(pk.g&&!(PF.use.g1&&PF.use.g2))o.push(['g',2.2]);if(pk.b&&!PF.use.b)o.push(['b',2.4]);o.push(['i',1.3],['m',3.5]);
  let r=Math.random()*o.reduce((s,x)=>s+x[1],0),c='m';for(const [k,w] of o){if((r-=w)<0){c=k;break}}
- if(c==='h')return pfHouse(a,t,pk.h);if(c==='w')return pfPond(a,t,pk.w);if(c==='p')return pfChute(a,t);if(c==='s')return pfSlideGo(a,t);
+ if(c==='h')return pfHouse(a,t,pk.h);if(c==='w')return pfPond(a,t,pk.w);if(c==='p')return pfChute(a,t);if(c==='s')return pfSlideGo(a,t);if(c==='r')return pfWheel(a,t);if(c==='g')return pfSwing(a,t);if(c==='b')return pfTramp(a,t);
  if(c==='i'){await pfW(1500+Math.random()*2000,t);return}
  const s=pfSpot();await pfMove(a,s.x,s.y,6+Math.random()*5,t);await pfW(400+Math.random()*1400,t)}
 async function pfPair(a,b,t){if(PFK().k&&!PF.use.k&&Math.random()<.35&&await pfSeesaw(a,b,t))return;const r=Math.random(),m=pfSpot();
