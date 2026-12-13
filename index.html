@@ -517,6 +517,28 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 /* 文字換行：標題平均分行，避免只剩一個字掉到下一行 */
 h1,h2,h3,.sub,.grow,.pname,small{text-wrap:balance}p{text-wrap:pretty}
 button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
+/* market */
+#market{background:linear-gradient(#fff3d6,#e9f9e4 70%)}
+.mbtn{background:linear-gradient(#ffb36b,#f2702e);color:#fff;border-radius:22px;padding:14px;font-size:24px;font-weight:900;box-shadow:0 6px 0 #b24f17;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.mbtn small{font-size:17px;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 10px}
+.mnews{margin:12px 0;background:#fff3c4;border:4px solid #f5b021;border-radius:22px;padding:10px 16px;font-size:clamp(17px,2.2vw,22px);display:flex;gap:10px;align-items:center;text-align:start;width:100%}
+.mnews b{margin-inline-end:8px;color:#c2410c;white-space:nowrap}.mn-ic{font-size:28px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mit{position:relative;background:#fff;border-radius:22px;padding:12px;box-shadow:0 5px 0 rgba(0,0,0,.08);border:3px solid #efe6d6;display:flex;flex-direction:column;gap:4px}
+.mh{display:flex;align-items:center;gap:8px}.mh svg{width:48px;height:48px;flex:none}.mh b{font-size:22px;white-space:nowrap}
+.mp{margin-inline-start:auto;display:flex;align-items:center;gap:3px;font-size:28px;font-weight:900;flex-wrap:wrap;justify-content:flex-end}.mp svg{width:26px;height:26px}
+.mp small{flex-basis:100%;text-align:end;font-size:16px}.up{color:#e0463c}.dn{color:#2f9e5b}
+.mtag{font-style:normal;font-size:14px;font-weight:900;border-radius:99px;padding:1px 8px;white-space:nowrap}.mtag.hi{background:#ffe1dc;color:#c0392b}.mtag.lo{background:#dcf3e4;color:#1e7d46}
+.mch svg{width:100%;height:56px;display:block}
+.mown{font-size:15px;color:#6b5a4a;display:flex;align-items:center;gap:2px;flex-wrap:wrap}.mown svg{width:16px}
+.mbt{display:flex;gap:6px;flex-wrap:wrap}.mbt button{flex:1 1 auto;border-radius:14px;padding:8px 6px;font-size:17px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
+.mbt svg{width:18px}.mbuy{background:#3b9be0;box-shadow:0 4px 0 #2468a3}.msell{background:#f08a3c;box-shadow:0 4px 0 #b05a1c}.msell.all{background:#e0663c;box-shadow:0 4px 0 #a2401c}
+.mbt button:disabled{opacity:.4}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:17px;color:#6b5a4a}
+.mex{display:flex;align-items:center;gap:8px}.mex .btn{display:flex;align-items:center;gap:4px}.mex svg{width:20px}
+.fseed .fpr i{font-style:normal;background:#e3f6d8;color:#2f8a45;border-radius:99px;padding:0 8px}
+@media (max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.mgrid{grid-template-columns:1fr;gap:10px}.mch svg{height:38px}.mh svg{width:38px;height:38px}.mp{font-size:24px}.mit{padding:10px}}
 /* farm */
 #farm{background:linear-gradient(#cdeffd,#e9f9e4 60%)}
 .fwrap{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:14px 0 6px}
@@ -690,10 +712,16 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
     <div class="fside">
       <div class="ftools" id="fTools"></div>
       <div class="fbox"><h3>🧺 我的倉庫</h3><div class="finv" id="fInv"></div></div>
-      <div class="fsoon">🏪 菜市場（可以買賣）　即將開放</div>
+      <button class="mbtn" id="fMarket"></button>
       <div class="fsoon">🐔🐄 動物牧場　即將開放</div>
     </div>
   </div>
+</section>
+<section class="scr" id="market">
+  <div class="top"><button class="ib" id="mkBack" aria-label="回農場"></button><div class="ftitle">🏪 菜市場</div><div class="wallet fwal" id="mWal"></div></div>
+  <button class="mnews" id="mNews"></button>
+  <div class="mgrid" id="mGrid"></div>
+  <div class="mfoot"><span id="mNext"></span><span class="mex">金幣不夠嗎？<button class="btn" id="mEx"></button></span></div>
 </section>
 <div class="mod" id="fSeed"><div class="fmcard"><h3>🌱 要種什麼呢？</h3><div id="fSeedBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="fQ"><div class="fmcard" id="fQBody"></div></div>
@@ -2168,6 +2196,7 @@ function renderFarm(){const k=K(),f=FA(),now=Date.now();
  $('#fTitle').textContent=`${k.name} 的農場`;
  $('#fWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
  $('#fGrid').innerHTML=f.p.map((pl,i)=>plotHTML(pl,i,now)).join('')+'<div class="fbfly">'+`<svg viewBox="-16 -14 32 24">${FM.fly}</svg>`+'</div>';
+ {const sl=mslot(now);let best=null,bd=-1e9;for(const c of CROPK){const d=(mprice(c,sl)-mprice(c,sl-1))/mprice(c,sl-1);if(d>bd){bd=d;best=c}}$('#fMarket').innerHTML=`🏪 菜市場<small>${CROPS[best].n} ${bd>=0?'▲':'▼'}${Math.abs(Math.round(bd*100))}%</small>`}
  $('#fTools').innerHTML=[['seed','種子'],['water','澆水'],['weed','拔草'],['net','捕蟲網']].map(([t,n])=>`<button class="ftool${F.tool===t?' on':''}" data-t="${t}">${FM.tools[t]}<b>${n}</b></button>`).join('');
  const inv=CROPK.filter(c=>f.inv[c]>0);
  $('#fInv').innerHTML=inv.length?inv.map(c=>`<span class="fi" data-c="${c}">${FM.icon(c)}×${f.inv[c]}</span>`).join(''):'<span class="hint">還沒有收成，快去種東西吧！</span>'}
@@ -2198,16 +2227,16 @@ function fclear(i,kind){const f=FA(),pl=f.p[i],now=Date.now();(pl.cl=pl.cl||[]).
 
 /* 種子 */
 function openSeeds(i){const k=K(),f=FA();F.seedAt=i;
- $('#fSeedBody').innerHTML=`<div class="fseeds">${CROPK.map(c=>{const C=CROPS[c],ok=f.c>=C.seed;return `<button class="fseed${ok?'':' no'}" data-c="${c}">${FM.icon(c)}<b>${C.n}</b><small>${fdur(C.h)}${C.re?'・會再長':''}${C.ug?'・長在地底':''}</small><span class="fpr">${FM.coin}${C.seed}</span></button>`}).join('')}</div>
+ $('#fSeedBody').innerHTML=`<div class="fseeds">${CROPK.map(c=>{const C=CROPS[c],sd=(f.sd||{})[c]||0,sp=mseed(c),ok=sd>0||f.c>=sp;return `<button class="fseed${ok?'':' no'}" data-c="${c}">${FM.icon(c)}<b>${C.n}</b><small>${fdur(C.h)}${C.re?'・會再長':''}${C.ug?'・長在地底':''}</small><span class="fpr">${sd?`<i>🌱 有 ${sd} 包</i>`:`${FM.coin}${sp}`}</span></button>`}).join('')}</div>
  <div class="fx"><span>金幣不夠嗎？</span><button class="btn" id="fEx" ${k.stars<1?'disabled':''}>${star(1)}1 換 ${FM.coin}10</button><span class="hint">（金幣不能換回星星）</span></div>
  <div class="fwal2"><span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span></div>`;
  openMod('fSeed');T('要種什麼呢？','What do you want to plant?')}
 $('#fSeed').addEventListener('click',e=>{const k=K(),f=FA();
  if(e.target.closest('#fEx')){if(k.stars<1){boop();return}k.stars-=1;f.c+=10;save();ding();T('換到十個金幣！','You got ten coins!');return openSeeds(F.seedAt)}
  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,C=CROPS[c];
- if(f.c<C.seed){boop();T('金幣不夠喔，可以用星星換金幣！','Not enough coins. Trade a star for coins!');return}
+ f.sd=f.sd||{};const sp=mseed(c),own=f.sd[c]>0;if(!own&&f.c<sp){boop();T('金幣不夠喔，可以用星星換金幣！','Not enough coins. Trade a star for coins!');return}
  const i=f.p[F.seedAt]?f.p.findIndex(x=>!x):F.seedAt;if(i<0)return closeMods();
- f.c-=C.seed;f.p[i]={c,t:Date.now(),w:[],cl:[],s:(Math.random()*2**31)|0};save();closeMods();renderFarm();
+ if(own)f.sd[c]--;else f.c-=sp;f.p[i]={c,t:Date.now(),w:[],cl:[],s:(Math.random()*2**31)|0};save();closeMods();renderFarm();
  const el=$(`#fGrid .fplot[data-i="${i}"]`);el&&el.classList.add('planted');tone(500,.1,'triangle');tone(700,.12,'triangle',.1);
  T(`種下${C.n}了！記得來澆水喔！`,`You planted a ${C.en}! Remember to water it!`)});
 
@@ -2265,6 +2294,55 @@ $('#fQ').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b
  else{b.classList.add('no');b.disabled=true;boop();T('再想想看！','Try again!')}});
 $('#fBack').onclick=()=>{closeMods();const k=K();if(F.from==='sleep'||k.left<=0)return sleep();renderHub();show('hub')};
 setInterval(()=>{if(screen==='farm'&&!modal&&!F.busy&&!F.drag&&!document.hidden)renderFarm()},30e3);
+/* ---------- 菜市場：價格每 3 小時變一次，由時間算出來（每台裝置看到的價格都一樣） ---------- */
+const MBASE={carrot:12,strawberry:8,corn:9,tomato:6,pumpkin:40,sunflower:20};
+const MSLOT=3*FH;
+const mslot=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60e3)/MSLOT);
+const mdayN=s=>Math.floor(s/8);
+const NEWS=[
+ {zh:'連下好幾天雨，草莓變少了，所以草莓漲價！',en:'It rained for days. Fewer strawberries, so strawberries cost more!',c:'strawberry',m:1.3},
+ {zh:'天氣好晴朗，番茄大豐收，番茄變便宜了！',en:'Sunny days! Lots of tomatoes, so tomatoes are cheaper!',c:'tomato',m:.75},
+ {zh:'玉米大豐收，到處都是玉米，玉米變便宜了！',en:'A big corn harvest! Corn is cheaper today!',c:'corn',m:.7},
+ {zh:'小島舉辦南瓜湯大會，大家都想買南瓜，南瓜漲價！',en:'Pumpkin soup party! Everyone wants pumpkins, so they cost more!',c:'pumpkin',m:1.3},
+ {zh:'兔子們來小島玩，紅蘿蔔好搶手，紅蘿蔔漲價！',en:'The bunnies are visiting! Carrots are popular and cost more!',c:'carrot',m:1.35},
+ {zh:'小島花朵節，向日葵大受歡迎，向日葵漲價！',en:'Flower festival! Sunflowers are popular and cost more!',c:'sunflower',m:1.35},
+ {zh:'颱風快來了，大家都在買菜，每一樣都漲價一點點！',en:'A storm is coming. Everyone is buying food, so everything costs a bit more!',c:'*',m:1.15},
+ {zh:'今天小島很平靜，價格只有小小的變化。',en:'A calm day on the island. Prices only change a little.',c:null,m:1}];
+const mnews=s=>NEWS[Math.floor(fhash(mdayN(s),7)*NEWS.length)];
+const mnoise=(c,x)=>{const ci=CROPK.indexOf(c)+1,i=Math.floor(x),f=x-i,u=f*f*(3-2*f),a=fhash(i,ci*101)*2-1,b=fhash(i+1,ci*101)*2-1;return a+(b-a)*u};
+function mfac(c,s){const n=mnews(s),ev=n.c==='*'||n.c===c?n.m:1;return Math.max(.6,Math.min(1.6,(1+.22*mnoise(c,s/4)+.08*(fhash(s,CROPK.indexOf(c)+50)*2-1))*ev))}
+const mprice=(c,s=mslot(Date.now()))=>Math.max(1,Math.round(MBASE[c]*mfac(c,s)));
+const mseed=(c,s=mslot(Date.now()))=>Math.max(1,Math.round(CROPS[c].seed*mfac(c,s)));
+const mchart=(c,s)=>{const pts=[...Array(8)].map((_,j)=>mprice(c,s-7+j));let mx=Math.max(...pts),mn=Math.min(...pts);const pad=Math.max(0,(mx*.35-(mx-mn))/2);mx+=pad;mn-=pad;
+ const up=pts[7]>=pts[6],P=pts.map((v,i)=>`${(i*300/7).toFixed(1)},${(60-(v-mn)/(mx-mn||1)*48).toFixed(1)}`).join(' ');
+ return `<svg viewBox="-4 0 308 70" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,66 ${P} 300,66" fill="${up?'#ffe1dc':'#dcf3e4'}"/><polyline points="${P}" fill="none" stroke="${up?'#e0463c':'#2f9e5b'}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`};
+function openMarket(){show('market');renderMarket();const n=mnews(mslot(Date.now()));T('歡迎來到菜市場！小島新聞：'+n.zh,'Welcome to the market! Island news: '+n.en)}
+function renderMarket(){const k=K(),f=FA(),s=mslot(Date.now()),n=mnews(s),next=(s+1)*MSLOT+new Date().getTimezoneOffset()*60e3-Date.now();f.sd=f.sd||{};
+ $('#mWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
+ $('#mNews').innerHTML=`<span class="mn-ic">📰</span><span><b>小島新聞</b>${n.zh}</span>`;
+ const h=Math.floor(next/FH),mi=Math.ceil((next%FH)/60e3);
+ $('#mNext').textContent=`下次變價：${h?h+' 小時 ':''}${mi} 分`;
+ $('#mGrid').innerHTML=CROPK.map(c=>{const p=mprice(c,s),p0=mprice(c,s-1),d=Math.round((p-p0)/p0*100),fac=mfac(c,s),own=f.inv[c]||0,sp=mseed(c,s),sd=f.sd[c]||0;
+  const tag=fac>=1.2?'<i class="mtag hi">好價錢！</i>':fac<=.82?'<i class="mtag lo">便宜！</i>':'';
+  return `<div class="mit" data-c="${c}"><div class="mh">${FM.icon(c)}<b>${CROPS[c].n}</b>${tag}<span class="mp">${FM.coin}${p}<small class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</small></span></div>
+   <div class="mch">${mchart(c,s)}</div>
+   <div class="mown">倉庫 <b>${own}</b> 個・種子 <b>${sd}</b> 包（每包 ${FM.coin}${sp}）</div>
+   <div class="mbt"><button class="mbuy" data-a="buy" ${f.c<sp?'disabled':''}>買種子 ${FM.coin}${sp}</button><button class="msell" data-a="sell" ${own?'':'disabled'}>賣 1 個</button>${own>1?`<button class="msell all" data-a="all">全賣 ${FM.coin}${own*p}</button>`:''}</div></div>`}).join('');
+ $('#mEx').innerHTML=`${star(1)}1 換 ${FM.coin}10`;$('#mEx').disabled=k.stars<1}
+function msay(z,e){T(z,e)}
+$('#mGrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const c=b.closest('[data-c]').dataset.c,f=FA(),s=mslot(Date.now()),C=CROPS[c];f.sd=f.sd||{};
+ if(b.dataset.a==='buy'){const sp=mseed(c,s);if(f.c<sp){boop();return}f.c-=sp;f.sd[c]=(f.sd[c]||0)+1;save();tone(520,.08);tone(660,.1,'sine',.08);msay(`買了一包${C.n}種子！`,`You bought ${C.en} seeds!`)}
+ else{const own=f.inv[c]||0,n=b.dataset.a==='all'?own:1,p=mprice(c,s);if(!own)return;f.inv[c]=own-n;f.c+=n*p;save();
+  [0,.08,.16].forEach((w,i)=>tone(900+i*200,.08,'sine',w));
+  const card=b.closest('.mit'),fl=document.createElement('span');fl.className='ffloat';fl.innerHTML=`+${n*p}${FM.coin}`;card.appendChild(fl);setTimeout(()=>fl.remove(),1300);
+  msay(n>1?`${n} 個${C.n}，每個 ${p} 元，一共 ${n*p} 個金幣！`:`賣掉一個${C.n}，得到 ${p} 個金幣！`,n>1?`${n} ${C.en}s at ${p} each. That is ${n*p} coins!`:`Sold one ${C.en} for ${p} coins!`)}
+ renderMarket()});
+$('#mEx').onclick=()=>{const k=K(),f=FA();if(k.stars<1){boop();return}k.stars-=1;f.c+=10;save();ding();T('換到十個金幣！','You got ten coins!');renderMarket()};
+$('#mkBack').onclick=()=>{show('farm');renderFarm()};
+$('#mNews').onclick=()=>{const n=mnews(mslot(Date.now()));T(n.zh,n.en)};
+setInterval(()=>{if(screen==='market'&&!modal&&!document.hidden)renderMarket()},30e3);
+$('#fMarket').onclick=()=>openMarket();
+$('#mkBack').innerHTML=IC.back;
 $('#farmBtn').onclick=()=>openFarm('hub');
 $('#sleepFarm').onclick=()=>openFarm('sleep');
 $('#fBack').innerHTML=IC.back;
@@ -2279,7 +2357,7 @@ setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz',
 
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
-function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();drawTime()}
+function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();if(screen==='market')renderMarket();drawTime()}
 $$('[data-close]').forEach(b=>b.onclick=closeMods);
 let holdT=0;const gear=$('#gear');
 const hold=e=>{e.preventDefault();gear.classList.add('hold');holdT=setTimeout(()=>{gear.classList.remove('hold');openGate()},3000)};
@@ -2691,7 +2769,7 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
  catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
- if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm()}
+ if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket()}
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
 function cloudLogout(){CL={};clSave();setCS('')}
