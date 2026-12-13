@@ -698,9 +698,29 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .gtown span{font-size:38px}
 .gtown .tdot{top:-10px;right:-12px;min-width:24px;height:24px;font-size:14px;padding:0 4px}
 @media (orientation:portrait){#townPet .home-pet{grid-template-columns:1fr}#townPet .home-pet .scene{width:100%;max-height:44vh;aspect-ratio:auto;height:44vh}}
-@media (max-width:700px){.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:12px;align-items:center;padding-bottom:16px}.gav{grid-row:1/3}.gpass{flex-direction:row;justify-content:flex-start;gap:6px;padding:4px 12px 4px 8px;border-radius:99px}.gpass span{font-size:24px;line-height:1.2}.gpass small{font-size:15px;font-weight:900;white-space:nowrap}.gpass.gtown{position:relative;top:auto}.gtown span{font-size:24px}.ttb{font-size:16px;padding:6px 2px;gap:2px;flex-direction:column}.ttb span{font-size:22px}.tts{font-size:15px;padding:4px 10px}.ttabs{margin-top:6px}}
+@media (max-width:700px){.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:12px;align-items:center;padding-bottom:16px}.gav{grid-row:1/3}.gpass{flex-direction:row;justify-content:flex-start;gap:6px;padding:4px 12px 4px 8px;border-radius:99px}.gpass span{font-size:24px;line-height:1.2}.gpass small{font-size:15px;font-weight:900;white-space:nowrap}.gpass.gtown{position:relative;top:auto;right:auto}.gtown span{font-size:24px}.ttb{font-size:16px;padding:6px 2px;gap:2px;flex-direction:column}.ttb span{font-size:22px}.tts{font-size:15px;padding:4px 10px}.ttabs{margin-top:6px}}
 @media (max-width:400px){.gpass{padding:4px 10px}.gpass small{font-size:13px}.gpass span{font-size:20px}.ghead{column-gap:6px}}
 @media (max-height:520px) and (orientation:landscape){.gtown span{font-size:28px}.gpass.gtown{top:calc(max(10px,env(safe-area-inset-top)) + 128px)}}
+
+/* town v2: hub = levels only, shop inline */
+#hub .hub{grid-template-columns:minmax(0,1fr);align-items:start;max-width:1000px;width:100%;margin:0 auto}
+#hub .stone{width:clamp(150px,19vw,200px);height:clamp(175px,22vw,230px)}
+#hub .stone .n{font-size:clamp(52px,6vw,70px)}#hub .stone .l{font-size:clamp(18px,2vw,22px)}#hub .stone .stars svg{width:clamp(26px,2.6vw,32px);height:auto}
+.htown{position:relative;background:#fff;border-radius:99px;padding:8px 16px;font-size:19px;font-weight:900;box-shadow:0 4px 0 var(--c);white-space:nowrap}
+.htown .tdot{top:-10px;right:-12px;min-width:24px;height:24px;font-size:14px;padding:0 4px}
+.twrap{overflow-y:auto}
+#townPet[hidden],#townShop[hidden]{display:none}
+.tshop{width:min(100%,900px);align-self:flex-start;display:flex;flex-direction:column;gap:12px}
+.tshop h3{margin:0;font-size:24px;text-align:center}
+.tshop .shoptop .sp{width:150px;height:150px}
+.tshop .egg{flex-direction:row;gap:12px}.tshop .egg .eg{font-size:46px}.tshop .egg b{font-size:24px}
+.tshop .sgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+@media (max-width:700px){
+ #hub .map{gap:14px}#hub .stone{width:calc(50% - 10px);max-width:200px;height:auto;aspect-ratio:.86}
+ .ghead .gpass{justify-self:stretch}
+ .tshop .shoptop .sp{width:110px;height:110px}.tshop .egg .eg{font-size:36px}.tshop .egg b{font-size:20px}
+ .tshop .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -750,8 +770,6 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <section class="scr" id="hub">
   <div class="top"><button class="ib" id="hubBack" aria-label="回地球"></button><div class="tbar"><i></i><b></b></div><div class="wallet" id="wal"></div></div>
   <div class="hub">
-    <div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button></div></div>
     <div><div class="tabs" id="tabs"></div><div class="map" id="map" style="margin-top:18px"></div></div>
   </div>
 </section>
@@ -812,7 +830,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <section class="scr" id="town">
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
-  <div class="twrap"><div id="townPet"></div></div>
+  <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button></div></div></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -869,7 +888,6 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <div class="mod" id="mixer"><div class="card"><h3>混色實驗室</h3><div class="mixpots" id="mixPots"></div><div class="mixres" id="mixRes"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="mod" id="pass"><div class="card"><h3 id="passT"></h3><div class="ptabs" id="passTabs"></div><div class="ppage" id="passPage"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="avpop" id="avPop" aria-hidden="true"></div>
-<div class="mod" id="shop"><div class="card"><h3 id="shopT">寵物商店</h3><div class="shop" id="shopList"></div><button class="btn" data-close>關閉</button></div></div>
 
 <script>
 /* 雲端同步設定：Supabase → Project Settings → API（Data API）。只填 Project URL 和 anon／publishable key，絕對不要填 service_role／secret key。 */
@@ -1246,7 +1264,7 @@ const scene=(el,k,sl)=>{const key=[k.pet,stageOf(k),JSON.stringify(k.wear||{}),s
  const old=el.dataset.key===key&&el.querySelector(':scope>svg.pet');if(old)[...el.children].forEach(c=>c!==old&&c.remove());else{el.innerHTML=petSVG(k,sl);el.dataset.key=key}};
 
 /* ---------- navigation ---------- */
-function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='hub')petHome();if(id==='globe')setTimeout(townDot,50);document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime();if(id==='globe')gStart()}
+function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime();if(id==='globe')gStart()}
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
@@ -1269,9 +1287,8 @@ $('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;con
 
 /* ---------- hub ---------- */
 const faceHTML=w=>S.faces[w]?`<img src="${S.faces[w]}" alt="">`:`<span class="ff">${w==='dad'?'爸':'媽'}</span>`;
-function renderHub(){setTimeout(tradeBadge);const k=K(),w=W();drawHubScene();
- {const [em,c]=imeta(cur,w.k),tr=trHere(cur,w.k);$('#tabs').innerHTML=`<div class="ihead" style="--ic:${c}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${tr?`<span class="chip gold">${chestSVG()} 寶藏：過一關就打開！</span>`:''}</div>`}
- $('#shopBtn').innerHTML=`${IC.bag}商店`;
+function renderHub(){setTimeout(tradeBadge);setTimeout(townDot,50);const k=K(),w=W();$('#wal').innerHTML=star(1)+k.stars;
+ {const [em,c]=imeta(cur,w.k),tr=trHere(cur,w.k);$('#tabs').innerHTML=`<div class="ihead" style="--ic:${c}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${tr?`<span class="chip gold">${chestSVG()} 寶藏：過一關就打開！</span>`:''}<button class="htown" data-town="1">🏡 我的小鎮</button></div>`}
  if(w.k==='fun'){$('#map').innerHTML=`<div class="funcards"><button class="fcard" data-f="story"><span>📖</span><b>故事島</b><small>中英雙語有聲故事</small></button><button class="fcard" data-f="color"><span>🎨</span><b>著色本</b><small>塗顏色、認識顏色</small></button><button class="fcard" data-f="music"><span>🎹</span><b>音樂島</b><small>彈琴、打鼓</small></button></div>`;return}
  if(w.k==='pop'){
   $('#map').innerHTML=`<div class="popcard"><h3>一分鐘點點樂</h3><p>${cur==='alvin'?'點掉或用手指劃過':'點掉'}跟「目標」一樣的東西！</p>
@@ -1316,13 +1333,13 @@ window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;c
  d.g.style.transition='left .45s ease-in,top .45s ease-in,transform .45s';
  requestAnimationFrame(()=>{d.g.style.left=(r.left+r.width/2)+'px';d.g.style.top=(r.top+r.height*.52)+'px';d.g.style.transform='translate(-50%,-50%) scale(.35)'});
  setTimeout(()=>{d.g.remove();feed(d.f)},470)});
-$('#shopBtn').onclick=()=>{renderShop();openMod('shop')};
+$('#shopBtn').onclick=()=>townGo('shop');
 let shopTab='head';
 function renderShop(){const k=K(),its=ITEMS[grp(k.pet)],slots=SLOTS[grp(k.pet)];if(!slots[shopTab])shopTab='head';
  const un=its.filter(i=>!k.owned.includes(i.id));
- $('#shopT').innerHTML=`${PETN[k.pet]}商店 <span class="wallet sm">${star(1)}${k.stars}</span>`;
+ $('#shopT').innerHTML=`${PETN[k.pet]}的配件商店`;$('#twWal').innerHTML=`<span class="fw">${FM.coin}${FA().c}</span><span class="fw">${star(1)}${k.stars}</span>`;
  $('#shopList').innerHTML=`<div class="shoptop"><div class="scene ${k.pet} sp">${petSVG(k,false)}</div>
- <button class="egg" id="egg" ${k.stars<5||!un.length?'disabled':''}><span class="eg">🥚</span><b>${un.length?'驚喜蛋':'全部收集完成'}</b><span class="pr">5${star(1)}</span></button></div>
+ <button class="egg" id="egg" ${k.stars<5||!un.length?'disabled':''}><span class="eg">🥚</span><b>${un.length?'驚喜蛋':'全部收集完成'}</b>${un.length?`<span class="pr">5${star(1)}</span>`:''}</button></div>
  <div class="stabs">${Object.entries(slots).map(([s,n])=>`<button class="tab${s===shopTab?' on':''}" data-s="${s}">${n}</button>`).join('')}</div>
  <div class="sgrid">${its.filter(i=>i.s===shopTab).map(i=>{const o=k.owned.includes(i.id),on=k.wear[i.s]===i.id,wr=WEARABLE.includes(i.s)&&k.pet!=='eel'||i.s==='head';
   return `<div class="sitem${on?' on':''}"><span class="si">${i.i}</span><b>${i.n}</b>${o?`<button class="btn" data-w="${i.id}">${on?(wr?'脫下':'收起'):(wr?'穿上':'放上')}</button>`:`<button class="btn" data-b="${i.id}" ${k.stars<i.p?'disabled':''}>${star(1)}${i.p}</button>`}</div>`}).join('')}</div>`;
@@ -2738,20 +2755,19 @@ function tSend(){const o=OTH(),f=FAk(cur),gift=TR.mode==='gift';if(!thas(f,TR.gi
 $('#bkBack').onclick=leaveTown;
 setInterval(()=>{if(screen==='bank'&&!modal&&!document.hidden){tradeTick();renderBank()}},30e3);
 /* ---------- 🏡 我的小鎮：寵物、農場（田地／牧場／菜市場）、商店、銀行集中在這裡，不算遊戲時間 ---------- */
-const TW={from:'globe'};
-function ttabs(id){const sec=$('#'+id),el=sec&&sec.querySelector('.ttabs');if(!el)return;const fg=['farm','ranch','market'].includes(id),main=id==='town'?'pet':fg?'farm':'bank';
+const TW={from:'globe',pane:'pet'};
+function ttabs(id){const sec=$('#'+id),el=sec&&sec.querySelector('.ttabs');if(!el)return;const fg=['farm','ranch','market'].includes(id),main=id==='town'?TW.pane:fg?'farm':'bank';
  el.innerHTML=`<div class="tt1">${[['pet','🐾','寵物'],['farm','🚜','農場'],['shop','🛍️','商店'],['bank','🏦','銀行']].map(([t,e,n])=>`<button class="ttb${main===t?' on':''}" data-tw="${t}"><span>${e}</span>${n}</button>`).join('')}</div>
  ${fg?`<div class="tt2">${[['farm','🌱','田地'],['ranch','🐔','牧場'],['market','🏪','菜市場']].map(([t,e,n])=>`<button class="tts${id===t?' on':''}" data-tw="${t}">${e} ${n}</button>`).join('')}</div>`:''}`;
  setTimeout(tradeBadge)}
 function townGo(t){closeMods();tone(600,.06);
- if(t==='pet'){show('town');renderTown()}else if(t==='shop'){show('town');renderTown();renderShop();openMod('shop')}
+ if(t==='pet'||t==='shop'){TW.pane=t;show('town');renderTown()}
  else if(t==='farm')openFarm();else if(t==='ranch')openRanch();else if(t==='market')openMarket();else if(t==='bank')openBank()}
 document.addEventListener('click',e=>{const b=e.target.closest('.ttabs [data-tw]');if(!b||b.classList.contains('on'))return;townGo(b.dataset.tw)});
 function openTown(from,tab){TW.from=from||screen;if(cur)FA();townGo(tab||'pet');if(!tab||tab==='pet'){const k=K();T(`歡迎來到${k.name}的小鎮！`,`Welcome to ${k.name}'s town!`)}}
 function renderTown(){const k=K(),f=FA(),hp=$('.home-pet');
  $('#twTitle').innerHTML=`<span class="rem">${k.name} 的</span>小鎮`;$('#twWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
- if(hp&&hp.parentElement!==$('#townPet'))$('#townPet').appendChild(hp);drawHubScene();$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
-function petHome(){const hp=$('.home-pet'),h=$('#hub .hub');if(hp&&h&&hp.parentElement!==h)h.prepend(hp)}
+ $('#townPet').hidden=TW.pane!=='pet';$('#townShop').hidden=TW.pane!=='shop';if(TW.pane==='shop')renderShop();else drawHubScene();$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
 function leaveTown(){closeMods();const k=K();if(TW.from==='sleep'||k.left<=0)return sleep();
  if(TW.from==='hub'){renderHub();show('hub');return}
  renderGlobe();show('globe');T('回到地球囉！','Back to the globe!')}
@@ -2761,7 +2777,8 @@ function townTodo(){if(!cur||!S.kids[cur])return 0;const k=K(),f=FA(),now=Date.n
  if(f.p.some(pl=>pl&&fgrow(pl,now).p>=1))n++;
  if(((k.ranch||{}).a||[]).some(a=>a&&rstate(a,now).ready))n++;
  return n}
-function townDot(){const b=$('#gTown');if(!b)return;const n=townTodo();let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent='!';else d.remove()}}
+function townDot(){const n=townTodo();for(const b of $$('#gTown,.htown')){let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent='!';else d.remove()}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-town]'))openTown('hub')});
 $('#gTown').onclick=()=>openTown('globe');
 $('#toTown').onclick=()=>openTown('result');
 $('#twBack').innerHTML=IC.back;$('#twBack').onclick=leaveTown;
@@ -3200,7 +3217,7 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
  catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
- if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='hub'||screen==='town')drawHubScene();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch();else if(screen==='bank'&&!modal)renderBank()}
+ if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='town')renderTown();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch();else if(screen==='bank'&&!modal)renderBank()}
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
 function cloudLogout(){CL={};clSave();setCS('')}
