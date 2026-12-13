@@ -721,6 +721,19 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
  .tshop .shoptop .sp{width:110px;height:110px}.tshop .egg .eg{font-size:36px}.tshop .egg b{font-size:20px}
  .tshop .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* bank summary + log */
+.btop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+.bwal,.blog{background:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.bwal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.bw{background:#fff8ec;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.bw span{font-size:26px;height:30px;display:flex;align-items:center}.bw span svg{width:28px}.bw b{font-size:28px}.bw small{font-size:14px;color:#7a6a58}
+.bex{grid-column:1/-1;justify-content:center;font-size:20px;min-height:52px}.bex svg{width:22px}
+.bwal .hint{grid-column:1/-1;margin:0;font-size:14px;text-align:center}
+.blog h3{margin:0 0 6px;font-size:19px}
+.lgr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:2px dashed #f1e8da}.lgr:last-child{border:0}
+.lgi{font-size:24px;width:32px;text-align:center}.lgz{flex:1;min-width:0;font-size:17px;font-weight:900;display:flex;flex-direction:column;line-height:1.15}.lgz small{font-size:12px;font-weight:400;color:#9a8a78}
+.lgr b{display:flex;align-items:center;gap:2px;font-size:18px;white-space:nowrap}.lgr b svg{width:18px}.lgr b.up{color:#2f9e5b}.lgr b.dn{color:#d0453b}
+@media (max-width:700px){.btop{grid-template-columns:1fr}.bw b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -861,7 +874,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <section class="scr" id="bank">
   <div class="top"><button class="ib" id="bkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏦 小島</span>銀行</div><div class="wallet fwal" id="bWal"></div></div>
   <div class="ttabs"></div>
-  <div class="bwrap"><div class="btabs" id="bTabs"></div><div id="bBody"></div></div>
+  <div class="bwrap"><div id="bTop"></div><div class="btabs" id="bTabs"></div><div id="bBody"></div></div>
 </section>
 <section class="scr" id="market">
   <div class="top"><button class="ib" id="mkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏪 菜</span>市場</div><div class="wallet fwal" id="mWal"></div></div>
@@ -1312,7 +1325,7 @@ function react(cls){const el=$('#hubScene'),kk=K(),long=kk&&kk.pet==='eel';['r-b
 function heartsFx(n){const h=$('#hearts');if(!h)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent='♥';s.style.left=(25+Math.random()*50)+'%';s.style.animationDelay=i*.12+'s';h.appendChild(s);setTimeout(()=>s.remove(),2200)}}
 const chomp=()=>{tone(320,.07,'square');tone(260,.07,'square',.13);tone(340,.07,'square',.26)};
 function feed(f){const k=K();if(k.stars<f.p){boop();T('星星不夠喔，去闖關拿星星吧！','Not enough stars. Play a level to get more!');return}
- const before=unlocked(k).length;k.stars-=f.p;k.fed=Date.now();k.love=(k.love||0)+f.p+(f.fav?2:0);save();
+ const before=unlocked(k).length;k.stars-=f.p;blog(cur,f.e,`餵${PETN[k.pet]}`,-f.p,'s');k.fed=Date.now();k.love=(k.love||0)+f.p+(f.fav?2:0);save();
  drawHubScene();chomp();heartsFx(f.fav?8:4);react(f.fav?(k.pet==='eel'?'r-dance':'r-roll'):'r-bounce');
  if(f.fav)T(k.pet==='cat'?'喵！這是我最愛吃的！':k.pet==='eel'?'哇！是我最愛的大餐！':'哇！這是我最愛吃的！',k.pet==='cat'?'Meow! This is my favorite!':k.pet==='eel'?'Wow! My favorite feast!':'Yum! This is my favorite!');
  else{const i=rnd(0,2);T(['好好吃！','謝謝你！','嗯～真好吃！'][i],['Yummy!','Thank you!','So tasty!'][i])}
@@ -1346,12 +1359,12 @@ function renderShop(){const k=K(),its=ITEMS[grp(k.pet)],slots=SLOTS[grp(k.pet)];
 }
 $('#shopList').onclick=e=>{const k=K(),s=e.target.closest('[data-s]'),b=e.target.closest('[data-b]'),w=e.target.closest('[data-w]'),eg=e.target.closest('#egg');
  if(s){shopTab=s.dataset.s;renderShop();return}
- if(b&&!b.disabled){const it=ITEMS[grp(k.pet)].find(i=>i.id===b.dataset.b);k.stars-=it.p;k.owned.push(it.id);k.wear[it.s]=it.id;save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
+ if(b&&!b.disabled){const it=ITEMS[grp(k.pet)].find(i=>i.id===b.dataset.b);k.stars-=it.p;blog(cur,it.i,`買${it.n}`,-it.p,'s');k.owned.push(it.id);k.wear[it.s]=it.id;save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
  if(w){const it=ITEMS[grp(k.pet)].find(i=>i.id===w.dataset.w);if(k.wear[it.s]===it.id)delete k.wear[it.s];else k.wear[it.s]=it.id;save();tone(600,.1);renderShop();drawHubScene();return}
  if(eg&&!eg.disabled)openEgg();
 };
 function openEgg(){const k=K(),un=ITEMS[grp(k.pet)].filter(i=>!k.owned.includes(i.id));if(k.stars<5||!un.length)return;
- const it=pick(un);k.stars-=5;k.owned.push(it.id);k.wear[it.s]=it.id;save();
+ const it=pick(un);k.stars-=5;blog(cur,'🥚','驚喜蛋',-5,'s');k.owned.push(it.id);k.wear[it.s]=it.id;save();
  const o=$('#eggshow');o.innerHTML='<div class="eggbox"><span class="bigegg">🥚</span><p>搖一搖…</p></div>';o.classList.add('on');
  T('驚喜蛋！會開出什麼呢？','Surprise egg! What will it be?');[0,.3,.6,.9].forEach(d=>tone(500+d*300,.1,'triangle',d));
  setTimeout(()=>{o.innerHTML=`<div class="eggbox open"><span class="got">${it.i}</span><b>${it.n}</b><p>已經幫${PETN[k.pet]}換上了！</p><button class="act main" id="eggok">好耶！</button></div>`;ding();heartsFx(6);
@@ -1976,7 +1989,7 @@ const STORIES=[
 ];
 
 /* ---------- fun: rewards ---------- */
-function funReward(key,n,msg){const k=K();if(!k)return 0;if(W().k==='fun'){const s0=islStage(k,W()),X=islandDone(s0,null);if(X.stamp)setTimeout(()=>stampFx(cur,'fun',X),900)}k.fun=k.fun&&k.fun.date===today()?k.fun:{date:today(),keys:[]};if(k.fun.keys.includes(key))return 0;k.fun.keys.push(key);k.stars+=n;k.earned+=n;save();return n}
+function funReward(key,n,msg){const k=K();if(!k)return 0;if(W().k==='fun'){const s0=islStage(k,W()),X=islandDone(s0,null);if(X.stamp)setTimeout(()=>stampFx(cur,'fun',X),900)}k.fun=k.fun&&k.fun.date===today()?k.fun:{date:today(),keys:[]};if(k.fun.keys.includes(key))return 0;k.fun.keys.push(key);k.stars+=n;blog(cur,'🎡','遊樂園',n,'s');k.earned+=n;save();return n}
 function seq(items,onDone){const t0=performance.now(),done=()=>onDone&&onDone(performance.now()-t0);if(!synth){done();return}try{synth.cancel()}catch(e){}let i=0;const go=()=>{if(i>=items.length){done();return}const [txt,lang,el]=items[i++];
  try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=lang.startsWith('en')?.82:.92;const v=bestVoice(lang);if(v)u.voice=v;u.onstart=()=>{$$('.rd').forEach(x=>x.classList.remove('rd'));el&&el.classList.add('rd')};u.onend=()=>{el&&el.classList.remove('rd');go()};u.onerror=()=>go();synth.speak(u)}catch(e){go()}};go()}
 /* ---------- stories ---------- */
@@ -2132,7 +2145,7 @@ function laneHit(l,el){const it=l.items.find(i=>i.el===el);if(!it||it.dead||!DU.
  else{l.score=Math.max(0,l.score-1);bst('-1','#e74c3c');boop();kill2()}}
 DU.lanes0=[0,1].forEach(ix=>{const area=$('#lane'+ix+' .pa2');area.addEventListener('pointerdown',e=>{e.preventDefault();const l=DU.lanes[ix];if(!l)return;try{e.target.releasePointerCapture&&e.target.releasePointerCapture(e.pointerId)}catch(_){}const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('.pi');if(b&&area.contains(b))laneHit(l,b)})});
 function endDuel(){DU.run=false;DU.lanes.forEach(l=>{l.items.forEach(i=>i.el.remove());l.items=[]});const [a,b]=DU.lanes,ka=S.kids.alvin,kb=S.kids.lulu;
- const win=a.score===b.score?null:a.score>b.score?'alvin':'lulu';[['alvin',a],['lulu',b]].forEach(([id,l])=>{const k=S.kids[id],g=!win||win===id?2:1;k.stars+=g;k.earned+=g});save();
+ const win=a.score===b.score?null:a.score>b.score?'alvin':'lulu';[['alvin',a],['lulu',b]].forEach(([id,l])=>{const k=S.kids[id],g=!win||win===id?2:1;k.stars+=g;blog(id,'⚔️','兄妹對戰',g,'s');k.earned+=g});save();
  $('#duRes').innerHTML=`<div class="eggbox"><h2>${win?`🏆 ${S.kids[win].name} 贏了！`:'🤝 平手！'}</h2><div class="dures">${[[ka,a,'alvin'],[kb,b,'lulu']].map(([k,l,id])=>`<div><span class="lp big">${petSVG(k,false,2,true)}</span><b>${k.name}</b><span class="dsc">${l.score} 分</span><small>拿到 ${!win||win===id?2:1} ⭐</small></div>`).join('')}</div><p>今天還可以玩 ${duelLeft()} 場</p><div class="row2"><button class="act" id="duAgain" ${duelLeft()?'':'disabled'}>再玩一次</button><button class="act main" id="duHome">回首頁</button></div></div>`;
  $('#duRes').classList.add('on');ding();T(win?`${S.kids[win].name}贏了！兩個人都好棒！`:'平手！兩個人都好棒！',win?`${S.kids[win].name} wins! Great job, both of you!`:'It is a tie! Great job!');
  $('#duAgain').onclick=startDuel;$('#duHome').onclick=goHome}
@@ -2163,7 +2176,7 @@ function stopRec(){try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}}
 /* ---------- result ---------- */
 function adapt(ok){if(cur!=='lulu')return;if(ok){R.okRun=(R.okRun||0)+1;R.badRun=0;if(R.easy&&R.okRun>=2){R.easy=0;R.okRun=0}}else{R.badRun=(R.badRun||0)+1;R.okRun=0;if(R.badRun>=2){R.easy=1;R.badRun=0}}}
 function finish(){if(cur==='lulu'&&R.lv){const kk=K();kk.easy=kk.easy||{};kk.easy[R.lv.id]=R.easy?1:0}const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,id=R.lv.id,s0=islStage(k,W());
- k.best[id]=Math.max(k.best[id]||0,got);k.stars+=got;k.earned+=got;save();const X=islandDone(s0,{c:R.score,q:R.n||5});
+ k.best[id]=Math.max(k.best[id]||0,got);k.stars+=got;blog(cur,'🏝️','闖關',got,'s');k.earned+=got;save();const X=islandDone(s0,{c:R.score,q:R.n||5});
  const grew=stageOf(k)>before;scene($('#resScene'),k);resAv($('#resScene'),got>=2?'happy':'smile');
  $('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`拿到 ${got} 顆星星！`;
@@ -2244,7 +2257,7 @@ pa.addEventListener('pointermove',e=>{if(pdown&&!P.L)probe(e,true)});
 ['pointerup','pointercancel','pointerleave'].forEach(v=>pa.addEventListener(v,()=>pdown=false));
 function endPop(){P.run=false;clearPop();const k=K(),before=stageOf(k),L=P.L,sc=P.score,s0=islStage(k,W());
  const got=sc>=(L?12:25)?3:sc>=(L?6:15)?2:1,rec=sc>(k.popBest||0);if(rec)k.popBest=sc;
- k.stars+=got;k.earned+=got;save();const X=islandDone(s0,null);const grew=stageOf(k)>before;
+ k.stars+=got;blog(cur,'🏝️','闖關',got,'s');k.earned+=got;save();const X=islandDone(s0,null);const grew=stageOf(k)>before;
  scene($('#resScene'),k);resAv($('#resScene'),got>=2?'happy':'smile');$('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`點點樂 ${sc} 分！`;
  $('#resS').textContent=(rec&&sc>0?'新紀錄！':`最高紀錄 ${k.popBest||0} 分`)+(grew?`　${PETN[k.pet]}長大了！`:'');
@@ -2380,11 +2393,11 @@ function openSeeds(i){const k=K(),f=FA();F.seedAt=i;
  <div class="fwal2"><span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span></div>`;
  openMod('fSeed');T('要種什麼呢？','What do you want to plant?')}
 $('#fSeed').addEventListener('click',e=>{const k=K(),f=FA();
- if(e.target.closest('#fEx')){if(k.stars<1){boop();return}k.stars-=1;f.c+=10;save();ding();T('換到十個金幣！','You got ten coins!');return openSeeds(F.seedAt)}
+ if(e.target.closest('#fEx')){if(k.stars<1){boop();return}k.stars-=1;f.c+=10;blog(cur,'💱','1 顆星星換金幣',10,'c',-1);save();ding();T('換到十個金幣！','You got ten coins!');return openSeeds(F.seedAt)}
  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,C=CROPS[c];
  f.sd=f.sd||{};const sp=mseed(c),own=f.sd[c]>0;if(!own&&f.c<sp){boop();T('金幣不夠喔，可以用星星換金幣！','Not enough coins. Trade a star for coins!');return}
  const i=f.p[F.seedAt]?f.p.findIndex(x=>!x):F.seedAt;if(i<0)return closeMods();
- if(own)f.sd[c]--;else f.c-=sp;f.p[i]={c,t:Date.now(),w:[],cl:[],s:(Math.random()*2**31)|0};save();closeMods();renderFarm();
+ if(own)f.sd[c]--;else{f.c-=sp;blog(cur,'🌱',`買${CROPS[c].n}種子`,-sp,'c')}f.p[i]={c,t:Date.now(),w:[],cl:[],s:(Math.random()*2**31)|0};save();closeMods();renderFarm();
  const el=$(`#fGrid .fplot[data-i="${i}"]`);el&&el.classList.add('planted');tone(500,.1,'triangle');tone(700,.12,'triangle',.1);
  T(`種下${C.n}了！記得來澆水喔！`,`You planted a ${C.en}! Remember to water it!`)});
 
@@ -2437,7 +2450,7 @@ function fquiz(c,n,big){const C=IT(c),L=cur==='lulu',GK=PRODS[c]?PRODK:CROPK,ic=
  F.q=q;$('#fQBody').innerHTML=`<p class="fqh">${PRODS[c]?'收集':'收成'} ${ic}×${n}${big?'　超大顆！':''}</p><h3>${q.zh}</h3><div class="fqs">${q.show}</div><div class="fqo">${q.opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div>`;
  openMod('fQ');T(q.zh,q.en)}
 $('#fQ').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||!F.q||F.q.done)return;const q=F.q;
- if(b.dataset.o===q.ans){q.done=1;b.classList.add('ok');FA().c+=2;save();praise();if(q.word)setTimeout(()=>say(q.ans,'en-US',true),900);
+ if(b.dataset.o===q.ans){q.done=1;b.classList.add('ok');FA().c+=2;blog(cur,'✏️','答對小題目',2,'c');save();praise();if(q.word)setTimeout(()=>say(q.ans,'en-US',true),900);
   $('#fQBody').insertAdjacentHTML('beforeend',`<p class="fqg">答對了！獎勵 ${FM.coin}2</p>`);setTimeout(()=>closeMods(),1600)}
  else{b.classList.add('no');b.disabled=true;boop();T('再想想看！','Try again!')}});
 $('#fBack').onclick=leaveTown;
@@ -2483,13 +2496,13 @@ function renderMarket(){const k=K(),f=FA(),s=mslot(Date.now()),n=mnews(s),next=(
  $('#mEx').innerHTML=`${star(1)}1 換 ${FM.coin}10`;$('#mEx').disabled=k.stars<1}
 function msay(z,e){T(z,e)}
 $('#mGrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const c=b.closest('[data-c]').dataset.c,f=FA(),s=mslot(Date.now()),C=IT(c);f.sd=f.sd||{};
- if(b.dataset.a==='buy'){const sp=mseed(c,s);if(f.c<sp){boop();return}f.c-=sp;f.sd[c]=(f.sd[c]||0)+1;save();tone(520,.08);tone(660,.1,'sine',.08);msay(`買了一包${C.n}種子！`,`You bought ${C.en} seeds!`)}
- else{const own=f.inv[c]||0,n=b.dataset.a==='all'?own:1,p=mprice(c,s);if(!own)return;f.inv[c]=own-n;f.c+=n*p;save();
+ if(b.dataset.a==='buy'){const sp=mseed(c,s);if(f.c<sp){boop();return}f.c-=sp;blog(cur,'🌱',`買${C.n}種子`,-sp,'c');f.sd[c]=(f.sd[c]||0)+1;save();tone(520,.08);tone(660,.1,'sine',.08);msay(`買了一包${C.n}種子！`,`You bought ${C.en} seeds!`)}
+ else{const own=f.inv[c]||0,n=b.dataset.a==='all'?own:1,p=mprice(c,s);if(!own)return;f.inv[c]=own-n;f.c+=n*p;blog(cur,'🏪',`賣 ${n} 個${C.n}`,n*p,'c');save();
   [0,.08,.16].forEach((w,i)=>tone(900+i*200,.08,'sine',w));
   const card=b.closest('.mit'),fl=document.createElement('span');fl.className='ffloat';fl.innerHTML=`+${n*p}${FM.coin}`;card.appendChild(fl);setTimeout(()=>fl.remove(),1300);
   msay(n>1?`${n} 個${C.n}，每個 ${p} 元，一共 ${n*p} 個金幣！`:`賣掉一個${C.n}，得到 ${p} 個金幣！`,n>1?`${n} ${C.en}s at ${p} each. That is ${n*p} coins!`:`Sold one ${C.en} for ${p} coins!`)}
  renderMarket()});
-$('#mEx').onclick=()=>{const k=K(),f=FA();if(k.stars<1){boop();return}k.stars-=1;f.c+=10;save();ding();T('換到十個金幣！','You got ten coins!');renderMarket()};
+$('#mEx').onclick=()=>{const k=K(),f=FA();if(k.stars<1){boop();return}k.stars-=1;f.c+=10;blog(cur,'💱','1 顆星星換金幣',10,'c',-1);save();ding();T('換到十個金幣！','You got ten coins!');renderMarket()};
 $('#mkBack').onclick=leaveTown;
 $('#mNews').onclick=()=>{const n=mnews(mslot(Date.now()));T(n.zh,n.en)};
 setInterval(()=>{if(screen==='market'&&!modal&&!document.hidden)renderMarket()},30e3);
@@ -2629,10 +2642,10 @@ function openBuy(){const f=FA(),r=RAN(),free=RSLOT.findIndex((_,i)=>!r.a[i]);
  <div class="fx"><span>金幣不夠嗎？</span><button class="btn" id="rEx" ${K().stars<1?'disabled':''}>${star(1)}1 換 ${FM.coin}10</button></div><div class="fwal2"><span class="fw">${FM.coin}${f.c}</span></div>`;
  openMod('rBuy');T('想養哪一種動物呢？','Which animal do you want?')}
 $('#rBuy').addEventListener('click',e=>{const k=K(),f=FA(),r=RAN();
- if(e.target.closest('#rEx')){if(k.stars<1){boop();return}k.stars--;f.c+=10;save();ding();return openBuy()}
+ if(e.target.closest('#rEx')){if(k.stars<1){boop();return}k.stars--;f.c+=10;blog(cur,'💱','1 顆星星換金幣',10,'c',-1);save();ding();return openBuy()}
  const b=e.target.closest('[data-a]');if(!b)return;const t=b.dataset.a,A=ANIM[t],i=RSLOT.findIndex((_,j)=>!r.a[j]);if(i<0)return closeMods();
  if(f.c<A.price){boop();T('金幣不夠喔，去菜市場賣東西吧！','Not enough coins. Sell something at the market!');return}
- f.c-=A.price;r.a[i]={t,b:Date.now(),s:(Math.random()*2**31)|0,fd:[],pt:[],cl:[]};save();closeMods();renderRanch();ding();
+ f.c-=A.price;blog(cur,'🐣',`買${A.n}`,-A.price,'c');r.a[i]={t,b:Date.now(),s:(Math.random()*2**31)|0,fd:[],pt:[],cl:[]};save();closeMods();renderRanch();ding();
  T(t==='chicken'?'買了一顆雞蛋，等等就會孵出小雞喔！':`新的${A.n}來了！`,t==='chicken'?'You got an egg. A chick will hatch soon!':`A new ${A.en} is here!`)});
 $('#rkBack').onclick=leaveTown;
 setInterval(()=>{if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g&&!document.hidden)renderRanch()},30e3);
@@ -2659,6 +2672,14 @@ function tradeTick(){const now=Date.now();let ch=0;
 const tIn=()=>{const o=OTH();return o?FAk(o).out.filter(x=>x.to===cur&&Date.now()-x.t<TEXP):[]};
 const tBadge=()=>{if(!cur||!S.kids[cur])return 0;return tIn().length+FAk(cur).nt.filter(n=>!n.r).length};
 function tradeBadge(){const n=tBadge();for(const b of $$('#farmBtn,#fBank,.ttb[data-tw="bank"]')){let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent=n;else d.remove()}}}
+/* 收支紀錄：跟金幣存在同一個地方（k.farm.lg），一起同步；只留最近 30 筆 */
+function blog(id,ic,zh,a,u,a2){if(!id||!S.kids[id])return;if(!a&&!a2&&u!=='x')return;const f=FAk(id);f.lg=Array.isArray(f.lg)?f.lg:[];f.lg.push({t:Date.now(),i:ic,z:zh,a:a||0,u,...(a2?{s2:a2}:{})});f.lg=f.lg.slice(-30)}
+const lgAmt=(a,u)=>a?`<b class="${a>0?'up':'dn'}">${a>0?'+':'−'}${Math.abs(a)}${u==='s'?star(1):FM.coin}</b>`:'';
+const lgTime=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`:`${d.getMonth()+1}/${d.getDate()}`};
+function bankTop(){const k=K(),f=FAk(cur),pig=f.bk.reduce((s,d)=>s+(d?d.a:0),0),lg=(f.lg||[]).slice(-5).reverse();
+ return `<div class="btop"><div class="bwal"><div class="bw"><span>${star(1)}</span><b>${k.stars}</b><small>星星</small></div><div class="bw"><span>${FM.coin}</span><b>${f.c}</b><small>金幣</small></div><div class="bw"><span>🐷</span><b>${pig}</b><small>小豬裡</small></div>
+ <button class="btn main bex" id="bEx" ${k.stars<1?'disabled':''}>${star(1)}1 換 ${FM.coin}10</button><p class="hint">星星是闖關賺來的，可以換金幣；金幣不能換回星星喔！</p></div>
+ <div class="blog"><h3>📒 最近的紀錄</h3>${lg.length?lg.map(e=>`<div class="lgr"><span class="lgi">${e.i}</span><span class="lgz">${e.z}<small>${lgTime(e.t)}</small></span>${e.s2?lgAmt(e.s2,'s'):''}${lgAmt(e.a,e.u)}</div>`).join(''):'<p class="hint">還沒有紀錄，去闖關賺星星吧！</p>'}</div></div>`}
 /* 小豬 */
 const PIG=(fill,ready,sleep)=>`<svg viewBox="0 0 130 110" aria-hidden="true"><g transform="translate(65 100) scale(${(.82+.2*fill).toFixed(3)}) translate(-65 -100)" stroke="#4a2e1b" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
  <rect x="32" y="78" width="14" height="20" rx="5" fill="#ff9fba"/><rect x="78" y="78" width="14" height="20" rx="5" fill="#ff9fba"/>
@@ -2673,7 +2694,7 @@ const PIG=(fill,ready,sleep)=>`<svg viewBox="0 0 130 110" aria-hidden="true"><g 
 const BK={tab:'pig',am:20,d:3,slot:0,brk:-1};
 function openBank(tab){tradeTick();BK.tab=tab||(tBadge()?'mail':'pig');BK.brk=-1;show('bank');renderBank();T('歡迎來到小島銀行！','Welcome to the island bank!')}
 function renderBank(){const k=K(),f=FAk(cur),now=Date.now();
- $('#bWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
+ $('#bWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;$('#bTop').innerHTML=bankTop();
  const nb=tBadge();$('#bTabs').innerHTML=`<button class="btab${BK.tab==='pig'?' on':''}" data-tab="pig">🐷 定存小豬</button><button class="btab${BK.tab==='mail'?' on':''}" data-tab="mail">📮 交易信箱${nb?`<i class="tdot">${nb}</i>`:''}</button>`;
  if(BK.tab==='pig'){
   $('#bBody').innerHTML=`<p class="bexp">把金幣放進小豬存起來，放越久，小豬會多送你金幣（這叫做<b>利息</b>）。時間沒到就拿出來，只能拿回原本的金幣喔！</p><div class="pigs">${f.bk.map((d,i)=>{
@@ -2698,14 +2719,15 @@ function seesaw(L,R,ln,rn){const a=tval(L),b=tval(R),mx=Math.max(a,b,1),ang=Math
  <path d="M30 64q0-30 30-30t30 30z" fill="#ffd3df" stroke="#4a2e1b" stroke-width="4"/><path d="M210 64q0-30 30-30t30 30z" fill="#cfe9ff" stroke="#4a2e1b" stroke-width="4"/>
  <text x="60" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#4a2e1b">${a}</text><text x="240" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#4a2e1b">${b}</text></g></svg>
  <div class="sslab"><span>${ln} ${FM.coin}${a}</span><b class="${diff<=.2&&a+b?'fair':''}">${msg}</b><span>${rn} ${FM.coin}${b}</span></div></div>`}
+$('#bTop').onclick=e=>{if(!e.target.closest('#bEx'))return;const k=K(),f=FAk(cur);if(k.stars<1){boop();return}k.stars-=1;f.c+=10;blog(cur,'💱','1 顆星星換金幣',10,'c',-1);save();ding();T('一顆星星換到十個金幣！','One star for ten coins!');renderBank()};
 $('#bTabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;BK.tab=b.dataset.tab;BK.brk=-1;tone(600,.06);renderBank()};
 $('#bBody').addEventListener('click',e=>{const f=FAk(cur),now=Date.now(),g=a=>e.target.closest(a);let b;
  if(b=g('[data-dep]')){BK.slot=+b.dataset.dep;BK.am=Math.min(20,f.c,BCAP);if(f.c<1){boop();T('沒有金幣可以存喔','You have no coins to save.');return}openDep();return}
- if(b=g('[data-brk]')){const i=+b.dataset.brk,d=f.bk[i];if(!d||now<d.t+d.d*DAY)return;const it=bint(d.a,d.d);f.c+=d.a+it;f.bk[i]=null;save();
+ if(b=g('[data-brk]')){const i=+b.dataset.brk,d=f.bk[i];if(!d||now<d.t+d.d*DAY)return;const it=bint(d.a,d.d);f.c+=d.a+it;blog(cur,'🐷','打破小豬',d.a+it,'c');f.bk[i]=null;save();
   [0,.1,.2,.3,.4].forEach((w,j)=>tone(700+j*150,.1,'triangle',w));const card=b.closest('.pigc'),fl=document.createElement('span');fl.className='ffloat';fl.innerHTML=`+${d.a+it}${FM.coin}`;card.appendChild(fl);card.classList.add('crack');
   T(`小豬打破了！${d.a} 加 ${it}，一共 ${d.a+it} 個金幣！`,`${d.a} plus ${it} is ${d.a+it} coins!`);setTimeout(renderBank,1200);return}
  if(b=g('[data-early]')){const i=+b.dataset.early,d=f.bk[i];if(!d)return;if(BK.brk!==i){BK.brk=i;boop();T(`提早拿出來，只能拿回 ${d.a} 個金幣，利息沒有了喔！再按一次確定。`,`If you take it out early, you only get ${d.a} coins back. Tap again to confirm.`);return renderBank()}
-  f.c+=d.a;f.bk[i]=null;BK.brk=-1;save();tone(400,.1);T(`拿回 ${d.a} 個金幣`,`You got ${d.a} coins back.`);return renderBank()}
+  f.c+=d.a;blog(cur,'🐷','提早拿出小豬',d.a,'c');f.bk[i]=null;BK.brk=-1;save();tone(400,.1);T(`拿回 ${d.a} 個金幣`,`You got ${d.a} coins back.`);return renderBank()}
  if(b=g('[data-new]')){TR={mode:b.dataset.new,give:{},want:{}};return openTrade()}
  if(b=g('[data-acc]'))return tgate(()=>tAccept(b.dataset.acc));
  if(b=g('[data-dec]')){const o=OTH(),fo=FAk(o),x=fo.out.find(x=>x.id===b.dataset.dec);if(!x)return renderBank();fo.out=fo.out.filter(y=>y!==x);tadd(fo,x.give,1);
@@ -2713,7 +2735,7 @@ $('#bBody').addEventListener('click',e=>{const f=FAk(cur),now=Date.now(),g=a=>e.
  if(b=g('[data-can]')){const x=f.out.find(x=>x.id===b.dataset.can);if(!x)return;f.out=f.out.filter(y=>y!==x);tadd(f,x.give,1);save();tone(300,.1);T('取消了，東西拿回來了','Cancelled. Your things are back.');return renderBank()}});
 function tAccept(id){const o=OTH(),fo=FAk(o),f=FAk(cur),x=fo.out.find(x=>x.id===id);if(!x||Date.now()-x.t>=TEXP)return renderBank();
  if(!thas(f,x.want)){boop();return renderBank()}
- tadd(f,x.want,-1);tadd(fo,x.want,1);tadd(f,x.give,1);fo.out=fo.out.filter(y=>y!==x);
+ tadd(f,x.want,-1);tadd(fo,x.want,1);tadd(f,x.give,1);blog(cur,'📦',`跟 ${KN(o)} 交換`,(x.give.coin||0)-(x.want.coin||0),'c');blog(o,'📦',`跟 ${KN(cur)} 交換`,(x.want.coin||0)-(x.give.coin||0),'c');fo.out=fo.out.filter(y=>y!==x);
  note(o,`${KN(cur)} 答應交換了！你拿到 ${tnames(x.want)}。`,`${KN(cur)} said yes! You got ${tnamesEn(x.want)}.`);save();
  [0,.1,.2].forEach((w,j)=>tone(800+j*200,.1,'sine',w));praise();T(`交換成功！你拿到 ${tnames(x.give)}`,`Trade done! You got ${tnamesEn(x.give)}.`);renderBank()}
 /* 家長確認（設定裡可以開關，LuLu 預設開啟） */
@@ -2729,7 +2751,7 @@ function openDep(){const f=FAk(cur),mx=Math.min(f.c,BCAP);BK.am=Math.max(1,Math.
 $('#bDep').addEventListener('click',e=>{const f=FAk(cur),g=a=>e.target.closest(a);let b;
  if(b=g('[data-am]')){BK.am+=+b.dataset.am;tone(500,.04);return openDep()}
  if(b=g('[data-d]')){BK.d=+b.dataset.d;tone(650,.06);const it=bint(BK.am,BK.d);T(`存 ${BK.d} 天，會多 ${it} 個金幣`,`Save for ${BK.d} day${BK.d>1?'s':''} and get ${it} more coins.`);return openDep()}
- if(g('#depOk')){const a=BK.am;if(a<1||a>f.c||f.bk[BK.slot])return closeMods();f.c-=a;f.bk[BK.slot]={a,d:BK.d,t:Date.now()};save();closeMods();renderBank();
+ if(g('#depOk')){const a=BK.am;if(a<1||a>f.c||f.bk[BK.slot])return closeMods();f.c-=a;blog(cur,'🐷','存進小豬',-a,'c');f.bk[BK.slot]={a,d:BK.d,t:Date.now()};save();closeMods();renderBank();
   tone(900,.08);tone(1200,.1,'sine',.1);T(`存了 ${a} 個金幣，${BK.d} 天後可以拿 ${a+bint(a,BK.d)} 個！`,`You saved ${a} coins. In ${BK.d} day${BK.d>1?'s':''} you get ${a+bint(a,BK.d)}!`)}});
 /* 交換／送禮物 */
 let TR={mode:'trade',give:{},want:{}};
@@ -2749,7 +2771,7 @@ $('#bTr').addEventListener('click',e=>{const g=a=>e.target.closest(a);let b;
   tgate(()=>tSend())}});
 function tSend(){const o=OTH(),f=FAk(cur),gift=TR.mode==='gift';if(!thas(f,TR.give)){boop();return}
  tadd(f,TR.give,-1);
- if(gift){tadd(FAk(o),TR.give,1);note(o,`${KN(cur)} 送你禮物：${tnames(TR.give)}！🎁`,`${KN(cur)} sent you a gift: ${tnamesEn(TR.give)}!`);T(`禮物送出去了！${KN(o)} 一定很開心！`,`Gift sent! ${KN(o)} will be so happy!`)}
+ if(gift){tadd(FAk(o),TR.give,1);blog(cur,'🎁',`送禮物給 ${KN(o)}`,-(TR.give.coin||0),'c');blog(o,'🎁',`${KN(cur)} 送的禮物`,TR.give.coin||0,'c');note(o,`${KN(cur)} 送你禮物：${tnames(TR.give)}！🎁`,`${KN(cur)} sent you a gift: ${tnamesEn(TR.give)}!`);T(`禮物送出去了！${KN(o)} 一定很開心！`,`Gift sent! ${KN(o)} will be so happy!`)}
  else{f.out.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:o,give:{...TR.give},want:{...TR.want},t:Date.now()});T(`交換寄出去了！等 ${KN(o)} 回覆喔`,`Trade sent! Wait for ${KN(o)} to answer.`)}
  save();closeMods();ding();BK.tab='mail';renderBank()}
 $('#bkBack').onclick=leaveTown;
@@ -2915,7 +2937,7 @@ const trGot=k=>!!(k.tr&&k.tr.date===today()&&k.tr.got);
 const trHere=(id,key)=>trKey(id)===key&&!trGot(S.kids[id]);
 function islandDone(s0,res){const k=K(),w=W(),key=w.k,out={};k.pass=k.pass||{};const ps=k.pass[key]=k.pass[key]||[];
  if(ps[ps.length-1]!==today()){ps.push(today());out.stamp=ps.length;if(ps.length===7)out.gold=1}
- if(trKey(cur)===key&&!trGot(k)){k.tr={date:today(),got:1};k.stars+=3;k.earned+=3;out.chest=3}
+ if(trKey(cur)===key&&!trGot(k)){k.tr={date:today(),got:1};k.stars+=3;blog(cur,'🎁','寶藏',3,'s');k.earned+=3;out.chest=3}
  const s1=islStage(k,w);if(s1>s0)out.grow=s1;
  logPlay(k,key,res);save();return out}
 function resExtra(X){const w=W(),ch=[];
