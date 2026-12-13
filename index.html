@@ -311,7 +311,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .stctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.stctl .act{flex:0 1 auto;padding:0 18px;min-height:56px;font-size:19px}
 .act.on{outline:3px solid var(--c)}
 .cbox{flex:1;display:flex;gap:18px;align-items:center;justify-content:center;padding:10px 0}
-.cpad{width:min(66vh,90vw,600px);aspect-ratio:1;background:#fff;border-radius:22px;box-shadow:0 8px 0 rgba(0,0,0,.12);overflow:hidden;flex:none}
+.cpad{width:min(calc(100vh - 120px),calc(100vw - 330px),780px);aspect-ratio:1;background:#fff;border-radius:22px;box-shadow:0 8px 0 rgba(0,0,0,.12);overflow:hidden;flex:none}
 #cSvg{width:100%;height:100%;display:block;touch-action:none}
 #cSvg .rg{stroke:#333;stroke-width:3;stroke-linejoin:round;cursor:pointer}
 #cSvg .ln{pointer-events:none;stroke:#333;stroke-width:3;stroke-linecap:round}
@@ -320,7 +320,8 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .pc{aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}.pc.on{transform:scale(1.15);border-color:#173a5e}
 .pc.big{width:76px}
 .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cbtns .act{min-height:54px;font-size:17px}
-.bklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.bk{background:#fff;border-radius:14px;padding:4px}.bk svg{width:100%;display:block}.bk .rg{stroke:#333;stroke-width:3}.bk .ln{stroke:#333;stroke-width:3}
+#book .card{width:min(980px,100%)}.bklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.bkp{position:relative;background:#fff;border-radius:18px;padding:6px;border:3px solid #e8dcc8;box-shadow:0 4px 0 rgba(0,0,0,.08)}.bkp:active{transform:scale(.97)}.bkp svg,.artcmp svg{width:100%;display:block;aspect-ratio:1}.bkp .rg,.artcmp .rg{stroke:#333;stroke-width:3}.bkp .ln,.artcmp .ln{stroke:#333;stroke-width:3}.bkp small{display:block;font-size:14px;opacity:.6;padding:2px 0 0}.bkn{font-size:16px;opacity:.7;margin:-6px 0 0}.artcmp{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.artcmp>div{background:#fff;border-radius:16px;padding:6px;border:3px solid #e8dcc8}.artcmp b{font-size:34px}.artcmp p{margin:4px 0 0;font-size:16px;font-weight:800}.artbtns{display:grid;gap:10px}.artbtns .btn{min-height:62px;font-size:22px;font-weight:900}#artOw{background:#ff8a65;color:#fff}#artNew{background:#2e9e5b;color:#fff}
+.mx{position:sticky;top:0;align-self:flex-end;flex:none;z-index:3;width:60px;height:60px;margin:-10px -10px -50px 0;border-radius:50%;border:4px solid #fff;background:#ff6b6b;color:#fff;font-size:32px;font-weight:900;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 #c94a4a,0 6px 14px rgba(0,0,0,.2);cursor:pointer;padding:0}.mx:active{transform:translateY(3px);box-shadow:0 1px 0 #c94a4a}.mod .card>.btn[data-close],.mod .fmcard>.btn[data-close]{background:#fff0ec;border:3px solid #ff8a65;color:#c4472c;font-weight:900;font-size:21px;min-height:58px}
 .mixpots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .mixres{display:flex;align-items:center;justify-content:center;gap:10px;min-height:120px;font-size:34px}
 .mixres .dot{width:60px;height:60px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}.mixres .dot.big{width:96px;height:96px;background:#eee}.mixres .pop{animation:pop .6s}
@@ -345,7 +346,7 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .lx2{position:absolute;top:70px;left:50%;translate:-50% 0;background:#ffc93c;border-radius:99px;padding:2px 14px;font-weight:800;display:none;z-index:2}
 .dures{display:flex;gap:30px;justify-content:center}.dures>div{display:flex;flex-direction:column;align-items:center}.dsc{font-size:40px;font-weight:800}
 #duRes .eggbox h2{font-size:36px}
-@media (orientation:portrait){.cbox{flex-direction:column}.cside{width:100%;max-width:600px}.cpal{grid-template-columns:repeat(6,1fr)}.cbtns{grid-template-columns:repeat(3,1fr)}.lhead{flex-wrap:wrap}}
+@media (orientation:portrait){.cpad{width:min(92vw,calc(100vh - 470px),760px)}.cbox{flex-direction:column}.cside{width:100%;max-width:600px}.cpal{grid-template-columns:repeat(6,1fr)}.cbtns{grid-template-columns:repeat(3,1fr)}.lhead{flex-wrap:wrap}}
 @keyframes wob{50%{scale:.82}}
 @keyframes hurt{30%{background:rgba(231,76,60,.35)}}
 @keyframes fade{to{opacity:0;scale:.3}}
@@ -698,7 +699,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .ffx .crumbs{animation:fCr .7s ease-out forwards;transform-box:view-box;transform-origin:50px 60px}@keyframes fCr{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
 .ffx .snip{animation:fSnip .45s ease-in-out}@keyframes fSnip{50%{transform:translate(58px,36px) rotate(-25deg)}}
 .flab{position:absolute;left:50%;top:-6%;transform:translateX(-50%);background:#fff3c4;border:3px solid #4a2e1b;border-radius:12px;padding:1px 8px;font-size:16px;white-space:nowrap;color:#c2410c}
-.fmcard{background:#fffdf6;border-radius:30px;padding:22px 24px;max-width:640px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;max-height:92vh;overflow-y:auto}
+.fmcard{position:relative;background:#fffdf6;border-radius:30px;padding:22px 24px;max-width:640px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;max-height:92vh;overflow-y:auto}
 .fmcard h3{margin:0;font-size:28px}
 .fseeds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .fseed{background:#fff;border:3px solid #efe6d6;border-radius:20px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -1012,7 +1013,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="set"><div class="card"><h3>家長設定</h3><div id="setBody"></div><button class="btn" data-close>完成</button></div></div>
 <div class="eggshow" id="eggshow"></div>
-<div class="mod" id="book"><div class="card"><h3>我的畫冊</h3><div class="bklist" id="bookList"></div><button class="btn" data-close>關閉</button></div></div>
+<div class="mod" id="book"><div class="card"><h3>📒 我的畫冊</h3><p class="bkn" id="bookN"></p><div class="bklist" id="bookList"></div><button class="btn" data-close>關閉</button></div></div>
+<div class="mod" id="artAsk"><div class="card"><h3 id="artQ"></h3><div class="artcmp" id="artCmp"></div><div class="artbtns"><button class="btn" id="artOw"></button><button class="btn" id="artNew">➕ 存成新的一張</button><button class="btn" data-close>取消</button></div></div></div>
 <div class="mod" id="mixer"><div class="card"><h3>混色實驗室</h3><div class="mixpots" id="mixPots"></div><div class="mixres" id="mixRes"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="mod" id="pass"><div class="card"><h3 id="passT"></h3><div class="ptabs" id="passTabs"></div><div class="ppage" id="passPage"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="avpop" id="avPop" aria-hidden="true"></div>
@@ -2182,17 +2184,35 @@ const MIX={'red+yellow':2,'yellow+blue':3,'red+blue':5,'red+white':6,'blue+white
 const CB={col:2,pic:0,fills:{},undo:[]};
 function openColor(){show('color');renderPal();if(!CB.loaded){loadPic(0);CB.loaded=1}T('選一張圖來塗顏色吧！','Pick a picture to color!')}
 function renderPal(){$('#cPal').innerHTML=PAL.map((c,i)=>`<button class="pc${i===CB.col?' on':''}" data-c="${i}" style="background:${c[2]}" aria-label="${c[0]}"></button>`).join('');$('#cPics').innerHTML=PICS.map((p,i)=>`<button class="tab${i===CB.pic?' on':''}" data-p="${i}">${p[1]}</button>`).join('')}
-function loadPic(i,fills){CB.pic=i;CB.fills=fills||{};CB.undo=[];const svg=$('#cSvg');svg.innerHTML=PICS[i][2];
+function loadPic(i,fills,from){CB.pic=i;CB.fills=fills||{};CB.undo=[];CB.from=from||0;const svg=$('#cSvg');svg.innerHTML=PICS[i][2];
  $$('#cSvg .rg').forEach((el,j)=>{el.dataset.j=j;el.setAttribute('fill',CB.fills[j]||'#fff')});renderPal()}
 $('#cPal').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;CB.col=+b.dataset.c;renderPal();const c=PAL[CB.col];say(c[0],'zh-TW');say(c[1],'en-US',true)};
 $('#cPics').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;loadPic(+b.dataset.p)};
 $('#cSvg').addEventListener('pointerdown',e=>{const el=e.target.closest('.rg');if(!el)return;e.preventDefault();const j=el.dataset.j,c=PAL[CB.col][2];if(CB.fills[j]===c)return;CB.undo.push([j,CB.fills[j]]);CB.fills[j]=c;el.setAttribute('fill',c);tone(500+Math.random()*300,.08)});
 $('#cUndo').onclick=()=>{const u=CB.undo.pop();if(!u)return;const [j,c]=u;if(c)CB.fills[j]=c;else delete CB.fills[j];const el=$(`#cSvg .rg[data-j="${j}"]`);el&&el.setAttribute('fill',c||'#fff')};
-$('#cClear').onclick=()=>loadPic(CB.pic);
-$('#cSave').onclick=()=>{const k=K();k.art=k.art||[];k.art.unshift({p:PICS[CB.pic][0],f:{...CB.fills}});k.art=k.art.slice(0,12);const got=funReward('color:'+PICS[CB.pic][0],1);save();ding();
- T(got?'存到畫冊了，拿到一顆星星！':'存到畫冊了！',got?'Saved! You got a star!':'Saved to your art book!')};
-$('#cBook').onclick=()=>{const k=K(),a=k.art||[];$('#bookList').innerHTML=a.length?a.map((w,i)=>{const p=PICS.find(x=>x[0]===w.p);if(!p)return '';let j=0;const svg=p[2].replace(/class="rg"/g,()=>`fill="${w.f[j++]||'#fff'}" class="rg"`);return `<button class="bk" data-b="${i}"><svg viewBox="0 0 300 300">${svg}</svg></button>`}).join(''):'<p class="hint">還沒有作品，塗好後按「存到畫冊」</p>';openMod('book')};
-$('#bookList').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const w=K().art[+b.dataset.b];closeMods();loadPic(PICS.findIndex(x=>x[0]===w.p),{...w.f})};
+$('#cClear').onclick=()=>loadPic(CB.pic,{},CB.from);
+const ARTMAX=30;
+function artList(k){k.art=Array.isArray(k.art)?k.art:[];k.art.forEach((a,i)=>{if(!a.id){a.id=Date.now()-i*1000-Math.floor(Math.random()*999);a.u=a.u||a.id}});return k.art}
+function artSVG(p,f){let j=0;return `<svg viewBox="0 0 300 300">${p[2].replace(/class="rg"/g,()=>`fill="${f[j++]||'#fff'}" class="rg"`)}</svg>`}
+const artDate=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+function artDone(id,msg){const k=K(),got=funReward('color:'+PICS[CB.pic][0],1);CB.from=id;save();closeMods();ding();
+ T(got?msg+'拿到一顆星星！':msg,got?'Saved! You got a star!':'Saved to your art book!')}
+function artAsk(old,full){const p=PICS.find(x=>x[0]===old.p),cp=PICS[CB.pic];CB.ask={id:old.id,full};
+ $('#artQ').textContent=full?`畫冊滿了（${ARTMAX} 張）！要把最舊的這張換掉嗎？`:'要把原本的畫換成新的嗎？';
+ $('#artCmp').innerHTML=`<div>${p?artSVG(p,old.f):''}<p>原本的</p></div><b>➜</b><div>${artSVG(cp,CB.fills)}<p>新的</p></div>`;
+ $('#artOw').textContent=full?'✔ OK，換掉最舊的':'✔ OK，換掉';$('#artNew').hidden=!!full;openMod('artAsk');tone(520,.12)}
+$('#cSave').onclick=()=>{const k=K(),a=artList(k),old=CB.from&&a.find(x=>x.id===CB.from);
+ if(old)return artAsk(old,false);
+ if(a.length>=ARTMAX)return artAsk(a[a.length-1],true);
+ const id=Date.now();a.unshift({id,u:id,p:PICS[CB.pic][0],f:{...CB.fills}});artDone(id,'存成新的一張了！')};
+$('#artOw').onclick=()=>{const k=K(),a=artList(k),A=CB.ask||{},i=a.findIndex(x=>x.id===A.id);if(i<0)return closeMods();
+ const now=Date.now();if(A.full){a.splice(i,1);a.unshift({id:now,u:now,p:PICS[CB.pic][0],f:{...CB.fills}});artDone(now,'存好了！')}
+ else{a[i]={...a[i],u:now,p:PICS[CB.pic][0],f:{...CB.fills}};artDone(a[i].id,'換好了！')}};
+$('#artNew').onclick=()=>{const k=K(),a=artList(k);if(a.length>=ARTMAX){closeMods();return artAsk(a[a.length-1],true)}
+ const id=Date.now();a.unshift({id,u:id,p:PICS[CB.pic][0],f:{...CB.fills}});artDone(id,'存成新的一張了！')};
+$('#cBook').onclick=()=>{const k=K(),a=artList(k);$('#bookN').textContent=a.length?`${a.length} / ${ARTMAX} 張，點一張就可以繼續塗`:'';
+ $('#bookList').innerHTML=a.length?a.map(w=>{const p=PICS.find(x=>x[0]===w.p);return p?`<button class="bkp" data-b="${w.id}">${artSVG(p,w.f)}<small>${p[1]||''} · ${artDate(w.u||w.id)}</small></button>`:''}).join(''):'<p class="hint">還沒有作品，塗好後按「存到畫冊」</p>';openMod('book')};
+$('#bookList').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const w=artList(K()).find(x=>String(x.id)===b.dataset.b);if(!w)return;closeMods();loadPic(PICS.findIndex(x=>x[0]===w.p),{...w.f},w.id)};
 $('#cMix').onclick=()=>{CB.mix=[];renderMix();openMod('mixer');T('選兩個顏色，混混看！','Pick two colors and mix them!')};
 function renderMix(){const base=[0,2,4,11,10];$('#mixPots').innerHTML=base.map(i=>`<button class="pc big${CB.mix.includes(i)?' on':''}" data-m="${i}" style="background:${PAL[i][2]}"></button>`).join('');
  $('#mixRes').innerHTML=CB.mix.length?CB.mix.map(i=>`<span class="dot" style="background:${PAL[i][2]}"></span>`).join('<b>＋</b>')+(CB.mix.length===2?'<b>＝</b><span class="dot big" id="mixOut"></span>':''):'<span class="hint">點兩個顏色</span>'}
@@ -3339,6 +3359,7 @@ setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz',
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
 function closeMods(){$$('.mod').forEach(m=>m.classList.remove('on'));modal=false;if(screen==='home')renderHome();if(screen==='hub')renderHub();if(screen==='globe')renderGlobe();if(screen==='farm')renderFarm();if(screen==='market')renderMarket();if(screen==='ranch')renderRanch();if(screen==='bank')renderBank();if(screen==='town')renderTown();drawTime()}
+$$('.mod').forEach(m=>{const c=m.querySelector(':scope>.card,:scope>.fmcard');if(c&&c.querySelector('[data-close]')&&!c.querySelector('.mx'))c.insertAdjacentHTML('afterbegin','<button class="mx" data-close aria-label="關閉">✕</button>')});
 $$('[data-close]').forEach(b=>b.onclick=closeMods);
 let holdT=0;const gear=$('#gear');
 const hold=e=>{e.preventDefault();gear.classList.add('hold');holdT=setTimeout(()=>{gear.classList.remove('hold');openGate()},3000)};
@@ -3718,7 +3739,7 @@ function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  else{const w=dnum(r.date)>dnum(l.date)?r:l;o.date=w.date;o.left=w.left}
  o.fun=l.fun&&r.fun&&l.fun.date===r.fun.date?{date:l.fun.date,keys:[...new Set([...(l.fun.keys||[]),...(r.fun.keys||[])])]}:newer(l.fun,r.fun);
  o.tr=l.tr&&r.tr&&l.tr.date===r.tr.date?{date:l.tr.date,got:l.tr.got||r.tr.got}:newer(l.tr,r.tr);
- const art=[],seen=new Set();for(const a of [...(l.art||[]),...(r.art||[])]){const s=jstr(a);if(!seen.has(s)){seen.add(s);art.push(a)}}if(art.length)o.art=art.slice(0,12);
+ const art=[],seen=new Map();for(const a of [...(l.art||[]),...(r.art||[])]){if(!a)continue;const key=a.id?'i'+a.id:jstr(a);if(!seen.has(key)){seen.set(key,art.length);art.push(a)}else{const j=seen.get(key);if((+a.u||0)>(+art[j].u||0))art[j]=a}}if(art.length)o.art=art.sort((x,y)=>(+y.u||+y.id||0)-(+x.u||+x.id||0)).slice(0,30);
  for(const k in o)if(o[k]===undefined)delete o[k];return o}
 function merge3(b,l,r){b=b||{kids:{}};const lr=nz(l.resetAt),rr=nz(r.resetAt),br=nz(b.resetAt);
  if(lr!==rr&&Math.max(lr,rr)>br){const w=lr>rr?l:r,o=merge3({...b,resetAt:w.resetAt},{...l,resetAt:w.resetAt},{...r,resetAt:w.resetAt});o.kids=JSON.parse(jstr(w.kids));return o}
