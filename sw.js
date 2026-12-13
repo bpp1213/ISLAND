@@ -1,4 +1,4 @@
-const C='island-v15',SC='island-stories';const F=['./','index.html','manifest.json','icon-512.png'];
+const C='island-v16',SC='island-stories';const F=['./','index.html','manifest.json','icon-512.png'];
 // install: always download fresh copies (cache:'reload' skips the browser's HTTP cache)
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(f=>fetch(new Request(f,{cache:'reload'})).then(r=>{if(r.ok)return c.put(f,r)}))))) ;self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==SC).map(x=>caches.delete(x)))));self.clients.claim()});
@@ -9,5 +9,5 @@ function page(req){const fromCache=()=>caches.match('index.html');
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
  if(e.request.method!=='GET'||u.origin!==location.origin)return;
  if(e.request.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)){e.respondWith(page(e.request));return}
- if(/story-\d+\.json$/.test(u.pathname)){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const c=res.clone();caches.open(SC).then(x=>x.put(e.request,c))}return res}).catch(()=>caches.match(e.request)));return}
+ if(/story-\d+\.json$/.test(u.pathname)){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const c=res.clone();caches.open(SC).then(x=>x.put(e.request,c))}return res}).catch(()=>caches.match(e.request).then(r=>r||new Response('',{status:503,statusText:'offline'}))));return}
  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
