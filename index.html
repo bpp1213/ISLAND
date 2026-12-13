@@ -468,6 +468,48 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .spt{position:absolute;right:-6px;bottom:16px;width:72px;height:72px}
 .sav svg,.spt svg{width:100%;height:100%;display:block}
 .bk{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#c98a4b 0 10px,#b5763c 10px 20px);border-radius:6px 6px 20px 20px;border-top:6px solid #8c5524}
+/* pet farm */
+.pfarm{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.pfh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pfh h3{margin:0;font-size:24px;color:var(--deep)}.pfh h3 small{font-size:16px;opacity:.6}
+.pfh .btn{min-height:46px;font-size:18px}
+.bgo{background:#2e9e5b;color:#fff;box-shadow:0 5px 0 #1f6e3f}
+.pfield{position:relative;width:100%;aspect-ratio:16/7;min-height:190px;border-radius:26px;border:5px solid #4a2e1b;overflow:hidden;
+ background:radial-gradient(circle at 12% 80%,#ffe680 0 5px,transparent 6px),radial-gradient(circle at 86% 30%,#ff9ec4 0 5px,transparent 6px),radial-gradient(circle at 60% 88%,#fff 0 4px,transparent 5px),radial-gradient(circle at 30% 30%,#ffe680 0 4px,transparent 5px),linear-gradient(#bfe6a2,#9fd37f)}
+.pfield::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;background:repeating-linear-gradient(90deg,#c98a4b 0 8px,transparent 8px 34px),linear-gradient(transparent 30%,#b5763c 30% 45%,transparent 45% 70%,#b5763c 70% 85%,transparent 85%)}
+.yp{position:absolute;width:20%;max-width:150px;display:flex;flex-direction:column;align-items:center;background:none;padding:0;z-index:1}
+.ypw{display:block;width:100%;animation:wander var(--d) var(--dl) ease-in-out infinite}
+.ypw svg{width:100%;height:auto;display:block}
+.ypn{font-size:13px;font-weight:800;background:#fffdf6;border-radius:99px;padding:1px 8px;margin-top:-6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.yp.hop .ypw{animation:yhop .6s ease}
+@keyframes wander{0%{transform:translateX(-22%) scaleX(1)}45%{transform:translateX(22%) scaleX(1)}50%{transform:translateX(22%) scaleX(-1)}95%{transform:translateX(-22%) scaleX(-1)}100%{transform:translateX(-22%) scaleX(1)}}
+@keyframes yhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-28%)}}
+.pfe{position:absolute;inset:16% 0 0;display:grid;place-items:center;text-align:center;font-size:19px;font-weight:700;color:#2f5d1e;opacity:.75}
+.pft{margin:0;text-align:center;font-size:17px;opacity:.8}
+.adh{margin:-6px 0 0;opacity:.75}
+.adg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.ado{background:#fff;border-radius:22px;padding:8px;box-shadow:0 5px 0 #e3d9c3;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ado .scene{display:block;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden}
+.ado .scene svg{width:100%;height:100%}
+.ado strong{font-size:18px}
+@media (orientation:landscape){#townPet .home-pet{grid-template-rows:auto 1fr;align-items:start}#townPet .home-pet .scene{grid-row:1/3;align-self:center}#townPet .pfarm{margin-top:0}.pfield{aspect-ratio:3/2;min-height:0}.yp{width:24%}}
+@media (orientation:portrait){.pfield{aspect-ratio:16/10}.yp{width:24%}}
+/* home: compact kid cards */
+.kid.hk{flex-direction:row;justify-content:flex-start;gap:clamp(12px,2.4vw,22px);padding:14px 18px;border-radius:30px;text-align:left}
+.hv{position:relative;flex:none;width:clamp(104px,17vw,160px);aspect-ratio:1}
+.hpet{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 0 0 9px var(--kc)}
+.hpet svg{width:100%;height:100%}
+.hpet.none{background:#f3f6f7}.hpet.none .q{font-size:64px}
+.hv .av{left:auto;right:-10%;bottom:-8%;width:48%}
+.ht{display:flex;flex-direction:column;gap:6px;min-width:0}
+.kid.hk strong{font-size:clamp(32px,4.6vw,44px)}
+.kid.hk small{font-size:16px}
+.hy{font-size:15px;font-weight:700;color:#2e7d4f}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px}
+.hfoot .gear,.hfoot .cloudS{position:static}
+#home .kids{margin:auto auto 0}
+.kid.hk{gap:clamp(20px,3vw,28px)}
+@media (max-width:400px){.hv{width:92px}.kid.hk{padding:12px 14px;gap:18px}.kid.hk strong{font-size:30px}.kid.hk small,.hy{font-size:14px}}
 /* avatars elsewhere */
 .kid .pv{position:relative}
 .av{position:absolute;left:5%;bottom:5%;width:40%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--kc);overflow:hidden}
@@ -689,8 +731,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .tt2{display:flex;gap:8px;justify-content:center}
 .tts{background:rgba(255,255,255,.7);border-radius:99px;padding:5px 16px;font-size:17px;font-weight:900;border:3px solid transparent;white-space:nowrap}
 .tts.on{background:#fff;border-color:#7cc46a}
-.twrap{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:14px 0 6px}
-#townPet{width:min(100%,900px)}
+.twrap{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;padding:14px 0 6px}
+#townPet{width:min(100%,1000px);margin:auto 0}
 #townPet .home-pet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px;align-items:center}
 #townPet .home-pet .scene{max-height:none;height:auto;aspect-ratio:1;width:min(100%,58vh)}
 #town #farmBtn{display:none}
@@ -760,8 +802,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <p class="sub">點自己的寵物，開始冒險！</p>
   <div class="kids" id="kids"></div>
   <button class="duelbtn" id="duelBtn"></button>
-  <span class="cloudS" id="cloudS"></span>
-  <div class="gear" id="gear"><span>家長：長按 3 秒</span><button class="ib" aria-label="家長設定" id="gearBtn"></button></div>
+  <div class="hfoot"><span class="cloudS" id="cloudS"></span><div class="gear" id="gear"><span>家長：長按 3 秒</span><button class="ib" aria-label="家長設定" id="gearBtn"></button></div></div>
 </section>
 
 <section class="scr" id="pick">
@@ -844,7 +885,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
   <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button></div></div></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button></div><div class="pfarm" id="pFarm"></div></div></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -883,6 +924,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="mgrid" id="mGrid"></div>
   <div class="mfoot"><span id="mNext"></span><span class="mex">金幣不夠嗎？<button class="btn" id="mEx"></button></span></div>
 </section>
+<div class="mod" id="adoptM"><div class="fmcard"><h3>🐾 領養哪一隻？</h3><p class="adh">牠會從小寶寶開始長大喔！</p><div class="adg" id="adoptBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="fSeed"><div class="fmcard"><h3>🌱 要種什麼呢？</h3><div id="fSeedBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="rBuy"><div class="fmcard"><h3>🐣 要養哪一種動物？</h3><div id="rBuyBody"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="bDep"><div class="fmcard"><h3>🐷 存金幣到小豬</h3><div id="bDepBody"></div><button class="btn" data-close>取消</button></div></div>
@@ -956,7 +998,7 @@ const ini=w=>INIT.includes(w.z[0])?w.z[0]:'',fin=w=>w.z.slice(ini(w).length),zyT
 const PETS=['cat','dog','rabbit','eel','hamster','penguin','duck','bear'],grp=p=>p==='eel'?'eel':'cat';
 const PETN={cat:'貓咪',dog:'柴犬',rabbit:'兔子',eel:'花園鰻',hamster:'倉鼠',penguin:'企鵝',duck:'小鴨',bear:'小熊'},PETE={cat:'kitty',dog:'shiba puppy',rabbit:'bunny',eel:'garden eel',hamster:'hamster',penguin:'penguin',duck:'duckling',bear:'bear cub'};
 const GROW=[0,5,15,30];
-const stageOf=k=>GROW.filter(g=>k.earned>=g).length-1;
+const grown=k=>(+k.earned||0)-(+k.base||0),stageOf=k=>GROW.filter(g=>grown(k)>=g).length-1;
 const STN={cat:['小小貓','小貓咪','大貓咪','貓咪國王'],dog:['小小柴','小柴犬','大柴犬','柴犬隊長'],rabbit:['小小兔','小兔子','大兔子','兔子公主'],eel:['花園鰻 1 隻','花園鰻 2 隻','花園鰻 3 隻','花園鰻 4 隻家族'],hamster:['小小鼠','小倉鼠','大倉鼠','倉鼠大王'],penguin:['企鵝寶寶','小企鵝','大企鵝','企鵝國王'],duck:['鴨寶寶','小鴨子','大鴨子','鴨鴨隊長'],bear:['熊寶寶','小熊熊','大熊熊','熊熊大王']};
 /* 點寵物時的叫聲：[中文, 英文, 音高] */
 const PSND={cat:['喵～','Meow!',150],dog:['汪汪！','Woof woof!',220],rabbit:['蹦蹦跳！','Hop hop!',520],hamster:['吱吱！','Squeak!',900],penguin:['搖搖擺擺！','Waddle waddle!',300],duck:['呱呱！','Quack quack!',380],bear:['抱抱！','Hug!',130]};
@@ -1283,15 +1325,16 @@ $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack',
 function goHome(){stopRec();cur=null;renderHome();show('home')}
 function renderHome(){const dl=duelLeft();const db=$('#duelBtn');if(db){db.innerHTML=`⚔️ 兄妹對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
  $('#kids').innerHTML=['alvin','lulu'].map(id=>{const k=S.kids[id];refreshDay(k);
-  const av=`<span class="av">${avatarSVG(id,k.pet&&k.left<=0?'sleep':'smile')}</span>`,pv=k.pet?`<div class="pv scene ${k.pet}">${petSVG(k,k.left<=0)}${av}</div>`:`<div class="pv" style="background:#f3f6f7"><span class="q">?</span>${av}</div>`;
-  return `<button class="kid ${id}" data-k="${id}">${pv}<strong>${k.name}</strong><small>${k.pet?`今天還能玩 ${Math.ceil(k.left/60)} 分鐘`:'還沒選寵物'}</small></button>`}).join('');
+  const sl=k.pet&&k.left<=0,av=`<span class="av">${avatarSVG(id,sl?'sleep':'smile')}</span>`,yn=(k.yard||[]).length,
+   pv=k.pet?`<div class="hpet scene ${k.pet}">${petSVG(k,sl)}</div>`:`<div class="hpet none"><span class="q">?</span></div>`;
+  return `<button class="kid hk ${id}" data-k="${id}"><div class="hv">${pv}${av}</div><div class="ht"><strong>${k.name}</strong><small>${k.pet?(sl?'今天玩夠了，明天見':`今天還能玩 ${Math.ceil(k.left/60)} 分鐘`):'還沒選寵物'}</small>${yn?`<span class="hy">🐾 農場 ${yn} 隻好朋友</span>`:''}</div></button>`}).join('');
  save();
 }
 $('#duelBtn').onclick=()=>startDuel();
 $('#kids').onclick=e=>{const b=e.target.closest('.kid');if(!b)return;enterKid(b.dataset.k)};
 function enterKid(id){cur=id;const k=K();refreshDay(k);migrate(k);save();
  if(!k.pet||k.repick){$('#pickT').textContent=`${k.name}，選一隻你的寵物！`;
-  $('#pickOpts').innerHTML=PETS.map(p=>`<button class="kid ${id}" data-p="${p}"><div class="pv scene ${p}">${PET.svg(p,k.repick?stageOf(k):1,{},'')}</div><strong>${PETN[p]}</strong></button>`).join('');
+  $('#pickOpts').innerHTML=PETS.filter(p=>!(k.yard||[]).some(y=>y.p===p)).map(p=>`<button class="kid ${id}" data-p="${p}"><div class="pv scene ${p}">${PET.svg(p,k.repick?stageOf(k):1,{},'')}</div><strong>${PETN[p]}</strong></button>`).join('');
   show('pick');T(`${k.name}，你想養哪一隻寵物？`,`${k.name}, which pet do you want?`);return}
  if(k.left<=0)return sleep();
  renderGlobe();show('globe');T(`${k.name}，歡迎回來！`,`Welcome back, ${k.name}!`);if(hungry(k))setTimeout(()=>T('我肚子餓了…','I am hungry...',true),300);
@@ -1316,7 +1359,7 @@ $('#tabs').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wi[cur]
 $('#map').onclick=e=>{const fc=e.target.closest('.fcard');if(fc){({story:openStory,color:openColor,music:openMusic})[fc.dataset.f]();return}if(e.target.closest('#popGo'))return startPop();const b=e.target.closest('.stone');if(!b)return;if(b.classList.contains('lock')){boop();T('先完成前面的關卡喔','Finish the level before this one first!');return}startLevel(+b.dataset.i)};
 /* ---------- hub: scene, food, shop ---------- */
 function drawHubScene(){const k=K(),st=stageOf(k),el=$('#hubScene'),hu=hungry(k);scene(el,k);
- el.insertAdjacentHTML('beforeend',`<span class="pname">${STN[k.pet][st]}<span class="love">♥ ${k.love||0}</span></span><span class="grow">${hu?'肚子餓了，餵我吃東西吧！':st<3?`再拿 ${GROW[st+1]-k.earned} 顆星星就會長大`:'已經長到最大了！'}</span><div class="hearts" id="hearts"></div>`);
+ el.insertAdjacentHTML('beforeend',`<span class="pname">${STN[k.pet][st]}<span class="love">♥ ${k.love||0}</span></span><span class="grow">${hu?'肚子餓了，餵我吃東西吧！':st<3?`再拿 ${GROW[st+1]-grown(k)} 顆星星就會長大`:'已經長到最大了！'}</span><div class="hearts" id="hearts"></div>`);
  $('#wal').innerHTML=star(1)+k.stars;
  $('#tray').innerHTML=FOOD[k.pet].map((f,i)=>`<button class="food" data-f="${i}" aria-label="${f.n}"><span>${f.e}</span><small>${f.p}${star(1)}</small></button>`).join('');
 }
@@ -2789,7 +2832,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ttabs [data-tw]
 function openTown(from,tab){TW.from=from||screen;if(cur)FA();townGo(tab||'pet');if(!tab||tab==='pet'){const k=K();T(`歡迎來到${k.name}的小鎮！`,`Welcome to ${k.name}'s town!`)}}
 function renderTown(){const k=K(),f=FA(),hp=$('.home-pet');
  $('#twTitle').innerHTML=`<span class="rem">${k.name} 的</span>小鎮`;$('#twWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
- $('#townPet').hidden=TW.pane!=='pet';$('#townShop').hidden=TW.pane!=='shop';if(TW.pane==='shop')renderShop();else drawHubScene();$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
+ $('#townPet').hidden=TW.pane!=='pet';$('#townShop').hidden=TW.pane!=='shop';if(TW.pane==='shop')renderShop();else{drawHubScene();renderPFarm()}$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
+/* ===== pet farm: grown pets live here, adopt a new baby ===== */
+const YSLOT=[[8,20],[38,14],[68,22],[20,56],[52,50],[78,58],[34,34]];
+function renderPFarm(){const k=K(),y=k.yard||[],st=stageOf(k),left=PETS.filter(p=>p!==k.pet&&!y.some(o=>o.p===p)),can=st>=3&&left.length>0;
+ const tip=!left.length?'所有的動物都是你的好朋友了！':st<3?`${PETN[k.pet]}再拿 ${GROW[3]-grown(k)} 顆星星長到最大，就能領養新朋友！`:'長到最大了！可以領養一隻新朋友囉！';
+ $('#pFarm').innerHTML=`<div class="pfh"><h3>🐾 寵物農場 <small>${y.length} 隻</small></h3>${can?'<button class="btn bgo" id="adoptBtn">＋ 領養新寵物</button>':''}</div>
+ <div class="pfield">${y.map((o,i)=>{const [x,t]=YSLOT[i%YSLOT.length],w={...(o.wear||{})};delete w.bg;
+  return `<button class="yp" data-y="${i}" style="left:${x}%;top:${t}%;--d:${7+i%3*2}s;--dl:-${i*1.3}s" aria-label="${PETN[o.p]}"><span class="ypw">${PET.svg(o.p,3,w,'')}</span><span class="ypn">${PETN[o.p]}</span></button>`}).join('')}
+ ${y.length?'':'<div class="pfe">長大的寵物會住在這裡，<br>在草地上跑來跑去！</div>'}</div><p class="pft">${tip}</p>`}
+document.addEventListener('click',e=>{
+ const yp=e.target.closest('#pFarm .yp');if(yp){const o=(K().yard||[])[+yp.dataset.y];if(!o)return;yp.classList.remove('hop');void yp.offsetWidth;yp.classList.add('hop');ding();T(`我是${PETN[o.p]}，我住在農場很開心！`,`I am the ${PETE[o.p]}. I love the farm!`);return}
+ if(e.target.closest('#adoptBtn')){const k=K(),y=k.yard||[];$('#adoptBody').innerHTML=PETS.filter(p=>p!==k.pet&&!y.some(o=>o.p===p)).map(p=>`<button class="ado" data-ad="${p}"><span class="scene ${p}">${PET.svg(p,0,{},'')}</span><strong>${PETN[p]}</strong></button>`).join('');openMod('adoptM');T('想領養哪一隻新朋友？','Which new friend do you want?');return}
+ const ad=e.target.closest('[data-ad]');if(ad)adopt(ad.dataset.ad)});
+function adopt(np){const k=K();if(!k.pet||stageOf(k)<3||np===k.pet||(k.yard||[]).some(o=>o.p===np))return;
+ const old=k.pet;k.yard=[...(k.yard||[]),{p:old,wear:{...(k.wear||{})},love:nz(k.love)}];
+ if(grp(old)!==grp(np))k.wear={};Object.assign(k,{pet:np,base:nz(k.earned),love:0,fed:Date.now()});save();closeMods();ding();renderTown();
+ T(`${PETN[old]}搬去寵物農場了！歡迎新朋友${PETN[np]}！`,`The ${PETE[old]} moved to the pet farm! Welcome, ${PETE[np]}!`)}
 function leaveTown(){closeMods();const k=K();if(TW.from==='sleep'||k.left<=0)return sleep();
  if(TW.from==='hub'){renderHub();show('hub');return}
  renderGlobe();show('globe');T('回到地球囉！','Back to the globe!')}
