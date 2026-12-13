@@ -1277,10 +1277,9 @@ const PET=(()=>{
  /* 穿衣服時的手臂：s 肩膀、c 袖口、w0/w1 寬度、p 手掌中心、r 手掌大小；tip＝翅膀／鰭尖從袖口露出 */
  const mir=A=>({...A,s:[200-A.s[0],A.s[1]],c:[200-A.c[0],A.c[1]],p:A.p&&[200-A.p[0],A.p[1]]});
  const SLP={};
- SLP.cat=SLP.dog=(A=>[A,mir(A)])({s:[73,133],c:[84,153],w0:17,w1:14,p:[86,162],r:[9.5,10]});
- SLP.rabbit=[{s:[71,136],c:[80,155],w0:16,w1:13,p:[84,163],r:[8.5,8.5]},{s:[129,134],c:[122,146],w0:16,w1:13,p:[120,154],r:[8.5,8.5]}];
- SLP.hamster=(A=>[A,mir(A)])({s:[66,141],c:[80,144],w0:17,w1:13,p:[87,146],r:[9,8]});
- SLP.bear=(A=>[A,mir(A)])({s:[70,134],c:[76,142],w0:17,w1:14,p:[78,150],r:[10,12]});
+ SLP.cat=SLP.dog=SLP.rabbit=(A=>[A,mir(A)])({s:[73,134],c:[57,152],w0:17,w1:14,r:[9.5,10]});
+  SLP.hamster=(A=>[A,mir(A)])({s:[67,141],c:[50,151],w0:17,w1:14,r:[9,9]});
+ SLP.bear=(A=>[A,mir(A)])({s:[72,134],c:[56,151],w0:17,w1:14,r:[10,11]});
  SLP.penguin=(A=>[A,mir(A)])({s:[65,132],c:[46,153],w0:18,w1:15,tip:24});
  SLP.duck=(A=>[A,mir(A)])({s:[68,137],c:[52,151],w0:17,w1:14,tip:19});
  const f1=v=>v.toFixed(1);
@@ -1290,7 +1289,7 @@ const PET=(()=>{
    a+=`<path d="M${P(sx+nx*h0,sy+ny*h0)}L${P(cx+nx*h1,cy+ny*h1)}L${P(cx-nx*h1,cy-ny*h1)}L${P(sx-nx*h0,sy-ny*h0)}A${h0} ${h0} 0 0 ${sw} ${P(sx+nx*h0,sy+ny*h0)}Z" fill="${fill}" stroke="${B}" stroke-width="4" stroke-linejoin="round"/>`;
    if(band){const t=.62,mx=sx+dx*t,my=sy+dy*t,h=(h0+(h1-h0)*t)*.92;a+=`<path d="M${P(mx+nx*h,my+ny*h)}L${P(mx-nx*h,my-ny*h)}" stroke="${band}" stroke-width="3.2"/>`}
    if(A.tip){const k=A.tip,q=1.15;b+=`<path d="M${P(cx+nx*h1*.85,cy+ny*h1*.85)}Q${P(cx+ux*k*.55+nx*h1*q,cy+uy*k*.55+ny*h1*q)} ${P(cx+ux*k,cy+uy*k)}Q${P(cx+ux*k*.55-nx*h1*q,cy+uy*k*.55-ny*h1*q)} ${P(cx-nx*h1*.85,cy-ny*h1*.85)}Z" fill="url(#g${u})" stroke="${B}" stroke-width="4" stroke-linejoin="round"/>`}
-   else{const ang=f1(Math.atan2(uy,ux)*180/Math.PI-90);b+=`<ellipse cx="${A.p[0]}" cy="${A.p[1]}" rx="${A.r[0]}" ry="${A.r[1]}" transform="rotate(${ang} ${A.p[0]} ${A.p[1]})" fill="url(#g${u})" ${S5}/>`}
+   else{const ang=f1(Math.atan2(uy,ux)*180/Math.PI-90),q=A.p||[f1(cx+ux*A.r[1]*.72),f1(cy+uy*A.r[1]*.72)];b+=`<ellipse cx="${q[0]}" cy="${q[1]}" rx="${A.r[0]}" ry="${A.r[1]}" transform="rotate(${ang} ${q[0]} ${q[1]})" fill="url(#g${u})" ${S5}/>`}
    b+=`<path d="M${P(cx+nx*(h1+1.5),cy+ny*(h1+1.5))}L${P(cx-nx*(h1+1.5),cy-ny*(h1+1.5))}" stroke="${B}" stroke-width="4.5" stroke-linecap="round"/>`}
   return {a,b}}
  const PD={
@@ -1323,8 +1322,8 @@ const PET=(()=>{
   <ellipse cx="100" cy="88" rx="57" ry="45" fill="url(#g${u})" ${S5}/>
   ${hl('M56 70Q62 54 80 47')}${face(98,108,m)}${nose(104)}
   ${m==='sleep'||m==='hungry'?'':`<rect x="96" y="112" width="8" height="6" rx="1.5" fill="#fff" ${S3}/>`}
-  <path d="M88 178C82 162 98 144 114 140C124 140 122 154 106 168Z" fill="url(#c${u})" ${S5}/><path d="M96 160l7 3M101 152l6 3" ${S3}/>
-  <path d="M114 141C106 126 114 120 120 131C124 119 136 122 126 137Z" fill="#6cc070" ${S3}/>
+  ${cl?'':`<path d="M88 178C82 162 98 144 114 140C124 140 122 154 106 168Z" fill="url(#c${u})" ${S5}/><path d="M96 160l7 3M101 152l6 3" ${S3}/>
+  <path d="M114 141C106 126 114 120 120 131C124 119 136 122 126 137Z" fill="#6cc070" ${S3}/>`}
   ${cl?cl.b:`<ellipse cx="84" cy="164" rx="8" ry="8" fill="#fff" ${S5}/><ellipse cx="120" cy="154" rx="8" ry="8" fill="#fff" ${S5}/>`}`},
  hamster:{a:{bs:[1.28,1.05,2],top:40,eye:100,neck:134,ns:1.3,ear:[140,60]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#ffe6c2','#eeac68')}</defs>
   <circle cx="58" cy="54" r="15" fill="url(#g${u})" ${S5}/><circle cx="58" cy="54" r="7" fill="#ffb8c4"/><circle cx="142" cy="54" r="15" fill="url(#g${u})" ${S5}/><circle cx="142" cy="54" r="7" fill="#ffb8c4"/>
@@ -1332,7 +1331,7 @@ const PET=(()=>{
   <path d="M100 118C132 118 146 140 142 160C138 178 120 182 100 182C80 182 62 178 58 160C54 140 68 118 100 118Z" fill="#fff6ea"/>
   ${cl?cl.a:''}<ellipse cx="56" cy="116" rx="21" ry="17" fill="#fff6ea"/><ellipse cx="144" cy="116" rx="21" ry="17" fill="#fff6ea"/>
   ${hl('M50 76Q58 56 80 48')}${face(100,112,m)}${nose(107)}
-  <path d="M100 128C111 136 109 152 100 156C91 152 89 136 100 128Z" fill="#6a564a" ${S3}/><path d="M100 134v16" stroke="#e8dccb" stroke-width="2.5" stroke-linecap="round"/>
+  ${cl?'':`<path d="M100 128C111 136 109 152 100 156C91 152 89 136 100 128Z" fill="#6a564a" ${S3}/><path d="M100 134v16" stroke="#e8dccb" stroke-width="2.5" stroke-linecap="round"/>`}
   ${cl?cl.b:`<ellipse cx="87" cy="146" rx="9" ry="8" fill="url(#g${u})" ${S5}/><ellipse cx="113" cy="146" rx="9" ry="8" fill="url(#g${u})" ${S5}/>`}
   <ellipse cx="78" cy="184" rx="13" ry="7" fill="#ffc2cc" ${S5}/><ellipse cx="122" cy="184" rx="13" ry="7" fill="#ffc2cc" ${S5}/>`},
  penguin:{a:{bs:[1.22,1.05,2],top:32,eye:98,neck:128,ns:1.4,ear:[138,50]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#6684c2','#3b5998')}${grad('w'+u,'#ffffff','#eef1f6')}</defs>
@@ -1355,7 +1354,7 @@ const PET=(()=>{
   <circle cx="54" cy="50" r="18" fill="url(#g${u})" ${S5}/><circle cx="54" cy="50" r="9" fill="#f3dcc0"/><circle cx="146" cy="50" r="18" fill="url(#g${u})" ${S5}/><circle cx="146" cy="50" r="9" fill="#f3dcc0"/>
   <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/><ellipse cx="100" cy="112" rx="19" ry="14" fill="#f3dcc0" ${S3}/>
   ${hl('M56 68Q62 52 80 45')}${blush(96)}${eyes(96,m)}${mouth(111,m)}<ellipse cx="100" cy="105" rx="6.5" ry="4.8" fill="#3d2314"/>
-  <path d="M100 146C90 132 70 140 80 156Q90 166 100 172Q110 166 120 156C130 140 110 132 100 146Z" fill="#ff7f9c" ${S5}/>
+  ${cl?'':`<path d="M100 146C90 132 70 140 80 156Q90 166 100 172Q110 166 120 156C130 140 110 132 100 146Z" fill="#ff7f9c" ${S5}/>`}
   ${cl?cl.b:`<ellipse cx="78" cy="150" rx="10" ry="12" fill="url(#g${u})" ${S5}/><ellipse cx="122" cy="150" rx="10" ry="12" fill="url(#g${u})" ${S5}/>`}`}
  };
  // 花園鰻：階段 0~3 = 1~4 隻
@@ -1384,7 +1383,7 @@ const PET=(()=>{
   if(w.head==='sprout'&&w.sp>1)w={...w,head:'sprout'+w.sp};
   const D=PD[p]||PD.cat,a=D.a,sc=[.6,.72,.84,.92][st],bs=a.bs||[1,1,0];
   const wr=(k,tf,sw)=>w[k]&&CA[w[k]]?`<g transform="${tf}" stroke="#4a2e1b" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${CA[w[k]]}</g>`:'';
-  const cl=w.body&&CA[w.body]?(o=>({a:wr('body',`translate(100 ${a.neck+bs[2]}) scale(${bs[0]} ${bs[1]}) translate(-100 -128)`,3.4/bs[0])+o.a,b:o.b}))(sleeves(p,w.body,u)):null;
+  const cl=w.body&&CA[w.body]?(o=>({a:o.a+wr('body',`translate(100 ${a.neck+bs[2]}) scale(${bs[0]} ${bs[1]}) translate(-100 -128)`,3.4/bs[0]),b:o.b}))(sleeves(p,w.body,u)):null;
   const ntf=`translate(100 ${a.neck}) scale(${a.ns||1}) translate(-100 -123)`,back=w.neck&&CABK[w.neck]?`<g transform="${ntf}" stroke="#4a2e1b" stroke-width="${5/(a.ns||1)}" stroke-linejoin="round" stroke-linecap="round">${CABK[w.neck]}</g>`:'';
   const wear=wr('neck',`translate(100 ${a.neck}) scale(${a.ns||1}) translate(-100 -123)`,5/(a.ns||1))+wr('face',`translate(100 ${a.eye}) scale(1.6) translate(-100 -86)`,3.1)+wr('ear',`translate(${a.ear[0]} ${a.ear[1]}) scale(1.2) translate(-131 -60)`,4.2)+wr('head',`translate(100 ${Math.max(a.top+15,53)}) scale(1.4) translate(-100 -55)`,3.6);
   return `<svg class="pet ${mode}" viewBox="0 0 200 200" aria-hidden="true">${w.bg?CA[w.bg]||'':''}<ellipse cx="100" cy="189" rx="60" ry="7" fill="#000" opacity=".1"/>${w.toy&&CA[w.toy]?`<g stroke="${B}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${CA[w.toy]}</g>`:''}
