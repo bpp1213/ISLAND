@@ -469,31 +469,75 @@ body[data-kid=lulu] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);f
 .sav svg,.spt svg{width:100%;height:100%;display:block}
 .bk{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#c98a4b 0 10px,#b5763c 10px 20px);border-radius:6px 6px 20px 20px;border-top:6px solid #8c5524}
 /* pet farm */
-.pfarm{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.tpf{width:min(100%,1000px);display:flex;flex-direction:column;gap:10px;margin:0 auto}
+#townPF[hidden]{display:none}
 .pfh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pfh h3{margin:0;font-size:24px;color:var(--deep)}.pfh h3 small{font-size:16px;opacity:.6}
 .pfh .btn{min-height:46px;font-size:18px}
 .bgo{background:#2e9e5b;color:#fff;box-shadow:0 5px 0 #1f6e3f}
-.pfield{position:relative;width:100%;aspect-ratio:16/7;min-height:190px;border-radius:26px;border:5px solid #4a2e1b;overflow:hidden;
- background:radial-gradient(circle at 12% 80%,#ffe680 0 5px,transparent 6px),radial-gradient(circle at 86% 30%,#ff9ec4 0 5px,transparent 6px),radial-gradient(circle at 60% 88%,#fff 0 4px,transparent 5px),radial-gradient(circle at 30% 30%,#ffe680 0 4px,transparent 5px),linear-gradient(#bfe6a2,#9fd37f)}
-.pfield::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;background:repeating-linear-gradient(90deg,#c98a4b 0 8px,transparent 8px 34px),linear-gradient(transparent 30%,#b5763c 30% 45%,transparent 45% 70%,#b5763c 70% 85%,transparent 85%)}
-.yp{position:absolute;width:20%;max-width:150px;display:flex;flex-direction:column;align-items:center;background:none;padding:0;z-index:1}
-.ypw{display:block;width:100%;animation:wander var(--d) var(--dl) ease-in-out infinite}
-.ypw svg{width:100%;height:auto;display:block}
-.ypn{font-size:13px;font-weight:800;background:#fffdf6;border-radius:99px;padding:1px 8px;margin-top:-6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-.yp.hop .ypw{animation:yhop .6s ease}
-@keyframes wander{0%{transform:translateX(-22%) scaleX(1)}45%{transform:translateX(22%) scaleX(1)}50%{transform:translateX(22%) scaleX(-1)}95%{transform:translateX(-22%) scaleX(-1)}100%{transform:translateX(-22%) scaleX(1)}}
+.pfield{--ps:12%;position:relative;width:100%;aspect-ratio:16/10;border-radius:26px;border:5px solid #4a2e1b;overflow:hidden;align-self:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+ background:radial-gradient(circle at 12% 80%,#ffe680 0 5px,transparent 6px),radial-gradient(circle at 46% 30%,#ff9ec4 0 5px,transparent 6px),radial-gradient(circle at 40% 92%,#fff 0 4px,transparent 5px),radial-gradient(circle at 30% 52%,#ffe680 0 4px,transparent 5px),radial-gradient(circle at 56% 62%,#fff 0 4px,transparent 5px),linear-gradient(#bfe6a2,#9fd37f)}
+.pfield::before{content:"";position:absolute;left:0;right:0;top:0;height:12%;background:repeating-linear-gradient(90deg,#c98a4b 0 8px,transparent 8px 34px),linear-gradient(transparent 30%,#b5763c 30% 45%,transparent 45% 70%,#b5763c 70% 85%,transparent 85%)}
+@media (orientation:landscape){.pfield{width:min(100%,calc((100vh - 270px)*1.6),1000px)}}
+@media (orientation:portrait){.pfield{aspect-ratio:5/6;--ps:19%}}
+.pfhouse{position:absolute;left:3%;top:3%;width:26%;aspect-ratio:1;z-index:5}
+.pfpond{position:absolute;right:2%;bottom:2%;width:46%;aspect-ratio:4/3;z-index:4}
+@media (orientation:portrait){.pfhouse{width:40%}.pfpond{width:66%}}
+.pfhouse svg,.pfpond svg{width:100%;height:100%;display:block;overflow:visible}
+.pfield .lot{border:4px dashed rgba(74,46,27,.35);border-radius:20px;display:grid;place-items:center;text-align:center;font-weight:900;color:#5d4a2e;background:rgba(255,255,255,.3);font-size:clamp(13px,1.8vw,18px);cursor:pointer}
+.pfhouse.lot{top:14%;aspect-ratio:1.2}
+.pfhouse.built,.pfpond.built{animation:pop .6s}
+.pz{position:absolute;width:var(--ps);aspect-ratio:1;transform:translate(-50%,-94%);cursor:pointer}
+.pz .pzf{width:100%;height:100%;transition:opacity .3s,transform .3s}
+.pz.fl .pzf{transform:scaleX(-1)}
+.pz.in .pzf{opacity:0;transform:scale(.4)}
+.pz .pzw{width:100%;height:100%;transition:transform .3s}
+.pz svg{width:100%;height:100%;display:block}
+.pz.walk:not(.swim) .pzw{animation:pbob .36s ease-in-out infinite}
+.pz.hop .pzw{animation:yhop .6s ease}
+.pz.swim .pzw{transform:translateY(36%);clip-path:inset(0 0 36% 0)}
+.pz.swim::after{content:"";position:absolute;left:16%;right:16%;bottom:2%;height:12%;border:3px solid rgba(255,255,255,.9);border-radius:50%}
+.pz.nap .pzw{transform:rotate(-10deg) translateY(6%) scaleY(.92)}
+.pz.slide .pzw{transform:rotate(-24deg)}
+.pz.wave .pzw{animation:pwave .5s ease-in-out 4}
+.pz.shake .pzw{animation:pshake .14s linear 7}
+.pz.drink .pzw{transform:rotate(14deg) translateY(6%)}
+.pz.eelp{width:calc(var(--ps)*.8)}.pz.eelp .pzw{animation:pbob 2.4s ease-in-out infinite}
+.peek{position:absolute;transform:translate(-50%,-50%);border-radius:30%;overflow:hidden;z-index:6;animation:pop .4s;background:#ffe9a8;pointer-events:none}
+.peek svg{width:240%;height:240%;margin:-30% 0 0 -70%;display:block}
+.pfx{position:absolute;transform:translate(-50%,-100%);font-size:clamp(18px,2.6vw,28px);pointer-events:none;z-index:400;animation:pfup 1.5s ease-out forwards}
+.pfx.drop{font-size:clamp(14px,2vw,20px);animation:pfdrop .9s ease-in forwards}
+.pfx.rip{font-size:clamp(14px,2vw,20px);animation:pffade 1.2s forwards;z-index:255}
+@keyframes pbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
 @keyframes yhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-28%)}}
-.pfe{position:absolute;inset:16% 0 0;display:grid;place-items:center;text-align:center;font-size:19px;font-weight:700;color:#2f5d1e;opacity:.75}
+@keyframes pwave{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes pshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5%)}75%{transform:translateX(5%)}}
+@keyframes pfup{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}20%{opacity:1;transform:translate(-50%,-100%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%)}}
+@keyframes pfdrop{0%{opacity:0;transform:translate(-50%,-300%)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes pffade{0%{opacity:.9;transform:translate(-50%,-50%) scale(.7)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+.smk{animation:smk 3s ease-in-out infinite}@keyframes smk{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-6px);opacity:.6}}
+.flg{transform-box:fill-box;transform-origin:left center;animation:flg 1.2s ease-in-out infinite}@keyframes flg{50%{transform:scaleX(.7)}}
+.jet{stroke-dasharray:8 6;animation:jet .6s linear infinite}@keyframes jet{to{stroke-dashoffset:-14}}
+.jet2{animation:pbob .8s ease-in-out infinite}
+.fall path{stroke-dasharray:10 8;animation:fall .5s linear infinite}@keyframes fall{to{stroke-dashoffset:-18}}
 .pft{margin:0;text-align:center;font-size:17px;opacity:.8}
+.pfshop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pfc{background:#fff;border-radius:22px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.pfa{position:relative;width:96px;flex:none}.pfa svg{width:100%;display:block}
+.pfnx{position:absolute;top:-6px;left:-6px;background:#ffd34d;border-radius:99px;font-size:12px;font-weight:900;padding:1px 8px}
+.pfi{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.pfi b{font-size:20px}.pfi small{opacity:.7;font-size:14px}
+.pfi .btn{font-size:16px;min-height:46px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.pfp{display:inline-flex;align-items:center;gap:2px}.pfp svg{width:18px}
+.btn.poor{filter:grayscale(.7);opacity:.75}
+.pfmax{color:#2e9e5b;font-weight:900}
+@media (max-width:560px){.pfshop{grid-template-columns:1fr}}
+#pfBtn.glow{background:#2e9e5b;color:#fff;box-shadow:0 5px 0 #1f6e3f}
 .adh{margin:-6px 0 0;opacity:.75}
 .adg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
 .ado{background:#fff;border-radius:22px;padding:8px;box-shadow:0 5px 0 #e3d9c3;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ado .scene{display:block;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden}
 .ado .scene svg{width:100%;height:100%}
 .ado strong{font-size:18px}
-@media (orientation:landscape){#townPet .home-pet{grid-template-rows:auto 1fr;align-items:start}#townPet .home-pet .scene{grid-row:1/3;align-self:center}#townPet .pfarm{margin-top:0}.pfield{aspect-ratio:3/2;min-height:0}.yp{width:24%}}
-@media (orientation:portrait){.pfield{aspect-ratio:16/10}.yp{width:24%}}
 /* home: compact kid cards */
 .kid.hk{flex-direction:row;justify-content:flex-start;gap:clamp(12px,2.4vw,22px);padding:14px 18px;border-radius:30px;text-align:left}
 .hv{position:relative;flex:none;width:clamp(104px,17vw,160px);aspect-ratio:1}
@@ -885,7 +929,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
   <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button></div><div class="pfarm" id="pFarm"></div></div></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -1319,7 +1363,7 @@ const scene=(el,k,sl)=>{const key=[k.pet,stageOf(k),JSON.stringify(k.wear||{}),s
  const old=el.dataset.key===key&&el.querySelector(':scope>svg.pet');if(old)[...el.children].forEach(c=>c!==old&&c.remove());else{el.innerHTML=petSVG(k,sl);el.dataset.key=key}};
 
 /* ---------- navigation ---------- */
-function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime();if(id==='globe')gStart()}
+function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(id!=='town'&&PF.A.length)pfStop();if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);document.body.dataset.kid=(id==='home')?'':(cur||'');drawTime();if(id==='globe')gStart()}
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
@@ -2821,30 +2865,241 @@ $('#bkBack').onclick=leaveTown;
 setInterval(()=>{if(screen==='bank'&&!modal&&!document.hidden){tradeTick();renderBank()}},30e3);
 /* ---------- 🏡 我的小鎮：寵物、農場（田地／牧場／菜市場）、商店、銀行集中在這裡，不算遊戲時間 ---------- */
 const TW={from:'globe',pane:'pet'};
-function ttabs(id){const sec=$('#'+id),el=sec&&sec.querySelector('.ttabs');if(!el)return;const fg=['farm','ranch','market'].includes(id),main=id==='town'?TW.pane:fg?'farm':'bank';
+function ttabs(id){const sec=$('#'+id),el=sec&&sec.querySelector('.ttabs');if(!el)return;const fg=['farm','ranch','market'].includes(id),main=id==='town'?(TW.pane==='pfarm'?'pet':TW.pane):fg?'farm':'bank',pg=id==='town'&&main==='pet';
  el.innerHTML=`<div class="tt1">${[['pet','🐾','寵物'],['farm','🚜','農場'],['shop','🛍️','商店'],['bank','🏦','銀行']].map(([t,e,n])=>`<button class="ttb${main===t?' on':''}" data-tw="${t}"><span>${e}</span>${n}</button>`).join('')}</div>
- ${fg?`<div class="tt2">${[['farm','🌱','田地'],['ranch','🐔','牧場'],['market','🏪','菜市場']].map(([t,e,n])=>`<button class="tts${id===t?' on':''}" data-tw="${t}">${e} ${n}</button>`).join('')}</div>`:''}`;
+ ${fg?`<div class="tt2">${[['farm','🌱','田地'],['ranch','🐔','牧場'],['market','🏪','菜市場']].map(([t,e,n])=>`<button class="tts${id===t?' on':''}" data-tw="${t}">${e} ${n}</button>`).join('')}</div>`:''}${pg?`<div class="tt2">${[['pet','🍖','照顧寵物'],['pfarm','🏡','寵物農場']].map(([t,e,n])=>`<button class="tts${TW.pane===t?' on':''}" data-tw="${t}">${e} ${n}</button>`).join('')}</div>`:''}`;
  setTimeout(tradeBadge)}
 function townGo(t){closeMods();tone(600,.06);
- if(t==='pet'||t==='shop'){TW.pane=t;show('town');renderTown()}
+ if(t==='pet'||t==='shop'||t==='pfarm'){TW.pane=t;show('town');renderTown()}
  else if(t==='farm')openFarm();else if(t==='ranch')openRanch();else if(t==='market')openMarket();else if(t==='bank')openBank()}
 document.addEventListener('click',e=>{const b=e.target.closest('.ttabs [data-tw]');if(!b||b.classList.contains('on'))return;townGo(b.dataset.tw)});
 function openTown(from,tab){TW.from=from||screen;if(cur)FA();townGo(tab||'pet');if(!tab||tab==='pet'){const k=K();T(`歡迎來到${k.name}的小鎮！`,`Welcome to ${k.name}'s town!`)}}
 function renderTown(){const k=K(),f=FA(),hp=$('.home-pet');
  $('#twTitle').innerHTML=`<span class="rem">${k.name} 的</span>小鎮`;$('#twWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
- $('#townPet').hidden=TW.pane!=='pet';$('#townShop').hidden=TW.pane!=='shop';if(TW.pane==='shop')renderShop();else{drawHubScene();renderPFarm()}$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
-/* ===== pet farm: grown pets live here, adopt a new baby ===== */
-const YSLOT=[[8,20],[38,14],[68,22],[20,56],[52,50],[78,58],[34,34]];
-function renderPFarm(){const k=K(),y=k.yard||[],st=stageOf(k),left=PETS.filter(p=>p!==k.pet&&!y.some(o=>o.p===p)),can=st>=3&&left.length>0;
+ $('#townPet').hidden=TW.pane!=='pet';$('#townShop').hidden=TW.pane!=='shop';$('#townPF').hidden=TW.pane!=='pfarm';if(TW.pane==='pfarm')renderPFarm();else{pfStop();if(TW.pane==='shop')renderShop();else drawHubScene()}
+ const ca=pfCan(k).can,pb=$('#pfBtn');pb.textContent=ca?'🏡 寵物農場：可以領養新朋友！':'🏡 去寵物農場';pb.classList.toggle('glow',ca);$('#shopBtn').innerHTML=`${IC.bag}商店`;ttabs('town')}
+/* ===== pet farm: grown pets live here, play together; house & pond upgrades ===== */
+const PFH=[null,{n:'草屋',p:60},{n:'木屋',p:120},{n:'磚屋',p:200},{n:'城堡',p:350}];
+const PFW=[null,{n:'小水池',p:100},{n:'漂亮的池塘',p:180},{n:'噴水池',p:280},{n:'瀑布大水池',p:400}];
+const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);return f.pk};
+const HB='stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',HB2='stroke="#4a2e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+/* anchors in svg units: house 200x200, pond 240x180 */
+const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[77,189],top:[104,44],win:[128,117,5]}];
+const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[72,20],base:[72,118]}];
+const lg=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const hl2=(d,w)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w||3}" stroke-linecap="round" opacity=".45"/>`;
+function houseSVG(l){if(l===4)return castleSVG();const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
+ const shadow=rx=>`<ellipse cx="100" cy="187" rx="${rx}" ry="9" fill="#000" opacity=".12"/>`;
+ /* 3/4 box house used by levels 2 and 3 */
+ const box=(fw,sw,roof,fas,extra)=>`
+  <path d="M122 110L168 96V170L122 184Z" fill="${sw}" ${HB}/>
+  <path d="M36 184V110L79 70L122 110V184Z" fill="${fw}" ${HB}/>${extra||''}
+  <path d="M79 62L127 48L178 100L130 116Z" fill="${roof}" ${HB}/>
+  <path d="M95.8 79.8L143.8 65.2M112.7 97.6L160.7 82.3" stroke="#000" stroke-opacity=".18" stroke-width="2.5"/>
+  ${hl2('M88 62L122 52')}
+  <polyline points="26,118 79,62 132,118" fill="none" stroke="#4a2e1b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="26,118 79,62 132,118" fill="none" stroke="${fas}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  ${hl2('M34 112L76 68',2.5)}`;
+ if(l===1){d=lg(u+'w','#fff1d2','#e3b97a',1)+lg(u+'r','#ffe28f','#e0a832')+lg(u+'d','#5e3518','#9a6232')+lg(u+'g','#fff4c4','#ffcf5c');
+  g=shadow(72)+`<path d="M50 118V176A50 11 0 0 0 150 176V118Z" fill="${G('w')}" ${HB}/>
+  <path d="M60 160q8-4 14 0M124 150q8-4 14 0M110 170q6-3 12 0" fill="none" stroke="#c99a5e" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="64" cy="142" r="9" fill="${G('g')}" ${HB}/><path d="M64 133V151M55 142H73" ${HB2}/>
+  <path d="M84 184V152A16 16 0 0 1 116 152V184Z" fill="${G('d')}" ${HB}/><path d="M89 184V153A11 11 0 0 1 111 153V184" fill="none" stroke="#b07a45" stroke-width="2"/><circle cx="109" cy="168" r="2.5" fill="#ffd34d" ${HB2}/>
+  <ellipse cx="100" cy="187" rx="22" ry="4.5" fill="#d8cdb8" ${HB2}/>
+  <path d="M32 126Q34 70 100 56Q166 70 168 126Q100 148 32 126Z" fill="${G('r')}" ${HB}/>
+  <path d="M40 106q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0M54 84q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0" fill="none" stroke="#c48a22" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  <path d="M36 128Q100 146 164 128Q100 154 36 128Z" fill="#b37a1c" opacity=".55"/>
+  <path d="M92 58Q96 44 100 50Q104 40 108 58Z" fill="${G('r')}" ${HB}/>${hl2('M46 112Q52 82 86 66',4)}`}
+ if(l===2){d=lg(u+'f','#f0c48e','#cf9150')+lg(u+'s','#c98a4b','#9c6232')+lg(u+'r','#f58a72','#c9442f',1)+lg(u+'d','#5e3518','#9a6232')+lg(u+'g','#eaf8ff','#9fd3f0');
+  g=shadow(84)+box(G('f'),G('s'),G('r'),'#e85d4a',`
+  <path d="M38 128H120M38 146H120M38 164H120M54 94H104" stroke="#a86b34" stroke-width="2" opacity=".6"/>
+  <path d="M124 128L166 115.4M124 146L166 133.4M124 164L166 151.4" stroke="#7d4a20" stroke-width="2" opacity=".6"/>
+  <path d="M136 124L154 119V139L136 144Z" fill="${G('g')}" ${HB}/><path d="M145 121.5V141.5M136 134L154 129" ${HB2}/>
+  <circle cx="79" cy="96" r="7" fill="${G('g')}" ${HB}/>
+  <path d="M66 184V154A13 13 0 0 1 92 154V184Z" fill="${G('d')}" ${HB}/><circle cx="87" cy="170" r="2.5" fill="#ffd34d" ${HB2}/>
+  <path d="M60 186h38l-3 -4h-32z" fill="#d8cdb8" ${HB2}/>
+  <circle cx="30" cy="178" r="10" fill="#7cc35a" ${HB}/><circle cx="44" cy="182" r="8" fill="#5fae45" ${HB}/>`)}
+ if(l===3){d=lg(u+'f','#f6a68a','#d66b52')+lg(u+'s','#cd6650','#a3493a')+lg(u+'r','#8d9cc0','#55658a',1)+lg(u+'d','#5e3518','#9a6232')+lg(u+'g','#fff4c4','#ffc94d')+lg(u+'c','#d9735a','#a94f3b',1)+lg(u+'b','#8fd36f','#4f9a3a');
+  const bricks=(x0,x1,y0,y1)=>{let p='';for(let y=y0,r=0;y<y1;y+=11,r++){p+=`M${x0} ${y}H${x1}`;for(let x=x0+(r%2?10:0);x<x1;x+=20)p+=`M${x} ${y}v11`}return p};
+  g=shadow(88)+`<g class="smk"><circle cx="146" cy="38" r="6" fill="#fff" opacity=".85"/><circle cx="152" cy="25" r="8" fill="#fff" opacity=".65"/><circle cx="146" cy="10" r="9" fill="#fff" opacity=".45"/></g>`+box(G('f'),G('s'),G('r'),'#5b6b8c',`
+  <path d="${bricks(38,121,124,184)}" stroke="#a9503c" stroke-width="1.6" opacity=".55"/>
+  <path d="M124 124L166 111.4M124 135L166 122.4M124 146L166 133.4M124 157L166 144.4M124 168L166 155.4" stroke="#7e3527" stroke-width="1.6" opacity=".5"/>
+  <path d="M136 124L154 119V139L136 144Z" fill="${G('g')}" ${HB}/><path d="M145 121.5V141.5M136 134L154 129" ${HB2}/>
+  <path d="M42 150V136A8 8 0 0 1 58 136V150Z" fill="${G('g')}" ${HB}/><path d="M100 150V136A8 8 0 0 1 116 136V150Z" fill="${G('g')}" ${HB}/>
+  <rect x="39" y="150" width="22" height="7" rx="2" fill="#8c5524" ${HB2}/><rect x="97" y="150" width="22" height="7" rx="2" fill="#8c5524" ${HB2}/>
+  <circle cx="44" cy="148" r="3.5" fill="#ff7aa8" ${HB2}/><circle cx="51" cy="146" r="3.5" fill="#ffd34d" ${HB2}/><circle cx="57" cy="148" r="3.5" fill="#b39bff" ${HB2}/>
+  <circle cx="102" cy="148" r="3.5" fill="#ffd34d" ${HB2}/><circle cx="109" cy="146" r="3.5" fill="#ff7aa8" ${HB2}/><circle cx="115" cy="148" r="3.5" fill="#fff" ${HB2}/>
+  <path d="M64 184V150A15 15 0 0 1 94 150V184Z" fill="${G('d')}" ${HB}/><path d="M79 136V184" ${HB2}/><circle cx="74" cy="168" r="2" fill="#ffd34d"/><circle cx="84" cy="168" r="2" fill="#ffd34d"/>
+  <circle cx="79" cy="94" r="8" fill="${G('g')}" ${HB}/>
+  <path d="M58 187h42l-3 -4h-36z" fill="#d8cdb8" ${HB2}/>
+  <circle cx="28" cy="176" r="12" fill="${G('b')}" ${HB}/><circle cx="174" cy="166" r="11" fill="${G('b')}" ${HB}/><circle cx="160" cy="176" r="9" fill="${G('b')}" ${HB}/>`)+`
+  <path d="M152 58L160 55V84L152 88Z" fill="#8f3f30" ${HB}/><path d="M138 62H152V88H138Z" fill="${G('c')}" ${HB}/><path d="M136 56H154L162 53V60L154 63H136Z" fill="#c9644d" ${HB}/>`}
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+function pondSVG(l){const u='p'+(++U2),G=n=>`url(#${u}${n})`;let g='';
+ const d=lg(u+'st','#eef1f3','#9aa6ad')+lg(u+'sd','#fff3d1','#e3c27e')+lg(u+'wd','#2f8fc4','#55b8e6')+lg(u+'wl','#7fd3f5','#b9ecff')+lg(u+'lp','#7fd36a','#3f9a3a')+lg(u+'rk','#c4ada3','#86695e',1)+lg(u+'mo','#9bdc7a','#5aa845')+lg(u+'fa','#e8f9ff','#9fe0ff');
+ const sto=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.72}" fill="${G('st')}" ${HB2}/><ellipse cx="${x-r*.3}" cy="${y-r*.3}" rx="${r*.35}" ry="${r*.2}" fill="#fff" opacity=".7"/>`;
+ const ring=(cx,cy,rx,ry,n,r,front)=>{let s='';for(let i=0;i<n;i++){const a=Math.PI*2*i/n,y=cy+Math.sin(a)*ry;if((Math.sin(a)>=0)===front)s+=sto(+(cx+Math.cos(a)*rx).toFixed(1),+y.toFixed(1),r*(.85+.3*((i*37)%10)/10))}return s};
+ const water=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${G('wd')}" ${HB2}/><ellipse cx="${cx}" cy="${cy+ry*.18}" rx="${rx*.92}" ry="${ry*.78}" fill="${G('wl')}"/>
+  <path d="M${cx-rx*.5} ${cy}q${rx*.12} -${ry*.12} ${rx*.24} 0M${cx+rx*.15} ${cy+ry*.35}q${rx*.12} -${ry*.12} ${rx*.24} 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="${cx-rx*.35}" cy="${cy+ry*.05}" rx="${rx*.18}" ry="${ry*.1}" fill="#fff" opacity=".55"/>`;
+ const lily=(x,y,s)=>`<path d="M${x} ${y}m-${12*s} 0a${12*s} ${6.5*s} 0 1 0 ${24*s} 0l-${12*s} 0l${6*s} -${5.5*s}a${12*s} ${6.5*s} 0 0 0 -${18*s} ${5.5*s}z" fill="${G('lp')}" ${HB2}/>`;
+ const tuft=(x,y)=>`<path d="M${x-6} ${y}q2-10 4-12q1 8 2 12q2-10 5-13q0 9 1 13z" fill="${G('mo')}" ${HB2}/>`;
+ const island=(x,y)=>`<ellipse cx="${x}" cy="${y+2}" rx="24" ry="9" fill="#c9a35f" ${HB2}/><ellipse cx="${x}" cy="${y}" rx="22" ry="7.5" fill="${G('sd')}"/>`;
+ if(l===1)g=`<ellipse cx="120" cy="130" rx="80" ry="38" fill="#000" opacity=".08"/>${ring(120,120,66,32,12,10,false)}${water(120,122,60,28)}${ring(120,120,66,32,12,10,true)}${tuft(36,128)}${tuft(204,118)}`;
+ if(l===2)g=`<ellipse cx="120" cy="124" rx="112" ry="56" fill="#000" opacity=".08"/>${ring(120,114,102,52,16,10,false)}${water(120,116,96,46)}
+  ${lily(80,128,1)}${lily(150,138,.85)}${lily(112,98,.7)}<circle cx="80" cy="124" r="5" fill="#ff9cc0" ${HB2}/><circle cx="79" cy="122.5" r="1.8" fill="#fff"/>
+  ${island(186,106)}${ring(120,114,102,52,16,10,true)}
+  <path d="M24 100q-3-30 3-46M32 102q2-28 10-40M18 104q-8-22-5-38" fill="none" stroke="#3f8f3f" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="27" cy="56" rx="3.5" ry="8" fill="#8d6e63" ${HB2}/><ellipse cx="42" cy="64" rx="3.5" ry="8" fill="#8d6e63" ${HB2}/>${tuft(214,128)}`;
+ if(l===3)g=`<ellipse cx="120" cy="142" rx="112" ry="40" fill="#000" opacity=".1"/>
+  <path d="M16 124A104 40 0 0 0 224 124L224 140A104 40 0 0 1 16 140Z" fill="${G('st')}" ${HB}/>
+  <ellipse cx="120" cy="124" rx="104" ry="40" fill="#f2f5f6" ${HB}/>${water(120,126,88,30)}${island(188,124)}
+  <path d="M110 128V80H130V128Z" fill="${G('st')}" ${HB2}/>${hl2('M114 84V122',2.5)}<ellipse cx="120" cy="128" rx="16" ry="5" fill="#dfe5e8" ${HB2}/>
+  <path d="M92 76A28 8 0 0 0 148 76V82A28 8 0 0 1 92 82Z" fill="${G('st')}" ${HB2}/><ellipse cx="120" cy="76" rx="28" ry="8" fill="#f2f5f6" ${HB2}/><ellipse cx="120" cy="77" rx="21" ry="5" fill="${G('wl')}"/>
+  <g class="jet" fill="none" stroke-linecap="round"><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#7fd0f0" stroke-width="6"/><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#fff" stroke-width="2"/></g>
+  <g class="jet2" fill="#d6f3ff" ${HB2}><circle cx="88" cy="74" r="3"/><circle cx="152" cy="74" r="3"/><circle cx="120" cy="26" r="3"/></g>`;
+ if(l===4)g=`<g opacity=".75" fill="none" stroke-width="5"><path class="rbw" d="M150 96A62 62 0 0 1 238 60" stroke="#ff7a7a"/><path d="M156 98A56 56 0 0 1 236 68" stroke="#ffd34d"/><path d="M162 100A50 50 0 0 1 234 76" stroke="#7cc35a"/><path d="M168 102A44 44 0 0 1 232 84" stroke="#6cb4ff"/></g>
+  <path d="M4 122L8 46Q16 10 52 6Q96 0 114 26L124 122Z" fill="${G('rk')}" ${HB}/>
+  <path d="M8 70L30 60L46 72M96 34L112 46L116 76M14 104L36 96L50 108" fill="none" stroke="#6e5249" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M10 46L30 60L8 70Z" fill="#fff" opacity=".18"/><path d="M52 6Q24 12 16 32L36 26Z" fill="#fff" opacity=".25"/>
+  <path d="M30 22q8-12 20-6q8-10 20 0q4-6 10 0" fill="${G('mo')}" ${HB2}/><path d="M92 22q8-8 16 2" fill="${G('mo')}" ${HB2}/>
+  <ellipse cx="134" cy="136" rx="106" ry="44" fill="#000" opacity=".08"/>${water(134,134,100,40)}
+  <path d="M54 14H90V120H54Z" fill="${G('fa')}" ${HB2}/>${hl2('M60 20V112',3)}
+  <g class="fall" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M64 20v18M73 32v22M82 24v16M64 58v22M78 68v20M68 94v14M84 86v18"/></g>
+  <g fill="#fff" ${HB2}><circle cx="56" cy="122" r="7"/><circle cx="70" cy="126" r="8"/><circle cx="86" cy="121" r="6.5"/></g><circle cx="66" cy="120" r="3" fill="#d6f3ff"/>
+  ${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(40,150,9)}${sto(228,146,8)}${tuft(28,140)}`;
+ return `<svg viewBox="0 0 240 180" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
+ const DX=46,DY=-14,P=(x,y,d)=>[+(x+DX*d).toFixed(1),+(y+DY*d).toFixed(1)],pt=a=>a.join(' ');
+ const d=lg(u+'f','#f6eefb','#d9c6e6')+lg(u+'s','#cbb6dc','#a98fc2')+lg(u+'t','#fbf7fe','#e3d4ee')+lg(u+'c','#a8d98a','#86c46a')+lg(u+'tw','#f7f1fc','#b79fcf',1)+lg(u+'tb','#ece2f5','#a88ec2',1)+lg(u+'r','#ffb3d0','#d4466f',1)+lg(u+'rb','#f7a3c3','#c13e66',1)+lg(u+'dr','#6b4220','#a06a36')+lg(u+'g','#fff4c4','#ffc94d')+lg(u+'k','#f3eafa','#d8c5e6')+lg(u+'ks','#c8b2da','#a68bbf');
+ const FL=26,FR=128,BY=188,WT=112;            /* front face of the curtain wall */
+ const tower=(cx,base,top,r,apex,body,roof,flag,win)=>{const m=[];for(let i=0;i<=6;i++){const a=Math.PI*i/6,x=cx-Math.cos(a)*r,y=top+Math.sin(a)*r*.3;m.push(`<rect x="${(x-3.2).toFixed(1)}" y="${(y-7).toFixed(1)}" width="6.4" height="8" rx="1.2" fill="${G(body)}" ${HB2}/>`)}
+  return `<path d="M${cx-r} ${top}V${base}A${r} ${r*.3} 0 0 0 ${cx+r} ${base}V${top}Z" fill="${G(body)}" ${HB}/>${hl2(`M${cx-r*.62} ${top+8}V${base-6}`,2.5)}
+  ${win?`<path d="M${cx-5} ${top+36}V${top+26}A5 5 0 0 1 ${cx+5} ${top+26}V${top+36}Z" fill="${G('g')}" ${HB2}/>`:''}
+  <path d="M${cx-r+1} ${top-3}L${cx} ${apex}L${cx+r-1} ${top-3}A${r-1} ${(r-1)*.3} 0 0 1 ${cx-r+1} ${top-3}Z" fill="${G(roof)}" ${HB}/>${hl2(`M${cx-r*.55} ${top-8}L${cx-2} ${apex+10}`,2.5)}
+  <path d="M${cx} ${apex}V${apex-12}" ${HB2}/><path class="flg" d="M${cx} ${apex-12}L${cx+13} ${apex-8.5}L${cx} ${apex-5}Z" fill="${flag}" ${HB2}/>
+  <ellipse cx="${cx}" cy="${top}" rx="${r}" ry="${r*.3}" fill="none" ${HB2}/>${m.join('')}`};
+ const merF=(x0,x1,y)=>{let s='';for(let x=x0+2;x<x1-6;x+=11)s+=`<rect x="${x}" y="${y-8}" width="7" height="8" rx="1.2" fill="${G('f')}" ${HB2}/>`;return s};
+ const merS=(x,y,d0,d1)=>{let s='';for(let k=d0;k<d1-.05;k+=.2){const a=P(x,y,k),b=P(x,y,k+.12);s+=`<path d="M${pt(a)}L${pt(b)}L${b[0]} ${b[1]-8}L${a[0]} ${a[1]-8}Z" fill="${G('s')}" ${HB2}/>`}return s};
+ /* ground shadow cast to the back-right (light from upper left) */
+ let g=`<path d="M16 192L150 192L196 178L190 170L60 170Z" fill="#000" opacity=".12"/>`;
+ /* back towers: base sits higher (further away) */
+ g+=tower(FL+DX,BY+DY,70,15,24,'tb','rb','#7cc35a',0);
+ /* wall tops: walkway + sunken courtyard */
+ const tl=[FL,WT],tr=[FR,WT],br=P(FR,WT,1),bl=P(FL,WT,1);
+ g+=`<path d="M${pt(tl)}L${pt(bl)}L${pt(br)}L${pt(tr)}Z" fill="${G('t')}" ${HB}/>`;
+ const c1=P(FL+12,WT,.28),c2=P(FR-10,WT,.28),c3=P(FR-10,WT,.82),c4=P(FL+12,WT,.82);
+ g+=`<path d="M${pt(c1)}L${pt(c4)}L${pt(c3)}L${pt(c2)}Z" fill="${G('c')}" ${HB2}/><path d="M${pt(c4)}L${pt(c3)}" stroke="#7d9b6a" stroke-width="2"/>`;
+ /* keep standing in the courtyard */
+ const kL=58,kR=98,kT=50,kd0=.4,kd1=.75,k1=P(kL,kT,kd0),k2=P(kR,kT,kd0),k3=P(kR,kT,kd1),k4=P(kL,kT,kd1),kb=P(kR,WT-2,kd0),kb2=P(kR,WT-2,kd1),kbl=P(kL,WT-2,kd0);
+ g+=`<path d="M${pt(k2)}L${pt(k3)}L${pt(kb2)}L${pt(kb)}Z" fill="${G('ks')}" ${HB}/>
+  <path d="M${pt(k1)}L${pt(k2)}L${pt(kb)}L${pt(kbl)}Z" fill="${G('k')}" ${HB}/>
+  <path d="M${pt(k1)}L${pt(k4)}L${pt(k3)}L${pt(k2)}Z" fill="${G('t')}" ${HB2}/>
+  <path d="M${k1[0]+13} ${k1[1]+30}V${k1[1]+22}A6 6 0 0 1 ${k1[0]+25} ${k1[1]+22}V${k1[1]+30}Z" fill="${G('g')}" ${HB2}/>
+  ${merF(k1[0],k2[0],k1[1])}${merS(k2[0],k2[1],0,(kd1-kd0))}`;
+ /* side face (in shadow) with a skewed window and merlons */
+ g+=`<path d="M${pt(tr)}L${pt(br)}L${pt(P(FR,BY,1))}L${FR} ${BY}Z" fill="${G('s')}" ${HB}/>`;
+ const w1=P(FR,150,.4),w2=P(FR,150,.62);
+ g+=`<path d="M${pt(w1)}L${pt(w2)}L${w2[0]} ${w2[1]-12}A4 4 0 0 0 ${w1[0]} ${w1[1]-13}Z" fill="${G('g')}" ${HB2}/>`;
+ g+=`<path d="M${pt(P(FR,128,.25))}L${pt(P(FR,128,.85))}M${pt(P(FR,170,.3))}L${pt(P(FR,170,.8))}" stroke="#8f74ab" stroke-width="2" stroke-linecap="round"/>`;
+ g+=merS(FR,WT,.1,1);
+ /* back-right tower: in front of the side wall's far end */
+ g+=tower(FR+DX,BY+DY,70,15,24,'tb','rb','#ffd34d',0);
+ /* front face */
+ g+=`<path d="M${FL} ${WT}H${FR}V${BY}H${FL}Z" fill="${G('f')}" ${HB}/>${merF(FL,FR,WT)}
+  <path d="M50 130q8-3 16 0M92 126q8-3 16 0M48 172q8-3 16 0M100 174q8-3 16 0" fill="none" stroke="#c4aed8" stroke-width="2" stroke-linecap="round"/>`;
+ /* gate with depth: opening, inner left jamb, recessed door */
+ const gx=77,gw=16,gs=160;
+ g+=`<defs><clipPath id="${u}cl"><path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}Z"/></clipPath></defs>
+  <path d="M${gx-gw-5} ${BY}V${gs}A${gw+5} ${gw+5} 0 0 1 ${gx+gw+5} ${gs}V${BY}Z" fill="#cdb8de" ${HB}/>
+  <path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}Z" fill="#3b2a1e"/>
+  <g clip-path="url(#${u}cl)"><path d="M${gx-gw} ${BY}V${gs}L${gx-gw+7} ${gs-2.1}V${BY}Z" fill="#9c86b4"/>
+   <path d="M${gx-gw+7} ${BY}V${gs-2}A${gw} ${gw} 0 0 1 ${gx+gw+7} ${gs-2}V${BY}Z" fill="${G('dr')}"/>
+   <path d="M${gx-gw+14} ${gs-14}V${BY}M${gx+3} ${gs-17}V${BY}M${gx+12} ${gs-14}V${BY}M${gx-gw+7} ${gs+4}H${gx+gw+7}M${gx-gw+7} ${gs+16}H${gx+gw+7}" stroke="#4a2e1b" stroke-width="2" opacity=".55"/></g>
+  <path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}" fill="none" ${HB}/>
+  <circle cx="${gx}" cy="${gs-gw-9}" r="5" fill="#ffd34d" ${HB2}/>
+  <path d="M48 150V140A6 6 0 0 1 60 140V150Z" fill="${G('g')}" ${HB2}/><path d="M94 150V140A6 6 0 0 1 106 140V150Z" fill="${G('g')}" ${HB2}/>`;
+ /* front towers at the corners, bases on the front line */
+ g+=tower(FL,BY,86,19,34,'tw','r','#7fd0f0',1)+tower(FR,BY,86,19,34,'tw','r','#ff7aa8',1);
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+let U2=0;
+var PF={t:0,A:[],busy:0};
+const pfW=(ms,t)=>new Promise(res=>setTimeout(()=>{if(PF.t===t)res()},ms));/* a stopped run just never resumes */
+function pfStop(){PF.t++;PF.A=[]}
+function pfCan(k){const y=k.yard||[],left=PETS.filter(p=>p!==k.pet&&!y.some(o=>o.p===p));return {left,can:stageOf(k)>=3&&left.length>0}}
+function renderPFarm(){const k=K(),f=FA(),pk=PFK(),y=k.yard||[],st=stageOf(k),{left,can}=pfCan(k);
  const tip=!left.length?'所有的動物都是你的好朋友了！':st<3?`${PETN[k.pet]}再拿 ${GROW[3]-grown(k)} 顆星星長到最大，就能領養新朋友！`:'長到最大了！可以領養一隻新朋友囉！';
- $('#pFarm').innerHTML=`<div class="pfh"><h3>🐾 寵物農場 <small>${y.length} 隻</small></h3>${can?'<button class="btn bgo" id="adoptBtn">＋ 領養新寵物</button>':''}</div>
- <div class="pfield">${y.map((o,i)=>{const [x,t]=YSLOT[i%YSLOT.length],w={...(o.wear||{})};delete w.bg;
-  return `<button class="yp" data-y="${i}" style="left:${x}%;top:${t}%;--d:${7+i%3*2}s;--dl:-${i*1.3}s" aria-label="${PETN[o.p]}"><span class="ypw">${PET.svg(o.p,3,w,'')}</span><span class="ypn">${PETN[o.p]}</span></button>`}).join('')}
- ${y.length?'':'<div class="pfe">長大的寵物會住在這裡，<br>在草地上跑來跑去！</div>'}</div><p class="pft">${tip}</p>`}
+ const card=(key,T0,e,nm,art)=>{const lv=pk[key],nx=T0[lv+1];return `<div class="pfc"><div class="pfa">${art(nx?lv+1:lv)}${nx&&lv?'<span class="pfnx">下一級</span>':''}</div><div class="pfi"><b>${e} ${lv?T0[lv].n:nm}</b><small>${lv?`等級 ${lv} / 4`:'還沒蓋'}</small>${nx?`<button class="btn main${f.c<nx.p?' poor':''}" data-pfb="${key}">${lv?'升級成':'蓋'}${nx.n}<span class="pfp">${FM.coin}${nx.p}</span></button>`:'<span class="pfmax">已經是最高級了！</span>'}</div></div>`};
+ $('#townPF').innerHTML=`<div class="pfh"><h3>🏡 寵物農場 <small>${y.length+1} 隻</small></h3>${can?'<button class="btn bgo" id="adoptBtn">＋ 領養新寵物</button>':''}</div>
+ <div class="pfield" id="pfField"><div class="pfhouse${pk.h?'':' lot'}" id="pfHouse">${pk.h?houseSVG(pk.h):'<span>🪧 小屋空地</span>'}</div><div class="pfpond${pk.w?'':' lot'}" id="pfPond">${pk.w?pondSVG(pk.w):'<span>🪧 水池空地</span>'}</div></div>
+ <p class="pft">${tip}</p><div class="pfshop">${card('h',PFH,'🏠','小屋',houseSVG)}${card('w',PFW,'💧','水池',pondSVG)}</div>`;
+ requestAnimationFrame(()=>pfStart())}
+/* geometry: element-local svg coords -> field % */
+function pfLoc(el,vw,vh,x,y){const F=$('#pfField');return {x:(el.offsetLeft+x/vw*el.offsetWidth)/F.clientWidth*100,y:(el.offsetTop+y/vh*el.offsetHeight)/F.clientHeight*100}}
+function pfBox(el){const F=$('#pfField'),w=F.clientWidth/100,h=F.clientHeight/100;return {l:el.offsetLeft/w,t:el.offsetTop/h,r:(el.offsetLeft+el.offsetWidth)/w,b:(el.offsetTop+el.offsetHeight)/h}}
+function pfSpot(){const hb=pfBox($('#pfHouse')),pb=pfBox($('#pfPond')),inb=(p,b,m)=>p.x>b.l-m&&p.x<b.r+m&&p.y>b.t-m&&p.y<b.b+m*.4;
+ for(let i=0;i<40;i++){const p={x:8+Math.random()*84,y:34+Math.random()*60};if(!inb(p,hb,4)&&!inb(p,pb,4))return p}return {x:50,y:70}}
+function pfPut(a,x,y){a.el.style.transition='none';a.el.style.left=x+'%';a.el.style.top=y+'%';a.el.style.zIndex=10+Math.round(y);a.x=x;a.y=y;void a.el.offsetWidth}
+async function pfMove(a,x,y,sp,t){const dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy*.7),dur=Math.max(.25,d/(sp||9));if(Math.abs(dx)>1)a.el.classList.toggle('fl',dx<0);
+ a.el.classList.add('walk');a.el.style.transition=`left ${dur}s linear,top ${dur}s linear`;a.el.style.left=x+'%';a.el.style.top=y+'%';const hi=a.el.classList.contains('swim')||a.el.classList.contains('slide');a.el.style.zIndex=hi?260:10+Math.round(Math.max(y,a.y));a.x=x;a.y=y;
+ await pfW(dur*1000,t);if(!hi)a.el.style.zIndex=10+Math.round(y);a.el.classList.remove('walk')}
+function pfFx(x,y,txt,cls){const f=$('#pfField');if(!f)return;const s=document.createElement('span');s.className='pfx '+(cls||'');s.textContent=txt;s.style.left=x+'%';s.style.top=y+'%';f.appendChild(s);setTimeout(()=>s.remove(),1600)}
+function pfAnim(a,c,ms){a.el.classList.remove(c);void a.el.offsetWidth;a.el.classList.add(c);setTimeout(()=>a.el.classList.remove(c),ms)}
+const pfHead=a=>a.y-(a.el.offsetHeight/$('#pfField').clientHeight*100)*.9;
+function pfStart(){pfStop();const fd=$('#pfField');if(!fd||screen!=='town'||TW.pane!=='pfarm')return;const t=PF.t,k=K(),pk=PFK();
+ const list=[{p:k.pet,st:stageOf(k),w:k.wear||{},cur:1},...(k.yard||[]).map(o=>({p:o.p,st:3,w:o.wear||{}}))];
+ const H=$('#pfHouse'),Pd=$('#pfPond');H.style.zIndex=pk.h?9+Math.round(pfLoc(H,200,200,...HA[pk.h].door).y):5;Pd.style.zIndex=pk.w?10+Math.round(pfBox(Pd).t+(pfBox(Pd).b-pfBox(Pd).t)*.45):4;
+ PF.A=list.map((o,i)=>{const w={...o.w};delete w.bg;const el=document.createElement('div');el.className='pz'+(o.cur?' cur':'');el.dataset.i=i;el.innerHTML=`<div class="pzf"><div class="pzw">${PET.svg(o.p,o.st,w,'')}</div></div>`;fd.appendChild(el);
+  const a={...o,el,busy:0,fixed:0};
+  if(o.p==='eel'&&pk.w>=2){const L=pfLoc($('#pfPond'),240,180,...PA[pk.w].eel);a.fixed=1;el.classList.add('eelp');pfPut(a,L.x,L.y);el.style.zIndex=255}else{const s=pfSpot();pfPut(a,s.x,s.y)}
+  return a});
+ pfDirector(t)}
+async function pfDirector(t){try{await pfW(600,t);while(PF.t===t){const free=PF.A.filter(a=>!a.busy&&!a.fixed);
+  if(free.length>=2&&Math.random()<.4){const s=free.sort(()=>Math.random()-.5);pfTask([s[0],s[1]],pfPair,t)}
+  else free.forEach(a=>{if(Math.random()<.45)pfTask([a],pfSolo,t)});
+  await pfW(900,t)}}catch(e){}}
+async function pfTask(as,fn,t){as.forEach(a=>a.busy=1);try{await fn(...as,t)}catch(e){}finally{as.forEach(a=>{a.busy=0;if(a.el){a.el.classList.remove('swim','nap','slide','in','walk')}})}}
+async function pfSolo(a,t){const pk=PFK(),r=Math.random();
+ if(pk.h&&r<.2)return pfHouse(a,t,pk.h);
+ if(pk.w&&r<.45)return pfPond(a,t,pk.w);
+ if(r<.55){await pfW(1500+Math.random()*2000,t);return}
+ const s=pfSpot();await pfMove(a,s.x,s.y,6+Math.random()*5,t);await pfW(400+Math.random()*1400,t)}
+async function pfPair(a,b,t){const r=Math.random(),m=pfSpot();
+ if(r<.3){await Promise.all([pfMove(a,m.x-5,m.y,9,t),pfMove(b,m.x+5,m.y,9,t)]);a.el.classList.remove('fl');b.el.classList.add('fl');pfFx(m.x,pfHead(a)-2,'💗','up');pfAnim(a,'hop',600);await pfW(250,t);pfAnim(b,'hop',600);await pfW(700,t);pfFx(m.x+2,pfHead(a)-4,'💗','up');await pfW(1200,t);return}
+ if(r<.55){for(let i=0;i<3;i++){const p=pfSpot(),pr={x:a.x,y:a.y},ma=pfMove(a,p.x,p.y,17,t);await pfW(350,t);await Promise.all([ma,pfMove(b,pr.x,pr.y,17,t)])}
+  await pfMove(b,a.x+(a.x>50?-6:6),a.y,17,t);pfFx((a.x+b.x)/2,pfHead(a),'😆','up');pfAnim(a,'hop',600);pfAnim(b,'hop',600);await pfW(1000,t);return}
+ if(r<.8){await Promise.all([pfMove(a,m.x-5,m.y,9,t),pfMove(b,m.x+5,m.y,9,t)]);for(let i=0;i<4;i++){pfAnim(i%2?b:a,'hop',600);pfFx(m.x+(i%2?5:-5),pfHead(a),'🎵','up');await pfW(520,t)}await pfW(600,t);return}
+ await Promise.all([pfMove(a,m.x-4,m.y,8,t),pfMove(b,m.x+4,m.y,8,t)]);a.el.classList.add('nap');b.el.classList.add('nap','fl');for(let i=0;i<4;i++){pfFx(m.x,pfHead(a),'💤','up');await pfW(1000,t)}a.el.classList.remove('nap');b.el.classList.remove('nap')}
+async function pfHouse(a,t,l){const H=$('#pfHouse'),A=HA[l],d=pfLoc(H,200,200,...A.door);
+ await pfMove(a,d.x,d.y,9,t);a.el.classList.add('in');await pfW(350,t);const r=Math.random();
+ if(l>=4&&r<.6){const p=pfLoc(H,200,200,...A.top);pfPut(a,p.x,p.y);a.el.style.zIndex=300;a.el.classList.remove('in');await pfW(300,t);pfAnim(a,'wave',2200);pfFx(p.x,pfHead(a),'🎉','up');await pfW(1100,t);pfFx(p.x+4,pfHead(a),'👑','up');await pfW(1300,t);a.el.classList.add('in');await pfW(350,t)}
+ else if(A.win&&r<.65){const w=pfLoc(H,200,200,A.win[0],A.win[1]),sz=A.win[2]*3.2/200*H.offsetWidth;
+  const pk=document.createElement('div');pk.className='peek';pk.style.cssText=`left:${w.x}%;top:${w.y}%;width:${sz}px;height:${sz}px;z-index:${+H.style.zIndex+1}`;const w2={...a.w};delete w2.bg;pk.innerHTML=PET.svg(a.p,a.st,w2,'');$('#pfField').appendChild(pk);
+  await pfW(2600,t).finally(()=>pk.remove())}
+ else{const p=pfLoc(H,200,200,...A.top);for(let i=0;i<3;i++){pfFx(p.x+i*3,p.y,'💤','up');await pfW(900,t)}}
+ pfPut(a,d.x,d.y);a.el.classList.remove('in');await pfW(300,t);const s=pfSpot();await pfMove(a,s.x,s.y,9,t)}
+async function pfPond(a,t,l){const P=$('#pfPond'),A=PA[l],[cx,cy,rx,ry]=A.w,edge=pfLoc(P,240,180,cx-rx*.25,cy+ry+5),wpt=()=>{const g=Math.random()*Math.PI*2,q=Math.sqrt(Math.random())*.55;return pfLoc(P,240,180,cx+Math.cos(g)*rx*q,cy+Math.sin(g)*ry*q+ry*.25)};
+ const swimmer=a.p==='duck'||a.p==='penguin'||l>=4,r=Math.random();
+ const swim=async(n)=>{a.el.classList.add('swim');for(let i=0;i<n;i++){const p=wpt();await pfMove(a,p.x,p.y,5,t);pfFx(a.x,a.y-1,'〰️','rip');await pfW(700,t)}await pfMove(a,edge.x,edge.y-2,5,t);a.el.classList.remove('swim')};
+ if(l>=4&&r<.6){await pfMove(a,edge.x,edge.y,9,t);a.el.classList.add('in');await pfW(350,t);const top=pfLoc(P,240,180,...A.fall),base=pfLoc(P,240,180,...A.base);
+  pfPut(a,top.x,top.y);a.el.style.zIndex=300;a.el.classList.remove('in');await pfW(500,t);pfFx(top.x,pfHead(a),'😄','up');a.el.classList.add('slide');await pfMove(a,base.x,base.y,26,t);a.el.classList.remove('slide');
+  pfFx(base.x,base.y-4,'💦','up');pfFx(base.x+4,base.y-2,'💦','up');await swim(2);return}
+ if(l===3&&(!swimmer||r<.5)){const f=pfLoc(P,240,180,Math.random()<.5?6:234,cy+22);await pfMove(a,f.x,f.y,9,t);for(let i=0;i<5;i++){pfFx(a.x+(Math.random()*8-4),pfHead(a)+2,'💧','drop');await pfW(160,t)}pfAnim(a,'shake',1000);await pfW(1100,t);pfFx(a.x,pfHead(a),'😆','up');pfAnim(a,'hop',600);await pfW(900,t);return}
+ await pfMove(a,edge.x,edge.y,9,t);
+ if(swimmer){await swim(2+(Math.random()*2|0));return}
+ a.el.classList.add('drink');await pfW(1400,t);a.el.classList.remove('drink');pfAnim(a,'hop',600);pfFx(a.x,pfHead(a),'💦','up');await pfW(800,t)}
+function pfBuy(key){const f=FA(),pk=PFK(),T0=key==='h'?PFH:PFW,lv=pk[key],nx=T0[lv+1];if(!nx)return;
+ if(f.c<nx.p){boop();T(`還差 ${nx.p-f.c} 個金幣，去農場種菜賺錢吧！`,`You need ${nx.p-f.c} more coins.`);return}
+ f.c-=nx.p;pk[key]=lv+1;blog(cur,key==='h'?'🏠':'💧',`${lv?'升級':'蓋'}${nx.n}`,-nx.p,'c');save();ding();renderTown();
+ const el=$(key==='h'?'#pfHouse':'#pfPond');if(el){el.classList.add('built');setTimeout(()=>{const b=pfBox(el);for(let i=0;i<6;i++)setTimeout(()=>pfFx(b.l+Math.random()*(b.r-b.l),b.t+Math.random()*(b.b-b.t)*.6,['🎉','✨','⭐'][i%3],'up'),i*140)},60)}
+ T(`${nx.n}${lv?'升級好了':'蓋好了'}！`,key==='h'?'The house is ready!':'The pond is ready!')}
 document.addEventListener('click',e=>{
- const yp=e.target.closest('#pFarm .yp');if(yp){const o=(K().yard||[])[+yp.dataset.y];if(!o)return;yp.classList.remove('hop');void yp.offsetWidth;yp.classList.add('hop');ding();T(`我是${PETN[o.p]}，我住在農場很開心！`,`I am the ${PETE[o.p]}. I love the farm!`);return}
- if(e.target.closest('#adoptBtn')){const k=K(),y=k.yard||[];$('#adoptBody').innerHTML=PETS.filter(p=>p!==k.pet&&!y.some(o=>o.p===p)).map(p=>`<button class="ado" data-ad="${p}"><span class="scene ${p}">${PET.svg(p,0,{},'')}</span><strong>${PETN[p]}</strong></button>`).join('');openMod('adoptM');T('想領養哪一隻新朋友？','Which new friend do you want?');return}
+ const pa=e.target.closest('#pfField .pz');if(pa){const a=PF.A[+pa.dataset.i];if(!a)return;if(!a.el.classList.contains('swim'))pfAnim(a,'hop',600);pfFx(a.x,pfHead(a),'💗','up');ding();const nm=a.cur?STN[a.p][a.st]:PETN[a.p];T(`我是${nm}！`,`I am the ${PETE[a.p]}!`);return}
+ if(e.target.closest('#pfField .lot')){const s=$('.pfshop');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});T('用金幣在下面蓋房子和水池吧！','Use coins to build!');return}
+ const pb=e.target.closest('[data-pfb]');if(pb){pfBuy(pb.dataset.pfb);return}
+ if(e.target.closest('#pfBtn')){townGo('pfarm');return}
+ if(e.target.closest('#adoptBtn')){const k=K();$('#adoptBody').innerHTML=pfCan(k).left.map(p=>`<button class="ado" data-ad="${p}"><span class="scene ${p}">${PET.svg(p,0,{},'')}</span><strong>${PETN[p]}</strong></button>`).join('');openMod('adoptM');T('想領養哪一隻新朋友？','Which new friend do you want?');return}
  const ad=e.target.closest('[data-ad]');if(ad)adopt(ad.dataset.ad)});
+let pfRz=0;addEventListener('resize',()=>{clearTimeout(pfRz);pfRz=setTimeout(()=>{if(screen==='town'&&TW.pane==='pfarm')renderPFarm()},300)});
 function adopt(np){const k=K();if(!k.pet||stageOf(k)<3||np===k.pet||(k.yard||[]).some(o=>o.p===np))return;
  const old=k.pet;k.yard=[...(k.yard||[]),{p:old,wear:{...(k.wear||{})},love:nz(k.love)}];
  if(grp(old)!==grp(np))k.wear={};Object.assign(k,{pet:np,base:nz(k.earned),love:0,fed:Date.now()});save();closeMods();ding();renderTown();
