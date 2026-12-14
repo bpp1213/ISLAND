@@ -133,7 +133,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   const ctx7 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
   await ctx7.addInitScript(() => { sessionStorage.setItem('blank', '1'); if (window.speechSynthesis) window.speechSynthesis.speak = () => {} });
   const users = { 'a@x.tw': 'u1', 'b@x.tw': 'u2' }, rows = { u2: { data: { kids: { k9: { name: 'Zoe', mode: 'preschool', avatar: 'girl', pet: 'cat', stars: 5, earned: 9, best: {}, owned: [], date: '', left: 0 } } }, rev: 1 } };
-  await ctx7.route('https://udnlqtlnbisvqopwbzqx.supabase.co/**', async rt => {
+  await ctx7.route('https://sashmyptaejdqwewvebi.supabase.co/**', async rt => {
     const q = rt.request(), u = new URL(q.url()), who = ((q.headers().authorization || '').match(/tok-(\w+)/) || [])[1], body = q.postData() ? JSON.parse(q.postData()) : null;
     const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
     if (u.pathname === '/auth/v1/token') { const id = users[body.email]; return id ? J({ access_token: 'tok-' + id, refresh_token: 'r-' + id, expires_in: 3600, user: { id, email: body.email } }) : J({ error_description: 'bad' }, 400) }
@@ -186,7 +186,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   const ctx8 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
   await ctx8.addInitScript(() => { sessionStorage.setItem('blank', '1'); if (window.speechSynthesis) window.speechSynthesis.speak = () => {} });
   const sent = [];
-  await ctx8.route('https://udnlqtlnbisvqopwbzqx.supabase.co/**', async rt => {
+  await ctx8.route('https://sashmyptaejdqwewvebi.supabase.co/**', async rt => {
     const q = rt.request(), u = new URL(q.url()), body = q.postData() ? JSON.parse(q.postData()) : null;
     const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
     if (u.pathname === '/auth/v1/signup') { sent.push({ body, redirect: u.searchParams.get('redirect_to') });
@@ -228,7 +228,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
     const inv = [{ code: 'USED0001', note: '李家', used: 1, max_uses: 1, active: true, expires_at: new Date(Date.now() + 864e5).toISOString(), emails: 'lee@x.tw' },
                  { code: 'OLD00001', note: '舊的', used: 0, max_uses: 1, active: true, expires_at: new Date(Date.now() - 1000).toISOString(), emails: null }];
     const calls = [];
-    await c9.route('https://udnlqtlnbisvqopwbzqx.supabase.co/**', async rt => {
+    await c9.route('https://sashmyptaejdqwewvebi.supabase.co/**', async rt => {
       const q = rt.request(), u = new URL(q.url()), body = q.postData() ? JSON.parse(q.postData()) : null;
       const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
       if (u.pathname === '/auth/v1/token') return J({ access_token: 'tok-a', refresh_token: 'r', expires_in: 3600, user: { id: 'ua', email: 'me@x.tw' } });
@@ -266,13 +266,13 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
 
   console.log('10. 雲端搬到新專案');
   {
-    const NEWSB = 'https://newproj.supabase.co';
+    const NEWSB = 'https://sashmyptaejdqwewvebi.supabase.co';
     const srvHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
     const c10 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
     await c10.addInitScript(LEGACY);
     await c10.addInitScript(() => { if (!sessionStorage.getItem('s10')) { localStorage.setItem('islandGame.cloud', JSON.stringify({ at: 'old', rt: 'old-r', exp: Date.now() + 1e6, uid: 'olduid', email: 'fam@x.tw', base: { kids: {} } })); sessionStorage.setItem('s10', 1) } });
     let posted = null;
-    await c10.route('**/index.html', rt => rt.fulfill({ status: 200, contentType: 'text/html', body: srvHtml.replace("https://udnlqtlnbisvqopwbzqx.supabase.co'", NEWSB + "'").replace('gw.oncontextmenu=e=>e.preventDefault();', 'gw.oncontextmenu=e=>e.preventDefault();window.TT={get S(){return S},KIDS,renderSet,openMod,closeMods,get cloudOn(){return cloudOn},get CL(){return CL}};') }));
+    await c10.route('**/index.html', rt => rt.fulfill({ status: 200, contentType: 'text/html', body: srvHtml.replace('gw.oncontextmenu=e=>e.preventDefault();', 'gw.oncontextmenu=e=>e.preventDefault();window.TT={get S(){return S},KIDS,renderSet,openMod,closeMods,get cloudOn(){return cloudOn},get CL(){return CL}};') }));
     await c10.route(NEWSB + '/**', async rt => { const q = rt.request(), u = new URL(q.url()); const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
       if (u.pathname === '/auth/v1/token') return J({ access_token: 'n', refresh_token: 'nr', expires_in: 3600, user: { id: 'newuid', email: 'fam@x.tw' } });
       if (u.pathname === '/rest/v1/family_state') { if (q.method() === 'GET') return J([]); posted = JSON.parse(q.postData()); return rt.fulfill({ status: 201, body: '' }) }
@@ -286,7 +286,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
     check('設定：說明雲端換新伺服器、Email 已填好', /新的家庭帳號/.test(r.hint) && r.em === 'fam@x.tw', r);
     await p.fill('#clPw', 'secret12'); await click(p, '#clLogin'); await p.waitForTimeout(700);
     r = await ev(p, () => ({ on: TT.cloudOn(), ask: !!document.querySelector('#clKeep'), sb: TT.CL.sb, moved: TT.CL.moved }));
-    check('第一次登入新帳號：不跳換帳號提示，直接把進度帶上新專案', r.on && !r.ask && r.sb === 'https://newproj.supabase.co' && !r.moved && posted && Object.keys(posted.data.kids).join() === 'alvin,lulu', { r, posted: !!posted });
+    check('第一次登入新帳號：不跳換帳號提示，直接把進度帶上新專案', r.on && !r.ask && r.sb === NEWSB && !r.moved && posted && Object.keys(posted.data.kids).join() === 'alvin,lulu', { r, posted: !!posted });
     await c10.close();
   }
 
