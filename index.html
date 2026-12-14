@@ -606,6 +606,8 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .hfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px}
 .hfoot .gear,.hfoot .cloudS{position:static}
 #home .kids{margin:auto auto 0}
+.welcome{background:#fff;border-radius:28px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 0 rgba(0,0,0,.08);display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center;color:#3a3550}.welcome .wico{font-size:64px;line-height:1}.welcome b{font-size:clamp(22px,4vw,30px)}.welcome p{margin:0}.welcome .btn{font-size:20px;padding:14px}.welcome .btn.wlog{background:#eef4ff;color:#2f5aa8}
+.cloudask{background:#fff7e6;border-radius:16px;padding:12px;margin-top:8px;text-align:start}.cloudask .btn{margin-top:8px;width:100%}
 .kid.hk{gap:clamp(20px,3vw,28px)}
 @media (max-width:400px){.hv{width:92px}.kid.hk{padding:12px 14px;gap:18px}.kid.hk strong{font-size:30px}.kid.hk small,.hy{font-size:14px}}
 /* 3～4 位孩子：手機直式改成小卡，對戰按鈕才放得下 */
@@ -1124,7 +1126,7 @@ const KMAX=4,KDEF={alvin:['school','boy'],lulu:['preschool','girl']};
 function migKids(s){for(const id in s.kids){const k=s.kids[id];if(!k)continue;const d=KDEF[id]||['school','boy'];if(k.mode!=='school'&&k.mode!=='preschool')k.mode=d[0];if(!['boy','girl','pet'].includes(k.avatar))k.avatar=d[1]}}
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.kids)S={minutes:10,kids:{alvin:blank('Alvin','school','boy'),lulu:blank('LuLu','preschool','girl')}};
+if(!S||!S.kids)S={minutes:10,kids:{}};/* 新裝置從空白開始：家長自己新增孩子，或登入家庭帳號拉回雲端資料 */
 migKids(S);
 S.faces=S.faces||{};if(!S.voice)S.voice='en';
 for(const id in S.kids){const k=S.kids[id];if(k&&!k.voice)k.voice=S.voice}
@@ -1553,8 +1555,9 @@ function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));scre
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
-function renderHome(){const dl=duelLeft(),ids=KIDS();const db=$('#duelBtn');if(db){db.hidden=ids.length<2&&!netOK();db.innerHTML=`⚔️ 一起對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
- $('#kids').classList.toggle('n1',ids.length===1);$('#kids').classList.toggle('many',ids.length>2);
+function renderHome(){const dl=duelLeft(),ids=KIDS();const db=$('#duelBtn');if(db){db.hidden=!ids.length||ids.length<2&&!netOK();db.innerHTML=`⚔️ 一起對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
+ $('#kids').classList.toggle('n1',ids.length<=1);$('#kids').classList.toggle('many',ids.length>2);$('#home .sub').hidden=!ids.length;
+ if(!ids.length){$('#kids').innerHTML=welcomeHTML();save();return}
  $('#kids').innerHTML=ids.map(id=>{const k=S.kids[id];refreshDay(k);
   const sl=k.pet&&k.left<=0,av=avPet(id)?'':`<span class="av">${avatarSVG(id,sl?'sleep':'smile')}</span>`,yn=(k.yard||[]).length,
    pv=k.pet?`<div class="hpet scene ${k.pet}">${petSVG(k,sl)}</div>`:`<div class="hpet none"><span class="q">?</span></div>`;
@@ -3831,8 +3834,17 @@ $('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.
  if(x==='⌫')gIn=gIn.slice(0,-1);else if(x==='OK'){if(+gIn===gA){$('#gate').classList.remove('on');if(gCb){const c=gCb;gCb=null;modal=false;c()}else{renderSet();openMod('set')}}else{gIn='';boop()}}else if(gIn.length<3)gIn+=x;
  $('#gateA').textContent=gIn};
 let confirmReset=false,cpConfirm='',kdConfirm='';
+/* 還沒有孩子：歡迎卡（新增第一個孩子／登入家庭帳號），兩個都要家長算數學 */
+function welcomeHTML(){const cl=!BETA&&SB_URL&&SB_KEY&&!cloudOn();
+ return `<div class="welcome"><div class="wico">🏝️</div><b>歡迎來到闖關小島！</b><p>請爸爸媽媽先幫孩子建立資料。</p>
+ <button class="btn" id="wAdd">➕ 新增第一個孩子</button>${cl?'<button class="btn wlog" id="wLogin">☁️ 已經有家庭帳號？登入</button>':''}
+ <p class="hint">按下去會先出一題數學，請家長回答。</p></div>`}
+function addKid(){if(KIDS().length>=KMAX)return null;const id=newKid(),n=KIDS().length+1;S.kids[id]={...blank(`寶貝${n}`,'school','boy'),voice:S.voice||'en',at:Date.now()};kdConfirm='';save();return id}
+function setFocus(sel){requestAnimationFrame(()=>{const el=$(sel);if(!el)return;el.scrollIntoView({block:'center'});el.focus();if(el.select)el.select()})}
+$('#kids').addEventListener('click',e=>{const a=e.target.closest('#wAdd'),l=e.target.closest('#wLogin');if(!a&&!l)return;e.stopPropagation();
+ openGate(()=>{let id=null;if(a)id=addKid();renderSet();openMod('set');renderHome();setFocus(id?`[data-kn="${id}"]`:'#clEmail')})},true);
 function renderSet(){const ids=KIDS();
- $('#setBody').innerHTML=`${cloudHTML()}${kmanHTML()}${ids.map(id=>{const v=S.kids[id].voice||S.voice||'en';return `<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 的說明語音</span><div class="stp"><button class="btn${v==='en'?' on':''}" data-v="${id}:en" style="width:auto">English</button><button class="btn${v==='zh'?' on':''}" data-v="${id}:zh" style="width:auto">中文</button></div></div>`}).join('')}
+ $('#setBody').innerHTML=`${cloudHTML()}${BETA||CLP?'':bakHTML()}${kmanHTML()}${ids.map(id=>{const v=S.kids[id].voice||S.voice||'en';return `<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 的說明語音</span><div class="stp"><button class="btn${v==='en'?' on':''}" data-v="${id}:en" style="width:auto">English</button><button class="btn${v==='zh'?' on':''}" data-v="${id}:zh" style="width:auto">中文</button></div></div>`}).join('')}
  <p class="hint" style="text-align:start">每個孩子可以選不同語言。注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
  ${ids.map(id=>{const k=S.kids[id];return k.pet?`<div class="srow" style="margin-top:12px"><span>${k.name} 的寵物：${PETN[k.pet]}${k.repick?'（下次進來重選）':''}</span><button class="btn" data-cp="${id}">${k.repick?'取消重選':cpConfirm===id?'確定要換？':'換寵物'}</button></div>`:''}).join('')}
  <p class="hint" style="text-align:start">換寵物會保留星星和成長階段；同類的衣服配件也會保留。</p>
@@ -3856,16 +3868,16 @@ function kmanHTML(){const ids=KIDS();
  return `<div class="kman"><b>孩子管理（${ids.length}／${KMAX} 位）</b>${ids.map(id=>{const k=S.kids[id];return `<div class="krow"><input class="tin" data-kn="${id}" maxlength="10" value="${k.name.replace(/"/g,'&quot;')}" aria-label="名字">
  <div class="stp"><button class="btn${k.mode==='school'?' on':''}" data-km="${id}:school">學齡模式</button><button class="btn${k.mode==='preschool'?' on':''}" data-km="${id}:preschool">幼兒模式</button></div>
  <div class="stp">${Object.entries(AVN).map(([a,n])=>`<button class="btn${k.avatar===a?' on':''}" data-ka="${id}:${a}">${n}</button>`).join('')}</div>
- ${ids.length>1?`<button class="btn warn" data-kd="${id}" style="width:auto">${kdConfirm===id?`確定刪除 ${k.name}？進度會全部消失`:'刪除'}</button>`:''}</div>`}).join('')}
+ ${ids.length?`<button class="btn warn" data-kd="${id}" style="width:auto">${kdConfirm===id?`確定刪除 ${k.name}？進度會全部消失`:'刪除'}</button>`:''}</div>`}).join('')}
  ${ids.length<KMAX?'<button class="btn" id="kAdd" style="margin-top:10px">➕ 新增孩子</button>':''}
  <p class="hint" style="text-align:start">學齡模式：6 座學習島、3～4 選 1、精緻著色圖。幼兒模式：5 座學習島、2 選 1 大按鈕、簡單著色圖。換模式不會清掉進度。頭像選「寵物」時，還沒領養寵物前會先用男孩頭像。</p></div>`}
 const newKid=()=>{let id;do id='kid_'+Math.random().toString(36).slice(2,6);while(S.kids[id]||(S.gone||{})[id]);return id};
-function delKid(id){if(!S.kids[id]||KIDS().length<2)return;
+function delKid(id){if(!S.kids[id])return;
  for(const o of KIDS()){if(o===id)continue;const f=FAk(o);f.out=f.out.filter(x=>{if(x.to!==id)return true;tadd(f,x.give,1);return false})}
  delete S.kids[id];S.gone=S.gone||{};S.gone[id]=Date.now();if(S.tgate)delete S.tgate[id];if(S.trPref)delete S.trPref[id];delete wi[id];if(cur===id)cur=null}
 $('#setBody').addEventListener('change',e=>{const n=e.target.closest('[data-kn]');if(!n)return;e.stopPropagation();const k=S.kids[n.dataset.kn],v=n.value.trim().slice(0,10);if(k&&v){k.name=v;save()}renderSet()},true);
 $('#setBody').addEventListener('click',e=>{const g=a=>e.target.closest(a);let b;
- if(g('#kAdd')){if(KIDS().length>=KMAX)return;const id=newKid(),n=KIDS().length+1;S.kids[id]={...blank(`寶貝${n}`,'school','boy'),voice:S.voice||'en',at:Date.now()};kdConfirm='';save();renderSet();return e.stopPropagation()}
+ if(g('#kAdd')){const id=addKid();renderSet();if(id)setFocus(`[data-kn="${id}"]`);return e.stopPropagation()}
  if(b=g('[data-km]')){const [id,m]=b.dataset.km.split(':');S.kids[id].mode=m;save();renderSet();return e.stopPropagation()}
  if(b=g('[data-ka]')){const [id,a]=b.dataset.ka.split(':');S.kids[id].avatar=a;save();renderSet();return e.stopPropagation()}
  if(b=g('[data-kd]')){const id=b.dataset.kd;if(kdConfirm===id){kdConfirm='';delKid(id);save();renderSet();if(typeof syncNow==='function')syncNow()}else{kdConfirm=id;renderSet()}return e.stopPropagation()}},true);
@@ -4258,7 +4270,7 @@ function merge3(b,l,r){b=b||{kids:{}};const lr=nz(l.resetAt),rr=nz(r.resetAt),br
 function gone3(o,l,r){const g={...(l.gone||{})};for(const [id,t] of Object.entries(r.gone||{}))g[id]=Math.max(nz(g[id]),nz(t));
  if(Object.keys(g).length){o.gone=g;for(const id in g)delete o.kids[id]}else delete o.gone;return o}
 const hasProgress=s=>Object.values(s.kids||{}).some(k=>k&&(k.pet||nz(k.earned)>0));
-const blankState=()=>({kids:{alvin:{...blank('Alvin','school','boy'),date:''},lulu:{...blank('LuLu','preschool','girl'),date:''}}});
+const blankState=()=>({kids:{}});
 function applyState(m){const faces=S.faces;m=JSON.parse(jstr(m));/* 複製一份：不能跟 CL.base 共用物件，不然本機一改，基準也跟著變 */
  for(const id of Object.keys(S.kids))if(!(id in m.kids))delete S.kids[id];if(cur&&!S.kids[cur])cur=null;
  for(const id in m.kids){if(S.kids[id]){const k=S.kids[id];for(const x of Object.keys(k))if(!(x in m.kids[id]))delete k[x];Object.assign(k,m.kids[id])}else S.kids[id]=m.kids[id]}
@@ -4285,21 +4297,47 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
  if(screen==='home')renderHome();else if(screen==='globe'&&!FL.on&&G.pid===null)renderGlobe();else if(screen==='town')renderTown();else if(screen==='farm'&&!modal&&!F.busy&&!F.drag)renderFarm();else if(screen==='market'&&!modal)renderMarket();else if(screen==='ranch'&&!modal&&!RR.busy&&!RR.g)renderRanch();else if(screen==='bank'&&!modal)renderBank()}
+/* 換帳號保護：這台有孩子資料、而且登入的不是上次那個帳號 → 先問家長要帶進去，還是備份後從雲端開始 */
+const BAK=KEY+'.bak';let CLP=null;
+const clBak=()=>{try{return JSON.parse(localStorage.getItem(BAK))}catch(e){return null}};
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
- if(CL.uid&&j.user&&CL.uid!==j.user.id)CL={};delete CL.base;setSess(j);await syncNow()}
-function cloudLogout(){CL={};clSave();setCS('')}
+ const nu=j.user&&j.user.id,prev=CL.uid||CL.prevUid;
+ if(nu&&prev!==nu&&KIDS().length){CLP=j;return 'ask'}
+ await cloudUse(j,'keep')}
+async function cloudUse(j,how){CLP=null;const nu=j.user&&j.user.id;
+ if(how==='fresh'){try{localStorage.setItem(BAK,jstr({at:Date.now(),uid:CL.uid||CL.prevUid||'',email:CL.email||'',s:S}))}catch(e){throw new Error('備份失敗，空間不夠')}
+  S={minutes:S.minutes||10,kids:{},faces:{}};cur=null;try{localStorage.setItem(KEY,jstr(S))}catch(e){}}
+ if(CL.uid!==nu)CL={};delete CL.base;setSess(j);await syncNow();if(how==='fresh')renderHome()}
+function cloudLogout(){CL=CL.uid?{prevUid:CL.uid,email:CL.email}:{};clSave();setCS('')}
+function cloudRestore(){const b=clBak();if(!b||!b.s)return;cloudLogout();CL={prevUid:b.uid||undefined,email:b.email||''};clSave();
+ S=b.s;S.kids=S.kids||{};S.faces=S.faces||{};migKids(S);cur=null;try{localStorage.setItem(KEY,jstr(S));localStorage.removeItem(BAK)}catch(e){}renderHome()}
+function bakHTML(){const b=clBak();if(!b||!b.s)return '';const t=new Date(b.at),n=Object.values(b.s.kids||{}).map(k=>k.name).join('、')||'沒有孩子';
+ return `<div class="cloudask"><b>換帳號前的備份</b><p class="hint" style="text-align:start">${t.getMonth()+1}/${t.getDate()} 備份：${hx(n)}${b.email?`（${hx(b.email)}）`:''}</p>
+ <button class="btn" id="clRest">${bkConfirm?'確定？會登出雲端，換回備份的資料':'還原備份（會先登出雲端）'}</button></div>`}
+let bkConfirm=false;
+function askHTML(){const n=KIDS().map(id=>S.kids[id].name).join('、');
+ return `<div class="cloudask"><b>⚠️ 這台已經有孩子的資料</b><p class="hint" style="text-align:start">這台裝置上有：${hx(n)}。<br>你登入的帳號${CL.prevUid||CL.uid?'跟上次不一樣':'是第一次在這台登入'}，要怎麼處理？</p>
+ <button class="btn" id="clKeep">帶進這個帳號（自己家的孩子選這個）</button>
+ <button class="btn" id="clFresh">不要帶進去，用這個帳號雲端上的資料<br><small>這台現在的資料會先備份，之後可以還原</small></button>
+ <button class="btn warn" id="clCancel">取消，不要登入</button></div>`}
 function cloudHTML(){if(BETA)return '<div class="srow"><span>雲端同步</span><span class="hint">測試版：不同步，只存在這台裝置</span></div>';if(!SB_URL||!SB_KEY)return '<div class="srow"><span>雲端同步</span><span class="hint">尚未設定</span></div>';
- if(!CL.rt)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b><p class="hint" style="text-align:start">登入後，每台 iPad／手機上兩個孩子的進度都會一樣。每台裝置只要登入一次。</p>
+ if(CLP)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b>${askHTML()}<p class="hint" id="clMsg" style="text-align:start"></p></div>`;
+ if(!CL.rt)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b><p class="hint" style="text-align:start">登入後，每台 iPad／手機上孩子們的進度都會一樣。每台裝置只要登入一次。</p>
  <input class="tin" id="clEmail" type="email" autocomplete="username" placeholder="Email" value="${CL.email||''}"><input class="tin" id="clPw" type="password" autocomplete="current-password" placeholder="密碼">
  <button class="btn" id="clLogin">登入並同步</button><p class="hint" id="clMsg" style="text-align:start">${CS==='login'?'登入已過期，請重新登入。':''}</p></div>`;
  const t=CL.last?new Date(CL.last):null;
  return `<div class="cloudbox"><b>雲端同步</b><p class="hint" style="text-align:start">已登入 ${CL.email||''}${t?`　上次同步 ${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:''}</p>
  <div class="clrow"><button class="btn" id="clSync">立即同步</button><button class="btn warn" id="clOut">登出這台裝置</button></div><p class="hint" id="clMsg" style="text-align:start"></p></div>`}
-$('#setBody').addEventListener('click',async e=>{const li=e.target.closest('#clLogin'),sy=e.target.closest('#clSync'),lo=e.target.closest('#clOut');if(!li&&!sy&&!lo)return;e.stopPropagation();const msg=$('#clMsg');
+$('#setBody').addEventListener('click',async e=>{const g=a=>e.target.closest(a),li=g('#clLogin'),sy=g('#clSync'),lo=g('#clOut'),ch=g('#clKeep')||g('#clFresh'),cn=g('#clCancel'),rs=g('#clRest');
+ if(!li&&!sy&&!lo&&!ch&&!cn&&!rs)return;e.stopPropagation();const msg=$('#clMsg');
  if(lo){cloudLogout();renderSet();return}
+ if(cn){CLP=null;renderSet();return}
+ if(rs){if(!bkConfirm){bkConfirm=true;renderSet();return}bkConfirm=false;cloudRestore();renderSet();return}
+ if(ch){if(!CLP)return;ch.disabled=true;msg.textContent='同步中…';try{await cloudUse(CLP,ch.id==='clKeep'?'keep':'fresh');renderSet();const m2=$('#clMsg');if(m2)m2.textContent=CS==='ok'?'登入成功，已同步！':'已登入，但同步失敗：'+(CL.err||'請確認網路')}
+  catch(er){ch.disabled=false;msg.textContent='失敗：'+er.message}return}
  if(sy){msg.textContent='同步中…';await syncNow();msg.textContent=CS==='ok'?'同步完成！':'同步失敗：'+(CL.err||'請確認網路');return}
  const em=$('#clEmail').value.trim(),pw=$('#clPw').value;if(!em||!pw){msg.textContent='請輸入 Email 和密碼';return}
- li.disabled=true;msg.textContent='登入中…';try{await cloudLogin(em,pw);renderSet();const m2=$('#clMsg');if(m2)m2.textContent=CS==='ok'?'登入成功，已同步！':'已登入，但同步失敗：'+(CL.err||'請確認網路')}
+ li.disabled=true;msg.textContent='登入中…';try{if(await cloudLogin(em,pw)==='ask'){renderSet();return}renderSet();const m2=$('#clMsg');if(m2)m2.textContent=CS==='ok'?'登入成功，已同步！':'已登入，但同步失敗：'+(CL.err||'請確認網路')}
  catch(er){li.disabled=false;msg.textContent=er.status===400?'Email 或密碼不對':'登入失敗：'+er.message}},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 window.addEventListener('online',()=>syncNow());

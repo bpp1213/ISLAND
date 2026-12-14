@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
-  .replace('gw.oncontextmenu=e=>e.preventDefault();', 'gw.oncontextmenu=e=>e.preventDefault();window.TT={get S(){return S},KIDS,PRE,WL,W,enterKid,goHome,renderSet,openMod,closeMods,openBank,FAk,tIn,picOk,PICS,get cloudOn(){return cloudOn},KEY,get CK(){return CK},BETA,get cur(){return cur},get DU(){return DU},get BK(){return BK},get TR(){return TR}};');
+  .replace('gw.oncontextmenu=e=>e.preventDefault();', 'gw.oncontextmenu=e=>e.preventDefault();window.TT={get S(){return S},KIDS,PRE,WL,W,enterKid,goHome,renderSet,openMod,closeMods,openBank,FAk,tIn,picOk,PICS,get cloudOn(){return cloudOn},KEY,get CK(){return CK},BETA,get cur(){return cur},get DU(){return DU},get BK(){return BK},get TR(){return TR},get CL(){return CL}};');
 const srv = http.createServer((q, s) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   if (u === '/' || u === '/index.html') { s.writeHead(200, { 'Content-Type': 'text/html' }); return s.end(html) }
@@ -18,11 +18,13 @@ const OLD = { minutes: 15, voice: 'en', kids: {
   alvin: { name: 'Alvin', pet: 'dog', stars: 40, earned: 120, best: {}, owned: [], date: '', left: 0, art: [{ id: 1, p: 'cat2', f: {} }] },
   lulu: { name: 'LuLu', pet: 'cat', stars: 12, earned: 30, best: {}, owned: [], date: '', left: 0 } } };
 
+const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'islandGame.v1';if(!localStorage.getItem(k)&&!sessionStorage.getItem('blank'))localStorage.setItem(k,JSON.stringify({minutes:10,kids:{alvin:{name:'Alvin',mode:'school',avatar:'boy',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0},lulu:{name:'LuLu',mode:'preschool',avatar:'girl',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0}}}))};/* 舊裝置：已經有 Alvin、LuLu（新裝置現在是空白開始） */
 (async () => {
   await new Promise(r => srv.listen(0, r)); const URL0 = `http://localhost:${srv.address().port}/index.html`;
   const b = await chromium.launch(); const errs = [];
   const page = async (url, seed) => {
     const ctx = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+    if (!seed) await ctx.addInitScript(LEGACY);
     if (seed) await ctx.addInitScript(s => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('islandGame.v1', s); sessionStorage.setItem('seeded', 1) } }, JSON.stringify(seed));
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(url); await p.waitForTimeout(500); return p;
   };
@@ -101,7 +103,7 @@ const OLD = { minutes: 15, voice: 'en', kids: {
   check('按第二次才刪除', (await ev(p, () => TT.KIDS().length)) === 3);
   for (const id of [k3, 'lulu']) { await click(p, `[data-kd="${id}"]`); await click(p, `[data-kd="${id}"]`) }
   r = await ev(p, () => ({ ids: TT.KIDS(), del: !!document.querySelector('[data-kd]'), gone: Object.keys(TT.S.gone || {}).length }));
-  check('剩 1 位時沒有刪除按鈕', r.ids.join() === 'alvin' && !r.del, r);
+  check('剩 1 位時仍有刪除按鈕（可以刪到空白，要按兩次）', r.ids.join() === 'alvin' && r.del, r);
   check('刪除紀錄 3 筆（同步時不會被加回來）', r.gone === 3, r);
   await ev(p, () => TT.closeMods());
   r = await ev(p, () => ({ duel: document.getElementById('duelBtn').hidden, one: document.getElementById('kids').classList.contains('n1') }));
@@ -126,6 +128,59 @@ const OLD = { minutes: 15, voice: 'en', kids: {
   check('重新整理（沒帶參數）仍是測試版', await ev(p, () => TT.BETA));
   await p.goto(URL0 + '?beta=0'); await p.waitForTimeout(400);
   check('?beta=0 回到正式版', await ev(p, () => !TT.BETA && TT.KEY === 'islandGame.v1'));
+
+  console.log('7. 新裝置空白開始＋換帳號保護');
+  const ctx7 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+  await ctx7.addInitScript(() => { sessionStorage.setItem('blank', '1'); if (window.speechSynthesis) window.speechSynthesis.speak = () => {} });
+  const users = { 'a@x.tw': 'u1', 'b@x.tw': 'u2' }, rows = { u2: { data: { kids: { k9: { name: 'Zoe', mode: 'preschool', avatar: 'girl', pet: 'cat', stars: 5, earned: 9, best: {}, owned: [], date: '', left: 0 } } }, rev: 1 } };
+  await ctx7.route('https://udnlqtlnbisvqopwbzqx.supabase.co/**', async rt => {
+    const q = rt.request(), u = new URL(q.url()), who = ((q.headers().authorization || '').match(/tok-(\w+)/) || [])[1], body = q.postData() ? JSON.parse(q.postData()) : null;
+    const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
+    if (u.pathname === '/auth/v1/token') { const id = users[body.email]; return id ? J({ access_token: 'tok-' + id, refresh_token: 'r-' + id, expires_in: 3600, user: { id, email: body.email } }) : J({ error_description: 'bad' }, 400) }
+    if (u.pathname === '/rest/v1/family_state') {
+      if (q.method() === 'GET') return J(rows[who] ? [rows[who]] : []);
+      if (q.method() === 'POST') { rows[who] = { data: body.data, rev: 1 }; return rt.fulfill({ status: 201, body: '' }) }
+      if (q.method() === 'PATCH') { rows[who] = { data: body.data, rev: body.rev }; return J([rows[who]]) }
+    }
+    return J({}, 404);
+  });
+  p = await ctx7.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(500);
+  const gate = async () => { const t = await p.textContent('#gateQ'), [x, y] = t.match(/\d+/g).map(Number); for (const d of String(x * y)) await click(p, `#pad [data-x="${d}"]`); await click(p, '#pad [data-x="OK"]') };
+  r = await ev(p, () => ({ n: TT.KIDS().length, cards: document.querySelectorAll('#kids .kid').length, add: !!document.querySelector('#wAdd'), login: !!document.querySelector('#wLogin'), duel: document.getElementById('duelBtn').hidden }));
+  check('新裝置沒有任何孩子，只有歡迎卡', r.n === 0 && r.cards === 0 && r.add && r.login && r.duel, r);
+  await click(p, '#wAdd');
+  check('新增第一個孩子要先過家長數學題', await ev(p, () => document.getElementById('gate').classList.contains('on')));
+  await gate(); await p.waitForTimeout(200);
+  r = await ev(p, () => ({ set: document.getElementById('set').classList.contains('on'), ids: TT.KIDS(), foc: document.activeElement && document.activeElement.dataset.kn }));
+  check('過關後打開設定、多一位孩子、游標在名字欄', r.set && r.ids.length === 1 && r.foc === r.ids[0], r);
+  await p.fill(`[data-kn="${r.ids[0]}"]`, 'Mia'); await p.dispatchEvent(`[data-kn="${r.ids[0]}"]`, 'change'); await p.waitForTimeout(150);
+  await ev(p, () => { TT.closeMods(); TT.goHome() });
+  r = await ev(p, () => [...document.querySelectorAll('#kids .kid strong')].map(x => x.textContent));
+  check('首頁出現 Mia', r.join() === 'Mia', r);
+  const login = async em => { await ev(p, () => { TT.renderSet(); TT.openMod('set') }); await p.fill('#clEmail', em); await p.fill('#clPw', 'pw'); await click(p, '#clLogin'); await p.waitForTimeout(500) };
+  await login('a@x.tw');
+  check('第一次登入、這台有孩子 → 先問要不要帶進去', await ev(p, () => !!document.querySelector('#clKeep') && !TT.cloudOn()));
+  await click(p, '#clKeep'); await p.waitForTimeout(600);
+  r = await ev(p, () => ({ on: TT.cloudOn(), uid: TT.CL.uid }));
+  check('選「帶進去」：登入成功，Mia 上傳到 a 帳號', r.on && r.uid === 'u1' && Object.values(rows.u1.data.kids).map(k => k.name).join() === 'Mia', { r, u1: rows.u1 });
+  await click(p, '#clOut');
+  check('登出後記得上一個帳號', await ev(p, () => TT.CL.prevUid === 'u1' && !TT.cloudOn()));
+  await login('b@x.tw');
+  check('換成 b 帳號 → 跳出保護提示', await ev(p, () => !!document.querySelector('#clFresh') && /跟上次不一樣/.test(document.querySelector('.cloudask').textContent)));
+  await click(p, '#clCancel');
+  check('按取消：沒有登入，資料不動', await ev(p, () => !TT.cloudOn() && TT.KIDS().map(id => TT.S.kids[id].name).join() === 'Mia'));
+  await login('b@x.tw'); await click(p, '#clFresh'); await p.waitForTimeout(600);
+  r = await ev(p, () => ({ on: TT.cloudOn(), uid: TT.CL.uid, names: TT.KIDS().map(id => TT.S.kids[id].name), bak: !!localStorage.getItem(TT.KEY + '.bak'), rest: !!document.querySelector('#clRest') }));
+  check('選「不要帶進去」：這台換成 b 帳號的 Zoe，Mia 先備份', r.on && r.uid === 'u2' && r.names.join() === 'Zoe' && r.bak && r.rest, r);
+  check('b 帳號雲端沒有被塞進 Mia', !JSON.stringify(rows.u2).includes('Mia'), rows.u2);
+  await click(p, '#clRest');
+  check('還原要按兩次', await ev(p, () => TT.KIDS().map(id => TT.S.kids[id].name).join() === 'Zoe'));
+  await click(p, '#clRest');
+  r = await ev(p, () => ({ on: TT.cloudOn(), prev: TT.CL.prevUid, names: TT.KIDS().map(id => TT.S.kids[id].name), bak: !!localStorage.getItem(TT.KEY + '.bak') }));
+  check('還原：登出雲端、Mia 回來、備份清掉', !r.on && r.prev === 'u1' && r.names.join() === 'Mia' && !r.bak, r);
+  await login('a@x.tw');
+  check('登回原本的 a 帳號：不再詢問，直接同步', await ev(p, () => TT.cloudOn() && TT.CL.uid === 'u1' && !document.querySelector('#clKeep')));
+  await ctx7.close();
 
   check('沒有頁面錯誤', !errs.length, errs);
   console.log(`\n${pass} 通過，${fail} 失敗`);
