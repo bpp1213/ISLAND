@@ -55,9 +55,10 @@ window.ISLAND_SB_KEY='anon 或 publishable key';
 ### 發邀請碼
 SQL Editor 執行（結果會顯示一組 8 碼邀請碼，傳給對方就好）：
 ```sql
-insert into public.invite_codes (note, max_uses) values ('王家', 1) returning code;
+insert into public.invite_codes (note, max_uses) values ('王家', 1) returning code, expires_at;
 ```
 - 每家一組、只能用 1 次，最好控管；`max_uses` 留空白 = 不限次數。
+- **預設 3 天後過期**。過期沒用到就再產生一組；要延長：`update public.invite_codes set expires_at = now() + interval '3 days' where code = 'ABCD1234';`
 - 查用了幾次：`select code, note, used, max_uses, active from public.invite_codes;`
 - 查誰用哪組申請：`select email, code, at from public.invite_uses order by at desc;`
 - 停用：`update public.invite_codes set active = false where code = 'ABCD1234';`

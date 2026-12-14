@@ -14,9 +14,11 @@ create table if not exists public.invite_codes (
   max_uses   int,                           -- 最多能申請幾個帳號；空白 = 不限
   used       int         not null default 0,
   active     boolean     not null default true,
-  expires_at timestamptz,                   -- 空白 = 不過期
+  expires_at timestamptz default now() + interval '3 days',  -- 預設 3 天後過期；設成 null = 不過期
   created_at timestamptz not null default now()
 );
+-- 之前已經執行過舊版的，也補上「預設 3 天過期」（已經發出去的邀請碼不受影響）
+alter table public.invite_codes alter column expires_at set default now() + interval '3 days';
 alter table public.invite_codes enable row level security;
 revoke all on public.invite_codes from anon, authenticated;
 
@@ -41,7 +43,7 @@ begin
      and (max_uses is null or used < max_uses)
      and (expires_at is null or expires_at > now());
   if not found then
-    raise exception 'INVITE_INVALID: 邀請碼不對、已停用或已用完';
+    raise exception 'INVITE_INVALID: 邀請碼不對、已過期、已停用或已用完';
   end if;
   insert into public.invite_uses (user_id, email, code) values (new.id, new.email, c)
     on conflict (user_id) do nothing;
@@ -53,12 +55,16 @@ create trigger check_invite before insert on auth.users
   for each row execute function public.check_invite();
 
 -- ───────── 常用指令（要用時把前面的 -- 拿掉，單獨執行那一行） ─────────
--- 產生一組給王家、只能用 1 次的邀請碼（結果會顯示邀請碼）：
---   insert into public.invite_codes (note, max_uses) values ('王家', 1) returning code;
+-- 產生一組給王家、只能用 1 次、3 天後過期的邀請碼（結果會顯示邀請碼和到期時間）：
+--   insert into public.invite_codes (note, max_uses) values ('王家', 1) returning code, expires_at;
+-- 過期了沒用到？再產生一組新的就好。要延長某一組：
+--   update public.invite_codes set expires_at = now() + interval '3 days' where code = 'ABCD1234';
+-- 不要過期（不建議）：
+--   insert into public.invite_codes (note, max_uses, expires_at) values ('王家', 1, null) returning code;
 -- 自己指定邀請碼、7 天後過期：
 --   insert into public.invite_codes (code, note, max_uses, expires_at) values ('ISLAND77', '同事們', 5, now() + interval '7 days');
 -- 看所有邀請碼和用了幾次：
---   select code, note, used, max_uses, active, expires_at from public.invite_codes order by created_at desc;
+--   select code, note, used, max_uses, active, expires_at, expires_at < now() as expired from public.invite_codes order by created_at desc;
 -- 看誰用了哪組邀請碼申請：
 --   select email, code, at from public.invite_uses order by at desc;
 -- 停用一組邀請碼：

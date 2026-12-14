@@ -4317,7 +4317,7 @@ function signErr(e){const m=String(e.message||'');
  if(e.status===429||/rate limit/i.test(m))return '確認信寄太多次了，請過一小時再試。';
  if(/already (been )?registered|already exists/i.test(m))return '這個 Email 已經申請過了，請直接登入。';
  if(/password/i.test(m))return '密碼太短或太簡單，請至少 6 個字。';
- if(e.status>=500||/database error|INVITE/i.test(m))return '邀請碼不對、已停用或已經用完，請向介紹你的家長確認。';
+ if(e.status>=500||/database error|INVITE/i.test(m))return '邀請碼不對、已過期、已停用或已經用完，請向介紹你的家長要一組新的。';
  if(/email/i.test(m))return 'Email 格式不對。';
  return '申請失敗：'+m}
 /* 從確認信連結回來：顯示結果，網址上的 token 一律清掉（不自動登入，回到 App 用密碼登入，才會經過換帳號保護） */
