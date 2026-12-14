@@ -657,6 +657,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .cloudbox{background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .cloudbox b{font-size:20px}
 .clrow{display:flex;gap:10px}.clrow .btn{flex:1}
+.ivbox{margin-top:10px}.ivnew{background:#f1f7ff;border-radius:14px;padding:10px;text-align:center}.ivcode{font-size:34px;font-weight:800;letter-spacing:4px;color:#2f5aa8;font-family:ui-monospace,Menlo,monospace}.ivlist{display:flex;flex-direction:column;gap:6px;margin-top:4px}.ivrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#f7f7fb;border-radius:12px;padding:8px 10px;font-size:15px;text-align:start}.ivrow.off{opacity:.65}.ivc{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:1px}.ivn{color:#555}.ivs{flex:1;min-width:140px;color:#555}.ivb{display:flex;gap:6px}.ivb .btn{width:auto;padding:6px 12px;font-size:15px}
 .cllink{background:none;border:0;color:#2f5aa8;font:inherit;font-size:15px;text-decoration:underline;padding:4px;cursor:pointer}
 .cnote{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:min(92vw,520px);display:flex;gap:10px;align-items:flex-start;color:#3a3550;font-size:16px}.cnote button{flex:none}
 .tin{font:inherit;font-size:18px;border:2px solid #dfe6e9;border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
@@ -4349,7 +4350,43 @@ function cloudHTML(){if(BETA)return '<div class="srow"><span>雲端同步</span>
  <button class="btn" id="clLogin">登入並同步</button><p class="hint" id="clMsg" style="text-align:start">${CS==='login'?'登入已過期，請重新登入。':''}</p>${CS==='login'?'':'<button class="cllink" id="clSignT">還沒有帳號？用邀請碼申請</button>'}</div>`;
  const t=CL.last?new Date(CL.last):null;
  return `<div class="cloudbox"><b>雲端同步</b><p class="hint" style="text-align:start">已登入 ${CL.email||''}${t?`　上次同步 ${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:''}</p>
- <div class="clrow"><button class="btn" id="clSync">立即同步</button><button class="btn warn" id="clOut">登出這台裝置</button></div><p class="hint" id="clMsg" style="text-align:start"></p></div>`}
+ <div class="clrow"><button class="btn" id="clSync">立即同步</button><button class="btn warn" id="clOut">登出這台裝置</button></div><p class="hint" id="clMsg" style="text-align:start"></p></div>${ivHTML()}`}
+/* 邀請其他家庭（只有 supabase/invite_admin.sql 名單上的帳號看得到；伺服器也會檢查） */
+let IV={};
+const ivRpc=async(f,b)=>{await sbToken();return sbFetch('/rest/v1/rpc/'+f,{method:'POST',body:b||{}})};
+const ivT=d=>{const t=new Date(d);return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`};
+function ivHTML(){if(BETA||!cloudOn())return '';
+ if(IV.uid!==CL.uid){IV={uid:CL.uid,adm:null};ivCheck()}
+ if(!IV.adm)return '';const now=Date.now();
+ const rows=(IV.list||[]).map(r=>{const exp=r.expires_at&&new Date(r.expires_at).getTime()<=now,ok=r.active&&!r.used&&!exp;
+  const st=r.emails?`✅ 已使用：${hx(r.emails)}`:!r.active?'⛔ 已停用':exp?'⌛ 已過期':`🕒 ${r.expires_at?ivT(r.expires_at)+' 前有效':'不會過期'}`;
+  return `<div class="ivrow${ok?'':' off'}"><span class="ivc">${hx(r.code)}</span><span class="ivn">${hx(r.note||'')}</span><span class="ivs">${st}</span>${ok?`<span class="ivb"><button class="btn" data-ivcp="${hx(r.code)}" data-ivexp="${hx(r.expires_at||'')}">複製</button><button class="btn warn" data-ivoff="${hx(r.code)}">${IV.off===r.code?'確定停用？':'停用'}</button></span>`:''}</div>`}).join('');
+ const L=IV.last;
+ return `<div class="cloudbox ivbox"><b>📨 邀請其他家庭</b><p class="hint" style="text-align:start">每按一次產生一組邀請碼：只能用 1 次、3 天後過期。這一區只有你的帳號看得到。</p>
+ <div class="clrow"><input class="tin" id="ivNote" maxlength="20" placeholder="給誰（例如：王家）"><button class="btn" id="ivNew" style="flex:none;width:auto">產生邀請碼</button></div>
+ ${L?`<div class="ivnew"><div class="ivcode">${hx(L.code)}</div><p class="hint">${L.note?hx(L.note)+'・':''}${ivT(L.expires_at)} 前有效</p><div class="clrow"><button class="btn" id="ivCopy">複製邀請訊息</button>${navigator.share?'<button class="btn" id="ivShare">分享到 LINE…</button>':''}</div></div>`:''}
+ <p class="hint" id="ivMsg" style="text-align:start"></p>
+ ${rows?`<div class="ivlist"><b style="font-size:15px">發出的邀請碼（最近 30 組）</b>${rows}</div>`:''}</div>`}
+async function ivCheck(){const u=CL.uid;let a=false;try{a=(await ivRpc('is_invite_admin'))===true}catch(e){a=false}if(IV.uid!==u)return;IV.adm=a;if(a)await ivLoad(false);ivRedraw()}
+async function ivLoad(draw){try{const l=await ivRpc('list_invites');IV.list=Array.isArray(l)?l:[]}catch(e){}if(draw)ivRedraw()}
+function ivRedraw(){if(modal&&$('#set').classList.contains('on')&&!CLP&&clMode!=='sign'){const n=$('#ivNote'),v=n?n.value:'';renderSet();const n2=$('#ivNote');if(n2)n2.value=v}}
+const ivText=(code,exp)=>`邀請你一起玩「闖關小島」學習遊戲！
+1. 用 Safari 打開：${location.origin+location.pathname}
+2. 按「登入，或用邀請碼申請帳號」→ 回答數學題 →「還沒有帳號？用邀請碼申請」
+3. 填 Email、密碼（8 個字以上）和邀請碼：${code}
+4. 會收到一封英文信「Confirm your email address」，點信裡的連結（沒收到請看垃圾信件匣）
+5. 回到闖關小島，用 Email 和密碼登入就完成了
+（可以在 Safari 按「分享 → 加入主畫面」，像 App 一樣使用）
+邀請碼只能用一次，${exp?ivT(exp)+' 前有效':'不會過期'}。`;
+async function ivCopyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+$('#setBody').addEventListener('click',async e=>{const g=a=>e.target.closest(a),nw=g('#ivNew'),cp=g('#ivCopy'),sh=g('#ivShare'),c2=g('[data-ivcp]'),of=g('[data-ivoff]');
+ if(!nw&&!cp&&!sh&&!c2&&!of)return;e.stopPropagation();const msg=$('#ivMsg'),M=t=>{const m=$('#ivMsg');if(m)m.textContent=t};
+ if(nw){nw.disabled=true;M('產生中…');try{const r=await ivRpc('create_invite',{note:$('#ivNote').value.trim()});const x=Array.isArray(r)?r[0]:r;IV.last={...x,note:$('#ivNote').value.trim()};IV.off='';await ivLoad(false);renderSet();M('產生好了！按「複製邀請訊息」再貼到 LINE。')}
+  catch(er){nw.disabled=false;M(er.status===404?'伺服器還沒設定：請先執行 supabase/invite_admin.sql':/NOT_ADMIN/.test(er.message)?'這個帳號不是管理員':'產生失敗：'+er.message)}return}
+ if(cp||c2){const code=c2?c2.dataset.ivcp:IV.last.code,exp=c2?c2.dataset.ivexp:IV.last.expires_at;M((await ivCopyText(ivText(code,exp)))?`已複製 ${code} 的邀請訊息，可以貼到 LINE 了。`:'複製失敗，請手動抄下邀請碼。');return}
+ if(sh){try{await navigator.share({text:ivText(IV.last.code,IV.last.expires_at)})}catch(er){}return}
+ if(of){const code=of.dataset.ivoff;if(IV.off!==code){IV.off=code;renderSet();return}IV.off='';try{await ivRpc('disable_invite',{c:code});await ivLoad(false);renderSet();M(`${code} 已停用。`)}catch(er){M('停用失敗：'+er.message)}}},true);
 $('#setBody').addEventListener('click',async e=>{const g=a=>e.target.closest(a),li=g('#clLogin'),sy=g('#clSync'),lo=g('#clOut'),ch=g('#clKeep')||g('#clFresh'),cn=g('#clCancel'),rs=g('#clRest'),st=g('#clSignT'),sb=g('#clSignB'),su=g('#suGo');
  if(!li&&!sy&&!lo&&!ch&&!cn&&!rs&&!st&&!sb&&!su)return;e.stopPropagation();const msg=$('#clMsg');
  if(st||sb){clMode=st?'sign':'';renderSet();setFocus(st?'#suEmail':'#clEmail');return}
