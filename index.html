@@ -4316,7 +4316,7 @@ async function cloudSignup(email,pw,code){return sbFetch('/auth/v1/signup?redire
 function signErr(e){const m=String(e.message||'');
  if(e.status===429||/rate limit/i.test(m))return '確認信寄太多次了，請過一小時再試。';
  if(/already (been )?registered|already exists/i.test(m))return '這個 Email 已經申請過了，請直接登入。';
- if(/password/i.test(m))return '密碼太短或太簡單，請至少 6 個字。';
+ if(/password/i.test(m))return '密碼太短或太簡單，請至少 8 個字。';
  if(e.status>=500||/database error|INVITE/i.test(m))return '邀請碼不對、已過期、已停用或已經用完，請向介紹你的家長要一組新的。';
  if(/email/i.test(m))return 'Email 格式不對。';
  return '申請失敗：'+m}
@@ -4341,7 +4341,7 @@ function askHTML(){const n=KIDS().map(id=>S.kids[id].name).join('、');
 function cloudHTML(){if(BETA)return '<div class="srow"><span>雲端同步</span><span class="hint">測試版：不同步，只存在這台裝置</span></div>';if(!SB_URL||!SB_KEY)return '<div class="srow"><span>雲端同步</span><span class="hint">尚未設定</span></div>';
  if(CLP)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b>${askHTML()}<p class="hint" id="clMsg" style="text-align:start"></p></div>`;
  if(!CL.rt&&clMode==='sign')return `<div class="cloudbox"><b>用邀請碼申請家庭帳號</b><p class="hint" style="text-align:start">邀請碼請向介紹你來的家長索取。一個家庭申請一個帳號就好，家裡每台 iPad／手機都用同一個帳號登入。</p>
- <input class="tin" id="suEmail" type="email" autocomplete="username" placeholder="Email（會收到確認信）"><input class="tin" id="suPw" type="password" autocomplete="new-password" placeholder="設定密碼（至少 6 個字）">
+ <input class="tin" id="suEmail" type="email" autocomplete="username" placeholder="Email（會收到確認信）"><input class="tin" id="suPw" type="password" autocomplete="new-password" placeholder="設定密碼（至少 8 個字）">
  <input class="tin" id="suPw2" type="password" autocomplete="new-password" placeholder="再輸入一次密碼"><input class="tin" id="suCode" autocapitalize="characters" autocomplete="off" placeholder="邀請碼">
  <button class="btn" id="suGo">申請帳號</button><p class="hint" id="clMsg" style="text-align:start"></p><button class="cllink" id="clSignB">已經有帳號？回到登入</button></div>`;
  if(!CL.rt)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b><p class="hint" style="text-align:start">登入後，每台 iPad／手機上孩子們的進度都會一樣。每台裝置只要登入一次。</p>
@@ -4354,7 +4354,7 @@ $('#setBody').addEventListener('click',async e=>{const g=a=>e.target.closest(a),
  if(!li&&!sy&&!lo&&!ch&&!cn&&!rs&&!st&&!sb&&!su)return;e.stopPropagation();const msg=$('#clMsg');
  if(st||sb){clMode=st?'sign':'';renderSet();setFocus(st?'#suEmail':'#clEmail');return}
  if(su){const em=$('#suEmail').value.trim(),pw=$('#suPw').value,pw2=$('#suPw2').value,code=$('#suCode').value.trim().toUpperCase();
-  if(!em||!pw||!code){msg.textContent='請填 Email、密碼和邀請碼';return}if(pw.length<6){msg.textContent='密碼至少 6 個字';return}if(pw!==pw2){msg.textContent='兩次密碼不一樣';return}
+  if(!em||!pw||!code){msg.textContent='請填 Email、密碼和邀請碼';return}if(pw.length<8){msg.textContent='密碼至少 8 個字';return}if(pw!==pw2){msg.textContent='兩次密碼不一樣';return}
   su.disabled=true;msg.textContent='申請中…';
   try{const j=await cloudSignup(em,pw,code);
    if(j&&j.access_token){clMode='';const r=await cloudLogin(em,pw);renderSet();const m2=$('#clMsg');if(m2&&r!=='ask')m2.textContent=CS==='ok'?'申請成功，已登入並同步！':'已登入，但同步失敗：'+(CL.err||'請確認網路');return}
