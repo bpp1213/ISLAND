@@ -220,6 +220,50 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   check('確認連結過期：顯示過期說明', /過期/.test(await p.textContent('#cnote')));
   await ctx8.close();
 
+  console.log('9. 家長設定：邀請其他家庭（管理員）');
+  for (const admin of [true, false]) {
+    const c9 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+    await c9.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(URL0).origin });
+    await c9.addInitScript(() => { sessionStorage.setItem('blank', '1'); if (window.speechSynthesis) window.speechSynthesis.speak = () => {} });
+    const inv = [{ code: 'USED0001', note: '李家', used: 1, max_uses: 1, active: true, expires_at: new Date(Date.now() + 864e5).toISOString(), emails: 'lee@x.tw' },
+                 { code: 'OLD00001', note: '舊的', used: 0, max_uses: 1, active: true, expires_at: new Date(Date.now() - 1000).toISOString(), emails: null }];
+    const calls = [];
+    await c9.route('https://udnlqtlnbisvqopwbzqx.supabase.co/**', async rt => {
+      const q = rt.request(), u = new URL(q.url()), body = q.postData() ? JSON.parse(q.postData()) : null;
+      const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.pathname === '/auth/v1/token') return J({ access_token: 'tok-a', refresh_token: 'r', expires_in: 3600, user: { id: 'ua', email: 'me@x.tw' } });
+      if (u.pathname === '/rest/v1/family_state') return q.method() === 'GET' ? J([]) : rt.fulfill({ status: 201, body: '' });
+      if (u.pathname.startsWith('/rest/v1/rpc/')) { const f = u.pathname.slice(13); calls.push(f);
+        if (f === 'is_invite_admin') return J(admin);
+        if (!admin) return J({ message: 'NOT_ADMIN' }, 400);
+        if (f === 'list_invites') return J(inv);
+        if (f === 'create_invite') { const r = { code: 'NEWC0DE1', note: body.note, used: 0, max_uses: 1, active: true, expires_at: new Date(Date.now() + 3 * 864e5).toISOString(), emails: null }; inv.unshift(r); return J([{ code: r.code, expires_at: r.expires_at }]) }
+        if (f === 'disable_invite') { inv.find(x => x.code === body.c).active = false; return J(null) }
+      }
+      return J({}, 404);
+    });
+    p = await c9.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(400);
+    await ev(p, () => { TT.renderSet(); TT.openMod('set') });
+    await p.fill('#clEmail', 'me@x.tw'); await p.fill('#clPw', 'secret12'); await click(p, '#clLogin'); await p.waitForTimeout(700);
+    if (!admin) { check('不是管理員：看不到邀請區、也沒呼叫產生', await ev(p, () => !document.querySelector('#ivNew')) && !calls.includes('create_invite'), calls); await c9.close(); continue }
+    r = await ev(p, () => ({ btn: !!document.querySelector('#ivNew'), rows: [...document.querySelectorAll('.ivrow')].map(x => x.textContent) }));
+    check('管理員：看得到「產生邀請碼」和發過的碼（已使用顯示 Email、過期標示）', r.btn && /已使用：lee@x.tw/.test(r.rows[0]) && /已過期/.test(r.rows[1]), r);
+    await p.fill('#ivNote', '王家'); await click(p, '#ivNew'); await p.waitForTimeout(400);
+    r = await ev(p, () => ({ code: (document.querySelector('.ivcode') || {}).textContent, first: document.querySelector('.ivrow').textContent }));
+    check('按下產生：大字顯示新碼、清單多一筆「王家」', r.code === 'NEWC0DE1' && /NEWC0DE1王家/.test(r.first), r);
+    await click(p, '#ivCopy'); await p.waitForTimeout(200);
+    const clip = await p.evaluate(() => navigator.clipboard.readText());
+    check('複製邀請訊息：含網址、邀請碼、步驟', clip.includes('NEWC0DE1') && clip.includes(URL0) && /用邀請碼申請/.test(clip) && /Confirm your email address/.test(clip), clip.slice(0, 80));
+    await click(p, '[data-ivoff="NEWC0DE1"]');
+    check('停用要按兩次', !calls.includes('disable_invite') && /確定停用/.test(await p.textContent('[data-ivoff="NEWC0DE1"]')));
+    await click(p, '[data-ivoff="NEWC0DE1"]'); await p.waitForTimeout(300);
+    r = await ev(p, () => document.querySelector('.ivrow').textContent);
+    check('停用後顯示「已停用」', calls.includes('disable_invite') && /已停用/.test(r), r);
+    await click(p, '#clOut');
+    check('登出後邀請區消失', await ev(p, () => !document.querySelector('#ivNew')));
+    await c9.close();
+  }
+
   check('沒有頁面錯誤', !errs.length, errs);
   console.log(`\n${pass} 通過，${fail} 失敗`);
   await b.close(); srv.close(); process.exit(fail ? 1 : 0);

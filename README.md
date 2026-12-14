@@ -52,7 +52,17 @@ window.ISLAND_SB_KEY='anon 或 publishable key';
      <p>確認後回到闖關小島，在「家長設定 → 雲端同步」用 Email 和密碼登入。</p>
      ```
 
-### 發邀請碼
+### 發邀請碼（推薦：用 App 裡的按鈕）
+1. 第一次：SQL Editor → 貼上 [`supabase/invite_admin.sql`](supabase/invite_admin.sql) 整份 → **Run**。
+   - 有做過「家庭健康 App 只開放我們兩個帳號」的話，會自動把你們兩個設成管理員；最後會列出管理員 Email 讓你確認。
+   - 沒有的話，照檔案裡的說明，把你的 Email 填進去再執行那一行。
+2. 之後：App → 家長設定 → 用管理員帳號登入雲端 → 下面會出現 **📨 邀請其他家庭**：
+   - 填「給誰」→ **產生邀請碼**（只能用 1 次、3 天後過期）
+   - **複製邀請訊息**（或 iPhone 上的「分享到 LINE…」）→ 貼給對方；訊息裡有網址、步驟和邀請碼
+   - 下面列出最近 30 組：已使用（顯示對方 Email）、已過期、已停用；還沒用的可以「複製」或「停用」（停用要按兩次）
+   - 不是管理員的帳號看不到這一區，伺服器也會拒絕。
+
+### 用 SQL 發邀請碼
 SQL Editor 執行（結果會顯示一組 8 碼邀請碼，傳給對方就好）：
 ```sql
 insert into public.invite_codes (note, max_uses) values ('王家', 1) returning code, expires_at;
