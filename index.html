@@ -2366,6 +2366,8 @@ const tpod=(x,y,r)=>`<g transform="translate(${x},${y}) rotate(${r})"><path d="M
 const tleaf=(x,y,r,s=1)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><path d="M0 0L-12-18Q0-26 12-18Z" fill="#f6c933" stroke="#b7860f" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0V7M0 0L-5-16M0 0L5-16" stroke="#b7860f" stroke-width="1.2"/></g>`;
 const tvein=(x,y)=>`<g transform="translate(${x},${y})" stroke="#e85d4a" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M-9-3Q-3-3-3-9M3-9Q3-3 9-3M9 3Q3 3 3 9M-3 9Q-3 3-9 3"/></g>`;
 const twheel=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3b3b40"${O2}/><circle cx="${x}" cy="${y}" r="${r*.5}" fill="#c9ccd2"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="#3b3b40"/><path d="M${x-r*.6} ${y-r*.5}q${r*.3}-${r*.35} ${r*.7}-${r*.35}" stroke="#fff" stroke-width="1.5" fill="none" opacity=".5"/>`;
+/* AI 繪製的背景圖（art/*.webp，1200×720、5:3）：疊在原本的 SVG 上面，圖載不到時還看得到 SVG；
+ 動態（煙、光、線索愛心）仍用 SVG 疊在圖上。圖裡不畫孩子，要留空位給頭像。 */
 /* 熊本城：石垣（弧形、磚縫）＋黑壁白邊三層天守＋金色鯱鉾 */
 const tcastle=(p)=>`<defs>${tg(p+'-wall','#c9c0ae','#9c927f')}${tg(p+'-roof','#6d7180','#474a55')}</defs>
 <path d="M92 206Q110 172 120 128H280Q290 172 308 206Z" fill="url(#${p}-wall)"${O}/>
@@ -2561,7 +2563,7 @@ ${tpuff(300,84,9,2.4)}${tpuff(318,60,7,3)}${tpuff(338,40,6,3.6)}
 ${twheel(290,168,10)}${twheel(338,168,8)}<path d="M290 168L338 168" stroke="#c9ccd2" stroke-width="3"/>
 ${tbush(26,238,.9)}${tbush(380,238,.9,'#7bbf4a')}${tflower(52,240,'#ffd43b',.8)}${tflower(358,240,'#ef6f9c',.8)}`,
 /* 16 一家人回家：晚霞、紅屋頂小屋（磚紋煙囪冒煙、暖黃窗光）、石徑、信箱 */
-family:`<defs>${tg('fm-sky','#ff9a76','#ffe3b3')}${tg('fm-gr','#c4dd8e','#9cc66a')}${tg('fm-wall','#fff6e4','#f2dcb6')}${tg('fm-roof','#ee6a4f','#c9442f')}${trg('fm-sun','#ffd08a','#ffd08a',.85)}${trg('fm-win','#fff2a8','#ffd75a',.9)}</defs><rect width="400" height="240" fill="url(#fm-sky)"/>
+family:`<g class="tsvold"><defs>${tg('fm-sky','#ff9a76','#ffe3b3')}${tg('fm-gr','#c4dd8e','#9cc66a')}${tg('fm-wall','#fff6e4','#f2dcb6')}${tg('fm-roof','#ee6a4f','#c9442f')}${trg('fm-sun','#ffd08a','#ffd08a',.85)}${trg('fm-win','#fff2a8','#ffd75a',.9)}</defs><rect width="400" height="240" fill="url(#fm-sky)"/>
 <circle cx="338" cy="120" r="80" fill="url(#fm-sun)"/><circle cx="338" cy="120" r="34" fill="#ffc46a" opacity=".9"/>
 ${tfar('M0 150Q60 120 120 140T240 128T400 140V200H0Z','#e9b989',.8)}${tfar('M0 168Q100 146 200 164T400 158V200H0Z','#d8b07e')}
 ${tbird(70,60)}${tbird(88,52)}
@@ -2576,7 +2578,7 @@ ${tsh(220,204,112,7)}<rect x="262" y="58" width="20" height="36" fill="#b5533c"$
 <g transform="translate(104,200)">${tsh(0,0,12,3)}<path d="M-2 0V-30" stroke="#4a2e1b" stroke-width="5"/><path d="M-2 0V-30" stroke="#a0623a" stroke-width="3"/><path d="M-14-30V-44Q-14-52-4-52H8Q16-52 16-44V-30Z" fill="#5aa0d8"${O2}/><path d="M16-44V-56H22V-50H16" fill="#e85d4a"${O2}/>${thl('M-10-34V-44')}</g>
 <path d="M0 216H96M10 206V226M40 206V226M70 206V226M318 216H400M330 206V226M360 206V226M390 206V226" stroke="#4a2e1b" stroke-width="5"/><path d="M0 216H96M10 206V226M40 206V226M70 206V226M318 216H400M330 206V226M360 206V226M390 206V226" stroke="#c98a5b" stroke-width="3"/>
 ${tflower(22,236,'#ef6f9c')}${tflower(46,238,'#ffd43b',.9)}${tgrass(70,240,1.1)}${tflower(352,236,'#ef6f9c',.9)}${tflower(376,238,'#7cc6e6')}${tgrass(396,240,1.1)}
-<path d="M200 26c-8-14-30-8-22 10l22 20 22-20c8-18-14-24-22-10z" fill="#ef6f9c"${O2}><animate attributeName="opacity" values="1;.6;1" dur="1.6s" repeatCount="indefinite"/></path><path d="M184 26Q186 20 192 20" stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>`
+</g><image href="art/16-family.webp" width="400" height="240" preserveAspectRatio="xMidYMid slice"/><defs>${trg('fm2-sun','#fff3c4','#ffd08a',.75)}${trg('fm2-lamp','#fff2a8','#ffd75a',.95)}</defs><circle cx="329" cy="101" r="30" fill="url(#fm2-sun)"><animate attributeName="r" values="26;36;26" dur="4s" repeatCount="indefinite"/></circle><circle cx="200" cy="109" r="9" fill="url(#fm2-lamp)"><animate attributeName="opacity" values=".9;.45;.8;.9" dur="2.6s" repeatCount="indefinite"/></circle><g opacity=".8">${[0,1.7,3.4].map(d=>`<circle cx="208" cy="44" r="4" fill="#fff" opacity="0"><animate attributeName="cy" values="46;8" dur="5.1s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="cx" values="207;226" dur="5.1s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="r" values="3;9" dur="5.1s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.7;0" dur="5.1s" begin="${d}s" repeatCount="indefinite"/></circle>`).join('')}</g><path d="M200 26c-8-14-30-8-22 10l22 20 22-20c8-18-14-24-22-10z" fill="#ef6f9c"${O2}><animate attributeName="opacity" values="1;.6;1" dur="1.6s" repeatCount="indefinite"/></path><path d="M184 26Q186 20 192 20" stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>`
 };
 /* 前景：畫在孩子頭像上面，讓孩子坐進車窗、船、車廂裡 */
 const TSVF={
