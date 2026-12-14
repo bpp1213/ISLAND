@@ -4275,6 +4275,8 @@ function merge3(b,l,r){b=b||{kids:{}};const lr=nz(l.resetAt),rr=nz(r.resetAt),br
 /* 刪掉的孩子記在 gone（id→時間），兩邊聯集；名單裡的孩子一律拿掉，另一台不會再把他加回來 */
 function gone3(o,l,r){const g={...(l.gone||{})};for(const [id,t] of Object.entries(r.gone||{}))g[id]=Math.max(nz(g[id]),nz(t));
  if(Object.keys(g).length){o.gone=g;for(const id in g)delete o.kids[id]}else delete o.gone;return o}
+const untouched=k=>!!k&&!k.pet&&!nz(k.earned)&&!nz(k.stars)&&!Object.keys(k.best||{}).length&&!(k.owned||[]).length&&!(k.art||[]).length&&!(k.yard||[]).length;
+const oldDefault=s=>{const ids=Object.keys(s.kids||{});return ids.length>0&&ids.every(id=>(id==='alvin'&&s.kids[id].name==='Alvin'||id==='lulu'&&s.kids[id].name==='LuLu')&&untouched(s.kids[id]))};
 const hasProgress=s=>Object.values(s.kids||{}).some(k=>k&&(k.pet||nz(k.earned)>0));
 const blankState=()=>({kids:{}});
 function applyState(m){const faces=S.faces;m=JSON.parse(jstr(m));/* 複製一份：不能跟 CL.base 共用物件，不然本機一改，基準也跟著變 */
@@ -4308,7 +4310,7 @@ const BAK=KEY+'.bak';let CLP=null;
 const clBak=()=>{try{return JSON.parse(localStorage.getItem(BAK))}catch(e){return null}};
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  const nu=j.user&&j.user.id,prev=CL.uid||CL.prevUid;
- if(nu&&prev!==nu&&KIDS().length&&!CL.moved){CLP=j;return 'ask'}
+ if(nu&&prev!==nu&&KIDS().length&&!CL.moved){if(oldDefault(S)){await cloudUse(j,'fresh');return}CLP=j;return 'ask'}
  await cloudUse(j,'keep')}
 async function cloudUse(j,how){CLP=null;const nu=j.user&&j.user.id;
  if(how==='fresh'){try{localStorage.setItem(BAK,jstr({at:Date.now(),uid:CL.uid||CL.prevUid||'',email:CL.email||'',s:S}))}catch(e){throw new Error('備份失敗，空間不夠')}
@@ -4412,6 +4414,8 @@ $('#setBody').addEventListener('click',async e=>{const g=a=>e.target.closest(a),
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 window.addEventListener('online',()=>syncNow());
 
+/* 舊版（12/14 以前）第一次打開會自動建立空白的 Alvin、LuLu。這台如果從沒登入過、兩個都沒有任何進度 → 當作新裝置，清成空白 */
+if(!BETA&&!CL.uid&&!CL.prevUid&&!CL.rt&&!CL.moved&&oldDefault(S)){S.kids={};cur=null;try{localStorage.setItem(KEY,jstr(S))}catch(e){}}
 renderHome();setCS(CS);if(cloudOn())setTimeout(syncNow,800);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
