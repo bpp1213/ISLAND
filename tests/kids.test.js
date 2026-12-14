@@ -264,6 +264,32 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
     await c9.close();
   }
 
+  console.log('10. 雲端搬到新專案');
+  {
+    const NEWSB = 'https://newproj.supabase.co';
+    const srvHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const c10 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+    await c10.addInitScript(LEGACY);
+    await c10.addInitScript(() => { if (!sessionStorage.getItem('s10')) { localStorage.setItem('islandGame.cloud', JSON.stringify({ at: 'old', rt: 'old-r', exp: Date.now() + 1e6, uid: 'olduid', email: 'fam@x.tw', base: { kids: {} } })); sessionStorage.setItem('s10', 1) } });
+    let posted = null;
+    await c10.route('**/index.html', rt => rt.fulfill({ status: 200, contentType: 'text/html', body: srvHtml.replace("https://udnlqtlnbisvqopwbzqx.supabase.co'", NEWSB + "'").replace('gw.oncontextmenu=e=>e.preventDefault();', 'gw.oncontextmenu=e=>e.preventDefault();window.TT={get S(){return S},KIDS,renderSet,openMod,closeMods,get cloudOn(){return cloudOn},get CL(){return CL}};') }));
+    await c10.route(NEWSB + '/**', async rt => { const q = rt.request(), u = new URL(q.url()); const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.pathname === '/auth/v1/token') return J({ access_token: 'n', refresh_token: 'nr', expires_in: 3600, user: { id: 'newuid', email: 'fam@x.tw' } });
+      if (u.pathname === '/rest/v1/family_state') { if (q.method() === 'GET') return J([]); posted = JSON.parse(q.postData()); return rt.fulfill({ status: 201, body: '' }) }
+      if (u.pathname.startsWith('/rest/v1/rpc/')) return J(false);
+      return J({}, 404) });
+    p = await c10.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(500);
+    r = await ev(p, () => ({ on: TT.cloudOn(), moved: TT.CL.moved, home: document.getElementById('cloudS').textContent, kids: TT.KIDS().length }));
+    check('換專案：舊登入清掉、首頁提示請家長重新登入、孩子還在', !r.on && r.moved === 1 && /重新登入/.test(r.home) && r.kids === 2, r);
+    await ev(p, () => { TT.renderSet(); TT.openMod('set') });
+    r = await ev(p, () => ({ hint: document.querySelector('.cloudbox').textContent, em: document.getElementById('clEmail').value }));
+    check('設定：說明雲端換新伺服器、Email 已填好', /新的家庭帳號/.test(r.hint) && r.em === 'fam@x.tw', r);
+    await p.fill('#clPw', 'secret12'); await click(p, '#clLogin'); await p.waitForTimeout(700);
+    r = await ev(p, () => ({ on: TT.cloudOn(), ask: !!document.querySelector('#clKeep'), sb: TT.CL.sb, moved: TT.CL.moved }));
+    check('第一次登入新帳號：不跳換帳號提示，直接把進度帶上新專案', r.on && !r.ask && r.sb === 'https://newproj.supabase.co' && !r.moved && posted && Object.keys(posted.data.kids).join() === 'alvin,lulu', { r, posted: !!posted });
+    await c10.close();
+  }
+
   check('沒有頁面錯誤', !errs.length, errs);
   console.log(`\n${pass} 通過，${fail} 失敗`);
   await b.close(); srv.close(); process.exit(fail ? 1 : 0);
