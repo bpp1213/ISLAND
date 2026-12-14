@@ -10,6 +10,7 @@
 Supabase 後台 → **SQL Editor** → 貼上 [`supabase/schema.sql`](supabase/schema.sql) 整份內容 → **Run**。
 
 ### 2. 建立家庭帳號
+（之後其他家庭改用下面的「邀請碼申請帳號」，裝了 `invite.sql` 之後這個方法會被擋）
 Supabase 後台 → **Authentication → Users → Add user → Create new user**：
 - 填 Email 和密碼
 - 勾選 **Auto Confirm User**（不用收確認信）
@@ -27,6 +28,46 @@ window.ISLAND_SB_KEY='anon 或 publishable key';
 
 ### 4. 每台裝置登入一次
 首頁右下角齒輪長按 3 秒 → 家長設定 → **雲端同步** → 輸入 Email 和密碼 → 登入並同步。
+
+## 邀請碼申請帳號（給其他家庭）
+
+其他家庭可以在 App 裡自己申請帳號：填 Email、密碼和**你給的邀請碼** → 收確認信、點連結 → 回 App 登入。邀請碼在伺服器上檢查，網頁程式碼公開也繞不過去。
+
+### 第一次設定（只要做一次）
+1. **SQL Editor** → 貼上 [`supabase/invite.sql`](supabase/invite.sql) 整份 → **Run**。
+2. **Authentication → Sign In / Providers → Email**：
+   - **Allow new users to sign up** 打開
+   - **Confirm email** 打開（申請後要點確認信才能登入）
+3. **Authentication → URL Configuration**：
+   - **Site URL** 填你的 GitHub Pages 網址（例如 `https://你的帳號.github.io/ISLAND/`）
+   - **Redirect URLs** 也加上同一個網址
+   - 不設的話，確認信的連結會連到 `localhost`，對方點了會打不開。
+4.（建議）**Authentication → Emails → Confirm signup** 換成中文：
+   - Subject：`闖關小島：請確認你的 Email`
+   - Body：
+     ```html
+     <h2>歡迎加入闖關小島！</h2>
+     <p>請點下面的連結，完成 Email 確認：</p>
+     <p><a href="{{ .ConfirmationURL }}">確認我的 Email</a></p>
+     <p>確認後回到闖關小島，在「家長設定 → 雲端同步」用 Email 和密碼登入。</p>
+     ```
+
+### 發邀請碼
+SQL Editor 執行（結果會顯示一組 8 碼邀請碼，傳給對方就好）：
+```sql
+insert into public.invite_codes (note, max_uses) values ('王家', 1) returning code, expires_at;
+```
+- 每家一組、只能用 1 次，最好控管；`max_uses` 留空白 = 不限次數。
+- **預設 3 天後過期**。過期沒用到就再產生一組；要延長：`update public.invite_codes set expires_at = now() + interval '3 days' where code = 'ABCD1234';`
+- 查用了幾次：`select code, note, used, max_uses, active from public.invite_codes;`
+- 查誰用哪組申請：`select email, code, at from public.invite_uses order by at desc;`
+- 停用：`update public.invite_codes set active = false where code = 'ABCD1234';`
+- 其他指令（自訂邀請碼、設過期日）寫在 `invite.sql` 最後面。
+
+### 要注意
+- 裝了 `invite.sql` 之後，後台 **Add user 會被擋**（沒有邀請碼）。要幫人開帳號，就發一組邀請碼讓他自己申請。已經存在的帳號不受影響。
+- Supabase 內建的寄信服務**每小時只能寄很少封**（約 2 封）。同時有好幾家申請的話，晚一點再請對方申請；家庭多了可以在 **Authentication → Emails → SMTP Settings** 接自己的寄信服務（例如 Gmail 應用程式密碼）。
+- 確認信要在**同一台裝置**點開不是必要的：在電腦或手機點都可以，確認完回到 App 輸入密碼登入就好。
 
 ## 同步怎麼運作
 - 沒網路照常玩，連上網後自動同步（玩的時候大約每 5 秒一次、打開 App 時也會同步）。
