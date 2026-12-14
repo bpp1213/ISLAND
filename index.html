@@ -168,7 +168,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .px2{position:fixed;left:50%;top:150px;translate:-50% 0;background:#ffc93c;color:var(--ink);font-size:30px;font-weight:800;border-radius:99px;padding:6px 24px;display:none;box-shadow:0 0 30px #ffd84a;pointer-events:none}
 .pcd{position:fixed;inset:0;display:none;place-items:center;font-size:160px;font-weight:800;color:var(--c);text-shadow:0 6px 0 #fff;pointer-events:none}
 .faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.artl{display:grid;gap:8px;margin-top:8px}.arti{display:grid;grid-template-columns:90px 1fr auto auto;gap:8px;align-items:center}.artt{width:90px;aspect-ratio:5/3;border-radius:8px;background:#f1ece1;display:grid;place-items:center;font-size:13px;color:#8a7a62;overflow:hidden}.artt img{width:100%;height:100%;object-fit:cover}.arti .btn{width:auto;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px 12px;min-height:40px;margin:0;font-size:15px}.artd{margin-top:14px}.artd summary{cursor:pointer;font-weight:700;padding:6px 0}.arti input[type=file]{position:absolute;inset:0;opacity:0}
+.artl{display:grid;gap:8px;margin-top:8px}.arti{display:grid;grid-template-columns:90px 1fr auto auto;gap:8px;align-items:center}.artt{width:90px;aspect-ratio:5/3;border-radius:8px;background:#f1ece1;display:grid;place-items:center;font-size:13px;color:#8a7a62;overflow:hidden}.artt img{width:100%;height:100%;object-fit:cover}.arti .btn{width:auto;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px 12px;min-height:40px;margin:0;font-size:15px}.artd{margin-top:14px}.artall{position:relative;overflow:hidden;margin:6px 0 4px}.artall input{position:absolute;inset:0;opacity:0}.artd summary{cursor:pointer;font-weight:700;padding:6px 0}.arti input[type=file]{position:absolute;inset:0;opacity:0}
 .fpick{position:relative;background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .fpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
 .fimg{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#fde3e0;display:grid;place-items:center;font-size:34px;color:#e74c3c}
@@ -2609,8 +2609,9 @@ train:`<defs>${tg('trf-c1','#e3a066','#c4773c')}${tg('trf-c2','#ebbd5a','#cf952a
 ${twheel(88,168,8)}${twheel(142,168,8)}${twheel(188,168,8)}${twheel(242,168,8)}`
 };
 /* 我們家的版本：家長在設定裡幫某一頁換上自己的插圖（例如 Gemini 畫了自家孩子的圖）。
- 圖只存在這台裝置的 IndexedDB（照片太大放不進 localStorage），不會上傳雲端、不會進 repo。
- 換了圖的頁面：整張用那張圖，不疊孩子頭像、不畫前景；線索 ✨ 照舊。 */
+ 圖存在這台裝置的 IndexedDB（照片太大放不進 localStorage）；有登入雲端同步的話，也存到 Supabase Storage 的私人空間 family-art/<家庭帳號 id>/<頁面>.jpg
+ （supabase/art.sql：只有同一個家庭帳號讀得到，沒有公開網址），別台裝置登入同一個帳號會自動下載。圖不會進 repo。
+ 換了圖的頁面：整張用那張圖，不疊孩子頭像、不畫前景；線索 ✨ 照舊（位置改用 ARTH）。 */
 const ART={u:{},db:null};
 const ARTN={letter:'任務信',plane:'飛機',zoo:'動物園',curry:'咖哩飯',park:'遊樂園',aso:'阿蘇',jigoku:'地獄谷',xmas:'聖誕樹',edamame:'毛豆',grumpy:'不開心哼哼',wander:'亂跑',castle:'熊本城',climb:'天守閣',dolphin:'海豚',train:'高千穗小火車',family:'回家'};
 function artDB(){return ART.db||(ART.db=new Promise((ok,no)=>{try{const r=indexedDB.open(KEY+'.art',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
@@ -2622,8 +2623,49 @@ function artFit(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(f
  img.onload=()=>{const W=1200,H=720,c=document.createElement('canvas');c.width=W;c.height=H;const r=Math.min(img.width/W,img.height/H),sw=W*r,sh=H*r;
   c.getContext('2d').drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85)};img.src=u})}
 artLoad();
+/* 換了圖的頁面，線索 ✨ 改放這裡（照 Gemini v4 提示詞畫的構圖對的；5:3 畫面的 %）。沒列的頁面用原本的位置 */
+const ARTH={letter:[87,59],plane:[33,44],park:[24,52],train:[74,52],curry:[15,70],xmas:[40,11],climb:[80,60],dolphin:[51,32],edamame:[39,53],wander:[26,46],castle:[67,68]};
+const ARTS=()=>[...new Set(TRIPS.flatMap(t=>t.pages).filter(p=>p.sv).map(p=>p.sv))];
+/* 一次選很多張：照檔名對頁面。先找頁面名稱（例如 03-zoo.png、zoo.jpg），沒有的話用開頭的編號（第幾頁） */
+function artMatch(name){const n=String(name||'').toLowerCase().replace(/\.[a-z0-9]+$/,''),L=ARTS();
+ const k=L.filter(sv=>new RegExp('(^|[^a-z])'+sv+'([^a-z]|$)').test(n)).sort((a,b)=>b.length-a.length)[0];if(k)return k;
+ const m=n.match(/^\D*?(\d{1,2})(?!\d)/);return m&&L[+m[1]-1]||null}
+/* 雲端同步的紀錄：每頁 {t:雲端版本時間} 已同步、{p:1} 還沒上傳、{d:1} 要從雲端刪掉。跟著帳號走，換帳號就重來 */
+const ARTMK=KEY+'.artm';
+const artM=()=>{try{const o=JSON.parse(localStorage.getItem(ARTMK));if(o&&o.uid===CL.uid)return o.m||{}}catch(e){}return {}};
+const artMS=m=>{try{localStorage.setItem(ARTMK,JSON.stringify({uid:CL.uid,m}))}catch(e){}};
+async function artGet(sv){const db=await artDB();return new Promise(ok=>{const r=db.transaction('img').objectStore('img').get(sv);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}
+/* 家長換圖／換回預設：先存這台，再排進雲端 */
+async function artPick(sv,blob){await artSet(sv,blob);if(!cloudOn())return;const m=artM();if(blob)m[sv]={p:1};else if(m[sv])m[sv]={d:1};artMS(m);artSync(true)}
+let artBusy=false,artLast=0,artAgain=false;
+async function artSync(force){if(!cloudOn()||!CL.uid)return;if(artBusy){if(force)artAgain=true;return}if(!force&&Date.now()-artLast<6e4)return;
+ artBusy=true;artLast=Date.now();let ch=false;const B='/storage/v1/object/',P='family-art/'+CL.uid+'/';
+ try{await sbToken();await artLoad();const m=artM();
+  for(const sv of Object.keys(ART.u))if(!m[sv])m[sv]={p:1};/* 登入前就換好的圖，也傳上去 */
+  for(const sv of Object.keys(m)){const x=m[sv];
+   if(x.d){const r=await fetch(SB_URL+B+P+sv+'.jpg',{method:'DELETE',headers:{apikey:SB_KEY,Authorization:'Bearer '+CL.at}});if(!r.ok&&r.status!==400&&r.status!==404)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});delete m[sv];artMS(m)}
+   else if(x.p){const b=await artGet(sv);if(!b){delete m[sv];artMS(m);continue}
+    const r=await fetch(SB_URL+B+P+sv+'.jpg',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+CL.at,'Content-Type':'image/jpeg','x-upsert':'true'},body:b});
+    if(!r.ok){let j=null;try{j=await r.json()}catch(e){}throw Object.assign(new Error((j&&(j.message||j.error))||'HTTP '+r.status),{status:r.status})}m[sv]={t:''};artMS(m)}}
+  const ls=await sbFetch(B+'list/family-art',{method:'POST',body:{prefix:CL.uid,limit:100,offset:0}})||[],seen=new Set();
+  for(const o of ls){const sv=String(o.name||'').replace(/\.jpg$/,'');if(!o.id||!ARTN[sv])continue;seen.add(sv);const t=o.updated_at||o.created_at||'?';
+   if(m[sv]&&(m[sv].t===t||m[sv].p||m[sv].d))continue;
+   if(m[sv]&&m[sv].t===''){m[sv]={t};artMS(m);continue}/* 剛剛自己傳的 */
+   const r=await fetch(SB_URL+B+'authenticated/'+P+sv+'.jpg',{headers:{apikey:SB_KEY,Authorization:'Bearer '+CL.at},cache:'no-store'});if(!r.ok)continue;
+   await artSet(sv,await r.blob());m[sv]={t};artMS(m);ch=true}
+  for(const sv of Object.keys(m))if(m[sv].t!==undefined&&!seen.has(sv)){await artSet(sv,null);delete m[sv];artMS(m);ch=true}/* 別台換回預設了 */
+  ART.cs='ok'}
+ catch(e){ART.cs=/bucket/i.test(e.message)||e.status===404?'nobucket':e.status===401?'login':'off'}
+ finally{artBusy=false;if(ch||force)artRefresh();if(artAgain){artAgain=false;artSync(true)}}}
+async function artMany(fs){if(!fs.length)return;ART.msg=`處理中…（0/${fs.length}）`;renderSet();const ok=[],no=[];
+ for(const f of fs){const sv=artMatch(f.name);if(!sv){no.push(f.name);continue}
+  try{const b=await artFit(f);await artSet(sv,b);if(cloudOn()){const m=artM();m[sv]={p:1};artMS(m)}ok.push(ARTN[sv]||sv)}catch(e){no.push(f.name)}
+  ART.msg=`處理中…（${ok.length+no.length}/${fs.length}）`;const el=$('#artMsg');if(el)el.textContent=ART.msg}
+ ART.msg=(ok.length?`✅ 換好 ${ok.length} 張：${hx(ok.join('、'))}`:'')+(no.length?`${ok.length?'<br>':''}⚠️ 這些對不到頁面或存不進來：${hx(no.join('、'))}（檔名要有頁面名稱，例如 03-zoo）`:'');
+ renderSet();if(ok.length)artSync(true)}
+function artRefresh(){if(modal&&$('#set').classList.contains('on')&&$('.artd'))renderSet()}
 function tripScene(p){const cu=ART.u[p.sv];const svg=cu?`<image href="${cu}" width="400" height="240" preserveAspectRatio="xMidYMid slice"/>`:TSV[p.sv]||'',seen=new Map();const av=(cu?[]:p.av||[]).map(([c,x,y,w,m])=>{const id=tKid(c);if(!id||(seen.has(id)&&seen.get(id)!==c))return '';seen.set(id,c);return `<span class="sva" style="left:${x}%;top:${y}%;width:${w}%">${avatarSVG(id,m)}</span>`}).join('');
- const h=p.hot,fg=cu?'':TSVF[p.sv];return `<div class="svsc"><svg viewBox="0 0 400 240" aria-hidden="true">${svg}</svg>${av}${fg?`<svg class="svfg" viewBox="0 0 400 240" aria-hidden="true">${fg}</svg>`:''}${h?`<button class="hot${ST.hd&&ST.hd.has(p)?' done':''}" style="left:${h.x}%;top:${h.y}%" aria-label="線索"></button><div class="hbub" hidden><b>${tn(h.zh)}</b><small>${tn(h.en)}</small></div>`:''}</div>`}
+ const ah=cu&&p.hot&&ARTH[p.sv],h=ah?{...p.hot,x:ah[0],y:ah[1]}:p.hot,fg=cu?'':TSVF[p.sv];return `<div class="svsc"><svg viewBox="0 0 400 240" aria-hidden="true">${svg}</svg>${av}${fg?`<svg class="svfg" viewBox="0 0 400 240" aria-hidden="true">${fg}</svg>`:''}${h?`<button class="hot${ST.hd&&ST.hd.has(p)?' done':''}" style="left:${h.x}%;top:${h.y}%" aria-label="線索"></button><div class="hbub" hidden><b>${tn(h.zh)}</b><small>${tn(h.en)}</small></div>`:''}</div>`}
 
 function sceneHTML(s){return `<div class="sscene">${s.split(' ').filter(Boolean).map((t,i)=>t==='#cat'||t==='#eel'?`<span class="spet">${(t==='#cat'?catSVG:eelSVG)(t==='#cat'?2:1,{},'')}</span>`:`<span class="sem" style="animation-delay:${i*.15}s">${t}</span>`).join('')}</div>`}
 function openStory(bed){ST.bed=false;ST.pickBed=!!bed;ST.from=bed?'sleep':'hub';show('story');$('#stList').style.display='';$('#stRead').style.display='none';stBedUI();renderStoryList();loadExtraStories();bed?T('選一本睡前故事吧','Pick a bedtime story'):T('選一個故事吧！','Pick a story!')}
@@ -4025,8 +4067,9 @@ function renderSet(){const ids=KIDS();
  <div class="faces" style="margin-top:8px">${['dad','mom'].map(w=>`<label class="fpick"><span class="fimg">${S.faces[w]?`<img src="${S.faces[w]}" alt="">`:(w==='dad'?'爸':'媽')}</span>${w==='dad'?'選爸爸照片':'選媽媽照片'}<input type="file" accept="image/*" data-f="${w}"></label>`).join('')}</div>
  <p class="hint">選臉部置中的照片效果最好。照片只存在這台 iPad 上。</p>
  <details class="artd"${ART.msg||Object.keys(ART.u).length?' open':''}><summary>繪本插圖：換成我們家的版本${Object.keys(ART.u).length?`（已換 ${Object.keys(ART.u).length} 張）`:''}</summary>
- <div class="artl">${[...new Set(TRIPS.flatMap(t=>t.pages).filter(p=>p.sv).map(p=>p.sv))].map((sv,i)=>`<div class="arti"><span class="artt">${ART.u[sv]?`<img src="${ART.u[sv]}" alt="">`:'預設'}</span><b>${i+1}. ${ARTN[sv]||sv}</b><label class="btn">選圖片<input type="file" accept="image/*" data-art="${sv}"></label>${ART.u[sv]?`<button class="btn" data-artx="${sv}">換回預設</button>`:''}</div>`).join('')}</div>
- ${ART.msg?`<p class="hint" id="artMsg" style="text-align:start;color:#1b7f8a">${ART.msg}</p>`:''}<p class="hint" style="text-align:start">可以用 Gemini 畫有自己孩子的插圖，換到對應的頁面。圖會裁成橫的 5:3，只存在這台裝置上，不會上傳；每台裝置要各自換一次。換了圖的頁面不再疊孩子頭像。</p></details>
+ <label class="btn artall">📁 一次選好多張（照檔名自動對頁面）<input type="file" accept="image/*" multiple data-artall></label>
+ <div class="artl">${ARTS().map((sv,i)=>`<div class="arti"><span class="artt">${ART.u[sv]?`<img src="${ART.u[sv]}" alt="">`:'預設'}</span><b>${i+1}. ${ARTN[sv]||sv}</b><label class="btn">選圖片<input type="file" accept="image/*" data-art="${sv}"></label>${ART.u[sv]?`<button class="btn" data-artx="${sv}">換回預設</button>`:''}</div>`).join('')}</div>
+ ${ART.msg?`<p class="hint" id="artMsg" style="text-align:start;color:#1b7f8a">${ART.msg}</p>`:''}${artCloudHTML()}<p class="hint" style="text-align:start">可以用 Gemini 畫有自己孩子的插圖，換到對應的頁面。檔名像「03-zoo.png」，用「一次選好多張」就會自動對好。圖會裁成橫的 5:3；換了圖的頁面不再疊孩子頭像。</p></details>
  ${ids.map(id=>`<div class="srow" style="margin-top:14px"><span>${S.kids[id].name} 的寶藏島常出現在</span><select class="sel" data-tp="${id}"><option value="">隨機</option>${WL(id).filter(w=>w.k!=='fun').map(w=>`<option value="${w.k}"${(S.trPref||{})[id]===w.k?' selected':''}>${w.n}</option>`).join('')}</select></div>`).join('')}
  <p class="hint" style="text-align:start">選了某座島，寶箱大約每 10 天有 6 天會出現在那裡，適合用在想多練習的科目。</p>
  <div class="srow" style="margin-top:14px"><span>本週學習報告</span></div>${ids.map(reportHTML).join('')}
@@ -4051,12 +4094,12 @@ $('#setBody').addEventListener('click',e=>{const g=a=>e.target.closest(a);let b;
  if(b=g('[data-km]')){const [id,m]=b.dataset.km.split(':');S.kids[id].mode=m;save();renderSet();return e.stopPropagation()}
  if(b=g('[data-ka]')){const [id,a]=b.dataset.ka.split(':');S.kids[id].avatar=a;save();renderSet();return e.stopPropagation()}
  if(b=g('[data-kd]')){const id=b.dataset.kd;if(kdConfirm===id){kdConfirm='';delKid(id);save();renderSet();if(typeof syncNow==='function')syncNow()}else{kdConfirm=id;renderSet()}return e.stopPropagation()}},true);
-$('#setBody').onchange=e=>{const ai=e.target.closest('[data-art]');if(ai){const f=ai.files&&ai.files[0];if(!f)return;ART.msg='處理中…';renderSet();artFit(f).then(b=>artSet(ai.dataset.art,b)).then(()=>{ART.msg=`「${ARTN[ai.dataset.art]||''}」換好了！打開繪本就看得到。`;renderSet()}).catch(()=>{ART.msg='這張圖存不進來，請換一張試試。';renderSet()});return}const tp=e.target.closest('[data-tp]');if(tp){S.trPref=S.trPref||{};S.trPref[tp.dataset.tp]=tp.value;save();return}const i=e.target.closest('[data-f]');if(!i||!i.files||!i.files[0])return;const who=i.dataset.f,u=URL.createObjectURL(i.files[0]),img=new Image();
+$('#setBody').onchange=e=>{const aa=e.target.closest('[data-artall]');if(aa){artMany([...(aa.files||[])]);return}const ai=e.target.closest('[data-art]');if(ai){const f=ai.files&&ai.files[0];if(!f)return;ART.msg='處理中…';renderSet();artFit(f).then(b=>artPick(ai.dataset.art,b)).then(()=>{ART.msg=`「${ARTN[ai.dataset.art]||''}」換好了！打開繪本就看得到。`;renderSet()}).catch(()=>{ART.msg='這張圖存不進來，請換一張試試。';renderSet()});return}const tp=e.target.closest('[data-tp]');if(tp){S.trPref=S.trPref||{};S.trPref[tp.dataset.tp]=tp.value;save();return}const i=e.target.closest('[data-f]');if(!i||!i.files||!i.files[0])return;const who=i.dataset.f,u=URL.createObjectURL(i.files[0]),img=new Image();
  img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);
   try{S.faces[who]=c.toDataURL('image/jpeg',.82)}catch(er){}URL.revokeObjectURL(u);save();renderSet()};img.src=u};
 $('#setBody').onclick=e=>{const m=e.target.closest('[data-m]'),r=e.target.closest('[data-r]'),w=e.target.closest('#wipe'),fc=e.target.closest('#fclr');
  if(fc){S.faces={};save();renderSet();return}
- const ax=e.target.closest('[data-artx]');if(ax){ART.msg='';artSet(ax.dataset.artx,null).then(renderSet).catch(()=>{});return}
+ const ax=e.target.closest('[data-artx]');if(ax){ART.msg='';artPick(ax.dataset.artx,null).then(renderSet).catch(()=>{});return}
  const vb=e.target.closest('[data-v]');if(vb){const [id,v]=vb.dataset.v.split(':');S.kids[id].voice=v;save();renderSet();v==='zh'?say(`${S.kids[id].name} 改成中文語音`,'zh-TW'):say(`${S.kids[id].name}'s voice is now English`,'en-US');return}
  const cp=e.target.closest('[data-cp]');if(cp){const k=S.kids[cp.dataset.cp];if(k.repick){k.repick=0;cpConfirm=''}else if(cpConfirm===cp.dataset.cp){k.repick=1;cpConfirm=''}else cpConfirm=cp.dataset.cp;save();renderSet();return}
  const tg=e.target.closest('[data-tg]');if(tg){const id=tg.dataset.tg;S.tgate=S.tgate||{};S.tgate[id]=tNeedGate(id)?0:1;save();renderSet();return}
@@ -4468,7 +4511,7 @@ async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}
     if(!up||!up.length)continue;CL.rev=row.rev+1}else CL.rev=row.rev;
    CL.base=merged;const now=strip(S),fin=same(now,snap)?merged:merge3(snap,now,merged);
    if(!same(fin,now)){applyState(fin);changed=true}if(!same(fin,merged))syncAgain=true;break}
-  CL.last=Date.now();delete CL.err;clSave();setCS('ok');if(changed)cloudRefresh()}
+  CL.last=Date.now();delete CL.err;clSave();setCS('ok');if(changed)cloudRefresh();artSync()}
  catch(e){CL.err=e.message;setCS(e.status===401?'login':'off');clSave()}
  finally{syncing=false;if(syncAgain&&cloudOn()){syncAgain=false;syncT=setTimeout(()=>{syncT=0;syncNow()},1500)}}}
 function cloudRefresh(){if(modal&&$('#set').classList.contains('on')){renderSet();return}
@@ -4512,6 +4555,10 @@ function askHTML(){const n=KIDS().map(id=>S.kids[id].name).join('、');
  <button class="btn" id="clKeep">帶進這個帳號（自己家的孩子選這個）</button>
  <button class="btn" id="clFresh">不要帶進去，用這個帳號雲端上的資料<br><small>這台現在的資料會先備份，之後可以還原</small></button>
  <button class="btn warn" id="clCancel">取消，不要登入</button></div>`}
+function artCloudHTML(){const n=Object.keys(ART.u).length;
+ if(!cloudOn())return n?'<p class="hint" style="text-align:start">📱 這些圖只存在這台裝置。登入「雲端同步」後，會存到你們家的私人雲端，別台裝置登入同一個帳號就有。</p>':'';
+ const t={ok:'☁️ 已存到你們家的私人雲端（只有登入這個帳號的裝置看得到，沒有公開網址）',nobucket:'⚠️ 雲端插圖空間還沒設定：請到 Supabase 執行 supabase/art.sql（圖先存在這台裝置）',login:'☁️ 請家長重新登入雲端同步',off:'☁️ 離線，連上網路後會自動上傳'}[ART.cs]||'☁️ 同步中…';
+ return `<p class="hint" id="artCs" style="text-align:start">${t}</p>`}
 function cloudHTML(){if(BETA)return '<div class="srow"><span>雲端同步</span><span class="hint">測試版：不同步，只存在這台裝置</span></div>';if(!SB_URL||!SB_KEY)return '<div class="srow"><span>雲端同步</span><span class="hint">尚未設定</span></div>';
  if(CLP)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b>${askHTML()}<p class="hint" id="clMsg" style="text-align:start"></p></div>`;
  if(!CL.rt&&clMode==='sign')return `<div class="cloudbox"><b>用邀請碼申請家庭帳號</b><p class="hint" style="text-align:start">邀請碼請向介紹你來的家長索取。一個家庭申請一個帳號就好，家裡每台 iPad／手機都用同一個帳號登入。</p>
