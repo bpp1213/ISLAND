@@ -182,6 +182,42 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   check('登回原本的 a 帳號：不再詢問，直接同步', await ev(p, () => TT.cloudOn() && TT.CL.uid === 'u1' && !document.querySelector('#clKeep')));
   await ctx7.close();
 
+  console.log('8. 邀請碼申請帳號＋確認信');
+  const ctx8 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+  await ctx8.addInitScript(() => { sessionStorage.setItem('blank', '1'); if (window.speechSynthesis) window.speechSynthesis.speak = () => {} });
+  const sent = [];
+  await ctx8.route('https://udnlqtlnbisvqopwbzqx.supabase.co/**', async rt => {
+    const q = rt.request(), u = new URL(q.url()), body = q.postData() ? JSON.parse(q.postData()) : null;
+    const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
+    if (u.pathname === '/auth/v1/signup') { sent.push({ body, redirect: u.searchParams.get('redirect_to') });
+      return body.data.invite === 'GOOD1234' ? J({ id: 'u5', email: body.email, confirmation_sent_at: 'x' }) : J({ code: 500, msg: 'Database error saving new user' }, 500) }
+    if (u.pathname === '/auth/v1/token') return J({ error: 'invalid_grant', error_code: 'email_not_confirmed', error_description: 'Email not confirmed' }, 400);
+    return J({}, 404);
+  });
+  p = await ctx8.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(500);
+  check('歡迎卡的登入按鈕提到邀請碼', /邀請碼/.test(await p.textContent('#wLogin')));
+  await ev(p, () => { TT.renderSet(); TT.openMod('set') });
+  await click(p, '#clSignT');
+  check('點「用邀請碼申請」出現申請表單', await ev(p, () => !!document.querySelector('#suCode') && !document.querySelector('#clLogin')));
+  const fill = async (pw2, code) => { await p.fill('#suEmail', 'new@x.tw'); await p.fill('#suPw', 'secret1'); await p.fill('#suPw2', pw2); await p.fill('#suCode', code); await click(p, '#suGo'); await p.waitForTimeout(300) };
+  await fill('secret2', 'good1234');
+  check('兩次密碼不一樣：擋下、沒送出', /不一樣/.test(await p.textContent('#clMsg')) && !sent.length);
+  await fill('secret1', 'wrong');
+  check('邀請碼錯：顯示邀請碼不對', /邀請碼不對/.test(await p.textContent('#clMsg')), await p.textContent('#clMsg'));
+  await fill('secret1', ' good1234 ');
+  r = sent[sent.length - 1];
+  check('送出的邀請碼轉大寫去空白、確認信連回這個網頁', r.body.data.invite === 'GOOD1234' && r.redirect === URL0, r);
+  r = await ev(p, () => ({ msg: document.getElementById('clMsg').textContent, em: document.getElementById('clEmail') && document.getElementById('clEmail').value, on: TT.cloudOn() }));
+  check('成功：說明去收確認信，回到登入且 Email 已填好', /確認信已寄到 new@x.tw/.test(r.msg) && r.em === 'new@x.tw' && !r.on, r);
+  await p.fill('#clPw', 'secret1'); await click(p, '#clLogin'); await p.waitForTimeout(300);
+  check('還沒點確認信就登入：提示先去確認', /還沒確認 Email/.test(await p.textContent('#clMsg')));
+  await p.goto(URL0 + '#access_token=abc&refresh_token=def&type=signup'); await p.waitForTimeout(400);
+  r = await ev(p, () => ({ note: (document.getElementById('cnote') || {}).textContent || '', hash: location.hash, on: TT.cloudOn() }));
+  check('點確認信回來：顯示完成、網址 token 清掉、不自動登入', /確認完成/.test(r.note) && !r.hash && !r.on, r);
+  await p.goto(URL0 + '?x=1#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid'); await p.waitForTimeout(400);
+  check('確認連結過期：顯示過期說明', /過期/.test(await p.textContent('#cnote')));
+  await ctx8.close();
+
   check('沒有頁面錯誤', !errs.length, errs);
   console.log(`\n${pass} 通過，${fail} 失敗`);
   await b.close(); srv.close(); process.exit(fail ? 1 : 0);
