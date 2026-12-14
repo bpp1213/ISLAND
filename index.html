@@ -168,6 +168,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-align:center}
 .px2{position:fixed;left:50%;top:150px;translate:-50% 0;background:#ffc93c;color:var(--ink);font-size:30px;font-weight:800;border-radius:99px;padding:6px 24px;display:none;box-shadow:0 0 30px #ffd84a;pointer-events:none}
 .pcd{position:fixed;inset:0;display:none;place-items:center;font-size:160px;font-weight:800;color:var(--c);text-shadow:0 6px 0 #fff;pointer-events:none}
 .faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.artl{display:grid;gap:8px;margin-top:8px}.arti{display:grid;grid-template-columns:90px 1fr auto auto;gap:8px;align-items:center}.artt{width:90px;aspect-ratio:5/3;border-radius:8px;background:#f1ece1;display:grid;place-items:center;font-size:13px;color:#8a7a62;overflow:hidden}.artt img{width:100%;height:100%;object-fit:cover}.arti .btn{width:auto;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px 12px;min-height:40px;margin:0;font-size:15px}.artd{margin-top:14px}.artd summary{cursor:pointer;font-weight:700;padding:6px 0}.arti input[type=file]{position:absolute;inset:0;opacity:0}
 .fpick{position:relative;background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .fpick input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
 .fimg{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#fde3e0;display:grid;place-items:center;font-size:34px;color:#e74c3c}
@@ -2607,8 +2608,22 @@ train:`<defs>${tg('trf-c1','#e3a066','#c4773c')}${tg('trf-c2','#ebbd5a','#cf952a
 <path d="M72 86V134M158 86V134M172 86V134M258 86V134" stroke="#4a2e1b" stroke-width="3"/><path d="M74 142H156M74 150H156M74 158H156M174 142H256M174 150H256M174 158H256" stroke="#9a5a26" stroke-width="1.4"/><path d="M96 134V166M126 134V166M196 134V166M226 134V166" stroke="#9a5a26" stroke-width="1.2"/>${thl('M76 138H120')}${thl('M176 138H220')}<path d="M160 156H170M260 156H272" stroke="#4a2e1b" stroke-width="3"/>
 ${twheel(88,168,8)}${twheel(142,168,8)}${twheel(188,168,8)}${twheel(242,168,8)}`
 };
-function tripScene(p){const svg=TSV[p.sv]||'',seen=new Map();const av=(p.av||[]).map(([c,x,y,w,m])=>{const id=tKid(c);if(!id||(seen.has(id)&&seen.get(id)!==c))return '';seen.set(id,c);return `<span class="sva" style="left:${x}%;top:${y}%;width:${w}%">${avatarSVG(id,m)}</span>`}).join('');
- const h=p.hot,fg=TSVF[p.sv];return `<div class="svsc"><svg viewBox="0 0 400 240" aria-hidden="true">${svg}</svg>${av}${fg?`<svg class="svfg" viewBox="0 0 400 240" aria-hidden="true">${fg}</svg>`:''}${h?`<button class="hot${ST.hd&&ST.hd.has(p)?' done':''}" style="left:${h.x}%;top:${h.y}%" aria-label="線索"></button><div class="hbub" hidden><b>${tn(h.zh)}</b><small>${tn(h.en)}</small></div>`:''}</div>`}
+/* 我們家的版本：家長在設定裡幫某一頁換上自己的插圖（例如 Gemini 畫了自家孩子的圖）。
+ 圖只存在這台裝置的 IndexedDB（照片太大放不進 localStorage），不會上傳雲端、不會進 repo。
+ 換了圖的頁面：整張用那張圖，不疊孩子頭像、不畫前景；線索 ✨ 照舊。 */
+const ART={u:{},db:null};
+const ARTN={letter:'任務信',plane:'飛機',zoo:'動物園',curry:'咖哩飯',park:'遊樂園',aso:'阿蘇',jigoku:'地獄谷',xmas:'聖誕樹',edamame:'毛豆',grumpy:'不開心哼哼',wander:'亂跑',castle:'熊本城',climb:'天守閣',dolphin:'海豚',train:'高千穗小火車',family:'回家'};
+function artDB(){return ART.db||(ART.db=new Promise((ok,no)=>{try{const r=indexedDB.open(KEY+'.art',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
+async function artLoad(){try{const db=await artDB();await new Promise(ok=>{const c=db.transaction('img').objectStore('img').openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return ok();if(ART.u[x.key])URL.revokeObjectURL(ART.u[x.key]);ART.u[x.key]=URL.createObjectURL(x.value);x.continue()};c.onerror=()=>ok()})}catch(e){}}
+async function artSet(sv,blob){const db=await artDB();await new Promise((ok,no)=>{const t=db.transaction('img','readwrite'),st=t.objectStore('img');blob?st.put(blob,sv):st.delete(sv);t.oncomplete=ok;t.onerror=()=>no(t.error)});
+ if(ART.u[sv])URL.revokeObjectURL(ART.u[sv]);if(blob)ART.u[sv]=URL.createObjectURL(blob);else delete ART.u[sv]}
+/* 選的圖裁成 5:3（置中）、縮成 1200×720 JPEG，大約 150～300KB */
+function artFit(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),img=new Image();img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};
+ img.onload=()=>{const W=1200,H=720,c=document.createElement('canvas');c.width=W;c.height=H;const r=Math.min(img.width/W,img.height/H),sw=W*r,sh=H*r;
+  c.getContext('2d').drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.85)};img.src=u})}
+artLoad();
+function tripScene(p){const cu=ART.u[p.sv];const svg=cu?`<image href="${cu}" width="400" height="240" preserveAspectRatio="xMidYMid slice"/>`:TSV[p.sv]||'',seen=new Map();const av=(cu?[]:p.av||[]).map(([c,x,y,w,m])=>{const id=tKid(c);if(!id||(seen.has(id)&&seen.get(id)!==c))return '';seen.set(id,c);return `<span class="sva" style="left:${x}%;top:${y}%;width:${w}%">${avatarSVG(id,m)}</span>`}).join('');
+ const h=p.hot,fg=cu?'':TSVF[p.sv];return `<div class="svsc"><svg viewBox="0 0 400 240" aria-hidden="true">${svg}</svg>${av}${fg?`<svg class="svfg" viewBox="0 0 400 240" aria-hidden="true">${fg}</svg>`:''}${h?`<button class="hot${ST.hd&&ST.hd.has(p)?' done':''}" style="left:${h.x}%;top:${h.y}%" aria-label="線索"></button><div class="hbub" hidden><b>${tn(h.zh)}</b><small>${tn(h.en)}</small></div>`:''}</div>`}
 
 function sceneHTML(s){return `<div class="sscene">${s.split(' ').filter(Boolean).map((t,i)=>t==='#cat'||t==='#eel'?`<span class="spet">${(t==='#cat'?catSVG:eelSVG)(t==='#cat'?2:1,{},'')}</span>`:`<span class="sem" style="animation-delay:${i*.15}s">${t}</span>`).join('')}</div>`}
 function openStory(bed){ST.bed=false;ST.pickBed=!!bed;ST.from=bed?'sleep':'hub';show('story');$('#stList').style.display='';$('#stRead').style.display='none';stBedUI();renderStoryList();loadExtraStories();bed?T('選一本睡前故事吧','Pick a bedtime story'):T('選一個故事吧！','Pick a story!')}
@@ -4009,6 +4024,9 @@ function renderSet(){const ids=KIDS();
  <div class="srow" style="margin-top:14px"><span>點點樂的爸媽照片</span>${S.faces.dad||S.faces.mom?'<button class="btn" id="fclr">清除照片</button>':''}</div>
  <div class="faces" style="margin-top:8px">${['dad','mom'].map(w=>`<label class="fpick"><span class="fimg">${S.faces[w]?`<img src="${S.faces[w]}" alt="">`:(w==='dad'?'爸':'媽')}</span>${w==='dad'?'選爸爸照片':'選媽媽照片'}<input type="file" accept="image/*" data-f="${w}"></label>`).join('')}</div>
  <p class="hint">選臉部置中的照片效果最好。照片只存在這台 iPad 上。</p>
+ <details class="artd"${ART.msg||Object.keys(ART.u).length?' open':''}><summary>繪本插圖：換成我們家的版本${Object.keys(ART.u).length?`（已換 ${Object.keys(ART.u).length} 張）`:''}</summary>
+ <div class="artl">${[...new Set(TRIPS.flatMap(t=>t.pages).filter(p=>p.sv).map(p=>p.sv))].map((sv,i)=>`<div class="arti"><span class="artt">${ART.u[sv]?`<img src="${ART.u[sv]}" alt="">`:'預設'}</span><b>${i+1}. ${ARTN[sv]||sv}</b><label class="btn">選圖片<input type="file" accept="image/*" data-art="${sv}"></label>${ART.u[sv]?`<button class="btn" data-artx="${sv}">換回預設</button>`:''}</div>`).join('')}</div>
+ ${ART.msg?`<p class="hint" id="artMsg" style="text-align:start;color:#1b7f8a">${ART.msg}</p>`:''}<p class="hint" style="text-align:start">可以用 Gemini 畫有自己孩子的插圖，換到對應的頁面。圖會裁成橫的 5:3，只存在這台裝置上，不會上傳；每台裝置要各自換一次。換了圖的頁面不再疊孩子頭像。</p></details>
  ${ids.map(id=>`<div class="srow" style="margin-top:14px"><span>${S.kids[id].name} 的寶藏島常出現在</span><select class="sel" data-tp="${id}"><option value="">隨機</option>${WL(id).filter(w=>w.k!=='fun').map(w=>`<option value="${w.k}"${(S.trPref||{})[id]===w.k?' selected':''}>${w.n}</option>`).join('')}</select></div>`).join('')}
  <p class="hint" style="text-align:start">選了某座島，寶箱大約每 10 天有 6 天會出現在那裡，適合用在想多練習的科目。</p>
  <div class="srow" style="margin-top:14px"><span>本週學習報告</span></div>${ids.map(reportHTML).join('')}
@@ -4033,11 +4051,12 @@ $('#setBody').addEventListener('click',e=>{const g=a=>e.target.closest(a);let b;
  if(b=g('[data-km]')){const [id,m]=b.dataset.km.split(':');S.kids[id].mode=m;save();renderSet();return e.stopPropagation()}
  if(b=g('[data-ka]')){const [id,a]=b.dataset.ka.split(':');S.kids[id].avatar=a;save();renderSet();return e.stopPropagation()}
  if(b=g('[data-kd]')){const id=b.dataset.kd;if(kdConfirm===id){kdConfirm='';delKid(id);save();renderSet();if(typeof syncNow==='function')syncNow()}else{kdConfirm=id;renderSet()}return e.stopPropagation()}},true);
-$('#setBody').onchange=e=>{const tp=e.target.closest('[data-tp]');if(tp){S.trPref=S.trPref||{};S.trPref[tp.dataset.tp]=tp.value;save();return}const i=e.target.closest('[data-f]');if(!i||!i.files||!i.files[0])return;const who=i.dataset.f,u=URL.createObjectURL(i.files[0]),img=new Image();
+$('#setBody').onchange=e=>{const ai=e.target.closest('[data-art]');if(ai){const f=ai.files&&ai.files[0];if(!f)return;ART.msg='處理中…';renderSet();artFit(f).then(b=>artSet(ai.dataset.art,b)).then(()=>{ART.msg=`「${ARTN[ai.dataset.art]||''}」換好了！打開繪本就看得到。`;renderSet()}).catch(()=>{ART.msg='這張圖存不進來，請換一張試試。';renderSet()});return}const tp=e.target.closest('[data-tp]');if(tp){S.trPref=S.trPref||{};S.trPref[tp.dataset.tp]=tp.value;save();return}const i=e.target.closest('[data-f]');if(!i||!i.files||!i.files[0])return;const who=i.dataset.f,u=URL.createObjectURL(i.files[0]),img=new Image();
  img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);
   try{S.faces[who]=c.toDataURL('image/jpeg',.82)}catch(er){}URL.revokeObjectURL(u);save();renderSet()};img.src=u};
 $('#setBody').onclick=e=>{const m=e.target.closest('[data-m]'),r=e.target.closest('[data-r]'),w=e.target.closest('#wipe'),fc=e.target.closest('#fclr');
  if(fc){S.faces={};save();renderSet();return}
+ const ax=e.target.closest('[data-artx]');if(ax){ART.msg='';artSet(ax.dataset.artx,null).then(renderSet).catch(()=>{});return}
  const vb=e.target.closest('[data-v]');if(vb){const [id,v]=vb.dataset.v.split(':');S.kids[id].voice=v;save();renderSet();v==='zh'?say(`${S.kids[id].name} 改成中文語音`,'zh-TW'):say(`${S.kids[id].name}'s voice is now English`,'en-US');return}
  const cp=e.target.closest('[data-cp]');if(cp){const k=S.kids[cp.dataset.cp];if(k.repick){k.repick=0;cpConfirm=''}else if(cpConfirm===cp.dataset.cp){k.repick=1;cpConfirm=''}else cpConfirm=cp.dataset.cp;save();renderSet();return}
  const tg=e.target.closest('[data-tg]');if(tg){const id=tg.dataset.tg;S.tgate=S.tgate||{};S.tgate[id]=tNeedGate(id)?0:1;save();renderSet();return}
