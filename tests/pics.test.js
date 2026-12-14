@@ -13,9 +13,10 @@ const srv = http.createServer((q, s) => {
   const f = path.join(root, u); if (!f.startsWith(root) || !fs.existsSync(f)) { s.writeHead(404); return s.end() }
   s.writeHead(200); fs.createReadStream(f).pipe(s);
 });
+const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'islandGame.v1';if(!localStorage.getItem(k)&&!sessionStorage.getItem('blank'))localStorage.setItem(k,JSON.stringify({minutes:10,kids:{alvin:{name:'Alvin',mode:'school',avatar:'boy',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0},lulu:{name:'LuLu',mode:'preschool',avatar:'girl',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0}}}))};/* 舊裝置：已經有 Alvin、LuLu（新裝置現在是空白開始） */
 (async () => {
   await new Promise(r => srv.listen(0, r)); const port = srv.address().port;
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' });
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' }); await ctx.addInitScript(LEGACY);
   const q = await ctx.newPage(); const errs = []; q.on('pageerror', e => errs.push(e.message));
   await q.goto(`http://localhost:${port}/index.html`); await q.waitForTimeout(400);
   await q.evaluate(() => { TT.enterKid('alvin'); TT.openColor() }); await q.waitForTimeout(300);
