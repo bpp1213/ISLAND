@@ -18,7 +18,7 @@ const OLD = { minutes: 15, voice: 'en', kids: {
   alvin: { name: 'Alvin', pet: 'dog', stars: 40, earned: 120, best: {}, owned: [], date: '', left: 0, art: [{ id: 1, p: 'cat2', f: {} }] },
   lulu: { name: 'LuLu', pet: 'cat', stars: 12, earned: 30, best: {}, owned: [], date: '', left: 0 } } };
 
-const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'islandGame.v1';if(!localStorage.getItem(k)&&!sessionStorage.getItem('blank'))localStorage.setItem(k,JSON.stringify({minutes:10,kids:{alvin:{name:'Alvin',mode:'school',avatar:'boy',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0},lulu:{name:'LuLu',mode:'preschool',avatar:'girl',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0}}}))};/* 舊裝置：已經有 Alvin、LuLu（新裝置現在是空白開始） */
+const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'islandGame.v1';if(!localStorage.getItem(k)&&!sessionStorage.getItem('blank'))localStorage.getItem('islandGame.cloud')||localStorage.setItem('islandGame.cloud',JSON.stringify({prevUid:'legacy-test'}));localStorage.setItem(k,JSON.stringify({minutes:10,kids:{alvin:{name:'Alvin',mode:'school',avatar:'boy',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0},lulu:{name:'LuLu',mode:'preschool',avatar:'girl',pet:null,stars:0,earned:0,best:{},owned:[],date:'',left:0}}}))};/* 舊裝置：已經有 Alvin、LuLu（新裝置現在是空白開始） */
 (async () => {
   await new Promise(r => srv.listen(0, r)); const URL0 = `http://localhost:${srv.address().port}/index.html`;
   const b = await chromium.launch(); const errs = [];
@@ -288,6 +288,38 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
     r = await ev(p, () => ({ on: TT.cloudOn(), ask: !!document.querySelector('#clKeep'), sb: TT.CL.sb, moved: TT.CL.moved }));
     check('第一次登入新帳號：不跳換帳號提示，直接把進度帶上新專案', r.on && !r.ask && r.sb === NEWSB && !r.moved && posted && Object.keys(posted.data.kids).join() === 'alvin,lulu', { r, posted: !!posted });
     await c10.close();
+  }
+
+  console.log('11. 舊版留下的空白 Alvin／LuLu（別的家庭的裝置）');
+  {
+    const OLDDEF = JSON.stringify({ minutes: 10, kids: { alvin: { name: 'Alvin', mode: 'school', avatar: 'boy', pet: null, stars: 0, earned: 0, best: {}, owned: [], date: '2026-12-01', left: 600 }, lulu: { name: 'LuLu', mode: 'preschool', avatar: 'girl', pet: null, stars: 0, earned: 0, best: {}, owned: [], date: '2026-12-01', left: 600 } } });
+    const c11 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+    await c11.addInitScript(s => { if (!sessionStorage.getItem('s11')) { localStorage.setItem('islandGame.v1', s); sessionStorage.setItem('s11', 1) } }, OLDDEF);
+    p = await c11.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(400);
+    r = await ev(p, () => ({ n: TT.KIDS().length, welcome: !!document.querySelector('#wAdd') }));
+    check('沒登入過、只有空白的 Alvin／LuLu → 自動清成新裝置（歡迎卡）', r.n === 0 && r.welcome, r);
+    await c11.close();
+    // 有進度的不會被清
+    const c12 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+    await c12.addInitScript(s => { if (!sessionStorage.getItem('s12')) { const o = JSON.parse(s); o.kids.lulu.pet = 'cat'; localStorage.setItem('islandGame.v1', JSON.stringify(o)); sessionStorage.setItem('s12', 1) } }, OLDDEF);
+    p = await c12.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(400);
+    check('有一個孩子有寵物 → 不清', (await ev(p, () => TT.KIDS().length)) === 2);
+    await c12.close();
+    // 已經用舊版畫面登入（還沒更新）→ 登入別人的帳號：不跳提示、直接換成雲端上的孩子
+    const c13 = await b.newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: 'block' });
+    await c13.addInitScript(() => { sessionStorage.setItem('blank', '1') });
+    await c13.route('https://sashmyptaejdqwewvebi.supabase.co/**', async rt => { const q = rt.request(), u = new URL(q.url()); const J = (o, st = 200) => rt.fulfill({ status: st, contentType: 'application/json', body: JSON.stringify(o) });
+      if (u.pathname === '/auth/v1/token') return J({ access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'wang', email: 'wang@x.tw' } });
+      if (u.pathname === '/rest/v1/family_state') return q.method() === 'GET' ? J([{ data: { kids: { k1: { name: '小明', mode: 'school', avatar: 'boy', pet: null, stars: 0, earned: 0, best: {}, owned: [], date: '', left: 0 } } }, rev: 1 }]) : J([{}]);
+      if (u.pathname.startsWith('/rest/v1/rpc/')) return J(false);
+      return J({}, 404) });
+    p = await c13.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(300);
+    await ev(p, s => { const o = JSON.parse(s); for (const id in o.kids) TT.S.kids[id] = o.kids[id] }, OLDDEF);
+    await ev(p, () => { TT.renderSet(); TT.openMod('set') });
+    await p.fill('#clEmail', 'wang@x.tw'); await p.fill('#clPw', 'secret12'); await click(p, '#clLogin'); await p.waitForTimeout(700);
+    r = await ev(p, () => ({ ask: !!document.querySelector('#clKeep'), names: TT.KIDS().map(id => TT.S.kids[id].name), on: TT.cloudOn() }));
+    check('畫面上只有空白 Alvin／LuLu 時登入：不跳提示、換成自己帳號的孩子', !r.ask && r.on && r.names.join() === '小明', r);
+    await c13.close();
   }
 
   check('沒有頁面錯誤', !errs.length, errs);
