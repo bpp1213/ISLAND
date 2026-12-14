@@ -1057,8 +1057,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 
 <script>
 /* 雲端同步設定：Supabase → Project Settings → API（Data API）。只填 Project URL 和 anon／publishable key，絕對不要填 service_role／secret key。 */
-window.ISLAND_SB_URL='https://udnlqtlnbisvqopwbzqx.supabase.co';
-window.ISLAND_SB_KEY='sb_publishable_6pAqoaJSKW9goVNKUSiFrA_R9INGSEX';
+window.ISLAND_SB_URL='https://sashmyptaejdqwewvebi.supabase.co';
+window.ISLAND_SB_KEY='sb_publishable_Kw2pEjxJIVgaCXR6l04vKw_r3ddwejm';
 </script>
 <script>
 {
@@ -4202,6 +4202,9 @@ $('#passTabs').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;pa
 const SB_URL=(window.ISLAND_SB_URL||'').trim().replace(/\/+$/,'').replace(/\/(rest|auth)\/v1$/,''),SB_KEY=window.ISLAND_SB_KEY||'';
 const CK='islandGame.cloud'+(BETA?'.beta':'');
 let CL={};try{CL=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+/* 雲端搬家：舊版沒記錄伺服器位址，當作舊專案。換到新專案時清掉舊的登入，第一次登入新帳號自動把這台的進度帶過去 */
+{const OLD_SB='https://udnlqtlnbisvqopwbzqx.supabase.co',was=CL.sb||(CL.rt||CL.uid||CL.prevUid?OLD_SB:'');
+ if(was&&SB_URL&&was!==SB_URL){CL={moved:1,email:CL.email||''};try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}}}
 const clSave=()=>{try{localStorage.setItem(CK,JSON.stringify(CL))}catch(e){}};
 const cloudOn=()=>!BETA&&!!(SB_URL&&SB_KEY&&CL.rt);
 const jstr=JSON.stringify,cjs=v=>jstr(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,y)=>(o[y]=x[y],o),{}):x),same=(a,b)=>cjs(a)===cjs(b);
@@ -4209,7 +4212,7 @@ const strip=s=>{const o=JSON.parse(jstr(s));delete o.faces;return o};
 async function sbFetch(path,o={}){const h={apikey:SB_KEY,'Content-Type':'application/json',...(o.headers||{})};if(o.auth!==false&&CL.at)h.Authorization='Bearer '+CL.at;
  const r=await fetch(SB_URL+path,{method:o.method||'GET',headers:h,body:o.body?jstr(o.body):undefined,cache:'no-store'});let j=null;try{j=await r.json()}catch(e){}
  if(!r.ok){const e=new Error((j&&(j.error_description||j.msg||j.message||j.error))||('HTTP '+r.status));e.status=r.status;throw e}return j}
-function setSess(j){CL.at=j.access_token;CL.rt=j.refresh_token;CL.exp=Date.now()+(j.expires_in||3600)*1000;if(j.user){CL.uid=j.user.id;CL.email=j.user.email}clSave()}
+function setSess(j){CL.sb=SB_URL;CL.at=j.access_token;CL.rt=j.refresh_token;CL.exp=Date.now()+(j.expires_in||3600)*1000;if(j.user){CL.uid=j.user.id;CL.email=j.user.email}clSave()}
 async function sbToken(){if(CL.at&&Date.now()<CL.exp-60e3)return;
  try{setSess(await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:CL.rt},auth:false}))}
  catch(e){if(e.status===400||e.status===401){CL.at=CL.rt=null;clSave();e.status=401}throw e}}
@@ -4281,7 +4284,7 @@ function applyState(m){const faces=S.faces;m=JSON.parse(jstr(m));/* 複製一份
  S.faces=faces||{};migKids(S);try{localStorage.setItem(KEY,jstr(S))}catch(e){}}
 
 /* sync loop */
-let syncing=false,syncAgain=false,syncT=0,CS=cloudOn()?'ok':'';
+let syncing=false,syncAgain=false,syncT=0,CS=cloudOn()?'ok':CL.moved?'login':'';
 function setCS(s){CS=s;const el=$('#cloudS');if(!el)return;el.textContent=cloudOn()||s==='login'?({ok:'☁️ 已同步',sync:'☁️ 同步中…',off:'☁️ 離線，連上網路後會自動同步',login:'☁️ 請家長重新登入'}[s]||''):'';el.className='cloudS '+s}
 function cloudDirty(){if(!cloudOn()||syncT)return;syncT=setTimeout(()=>{syncT=0;syncNow()},5000)}
 async function syncNow(){if(!cloudOn())return;if(syncing){syncAgain=true;return}syncing=true;clearTimeout(syncT);syncT=0;setCS('sync');let changed=false;
@@ -4305,7 +4308,7 @@ const BAK=KEY+'.bak';let CLP=null;
 const clBak=()=>{try{return JSON.parse(localStorage.getItem(BAK))}catch(e){return null}};
 async function cloudLogin(email,pw){const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},auth:false});
  const nu=j.user&&j.user.id,prev=CL.uid||CL.prevUid;
- if(nu&&prev!==nu&&KIDS().length){CLP=j;return 'ask'}
+ if(nu&&prev!==nu&&KIDS().length&&!CL.moved){CLP=j;return 'ask'}
  await cloudUse(j,'keep')}
 async function cloudUse(j,how){CLP=null;const nu=j.user&&j.user.id;
  if(how==='fresh'){try{localStorage.setItem(BAK,jstr({at:Date.now(),uid:CL.uid||CL.prevUid||'',email:CL.email||'',s:S}))}catch(e){throw new Error('備份失敗，空間不夠')}
@@ -4345,9 +4348,9 @@ function cloudHTML(){if(BETA)return '<div class="srow"><span>雲端同步</span>
  <input class="tin" id="suEmail" type="email" autocomplete="username" placeholder="Email（會收到確認信）"><input class="tin" id="suPw" type="password" autocomplete="new-password" placeholder="設定密碼（至少 8 個字）">
  <input class="tin" id="suPw2" type="password" autocomplete="new-password" placeholder="再輸入一次密碼"><input class="tin" id="suCode" autocapitalize="characters" autocomplete="off" placeholder="邀請碼">
  <button class="btn" id="suGo">申請帳號</button><p class="hint" id="clMsg" style="text-align:start"></p><button class="cllink" id="clSignB">已經有帳號？回到登入</button></div>`;
- if(!CL.rt)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b><p class="hint" style="text-align:start">登入後，每台 iPad／手機上孩子們的進度都會一樣。每台裝置只要登入一次。</p>
+ if(!CL.rt)return `<div class="cloudbox"><b>雲端同步（家庭帳號）</b><p class="hint" style="text-align:start">${CL.moved?'☁️ 雲端換到新的伺服器了：請用<b>新的家庭帳號</b>登入一次，這台的進度會自動帶過去。':'登入後，每台 iPad／手機上孩子們的進度都會一樣。每台裝置只要登入一次。'}</p>
  <input class="tin" id="clEmail" type="email" autocomplete="username" placeholder="Email" value="${hx(clPre||CL.email||'')}"><input class="tin" id="clPw" type="password" autocomplete="current-password" placeholder="密碼">
- <button class="btn" id="clLogin">登入並同步</button><p class="hint" id="clMsg" style="text-align:start">${CS==='login'?'登入已過期，請重新登入。':''}</p>${CS==='login'?'':'<button class="cllink" id="clSignT">還沒有帳號？用邀請碼申請</button>'}</div>`;
+ <button class="btn" id="clLogin">登入並同步</button><p class="hint" id="clMsg" style="text-align:start">${CS==='login'&&!CL.moved?'登入已過期，請重新登入。':''}</p>${CS==='login'?'':'<button class="cllink" id="clSignT">還沒有帳號？用邀請碼申請</button>'}</div>`;
  const t=CL.last?new Date(CL.last):null;
  return `<div class="cloudbox"><b>雲端同步</b><p class="hint" style="text-align:start">已登入 ${CL.email||''}${t?`　上次同步 ${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:''}</p>
  <div class="clrow"><button class="btn" id="clSync">立即同步</button><button class="btn warn" id="clOut">登出這台裝置</button></div><p class="hint" id="clMsg" style="text-align:start"></p></div>${ivHTML()}`}

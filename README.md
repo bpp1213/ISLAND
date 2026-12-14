@@ -6,6 +6,9 @@
 
 設定好之後，每台 iPad／手機登入同一個家庭帳號，兩個孩子的星星、寵物、關卡、護照和遊戲時間都會一樣。
 
+> **新專案的設定順序**：① `schema.sql` → ② 後台 Add user 建好**你自己**的家庭帳號 → ③ `invite.sql`（之後 Add user 會被擋）→ ④ `invite_admin.sql`（把你的 Email 填進管理員那一行）→ ⑤ Authentication 設定（申請、確認信、URL）。
+> 闖關小島要用**自己專屬**的 Supabase 專案，不要跟其他 App 共用（帳號、寄信設定、Site URL 都是整個專案共用的）。
+
 ### 1. 建立資料表
 Supabase 後台 → **SQL Editor** → 貼上 [`supabase/schema.sql`](supabase/schema.sql) 整份內容 → **Run**。
 
