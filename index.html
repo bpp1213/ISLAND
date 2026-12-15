@@ -540,8 +540,9 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .pfpond{position:absolute;right:2%;bottom:2%;width:42%;aspect-ratio:4/3;z-index:4}
 @media (orientation:portrait){.pfhouse{width:40%}.pfpond{width:66%}}
 .pfhouse svg,.pfpond svg{width:100%;height:100%;display:block;overflow:visible}
-.pfield .lot{border:4px dashed rgba(74,46,27,.35);border-radius:20px;display:grid;place-items:center;text-align:center;font-weight:900;color:#5d4a2e;background:rgba(255,255,255,.3);font-size:clamp(13px,1.8vw,18px);cursor:pointer}
+.pfield .lot{display:grid;place-items:center;text-align:center;font-weight:900;color:#5a3d1e;background:url(art/lot-dirt.webp) center/contain no-repeat;font-size:clamp(13px,1.8vw,18px);cursor:pointer}
 .pfhouse.lot{top:14%;aspect-ratio:1.2}
+.lsign{display:inline-block;background:url(art/lot-board.webp) center/100% 100% no-repeat;padding:.55em 1em .6em;line-height:1.1;color:#5a3d1e}
 .pfhouse.built,.pfpond.built{animation:pop .6s}
 .pz{position:absolute;width:var(--ps);aspect-ratio:1;transform:translate(-50%,-94%);cursor:pointer}
 .pz .pzf{width:100%;height:100%;transition:opacity .3s,transform .3s}
@@ -699,6 +700,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 #market{background:linear-gradient(#fff3d6,#e9f9e4 70%)}
 .mbtn{background:linear-gradient(#ffb36b,#f2702e);color:#fff;border-radius:22px;padding:14px;font-size:24px;font-weight:900;box-shadow:0 6px 0 #b24f17;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
 .mbtn small{font-size:17px;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 10px}
+.mtop{display:flex;align-items:center;gap:12px;margin:8px 0}.mkban{height:clamp(90px,14vh,130px);width:auto;flex:none}.mtop .mnews{flex:1;min-width:0;margin:0}
+@media (orientation:portrait){.mtop{flex-direction:column;align-items:stretch;gap:6px}.mkban{height:auto;width:100%;max-width:440px;align-self:center}}
 .mnews{margin:12px 0;background:#fff3c4;border:4px solid #f5b021;border-radius:22px;padding:10px 16px;font-size:clamp(17px,2.2vw,22px);display:flex;gap:10px;align-items:center;text-align:start;width:100%}
 .mnews b{margin-inline-end:8px;color:#c2410c;white-space:nowrap}.mn-ic{font-size:28px}
 .msec{grid-column:1/-1;font-size:22px;font-weight:900;margin-top:6px}
@@ -785,7 +788,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .rslot{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);background:none;padding:0;touch-action:none}
 .rslot svg{width:100%;height:100%;display:block;overflow:visible}
 .rslot.empty{display:flex;align-items:center;justify-content:center}
-.rslot.empty span{width:58%;aspect-ratio:1;border:3px dashed #4a2e1b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,4vw,40px);font-weight:900;color:#4a2e1b;background:rgba(255,255,255,.45);opacity:.6}
+.rslot.empty span{width:92%;aspect-ratio:400/209;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,4vw,40px);font-weight:900;color:#7a5424;background:url(art/lot-hay.webp) center/contain no-repeat;text-shadow:0 0 6px #fff8dc,0 0 2px #fff8dc}
 .rwalk{display:block;width:100%;height:100%;animation:rWalk 9s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
 .rslot.hive .rwalk{animation:none}
 @keyframes rWalk{0%,100%{transform:translateX(0)}20%{transform:translateX(-10%) translateY(-2%)}25%{transform:translateX(-10%)}55%{transform:translateX(8%) translateY(-2%)}60%{transform:translateX(8%)}}
@@ -1058,7 +1061,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <section class="scr" id="market">
   <div class="top"><button class="ib" id="mkBack" aria-label="回農場"></button><div class="ftitle"><span class="rem">🏪 菜</span>市場</div><div class="wallet fwal" id="mWal"></div></div>
   <div class="ttabs"></div>
-  <button class="mnews" id="mNews"></button>
+  <div class="mtop"><img class="mkban" src="art/mk-banner.webp" alt=""><button class="mnews" id="mNews"></button></div>
   <div class="mgrid" id="mGrid"></div>
   <div class="mfoot"><span id="mNext"></span><span class="mex">金幣不夠嗎？<button class="btn" id="mEx"></button></span></div>
 </section>
@@ -1415,18 +1418,7 @@ const PET=(()=>{
   ${hl('M56 68Q62 52 80 45')}${face(96,108,m)}${nose(103)}
   <path d="M46 104h-14M46 112l-13 4M154 104h14M154 112l13 4" ${S3}/>
   ${nk?'':collar(128)+`<circle cx="100" cy="141" r="7" fill="#ffd23f" ${S3}/><path d="M96 142h8" ${S3}/>`}`},
- dog:{a:{top:40,eye:96,neck:128,ear:[128,56]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#ffd49c','#e8924a')}</defs>
-  <path d="M62 170C34 172 28 142 46 132C60 126 70 140 60 148C54 152 48 146 52 140" fill="none" stroke="${B}" stroke-width="21" stroke-linecap="round"/>
-  <path d="M62 170C34 172 28 142 46 132C60 126 70 140 60 148C54 152 48 146 52 140" fill="none" stroke="url(#g${u})" stroke-width="12" stroke-linecap="round"/>
-  <path d="M46 150C40 144 44 136 50 136" fill="none" stroke="#fff3e0" stroke-width="4" stroke-linecap="round"/>
-  ${seat('g'+u,'#fff3e0')}${cl?cl.a+cl.b:arms('g'+u)}
-  <path d="M50 74L54 28L90 50Z" fill="url(#g${u})" ${S5}/><path d="M150 74L146 28L110 50Z" fill="url(#g${u})" ${S5}/>
-  <path d="M58 62L60 42L76 53Z" fill="#fff3e0"/><path d="M142 62L140 42L124 53Z" fill="#fff3e0"/>
-  <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/>
-  <path d="M45 100C50 124 74 131 100 131C126 131 150 124 155 100C144 108 132 108 124 101C118 112 108 116 100 116C92 116 82 112 76 101C68 108 56 108 45 100Z" fill="#fff3e0"/>
-  <ellipse cx="76" cy="78" rx="6" ry="4" fill="#fff3e0"/><ellipse cx="124" cy="78" rx="6" ry="4" fill="#fff3e0"/>
-  ${hl('M56 68Q62 52 80 45')}${face(96,109,m)}<ellipse cx="100" cy="104" rx="6.5" ry="5" fill="#3d2314"/><circle cx="98" cy="102.5" r="1.6" fill="#fff"/>
-  ${nk?'':collar(128)+`<g transform="translate(100 142)"><path d="M-7-3h14M-7 3h14" stroke="${B}" stroke-width="9" stroke-linecap="round"/>${[[-9,-3],[-9,3],[9,-3],[9,3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${B}"/>`).join('')}<rect x="-9" y="-3" width="18" height="6" fill="#f6f6f6"/>${[[-9,-3],[-9,3],[9,-3],[9,3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#f6f6f6"/>`).join('')}</g>`}`},
+ dog:{a:{top:36,eye:74,neck:112,ear:[128,42]},draw:(m,u,nk,cl)=>`<image href="art/pet-dog-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="29.3" y="16" width="124" height="172"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(142,40):m==='hungry'?drop(150,46):''}`},
  rabbit:{a:{top:44,eye:98,neck:130,ear:[124,58]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#ffffff','#f1e2d6')}${grad('c'+u,'#ffb36b','#f07a2c')}</defs>
   <circle cx="146" cy="172" r="12" fill="#fff" ${S5}/>${seat('g'+u,'#fffaf6')}${cl?cl.a:''}
   <path d="M80 52C72 22 74 4 87 4C100 6 97 32 93 54Z" fill="url(#g${u})" ${S5}/><path d="M83 46C78 24 80 13 87 13C93 15 91 34 89 48Z" fill="#ffc2cc"/>
@@ -1521,39 +1513,16 @@ function eelSVG(st, w, mode) {
   cfg.forEach((c, i) => {
     const baseY = +sandY(c.x).toFixed(1);
     const h = sl ? 22 : hu ? c.h * 0.58 : c.h;
-    const fillCol = c.spot ? '#fffdf8' : '#ff9b42';
-    const X = [c.x, c.x - 14 * c.dir, c.x + 18 * c.dir, c.x + 4 * c.dir];
-    const Y = [baseY, baseY - h * 0.38, baseY - h * 0.72, baseY - h];
+    holes += `<ellipse cx="${c.x}" cy="${baseY}" rx="16.5" ry="6" fill="#a07a48" stroke="#8a6a40" stroke-width="1.5" opacity=".75"/><ellipse cx="${c.x}" cy="${baseY + .6}" rx="11" ry="3.4" fill="#4a2e1b" opacity=".55"/>`;
+    rims += `<path d="M${c.x - 17.5} ${baseY} Q${c.x} ${baseY + 8.5} ${c.x + 17.5} ${baseY}" fill="#f3dca0" stroke="#c9a66a" stroke-width="2" stroke-linecap="round"/>`;
 
-    holes += `<ellipse cx="${c.x}" cy="${baseY}" rx="16.5" ry="6" fill="#7a4e1d" stroke="#4a2e1b" stroke-width="2.6"/><ellipse cx="${c.x}" cy="${baseY + .6}" rx="11" ry="3.4" fill="#4a2e1b" opacity=".55"/>`;
-    rims += `<path d="M${c.x - 17.5} ${baseY} Q${c.x} ${baseY + 8.5} ${c.x + 17.5} ${baseY}" fill="#fbe2a6" stroke="#4a2e1b" stroke-width="3" stroke-linecap="round"/>`;
-
-    let deco = '';
-    if (!sl) {
-      [0.24, 0.42, 0.60, 0.76].forEach(t => {
-        const cx = bez(...X, t), cy = bez(...Y, t);
-        deco += c.spot
-          ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.6" fill="#2c3e50"/>`
-          : `<path d="M${(cx - 6.5).toFixed(1)} ${cy.toFixed(1)}h13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`;
-      });
-    }
-
-    const hx = X[3] + 5 * c.dir, hy = Y[3];
-    const eyeX = hx + 4 * c.dir;
-    const pathD = `M${X[0]} ${Y[0] + 18} L${X[0]} ${Y[0]} C${X[1]} ${Y[1]} ${X[2]} ${Y[2]} ${X[3]} ${Y[3]}`;
-
-    const bodySvg = `
-      <path d="${pathD}" stroke="#4a2e1b" stroke-width="21" fill="none" stroke-linecap="round"/>
-      <path d="${pathD}" stroke="${fillCol}" stroke-width="14" fill="none" stroke-linecap="round"/>
-      ${deco}
-      <ellipse cx="${hx}" cy="${hy}" rx="13" ry="10.5" fill="${fillCol}" stroke="#4a2e1b" stroke-width="3.5"/>
-      <ellipse cx="${hx + 2 * c.dir}" cy="${hy + 3.5}" rx="3.2" ry="2" fill="#ff8fa3" opacity="0.8"/>
-      ${sl
-        ? `<path d="M${eyeX - 3} ${hy} q3 3 6 0" stroke="#4a2e1b" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-        : `<circle cx="${eyeX}" cy="${hy - 1.5}" r="3.2" fill="#3d2314"/><circle cx="${eyeX + 1}" cy="${hy - 2.6}" r="1.2" fill="#fff"/>`
-      }
-      ${!sl && c.main && w.head && EH[w.head] ? EH[w.head==='sprout'&&w.sp>1?'sprout'+w.sp:w.head](hx, hy - 10) : ''}
-    `;
+    const sp = c.spot, nm = sl ? (sp ? 'ws' : 'os') : (sp ? 'w' : 'o');
+    const [Hh, rat, bx, fx, fy] = sl ? [50, .867, .2, .72, .35] : [h + 26, .407, .48, .73, .07];
+    const W = Hh * rat, bot = baseY + (sl ? 16 : 18), top = bot - Hh;
+    const hx = c.x + c.dir * (fx - bx) * W, hy = top + fy * Hh;
+    const im = `<image href="art/pet-eel-${nm}.webp" x="${(c.x - bx * W).toFixed(1)}" y="${top.toFixed(1)}" width="${W.toFixed(1)}" height="${Hh.toFixed(1)}"/>`;
+    const bodySvg = `${c.dir < 0 ? `<g transform="translate(${2 * c.x} 0) scale(-1 1)">${im}</g>` : im}
+      ${!sl && c.main && w.head && EH[w.head] ? EH[w.head==='sprout'&&w.sp>1?'sprout'+w.sp:w.head](hx, hy - 10) : ''}`;
 
     eels += `<g class="eel-unit eel-u${i}">${bodySvg}</g>`;
   });
@@ -1567,13 +1536,12 @@ function eelSVG(st, w, mode) {
       <circle cx="28" cy="44" r="5"/><circle cx="38" cy="24" r="3"/>
       <circle cx="168" cy="54" r="4.5"/><circle cx="176" cy="34" r="2.5"/>
     </g>
-    ${w.left ? EA[w.left] || '' : `<path d="M18 174 Q12 154 20 138 M26 174 Q32 158 25 144" stroke="#4a2e1b" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M18 174 Q12 154 20 138 M26 174 Q32 158 25 144" stroke="#3fb56a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 174 Q12 154 20 138 M26 174 Q32 158 25 144" stroke="#63d07a" stroke-width="2" fill="none" stroke-linecap="round"/>`}
-    <path d="M0 172 Q50 162 100 172 T200 170 V200 H0 Z" fill="#f5d794" stroke="#4a2e1b" stroke-width="3.5"/>
+    ${w.left ? EA[w.left] || '' : ''}
+    <image href="art/pet-eel-sand.webp" x="-6" y="150" width="212" height="52" preserveAspectRatio="none"/>
     ${holes}
     <g clip-path="url(#${uid})"><g class="petg eels">${eels}</g></g>
     ${rims}
-    <path d="M0 184 Q60 176 120 184 T200 182 V200 H0 Z" fill="#e8c274"/>
-    ${w.right ? EA[w.right] || '' : `<path d="M180 181 l2.5 5 5.5 0.8 -4 3.8 1 5.4 -5 -2.6 -5 2.6 1 -5.4 -4 -3.8 5.5 -0.8 z" fill="url(#ga-or)" stroke="#4a2e1b" stroke-width="2.4" stroke-linejoin="round"/>`}
+    ${w.right ? EA[w.right] || '' : ''}
     ${sl ? '<text x="126" y="46" font-size="28" font-weight="800" fill="#fff" stroke="#4a2e1b" stroke-width="1">Z z</text>' : ''}
     ${hu ? '<g><ellipse cx="158" cy="36" rx="25" ry="17" fill="#fff" stroke="#4a2e1b" stroke-width="2.5"/><circle cx="138" cy="57" r="4.5" fill="#fff" stroke="#4a2e1b" stroke-width="2"/><text x="158" y="43" font-size="21" text-anchor="middle">🦐</text></g>' : ''}
   </svg>`;
@@ -3681,7 +3649,7 @@ function renderPFarm(){const k=K(),f=FA(),pk=PFK(),y=k.yard||[],st=stageOf(k),{l
  const tip=!left.length?'所有的動物都是你的好朋友了！':st<3?`${PETN[k.pet]}再拿 ${GROW[3]-grown(k)} 顆星星長到最大，就能領養新朋友！`:'長到最大了！可以領養一隻新朋友囉！';
  const card=(key,T0,e,nm,art)=>{const lv=pk[key],nx=T0[lv+1];return `<div class="pfc"><div class="pfa">${art(nx?lv+1:lv)}${nx&&lv?'<span class="pfnx">下一級</span>':''}</div><div class="pfi"><b>${e} ${lv?T0[lv].n:nm}</b><small>${lv?`等級 ${lv} / 4`:'還沒蓋'}</small>${nx?`<button class="btn main${f.c<nx.p?' poor':''}" data-pfb="${key}">${lv?'升級成':'蓋'}${nx.n}<span class="pfp">${FM.coin}${nx.p}</span></button>`:'<span class="pfmax">已經是最高級了！</span>'}</div></div>`};
  $('#townPF').innerHTML=`<div class="pfh"><h3>🏡 寵物農場 <small>${y.length+1} 隻</small></h3>${can?'<button class="btn bgo" id="adoptBtn">＋ 領養新寵物</button>':''}</div>
- <div class="pfield" id="pfField"><div class="pfhouse${pk.h?'':' lot'}" id="pfHouse">${pk.h?houseSVG(pk.h):'<span>🪧 小屋空地</span>'}</div><div class="pfpond${pk.w?'':' lot'}" id="pfPond">${pk.w?pondSVG(pk.w):'<span>🪧 水池空地</span>'}</div>${Object.keys(PFT).map(k=>pk[k]?`<div class="pftoy" id="${PFT[k].id}">${TOYART[k]()}</div>`:'').join('')}</div>
+ <div class="pfield" id="pfField"><div class="pfhouse${pk.h?'':' lot'}" id="pfHouse">${pk.h?houseSVG(pk.h):'<span class="lsign">小屋空地</span>'}</div><div class="pfpond${pk.w?'':' lot'}" id="pfPond">${pk.w?pondSVG(pk.w):'<span class="lsign">水池空地</span>'}</div>${Object.keys(PFT).map(k=>pk[k]?`<div class="pftoy" id="${PFT[k].id}">${TOYART[k]()}</div>`:'').join('')}</div>
  <p class="pft">${tip}</p><div class="pfshop">${card('h',PFH,'🏠','小屋',houseSVG)}${card('w',PFW,'💧','水池',pondSVG)}${Object.keys(PFT).map(k=>{const o=PFT[k];return `<div class="pfc"><div class="pfa">${TOYART[k]()}</div><div class="pfi"><b>${o.e} ${o.n}</b><small>${pk[k]?'蓋好了，動物會自己去玩':'遊樂設施'}</small>${pk[k]?'<span class="pfmax">已經蓋好了！</span>':`<button class="btn main${f.c<o.p?' poor':''}" data-pfb="${k}">蓋${o.n}<span class="pfp">${FM.coin}${o.p}</span></button>`}</div></div>`}).join('')}</div>`;
  requestAnimationFrame(()=>pfStart())}
 /* geometry: element-local svg coords -> field % */
