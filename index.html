@@ -613,7 +613,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .pftoy.spin .tread{animation:tread .5s linear infinite}.pftoy.spin .spk{animation:spk 1.2s linear infinite}
 .pftoy.spin.fast .tread{animation-duration:.25s}.pftoy.spin.fast .spk{animation-duration:.6s}
 @keyframes tread{to{stroke-dashoffset:-24}}@keyframes spk{to{transform:rotate(360deg)}}
-.mat{transform-origin:100px 60px}.pftoy.boing .mat{animation:boing .3s ease-out}@keyframes boing{40%{transform:scale(.95,.7)}}
+.mat{transform-origin:100px 46px}.pftoy.boing .mat{animation:boing .3s ease-out}@keyframes boing{40%{transform:scale(1.02,.9)}}
 .pz.flip .pzw{animation:pflip .78s ease-in-out}@keyframes pflip{to{transform:rotate(360deg)}}
 .pzs{width:100%;height:100%;position:relative}
 .pz.fly .pzs{animation:sway 1.5s ease-in-out infinite;transform-origin:50% -40%}
@@ -3139,7 +3139,7 @@ const CROPK=Object.keys(CROPS);
 const FSTG=[0,.08,.2,.4,.65,1];
 const FM=(()=>{const B='#4a2e1b',S=`stroke="${B}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
  const leaf=(x,y,a,s=1,f='url(#f-lf)')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C-9-6-9-20 0-28C9-20 9-6 0 0Z" fill="${f}" ${S}/><path d="M0-3V-22" stroke="#2f8a45" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
- const soil=w=>`<rect x="6" y="56" width="88" height="38" rx="12" fill="url(#f-soil${w?'w':''})" ${S}/><path d="M16 70h20M46 66h14M68 72h18M24 82h16M54 84h22" stroke="${w?'#3d2412':'#5e3819'}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`;
+ const soil=w=>`<image href="art/soil-${w?'wet':'dry'}.webp" x="2" y="50" width="96" height="44"/>`;
  const spark=(x,y,s=1)=>`<path class="fspark" transform="translate(${x} ${y}) scale(${s})" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="#fff59d" stroke="${B}" stroke-width="1.6" stroke-linejoin="round"/>`;
  const drop=(x,y)=>`<path d="M${x} ${y}q-5 8 0 11q5-3 0-11z" fill="#aee0ff" stroke="#3b8fe0" stroke-width="1.8"/>`;
  const stem=h=>`<path d="M50 66V${66-h}" stroke="${B}" stroke-width="6.5" stroke-linecap="round"/><path d="M50 66V${66-h}" stroke="#4fb35a" stroke-width="3" stroke-linecap="round"/>`;
@@ -3600,244 +3600,32 @@ const PFW=[null,{n:'小水池',p:100},{n:'漂亮的池塘',p:180},{n:'噴水池'
 const PFK=()=>{const f=FA();if(!f.pk||typeof f.pk!=='object')f.pk={};const c=v=>Math.max(0,Math.min(4,nz(v)|0));f.pk.h=c(f.pk.h);f.pk.w=c(f.pk.w);for(const t of ['p','s','k','r','g','b'])f.pk[t]=f.pk[t]?1:0;return f.pk};
 const HB='stroke="#4a2e1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',HB2='stroke="#4a2e1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 /* anchors in svg units: house 200x200, pond 240x180 */
-const HA=[null,{door:[100,186],top:[100,58],win:[64,142,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[79,186],top:[79,64],win:[145,131,8]},{door:[77,189],top:[104,44],win:[128,117,5]}];
-const PA=[null,{w:[120,122,60,28]},{w:[120,116,96,46],eel:[186,104]},{w:[120,126,88,30],eel:[188,124],ft:[120,108]},{w:[134,134,100,40],eel:[202,130],fall:[71,30],base:[72,113]}];
+const HA=[null,{door:[133,186],top:[100,26],win:[51,135,10]},{door:[67,186],top:[100,64],win:[142,135,8]},{door:[77,181],top:[118,74],win:[148,136,7]},{door:[105,186],top:[100,63],win:[156,82,5]}];
+const PA=[null,{w:[120,125,90,24]},{w:[125,116,94,39]},{w:[120,122,87,35]},{w:[148,139,78,27],fall:[115,57],base:[127,124]}];
 const lg=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const hl2=(d,w)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w||3}" stroke-linecap="round" opacity=".45"/>`;
-function houseSVG(l){if(l===4)return castleSVG();const u='h'+(++U2),G=n=>`url(#${u}${n})`;let d='',g='';
- const shadow=rx=>`<ellipse cx="100" cy="187" rx="${rx}" ry="9" fill="#000" opacity=".12"/>`;
- /* 3/4 box house used by levels 2 and 3 */
- const box=(fw,sw,roof,fas,extra)=>`
-  <path d="M122 110L168 96V170L122 184Z" fill="${sw}" ${HB}/>
-  <path d="M36 184V110L79 70L122 110V184Z" fill="${fw}" ${HB}/>${extra||''}
-  <path d="M79 62L127 48L178 100L130 116Z" fill="${roof}" ${HB}/>
-  <path d="M95.8 79.8L143.8 65.2M112.7 97.6L160.7 82.3" stroke="#000" stroke-opacity=".18" stroke-width="2.5"/>
-  ${hl2('M88 62L122 52')}
-  <polyline points="26,118 79,62 132,118" fill="none" stroke="#4a2e1b" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
-  <polyline points="26,118 79,62 132,118" fill="none" stroke="${fas}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-  ${hl2('M34 112L76 68',2.5)}`;
- if(l===1){d=lg(u+'w','#fff1d2','#e3b97a',1)+lg(u+'r','#ffe28f','#e0a832')+lg(u+'d','#5e3518','#9a6232')+lg(u+'g','#fff4c4','#ffcf5c');
-  g=shadow(72)+`<path d="M50 118V176A50 11 0 0 0 150 176V118Z" fill="${G('w')}" ${HB}/>
-  <path d="M60 160q8-4 14 0M124 150q8-4 14 0M110 170q6-3 12 0" fill="none" stroke="#c99a5e" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="64" cy="142" r="9" fill="${G('g')}" ${HB}/><path d="M64 133V151M55 142H73" ${HB2}/>
-  <path d="M84 184V152A16 16 0 0 1 116 152V184Z" fill="${G('d')}" ${HB}/><path d="M89 184V153A11 11 0 0 1 111 153V184" fill="none" stroke="#b07a45" stroke-width="2"/><circle cx="109" cy="168" r="2.5" fill="#ffd34d" ${HB2}/>
-  <ellipse cx="100" cy="187" rx="22" ry="4.5" fill="#d8cdb8" ${HB2}/>
-  <path d="M32 126Q34 70 100 56Q166 70 168 126Q100 148 32 126Z" fill="${G('r')}" ${HB}/>
-  <path d="M40 106q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0M54 84q10 8 20 0q10 8 20 0q10 8 20 0q10 8 20 0" fill="none" stroke="#c48a22" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-  <path d="M36 128Q100 146 164 128Q100 154 36 128Z" fill="#b37a1c" opacity=".55"/>
-  <path d="M92 58Q96 44 100 50Q104 40 108 58Z" fill="${G('r')}" ${HB}/>${hl2('M46 112Q52 82 86 66',4)}`}
- if(l===2){d=lg(u+'f','#f0c48e','#cf9150')+lg(u+'s','#c98a4b','#9c6232')+lg(u+'r','#f58a72','#c9442f',1)+lg(u+'d','#5e3518','#9a6232')+lg(u+'g','#eaf8ff','#9fd3f0');
-  g=shadow(84)+box(G('f'),G('s'),G('r'),'#e85d4a',`
-  <path d="M38 128H120M38 146H120M38 164H120M54 94H104" stroke="#a86b34" stroke-width="2" opacity=".6"/>
-  <path d="M124 128L166 115.4M124 146L166 133.4M124 164L166 151.4" stroke="#7d4a20" stroke-width="2" opacity=".6"/>
-  <path d="M136 124L154 119V139L136 144Z" fill="${G('g')}" ${HB}/><path d="M145 121.5V141.5M136 134L154 129" ${HB2}/>
-  <circle cx="79" cy="96" r="7" fill="${G('g')}" ${HB}/>
-  <path d="M66 184V154A13 13 0 0 1 92 154V184Z" fill="${G('d')}" ${HB}/><circle cx="87" cy="170" r="2.5" fill="#ffd34d" ${HB2}/>
-  <path d="M60 186h38l-3 -4h-32z" fill="#d8cdb8" ${HB2}/>
-  <circle cx="30" cy="178" r="10" fill="#7cc35a" ${HB}/><circle cx="44" cy="182" r="8" fill="#5fae45" ${HB}/>`)}
- if(l===3){d=lg(u+'f','#f6a68a','#d66b52')+lg(u+'s','#cd6650','#a3493a')+lg(u+'r','#8d9cc0','#55658a',1)+lg(u+'d','#5e3518','#9a6232')+lg(u+'g','#fff4c4','#ffc94d')+lg(u+'c','#d9735a','#a94f3b',1)+lg(u+'b','#8fd36f','#4f9a3a');
-  const bricks=(x0,x1,y0,y1)=>{let p='';for(let y=y0,r=0;y<y1;y+=11,r++){p+=`M${x0} ${y}H${x1}`;for(let x=x0+(r%2?10:0);x<x1;x+=20)p+=`M${x} ${y}v11`}return p};
-  g=shadow(88)+`<g class="smk"><circle cx="146" cy="38" r="6" fill="#fff" opacity=".85"/><circle cx="152" cy="25" r="8" fill="#fff" opacity=".65"/><circle cx="146" cy="10" r="9" fill="#fff" opacity=".45"/></g>`+box(G('f'),G('s'),G('r'),'#5b6b8c',`
-  <path d="${bricks(38,121,124,184)}" stroke="#a9503c" stroke-width="1.6" opacity=".55"/>
-  <path d="M124 124L166 111.4M124 135L166 122.4M124 146L166 133.4M124 157L166 144.4M124 168L166 155.4" stroke="#7e3527" stroke-width="1.6" opacity=".5"/>
-  <path d="M136 124L154 119V139L136 144Z" fill="${G('g')}" ${HB}/><path d="M145 121.5V141.5M136 134L154 129" ${HB2}/>
-  <path d="M42 150V136A8 8 0 0 1 58 136V150Z" fill="${G('g')}" ${HB}/><path d="M100 150V136A8 8 0 0 1 116 136V150Z" fill="${G('g')}" ${HB}/>
-  <rect x="39" y="150" width="22" height="7" rx="2" fill="#8c5524" ${HB2}/><rect x="97" y="150" width="22" height="7" rx="2" fill="#8c5524" ${HB2}/>
-  <circle cx="44" cy="148" r="3.5" fill="#ff7aa8" ${HB2}/><circle cx="51" cy="146" r="3.5" fill="#ffd34d" ${HB2}/><circle cx="57" cy="148" r="3.5" fill="#b39bff" ${HB2}/>
-  <circle cx="102" cy="148" r="3.5" fill="#ffd34d" ${HB2}/><circle cx="109" cy="146" r="3.5" fill="#ff7aa8" ${HB2}/><circle cx="115" cy="148" r="3.5" fill="#fff" ${HB2}/>
-  <path d="M64 184V150A15 15 0 0 1 94 150V184Z" fill="${G('d')}" ${HB}/><path d="M79 136V184" ${HB2}/><circle cx="74" cy="168" r="2" fill="#ffd34d"/><circle cx="84" cy="168" r="2" fill="#ffd34d"/>
-  <circle cx="79" cy="94" r="8" fill="${G('g')}" ${HB}/>
-  <path d="M58 187h42l-3 -4h-36z" fill="#d8cdb8" ${HB2}/>
-  <circle cx="28" cy="176" r="12" fill="${G('b')}" ${HB}/><circle cx="174" cy="166" r="11" fill="${G('b')}" ${HB}/><circle cx="160" cy="176" r="9" fill="${G('b')}" ${HB}/>`)+`
-  <path d="M152 58L160 55V84L152 88Z" fill="#8f3f30" ${HB}/><path d="M138 62H152V88H138Z" fill="${G('c')}" ${HB}/><path d="M136 56H154L162 53V60L154 63H136Z" fill="#c9644d" ${HB}/>`}
- return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
-function pondSVG(l){const u='p'+(++U2),G=n=>`url(#${u}${n})`;let g='';
- const d=lg(u+'st','#eef1f3','#9aa6ad')+lg(u+'sd','#fff3d1','#e3c27e')+lg(u+'wd','#2f8fc4','#55b8e6')+lg(u+'wl','#7fd3f5','#b9ecff')+lg(u+'lp','#7fd36a','#3f9a3a')+lg(u+'rk','#c4ada3','#86695e',1)+lg(u+'mo','#9bdc7a','#5aa845')+lg(u+'fa','#e8f9ff','#9fe0ff');
- const sto=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.72}" fill="${G('st')}" ${HB2}/><ellipse cx="${x-r*.3}" cy="${y-r*.3}" rx="${r*.35}" ry="${r*.2}" fill="#fff" opacity=".7"/>`;
- const ring=(cx,cy,rx,ry,n,r,front)=>{let s='';for(let i=0;i<n;i++){const a=Math.PI*2*i/n,y=cy+Math.sin(a)*ry;if((Math.sin(a)>=0)===front)s+=sto(+(cx+Math.cos(a)*rx).toFixed(1),+y.toFixed(1),r*(.85+.3*((i*37)%10)/10))}return s};
- const water=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${G('wd')}" ${HB2}/><ellipse cx="${cx}" cy="${cy+ry*.18}" rx="${rx*.92}" ry="${ry*.78}" fill="${G('wl')}"/>
-  <path d="M${cx-rx*.5} ${cy}q${rx*.12} -${ry*.12} ${rx*.24} 0M${cx+rx*.15} ${cy+ry*.35}q${rx*.12} -${ry*.12} ${rx*.24} 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-  <ellipse cx="${cx-rx*.35}" cy="${cy+ry*.05}" rx="${rx*.18}" ry="${ry*.1}" fill="#fff" opacity=".55"/>`;
- const lily=(x,y,s)=>`<path d="M${x} ${y}m-${12*s} 0a${12*s} ${6.5*s} 0 1 0 ${24*s} 0l-${12*s} 0l${6*s} -${5.5*s}a${12*s} ${6.5*s} 0 0 0 -${18*s} ${5.5*s}z" fill="${G('lp')}" ${HB2}/>`;
- const tuft=(x,y)=>`<path d="M${x-6} ${y}q2-10 4-12q1 8 2 12q2-10 5-13q0 9 1 13z" fill="${G('mo')}" ${HB2}/>`;
- const island=(x,y)=>`<ellipse cx="${x}" cy="${y+2}" rx="24" ry="9" fill="#c9a35f" ${HB2}/><ellipse cx="${x}" cy="${y}" rx="22" ry="7.5" fill="${G('sd')}"/>`;
- if(l===1)g=`<ellipse cx="120" cy="130" rx="80" ry="38" fill="#000" opacity=".08"/>${ring(120,120,66,32,12,10,false)}${water(120,122,60,28)}${ring(120,120,66,32,12,10,true)}${tuft(36,128)}${tuft(204,118)}`;
- if(l===2)g=`<ellipse cx="120" cy="124" rx="112" ry="56" fill="#000" opacity=".08"/>${ring(120,114,102,52,16,10,false)}${water(120,116,96,46)}
-  ${lily(80,128,1)}${lily(150,138,.85)}${lily(112,98,.7)}<circle cx="80" cy="124" r="5" fill="#ff9cc0" ${HB2}/><circle cx="79" cy="122.5" r="1.8" fill="#fff"/>
-  ${island(186,106)}${ring(120,114,102,52,16,10,true)}
-  <path d="M24 100q-3-30 3-46M32 102q2-28 10-40M18 104q-8-22-5-38" fill="none" stroke="#3f8f3f" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="27" cy="56" rx="3.5" ry="8" fill="#8d6e63" ${HB2}/><ellipse cx="42" cy="64" rx="3.5" ry="8" fill="#8d6e63" ${HB2}/>${tuft(214,128)}`;
- if(l===3)g=`<ellipse cx="120" cy="142" rx="112" ry="40" fill="#000" opacity=".1"/>
-  <path d="M16 124A104 40 0 0 0 224 124L224 140A104 40 0 0 1 16 140Z" fill="${G('st')}" ${HB}/>
-  <ellipse cx="120" cy="124" rx="104" ry="40" fill="#f2f5f6" ${HB}/>${water(120,126,88,30)}${island(188,124)}
-  <path d="M110 128V80H130V128Z" fill="${G('st')}" ${HB2}/>${hl2('M114 84V122',2.5)}<ellipse cx="120" cy="128" rx="16" ry="5" fill="#dfe5e8" ${HB2}/>
-  <path d="M92 76A28 8 0 0 0 148 76V82A28 8 0 0 1 92 82Z" fill="${G('st')}" ${HB2}/><ellipse cx="120" cy="76" rx="28" ry="8" fill="#f2f5f6" ${HB2}/><ellipse cx="120" cy="77" rx="21" ry="5" fill="${G('wl')}"/>
-  <g class="jet" fill="none" stroke-linecap="round"><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#7fd0f0" stroke-width="6"/><path d="M120 72Q120 36 120 30M118 38Q98 34 90 68M122 38Q142 34 150 68" stroke="#fff" stroke-width="2"/></g>
-  <g class="jet2" fill="#d6f3ff" ${HB2}><circle cx="88" cy="74" r="3"/><circle cx="152" cy="74" r="3"/><circle cx="120" cy="26" r="3"/></g>`;
- if(l===4)g=`<defs>${lg(u+'rf','#cfb9ae','#8d7065')}${lg(u+'rs','#a08479','#6e5249',1)}${lg(u+'rt','#b8e59c','#7cc35a')}${lg(u+'ff','#e6f9ff','#8fd8f7')}</defs>
-  <g opacity=".7" fill="none" stroke-width="5"><path d="M150 96A62 62 0 0 1 238 60" stroke="#ff7a7a"/><path d="M156 98A56 56 0 0 1 236 68" stroke="#ffd34d"/><path d="M162 100A50 50 0 0 1 234 76" stroke="#7cc35a"/><path d="M168 102A44 44 0 0 1 232 84" stroke="#6cb4ff"/></g>
-  <path d="M112 30L128 14Q136 50 132 74Q138 90 134 98L118 112Q122 90 116 72Q120 50 112 30Z" fill="${G('rs')}" ${HB}/>
-  <path d="M8 40Q9 34 14 34L112 30Q120 50 116 72Q122 90 118 112Q60 122 4 118Q8 100 4 84Q10 62 8 40Z" fill="${G('rf')}" ${HB}/>
-  <path d="M14 62L30 56L40 66M96 52L108 60L110 84M16 92L32 86L44 96M100 96L112 92" fill="none" stroke="#6e5249" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M14 36L40 34L20 58Z" fill="#fff" opacity=".18"/>
-  <path d="M8 40Q14 26 28 20Q76 8 128 14Q122 24 112 30Z" fill="${G('rt')}" ${HB}/><path d="M14 36q10-6 20-2q8-5 16-1" fill="none" stroke="#5aa845" stroke-width="2" stroke-linecap="round"/>
-  <path d="M60 14Q72 12.5 84 13.5L92 31Q71 34.5 50 32Z" fill="${G('wl')}" ${HB2}/><path d="M66 18Q72 17 78 18" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-  <circle cx="24" cy="25" r="7" fill="${G('mo')}" ${HB2}/><circle cx="33" cy="22" r="5.5" fill="${G('mo')}" ${HB2}/><circle cx="116" cy="19" r="6" fill="${G('mo')}" ${HB2}/>
-  <ellipse cx="134" cy="136" rx="106" ry="44" fill="#000" opacity=".08"/>${water(134,134,100,40)}
-  <g class="rip2" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"><ellipse cx="72" cy="122" rx="34" ry="7"/></g>
-  <path d="M50 32Q45 40 47 50L45 110Q71 117 99 110L95 50Q97 40 92 31Q71 35.5 50 32Z" fill="${G('ff')}" ${HB2}/>
-  <path d="M51 35Q47.5 42 49 52L47.5 106M91 34Q94 42 93 52L96 106" fill="none" stroke="#5fb8e0" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M52 33.5Q71 38 90 33" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-  <g class="fall" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M57 44v20M66 52v26M75 42v18M84 50v24M60 80v22M71 74v26M82 84v18M90 70v20"/></g>
-  <g class="mist" fill="#fff" opacity=".55"><circle cx="40" cy="100" r="9"/><circle cx="104" cy="98" r="8"/><circle cx="72" cy="98" r="11"/></g>
-  <g fill="#fff" ${HB2}><circle cx="44" cy="111" r="7"/><circle cx="57" cy="115" r="8.5"/><circle cx="71" cy="113" r="9.5"/><circle cx="85" cy="115" r="8.5"/><circle cx="99" cy="111" r="7"/></g>
-  <g fill="#d6f3ff"><circle cx="57" cy="113" r="3.5"/><circle cx="72" cy="110" r="4"/><circle cx="86" cy="113" r="3.5"/></g>
-  <path d="M0 96L10 86H38L30 96Z" fill="${G('rt')}" ${HB2}/><path d="M0 96H30L34 124Q16 128 0 124Z" fill="${G('rf')}" ${HB2}/><path d="M30 96L38 86L40 116L34 124Z" fill="${G('rs')}" ${HB2}/>
-  <path d="M106 104L112 98H128L122 104Z" fill="${G('rt')}" ${HB2}/><path d="M106 104H122L124 122Q112 126 104 122Z" fill="${G('rf')}" ${HB2}/><path d="M122 104L128 98L130 116L124 122Z" fill="${G('rs')}" ${HB2}/>${sto(40,124,7)}${lily(182,148,.9)}${lily(150,156,.7)}${island(202,132)}${sto(228,146,8)}${tuft(26,142)}`;
- return `<svg viewBox="0 0 240 180" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
-function castleSVG(){const u='c'+(++U2),G=n=>`url(#${u}${n})`;
- const DX=46,DY=-14,P=(x,y,d)=>[+(x+DX*d).toFixed(1),+(y+DY*d).toFixed(1)],pt=a=>a.join(' ');
- const d=lg(u+'f','#f6eefb','#d9c6e6')+lg(u+'s','#cbb6dc','#a98fc2')+lg(u+'t','#fbf7fe','#e3d4ee')+lg(u+'c','#a8d98a','#86c46a')+lg(u+'tw','#f7f1fc','#b79fcf',1)+lg(u+'tb','#ece2f5','#a88ec2',1)+lg(u+'r','#ffb3d0','#d4466f',1)+lg(u+'rb','#f7a3c3','#c13e66',1)+lg(u+'dr','#6b4220','#a06a36')+lg(u+'g','#fff4c4','#ffc94d')+lg(u+'k','#f3eafa','#d8c5e6')+lg(u+'ks','#c8b2da','#a68bbf');
- const FL=26,FR=128,BY=188,WT=112;            /* front face of the curtain wall */
- const tower=(cx,base,top,r,apex,body,roof,flag,win)=>{const m=[];for(let i=0;i<=6;i++){const a=Math.PI*i/6,x=cx-Math.cos(a)*r,y=top+Math.sin(a)*r*.3;m.push(`<rect x="${(x-3.2).toFixed(1)}" y="${(y-7).toFixed(1)}" width="6.4" height="8" rx="1.2" fill="${G(body)}" ${HB2}/>`)}
-  return `<path d="M${cx-r} ${top}V${base}A${r} ${r*.3} 0 0 0 ${cx+r} ${base}V${top}Z" fill="${G(body)}" ${HB}/>${hl2(`M${cx-r*.62} ${top+8}V${base-6}`,2.5)}
-  ${win?`<path d="M${cx-5} ${top+36}V${top+26}A5 5 0 0 1 ${cx+5} ${top+26}V${top+36}Z" fill="${G('g')}" ${HB2}/>`:''}
-  <path d="M${cx-r+1} ${top-3}L${cx} ${apex}L${cx+r-1} ${top-3}A${r-1} ${(r-1)*.3} 0 0 1 ${cx-r+1} ${top-3}Z" fill="${G(roof)}" ${HB}/>${hl2(`M${cx-r*.55} ${top-8}L${cx-2} ${apex+10}`,2.5)}
-  <path d="M${cx} ${apex}V${apex-12}" ${HB2}/><path class="flg" d="M${cx} ${apex-12}L${cx+13} ${apex-8.5}L${cx} ${apex-5}Z" fill="${flag}" ${HB2}/>
-  <ellipse cx="${cx}" cy="${top}" rx="${r}" ry="${r*.3}" fill="none" ${HB2}/>${m.join('')}`};
- const merF=(x0,x1,y)=>{let s='';for(let x=x0+2;x<x1-6;x+=11)s+=`<rect x="${x}" y="${y-8}" width="7" height="8" rx="1.2" fill="${G('f')}" ${HB2}/>`;return s};
- const merS=(x,y,d0,d1)=>{let s='';for(let k=d0;k<d1-.05;k+=.2){const a=P(x,y,k),b=P(x,y,k+.12);s+=`<path d="M${pt(a)}L${pt(b)}L${b[0]} ${b[1]-8}L${a[0]} ${a[1]-8}Z" fill="${G('s')}" ${HB2}/>`}return s};
- /* ground shadow cast to the back-right (light from upper left) */
- let g=`<path d="M16 192L150 192L196 178L190 170L60 170Z" fill="#000" opacity=".12"/>`;
- /* back towers: base sits higher (further away) */
- g+=tower(FL+DX,BY+DY,70,15,24,'tb','rb','#7cc35a',0);
- /* wall tops: walkway + sunken courtyard */
- const tl=[FL,WT],tr=[FR,WT],br=P(FR,WT,1),bl=P(FL,WT,1);
- g+=`<path d="M${pt(tl)}L${pt(bl)}L${pt(br)}L${pt(tr)}Z" fill="${G('t')}" ${HB}/>`;
- const c1=P(FL+12,WT,.28),c2=P(FR-10,WT,.28),c3=P(FR-10,WT,.82),c4=P(FL+12,WT,.82);
- g+=`<path d="M${pt(c1)}L${pt(c4)}L${pt(c3)}L${pt(c2)}Z" fill="${G('c')}" ${HB2}/><path d="M${pt(c4)}L${pt(c3)}" stroke="#7d9b6a" stroke-width="2"/>`;
- /* keep standing in the courtyard */
- const kL=58,kR=98,kT=50,kd0=.4,kd1=.75,k1=P(kL,kT,kd0),k2=P(kR,kT,kd0),k3=P(kR,kT,kd1),k4=P(kL,kT,kd1),kb=P(kR,WT-2,kd0),kb2=P(kR,WT-2,kd1),kbl=P(kL,WT-2,kd0);
- g+=`<path d="M${pt(k2)}L${pt(k3)}L${pt(kb2)}L${pt(kb)}Z" fill="${G('ks')}" ${HB}/>
-  <path d="M${pt(k1)}L${pt(k2)}L${pt(kb)}L${pt(kbl)}Z" fill="${G('k')}" ${HB}/>
-  <path d="M${pt(k1)}L${pt(k4)}L${pt(k3)}L${pt(k2)}Z" fill="${G('t')}" ${HB2}/>
-  <path d="M${k1[0]+13} ${k1[1]+30}V${k1[1]+22}A6 6 0 0 1 ${k1[0]+25} ${k1[1]+22}V${k1[1]+30}Z" fill="${G('g')}" ${HB2}/>
-  ${merF(k1[0],k2[0],k1[1])}${merS(k2[0],k2[1],0,(kd1-kd0))}`;
- /* side face (in shadow) with a skewed window and merlons */
- g+=`<path d="M${pt(tr)}L${pt(br)}L${pt(P(FR,BY,1))}L${FR} ${BY}Z" fill="${G('s')}" ${HB}/>`;
- const w1=P(FR,150,.4),w2=P(FR,150,.62);
- g+=`<path d="M${pt(w1)}L${pt(w2)}L${w2[0]} ${w2[1]-12}A4 4 0 0 0 ${w1[0]} ${w1[1]-13}Z" fill="${G('g')}" ${HB2}/>`;
- g+=`<path d="M${pt(P(FR,128,.25))}L${pt(P(FR,128,.85))}M${pt(P(FR,170,.3))}L${pt(P(FR,170,.8))}" stroke="#8f74ab" stroke-width="2" stroke-linecap="round"/>`;
- g+=merS(FR,WT,.1,1);
- /* back-right tower: in front of the side wall's far end */
- g+=tower(FR+DX,BY+DY,70,15,24,'tb','rb','#ffd34d',0);
- /* front face */
- g+=`<path d="M${FL} ${WT}H${FR}V${BY}H${FL}Z" fill="${G('f')}" ${HB}/>${merF(FL,FR,WT)}
-  <path d="M50 130q8-3 16 0M92 126q8-3 16 0M48 172q8-3 16 0M100 174q8-3 16 0" fill="none" stroke="#c4aed8" stroke-width="2" stroke-linecap="round"/>`;
- /* gate with depth: opening, inner left jamb, recessed door */
- const gx=77,gw=16,gs=160;
- g+=`<defs><clipPath id="${u}cl"><path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}Z"/></clipPath></defs>
-  <path d="M${gx-gw-5} ${BY}V${gs}A${gw+5} ${gw+5} 0 0 1 ${gx+gw+5} ${gs}V${BY}Z" fill="#cdb8de" ${HB}/>
-  <path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}Z" fill="#3b2a1e"/>
-  <g clip-path="url(#${u}cl)"><path d="M${gx-gw} ${BY}V${gs}L${gx-gw+7} ${gs-2.1}V${BY}Z" fill="#9c86b4"/>
-   <path d="M${gx-gw+7} ${BY}V${gs-2}A${gw} ${gw} 0 0 1 ${gx+gw+7} ${gs-2}V${BY}Z" fill="${G('dr')}"/>
-   <path d="M${gx-gw+14} ${gs-14}V${BY}M${gx+3} ${gs-17}V${BY}M${gx+12} ${gs-14}V${BY}M${gx-gw+7} ${gs+4}H${gx+gw+7}M${gx-gw+7} ${gs+16}H${gx+gw+7}" stroke="#4a2e1b" stroke-width="2" opacity=".55"/></g>
-  <path d="M${gx-gw} ${BY}V${gs}A${gw} ${gw} 0 0 1 ${gx+gw} ${gs}V${BY}" fill="none" ${HB}/>
-  <circle cx="${gx}" cy="${gs-gw-9}" r="5" fill="#ffd34d" ${HB2}/>
-  <path d="M48 150V140A6 6 0 0 1 60 140V150Z" fill="${G('g')}" ${HB2}/><path d="M94 150V140A6 6 0 0 1 106 140V150Z" fill="${G('g')}" ${HB2}/>`;
- /* front towers at the corners, bases on the front line */
- g+=tower(FL,BY,86,19,34,'tw','r','#7fd0f0',1)+tower(FR,BY,86,19,34,'tw','r','#ff7aa8',1);
- return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
-/* ===== playground toys (single purchase) ===== */
+const HIMG={1:[8.5,8.0,182.9,184.0],2:[8.0,41.6,184.0,150.4],3:[8.0,52.9,184.0,139.1],4:[14.9,8.0,170.2,184.0]};
+function houseSVG(l){const [x,y,w,h]=HIMG[l]||HIMG[1];return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="189" rx="${w*.42}" ry="7" fill="#000" opacity=".12"/><image href="art/pf-house${HIMG[l]?l:1}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/></svg>`}
+const PIMG={1:[2,59.6,236,118.4],2:[2,38.0,236,140.0],3:[2,3.4,236,174.6],4:[2,27.0,236,151.0]};
+function pondSVG(l){const [x,y,w,h]=PIMG[l]||PIMG[1];return `<svg viewBox="0 0 240 180" aria-hidden="true"><image href="art/pf-pond${PIMG[l]?l:1}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/></svg>`}
+
 const PFT={p:{n:'降落傘塔',e:'🪂',p:150,id:'pfTower'},s:{n:'溜滑梯',e:'🛝',p:80,id:'pfSlide'},k:{n:'蹺蹺板',e:'⚖️',p:100,id:'pfSee'},r:{n:'滾輪',e:'🛞',p:80,id:'pfWheel'},g:{n:'鞦韆',e:'🪢',p:90,id:'pfSwing'},b:{n:'彈跳床',e:'🤸',p:120,id:'pfTramp'}};
 const pbar=(x1,y1,x2,y2,c,w)=>{w=w||5;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#4a2e1b" stroke-width="${w+4}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
-function towerSVG(){const u='t'+(++U2),G=n=>`url(#${u}${n})`;
- const d=lg(u+'pt','#ffc2b8','#ff8a78')+lg(u+'p','#ff7a66','#d9442f')+lg(u+'sg','#fff4c4','#ffcf5c');
- let g=`<ellipse cx="64" cy="212" rx="54" ry="7" fill="#000" opacity=".12"/>`;
- /* back frame */
- g+=pbar(36,40,36,206,'#3f7fc8')+pbar(100,40,100,206,'#3f7fc8')+pbar(36,120,100,120,'#3f7fc8',4);
- /* right side braces */
- g+=pbar(86,70,100,150,'#4b8ad6',4)+pbar(100,64,86,156,'#4b8ad6',4);
- /* back + side railings */
- g+=pbar(26,36,26,18,'#ffd34d',3)+pbar(68,36,68,18,'#ffd34d',3)+pbar(110,36,110,18,'#ffd34d',3)+pbar(26,18,110,18,'#ffd34d',3)+pbar(12,24,26,18,'#ffd34d',3)+pbar(96,24,110,18,'#ffd34d',3);
- /* platform */
- g+=`<path d="M12 42L26 36H110L96 42Z" fill="${G('pt')}" ${HB}/><path d="M96 42L110 36V45L96 51Z" fill="#b8392a" ${HB}/><path d="M12 42H96V51H12Z" fill="${G('p')}" ${HB}/>${hl2('M18 46H90',2)}`;
- /* front legs + braces */
- g+=pbar(22,48,22,212,'#5aa0ee')+pbar(86,48,86,212,'#5aa0ee')+pbar(22,130,86,130,'#5aa0ee',4)+pbar(22,140,86,204,'#5aa0ee',4)+pbar(86,140,22,204,'#5aa0ee',4);
- g+=hl2('M20 60V200',2)+hl2('M84 60V200',2);
- /* front railings with a gap for the ladder */
- g+=pbar(12,42,12,24,'#ffd34d',3)+pbar(40,42,40,24,'#ffd34d',3)+pbar(70,42,70,24,'#ffd34d',3)+pbar(96,42,96,24,'#ffd34d',3)+pbar(12,24,40,24,'#ffd34d',3)+pbar(70,24,96,24,'#ffd34d',3);
- /* ladder */
- let r='';for(let y=66;y<=206;y+=16)r+=pbar(46,y,64,y,'#ffd34d',3);
- g+=pbar(46,50,46,212,'#ffb703',4)+pbar(64,50,64,212,'#ffb703',4)+r;
- /* flag + sign */
- g+=`<path d="M12 24V3" ${HB2}/><path class="flg" d="M12 3L30 7.5L12 12Z" fill="#ff7aa8" ${HB2}/>
-  <circle cx="54" cy="92" r="11" fill="${G('sg')}" ${HB2}/><text x="54" y="97" font-size="13" text-anchor="middle">🪂</text>`;
- return `<svg viewBox="0 0 120 220" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
-const SLN=[[72,46],[110,50],[140,122],[178,124]];
+function towerSVG(){return `<svg viewBox="0 0 120 220" aria-hidden="true"><ellipse cx="60" cy="216" rx="44" ry="5" fill="#000" opacity=".12"/><image href="art/pf-tower.webp" x="6" y="2" width="108" height="216"/></svg>`}
+const SLN=[[86,40],[116,44],[134,124],[176,126]];
 const bz=(P,t)=>{const u=1-t;return [0,1].map(k=>u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k])};
-function slideSVG(){const u='s'+(++U2),G=n=>`url(#${u}${n})`;
- const d=lg(u+'c','#fff3a8','#f5b301')+lg(u+'pt','#ffc2b8','#ff8a78')+lg(u+'p','#ff7a66','#d9442f');
- const N=SLN,F=N.map(([x,y])=>[x+12,y-4]),cs=P=>`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`;
- let g=`<ellipse cx="110" cy="133" rx="90" ry="7" fill="#000" opacity=".12"/>`;
- g+=pbar(36,128,48,40,'#3f7fc8',4)+pbar(56,128,68,40,'#3f7fc8',4)+pbar(142,120,142,128,'#c23a2c',4)+pbar(118,80,118,124,'#c23a2c',4);
- g+=pbar(34,44,34,28,'#ffd34d',3)+pbar(46,40,46,24,'#ffd34d',3)+pbar(34,28,46,24,'#ffd34d',3);
- g+=`<path d="M34 44L46 40H84L72 44Z" fill="${G('pt')}" ${HB}/><path d="M34 44H72V50H34Z" fill="${G('p')}" ${HB}/>`;
- g+=`<path d="${cs(N)}L${F[3]}C${F[2]} ${F[1]} ${F[0]}Z" fill="${G('c')}" ${HB}/>
-  <path d="${cs(N)}L178 131C140 129 110 57 72 53Z" fill="#e09a00" ${HB}/>
-  <path d="M80 44C116 48 146 118 182 120" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-  <path d="${cs(F)}" fill="none" stroke="#4a2e1b" stroke-width="7" stroke-linecap="round"/><path d="${cs(F)}" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>
-  <path d="${cs(N)}" fill="none" stroke="#4a2e1b" stroke-width="7" stroke-linecap="round"/><path d="${cs(N)}" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/>`;
- let r='';for(let i=1;i<6;i++){const t=i/6,y=132-88*t;r+=pbar(24+12*t,y,44+12*t,y,'#ffd34d',3)}
- g+=pbar(24,132,36,44,'#5aa0ee',4)+pbar(44,132,56,44,'#5aa0ee',4)+r+pbar(96,60,96,128,'#ff6b6b',4)+pbar(160,118,160,130,'#ff6b6b',4);
- return `<svg viewBox="0 0 200 140" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
-function seesawSVG(){const u='k'+(++U2),G=n=>`url(#${u}${n})`;
- const d=lg(u+'f','#ff8a78','#d9442f')+lg(u+'pt','#f6d2a2','#e3ad6a')+lg(u+'pf','#d9a066','#b5763c');
- let g=`<ellipse cx="104" cy="104" rx="86" ry="6" fill="#000" opacity=".12"/>
-  <path d="M100 70L110 66L126 100L116 104Z" fill="#b8392a" ${HB}/><path d="M84 104L100 70L116 104Z" fill="${G('f')}" ${HB}/>${hl2('M90 98L99 78',2.5)}
-  <g class="plank" style="transform:rotate(-12deg)">
-   <path d="M16 64L24 61H188L180 64Z" fill="${G('pt')}" ${HB}/><path d="M16 64H180V72H16Z" fill="${G('pf')}" ${HB}/>${hl2('M24 66H170',2)}
-   <path d="M18 64V58H46V64Z" fill="#ff7aa8" ${HB2}/><path d="M18 58L22 56H50L46 58Z" fill="#ffb3cd" ${HB2}/>
-   <path d="M150 64V58H178V64Z" fill="#7fd0f0" ${HB2}/><path d="M150 58L154 56H182L178 58Z" fill="#bfeaff" ${HB2}/>
-   ${pbar(56,61,56,46,'#ffd34d',3)}${pbar(50,46,62,46,'#ffd34d',3)}${pbar(144,61,144,46,'#ffd34d',3)}${pbar(138,46,150,46,'#ffd34d',3)}
-   <circle cx="100" cy="68" r="4" fill="#ffd34d" ${HB2}/></g>`;
- return `<svg viewBox="0 0 200 110" aria-hidden="true"><defs>${d}</defs>${g}</svg>`}
+function slideSVG(){return `<svg viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="135" rx="86" ry="5" fill="#000" opacity=".12"/><image href="art/pf-slide.webp" x="13" y="2" width="174" height="136"/></svg>`}
+function seesawSVG(){return `<svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="105" rx="70" ry="5" fill="#000" opacity=".12"/><g class="plank" style="transform:rotate(-12deg)"><image href="art/pf-plank.webp" x="14" y="44" width="172" height="29"/></g><image href="art/pf-sstand.webp" x="80.5" y="64" width="39" height="42"/></svg>`}
 const CHC=[['#ff7a7a','#ffd34d','#7fd0f0','#7cc35a'],['#ff9cc0','#fff','#b39bff','#fff'],['#ffb347','#ff6b6b','#ffd34d','#6cb4ff']];
 function chuteSVG(i){const u='ch'+(++U2),c=CHC[i%CHC.length];
  const st=c.map((x,j)=>`<stop offset="${j/4}" stop-color="${x}"/><stop offset="${(j+1)/4}" stop-color="${x}"/>`).join('');
  return `<svg viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" x2="1" y1="0" y2="0">${st}</linearGradient></defs>
   <path d="M8 38L42 80M50 38L50 80M92 38L58 80" stroke="#4a2e1b" stroke-width="1.6" opacity=".7"/>
   <path d="M6 38Q50 -8 94 38Q83 31 72 38Q61 31 50 38Q39 31 28 38Q17 31 6 38Z" fill="url(#${u})" ${HB2}/>${hl2('M18 24Q32 10 50 7',2.5)}</svg>`}
-function wheelSVG(){const u='r'+(++U2),G=n=>`url(#${u}${n})`;
- const rim=(cx,cy,c,d)=>`<circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="#4a2e1b" stroke-width="12"/><circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="${c}" stroke-width="8"/><circle class="tread" cx="${cx}" cy="${cy}" r="48" fill="none" stroke="${d}" stroke-width="8" stroke-dasharray="3 9"/>`;
- let sp='';for(let i=0;i<6;i++){const a=Math.PI*i/3,x=(66+Math.cos(a)*44).toFixed(1),y=(70+Math.sin(a)*44).toFixed(1);sp+=`<path d="M66 70L${x} ${y}" stroke="#4a2e1b" stroke-width="6" stroke-linecap="round"/><path d="M66 70L${x} ${y}" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>`}
- return `<svg viewBox="0 0 140 150" aria-hidden="true"><defs>${lg(u+'h','#fff4c4','#ffb703')}</defs>
-  <ellipse cx="72" cy="145" rx="56" ry="6" fill="#000" opacity=".12"/>
-  ${pbar(76,66,48,140,'#3f7fc8',4)}${pbar(76,66,110,140,'#3f7fc8',4)}
-  ${rim(76,66,'#e8a33a','#c07a1a')}
-  ${pbar(66,22,76,18,'#e8a33a',6)}${pbar(66,118,76,114,'#e8a33a',6)}${pbar(18,70,28,66,'#e8a33a',6)}${pbar(114,70,124,66,'#e8a33a',6)}
-  ${rim(66,70,'#ffd34d','#e8a33a')}
-  <g class="spk">${sp}</g><circle cx="66" cy="70" r="8" fill="${G('h')}" ${HB2}/>
-  ${pbar(66,70,34,146,'#5aa0ee',5)}${pbar(66,70,98,146,'#5aa0ee',5)}${pbar(26,146,106,146,'#5aa0ee',4)}
-  ${hl2('M30 52Q40 30 62 24',2.5)}</svg>`}
-function swingSVG(){const u='g'+(++U2),G=n=>`url(#${u}${n})`;
- const sw=(px,c,c2)=>`<g class="swg" style="transform-origin:${px}px 26px"><path d="M${px-12} 26V108M${px+12} 26V108" stroke="#8c5524" stroke-width="2.5"/>
-  <path d="M${px-16} 108L${px-12} 104H${px+20}L${px+16} 108Z" fill="${c2}" ${HB2}/><path d="M${px-16} 108H${px+16}V114H${px-16}Z" fill="${c}" ${HB2}/></g>`;
- return `<svg viewBox="0 0 240 150" aria-hidden="true"><defs>${lg(u+'b','#fff0a0','#f5b301')}</defs>
-  <ellipse cx="122" cy="145" rx="112" ry="6" fill="#000" opacity=".12"/>
-  ${pbar(34,24,48,138,'#c23a2c',5)}${pbar(206,24,222,138,'#c23a2c',5)}
-  ${sw(70,'#7fd0f0','#bfeaff')}${sw(170,'#ff9cc0','#ffd0e1')}
-  <path d="M26 20H214V29H26Z" fill="${G('b')}" ${HB}/>${hl2('M32 22H208',2)}
-  <circle cx="58" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="82" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="158" cy="29" r="2.5" fill="#4a2e1b"/><circle cx="182" cy="29" r="2.5" fill="#4a2e1b"/>
-  ${pbar(34,24,16,148,'#ff6b6b',6)}${pbar(206,24,188,148,'#ff6b6b',6)}${hl2('M30 34L20 120',2)}</svg>`}
-function trampSVG(){const u='b'+(++U2),G=n=>`url(#${u}${n})`;
- return `<svg viewBox="0 0 200 120" aria-hidden="true"><defs>${lg(u+'r','#8cc8ff','#3b82d6')}${lg(u+'m','#4b5260','#2b2f38')}</defs>
-  <ellipse cx="104" cy="113" rx="88" ry="7" fill="#000" opacity=".12"/>
-  ${pbar(29,73,29,106,'#3f7fc8',4)}${pbar(171,73,171,106,'#3f7fc8',4)}${pbar(100,86,100,112,'#3f7fc8',4)}
-  <path d="M18 60A82 26 0 0 0 182 60L182 69A82 26 0 0 1 18 69Z" fill="#2f6fc0" ${HB}/>
-  <ellipse cx="100" cy="60" rx="82" ry="26" fill="${G('r')}" ${HB}/>
-  <ellipse cx="100" cy="60" rx="75" ry="22.5" fill="none" stroke="#ffd34d" stroke-width="5" stroke-dasharray="14 10"/>
-  <g class="mat"><ellipse cx="100" cy="60" rx="66" ry="19" fill="${G('m')}" ${HB2}/><path d="M60 54Q100 44 140 54" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".35"/></g>
-  ${hl2('M30 52Q60 36 100 34',3)}</svg>`}
+function wheelSVG(){return `<svg viewBox="0 0 140 150" aria-hidden="true"><ellipse cx="68" cy="147" rx="54" ry="5" fill="#000" opacity=".12"/><g class="spk"><image href="art/pf-wheel.webp" x="12" y="16" width="108" height="108"/></g><image href="art/pf-wstand.webp" x="16" y="59" width="107" height="89"/></svg>`}
+function swingSVG(){const sw=px=>`<g class="swg" style="transform-origin:${px}px 26px"><image href="art/pf-seat.webp" x="${px-24.5}" y="26" width="49" height="88"/></g>`;
+ return `<svg viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="147" rx="104" ry="5" fill="#000" opacity=".12"/><image href="art/pf-swing.webp" x="20" y="18" width="200" height="136" preserveAspectRatio="none"/>${sw(88)}${sw(152)}</svg>`}
+function trampSVG(){return `<svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="115" rx="86" ry="5" fill="#000" opacity=".12"/><g class="mat"><image href="art/pf-tramp.webp" x="5" y="18" width="190" height="97"/></g></svg>`}
 async function pfWheel(a,t){const E=$('#pfWheel');if(!E||PF.use.r)return;PF.use.r=1;const L=(x,y)=>pfLoc(E,140,150,x,y),g=L(66,150),s=L(66,116);
  await pfMove(a,g.x,g.y,9,t);a.el.classList.add('up');await pfMove(a,s.x,s.y,10,t);
  const fl=Math.random()<.5;a.el.classList.toggle('fl',fl);E.classList.add('spin');E.classList.toggle('fast',a.p==='hamster');a.el.classList.add('walk');
@@ -3845,14 +3633,14 @@ async function pfWheel(a,t){const E=$('#pfWheel');if(!E||PF.use.r)return;PF.use.
  E.classList.remove('spin','fast');a.el.classList.remove('walk');pfFx(a.x,pfHead(a),a.p==='hamster'?'🏆':'😄','up');pfAnim(a,'hop',600);await pfW(700,t);
  await pfMove(a,g.x,g.y,10,t);PF.use.r=0;a.el.classList.remove('up');const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
 async function pfSwing(a,t){const E=$('#pfSwing');if(!E)return;const k=!PF.use.g1?1:!PF.use.g2?2:0;if(!k)return;PF.use['g'+k]=1;
- const px=k===1?70:170,g=E.querySelectorAll('.swg')[k-1];
+ const px=k===1?88:152,g=E.querySelectorAll('.swg')[k-1];
  const seat=th=>{const r=th*Math.PI/180,dx=2,dy=80;return pfLoc(E,240,150,px+dx*Math.cos(r)-dy*Math.sin(r),26+dx*Math.sin(r)+dy*Math.cos(r))};
  const rot=(th,ms,ez)=>{g.style.transition=`transform ${ms}ms ${ez}`;g.style.transform=`rotate(${th}deg)`;pfGlide(a,seat(th),ms,ez)};
  const s0=seat(0);await pfMove(a,s0.x,s0.y+8,9,t);a.el.classList.add('up');await pfMove(a,s0.x,s0.y,8,t);a.el.classList.remove('fl');
  let amp=8;for(let i=0;i<8;i++){amp=Math.min(28,amp+5);const dir=i%2?-1:1;rot(dir*amp,450,'ease-out');await pfW(460,t);if(amp>20&&i%2)pfFx(a.x,pfHead(a),i%4===1?'😆':'🎵','up');rot(0,450,'ease-in');await pfW(460,t)}
  rot(6,450,'ease-out');await pfW(460,t);rot(0,450,'ease-in');await pfW(470,t);
  PF.use['g'+k]=0;a.el.classList.remove('up');pfAnim(a,'hop',600);await pfMove(a,s0.x,s0.y+10,8,t);const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
-async function pfTramp(a,t){const E=$('#pfTramp');if(!E||PF.use.b)return;PF.use.b=1;const L=(x,y)=>pfLoc(E,200,120,x,y),edge=L(100,104),c=L(100,58);
+async function pfTramp(a,t){const E=$('#pfTramp');if(!E||PF.use.b)return;PF.use.b=1;const L=(x,y)=>pfLoc(E,200,120,x,y),edge=L(100,108),c=L(100,46);
  await pfMove(a,edge.x,edge.y,9,t);a.el.classList.add('up');pfAnim(a,'hop',500);await pfMove(a,c.x,c.y,12,t);
  const H=Math.max(8,Math.min(18,c.y-14));
  for(let i=0;i<5;i++){const h=H*(.6+.1*i);pfGlide(a,{x:c.x,y:c.y-h},380,'cubic-bezier(.2,.8,.4,1)');if(i===3)pfAnim(a,'flip',780);await pfW(390,t);
@@ -3860,7 +3648,7 @@ async function pfTramp(a,t){const E=$('#pfTramp');if(!E||PF.use.b)return;PF.use.
  pfFx(c.x,pfHead(a),'🎉','up');await pfW(400,t);await pfMove(a,edge.x,edge.y,12,t);PF.use.b=0;a.el.classList.remove('up');const p=pfSpot();await pfMove(a,p.x,p.y,9,t)}
 const TOYART={p:towerSVG,s:slideSVG,k:seesawSVG,r:wheelSVG,g:swingSVG,b:trampSVG};
 async function pfChute(a,t){const T=$('#pfTower');if(!T||PF.use.p)return;PF.use.p=1;
- const base=pfLoc(T,120,220,55,214),top=pfLoc(T,120,220,56,40);
+ const base=pfLoc(T,120,220,60,214),top=pfLoc(T,120,220,60,76);
  await pfMove(a,base.x,base.y,9,t);a.el.classList.add('up');await pfMove(a,top.x,top.y,5.5,t);
  a.el.classList.remove('fl');pfAnim(a,'hop',600);pfFx(top.x,pfHead(a),'😄','up');await pfW(1000,t);
  const land=pfSpot();pfAnim(a,'hop',500);await pfW(250,t);PF.use.p=0;await pfMove(a,top.x+(land.x<top.x?-6:6),top.y+11,26,t);
@@ -3868,7 +3656,7 @@ async function pfChute(a,t){const T=$('#pfTower');if(!T||PF.use.p)return;PF.use.
  const d=Math.hypot(land.x-a.x,(land.y-a.y)*.7);await pfMove(a,land.x,land.y,Math.max(4,d/4.2),t);
  a.el.classList.remove('fly','up');ch.remove();pfFx(a.x,pfHead(a),'🎉','up');pfAnim(a,'hop',600);await pfW(900,t)}
 async function pfSlideGo(a,t){const S=$('#pfSlide');if(!S||PF.use.s)return;PF.use.s=1;const L=(x,y)=>pfLoc(S,200,140,x,y);
- const base=L(34,134),top=L(54,42),st=L(80,44);
+ const base=L(34,134),top=L(57,36),st=L(86,39);
  await pfMove(a,base.x,base.y,9,t);a.el.classList.add('up');await pfMove(a,top.x,top.y,4,t);await pfMove(a,st.x,st.y,6,t);PF.use.s=0;
  a.el.classList.remove('fl');pfFx(a.x,pfHead(a),'😆','up');a.el.classList.add('slide');
  for(const tt of [.3,.55,.8,1]){const [x,y]=bz(SLN,tt),p=L(x+6,y-2);await pfMove(a,p.x,p.y,24,t)}
