@@ -781,7 +781,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 /* ranch */
 #ranch{background:linear-gradient(#cdeffd,#e3f6d6 50%)}
 .rwrap{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:14px 0 6px}
-.rfield{position:relative;width:min(70vh,58vw);aspect-ratio:620/580;background:#a8d98a;border:5px solid #4a2e1b;border-radius:28px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.rfield{position:relative;width:min(70vh,58vw);aspect-ratio:620/580;background:#a8d98a url(art/farm-ranch.webp) center/cover;border:5px solid #4a2e1b;border-radius:28px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 .rfield>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rslot{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);background:none;padding:0;touch-action:none}
 .rslot svg{width:100%;height:100%;display:block;overflow:visible}
@@ -3432,12 +3432,7 @@ const RA=(()=>{const B='#4a2e1b',S4=`stroke="${B}" stroke-width="4.5" stroke-lin
   if(a.t==='sheep'){const sh=mode==='shorn';return adult?sheep(mode==='sleep'?'sleep':'',sh):baby(sheep(mode==='sleep'?'sleep':'',sh))}
   return hive()}
  const S=S3;
- const bg=`<svg viewBox="0 0 620 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[...Array(26)].map((_,i)=>{const x=(i*97)%600+10,y=(i*61)%420+70;return `<path d="M${x} ${y}q2-8 4 0M${x+5} ${y}q2-10 4 0" stroke="#5aa64a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}).join('')}
- ${[[60,120],[300,90],[200,470],[420,440],[540,300]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="${['#ff9ec4','#fff','#ffd84d'][i%3]}" ${S} stroke-width="1.6"/>`).join('')}
- <g transform="translate(250 6) scale(.62)"><path d="M0 70L60 20 120 70V150H0Z" fill="url(#r-bn)" ${S}/><path d="M-6 74L60 16 126 74" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="38" y="90" width="44" height="60" rx="4" fill="url(#r-wd)" ${S}/><path d="M38 90l44 60M82 90l-44 60" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="60" cy="56" r="10" fill="#fff3c4" ${S} stroke-width="2.4"/></g>
- <ellipse cx="96" cy="300" rx="50" ry="14" fill="#7ec8e3" ${S} opacity=".9"/><path d="M66 298q20-6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
- <g ${S} stroke-width="2.6">${[...Array(13)].map((_,i)=>`<rect x="${8+i*48}" y="536" width="12" height="44" rx="4" fill="#f3e2c3"/>`).join('')}</g><rect x="0" y="546" width="620" height="9" fill="#e8d0a8" ${S} stroke-width="2.4"/><rect x="0" y="566" width="620" height="9" fill="#e8d0a8" ${S} stroke-width="2.4"/></svg>`;
- return {draw,poop,pi,tools,bee,bg}})();
+ return {draw,poop,pi,tools,bee}})();
 const ricon=c=>PRODS[c]?`<svg viewBox="0 0 40 40" aria-hidden="true">${RA.pi[c]}</svg>`:FM.icon(c);
 /* 心情：3 顆開始，長大後每 24 小時慢慢少 1 顆（寶寶時期不會變少）；餵食 +2、摸摸 +1、掃便便 +1 */
 function rstate(a,now){const A=ANIM[a.t],ev=[...(a.fd||[]).map(t=>[t,2]),...(a.pt||[]).map(t=>[t,1]),...(a.cl||[]).map(t=>[t,1])].sort((x,y)=>x[0]-y[0]);
@@ -3452,7 +3447,7 @@ const RR={tool:null,busy:0};
 function openRanch(){RR.tool=null;RAN();save();show('ranch');renderRanch();const k=K();T(`歡迎來到${k.name}的牧場！`,`Welcome to ${k.name}'s ranch!`)}
 function renderRanch(){const k=K(),f=FA(),r=RAN(),now=Date.now();
  $('#rWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
- $('#rField').innerHTML=RA.bg+RSLOT.map(([x,y],i)=>{const a=r.a[i];
+ $('#rField').innerHTML=RSLOT.map(([x,y],i)=>{const a=r.a[i];
   if(!a)return `<button class="rslot empty" data-i="${i}" style="left:${x}%;top:${y}%" aria-label="買新動物"><span>＋</span></button>`;
   const s=rstate(a,now),A=ANIM[a.t],mode=s.shorn?'shorn':s.h<=0&&!s.ready?'sleep':'';
   const bub=s.ready?{egg:'可以撿蛋！',milk:'可以擠牛奶！',wool:'可以剪羊毛！',honey:'可以採蜂蜜！'}[A.prod]:!s.adult?'':s.h<=1?'想你了 💭':s.canPet&&s.h<=2?'想要摸摸 💭':'';
