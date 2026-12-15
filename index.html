@@ -237,7 +237,8 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .card{position:relative}
 .card h3{display:flex;align-items:center;justify-content:center;gap:10px}
 .wallet.sm{font-size:18px;padding:2px 12px;box-shadow:none;background:#fff4d1}.wallet.sm svg{width:20px}
-.shoptop{display:flex;gap:12px;align-items:stretch}
+.shoptop{display:flex;gap:12px;align-items:center;position:sticky;top:-14px;z-index:2;background:#fff6e6;border-radius:24px;padding:8px;box-shadow:0 4px 10px rgba(0,0,0,.08)}.tryinfo{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:18px}.tryinfo b{font-size:20px}.tryinfo .btn{min-height:44px;font-size:17px;padding:0 16px}
+.sitem.tryable{cursor:pointer;position:relative}.sitem.try{border-color:#f0a43a;background:#fff8e6}.sitem .price,.sitem .need{min-height:42px;display:flex;align-items:center;gap:3px;font-weight:800;font-size:17px}.sitem .price svg,.sitem .need svg{width:18px}.sitem .need{color:#c0603a}.sitem .btn.buy{background:#2fb36b;color:#fff}.sitem .btn.wish{min-height:38px;font-size:15px;color:#d04a7a}.sitem .btn.wish.on{background:#ffe1ec}.sitem .wmark{position:absolute;top:6px;right:10px;color:#e0507f;font-style:normal;font-size:20px}
 .shoptop .sp{width:130px;height:130px;flex:none;border-radius:22px}
 .egg{flex:1;background:linear-gradient(135deg,#fff3c4,#ffd6e5);border-radius:22px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:10px 14px;text-align:start;box-shadow:0 5px 0 rgba(0,0,0,.1)}
 .egg .eg{grid-row:span 2;font-size:48px}.egg b{font-size:22px}.egg small{grid-column:2;font-size:14px;opacity:.75}.egg .pr{grid-row:1/3;grid-column:3;font-weight:800;display:flex;align-items:center;gap:2px}.egg .pr svg{width:20px}
@@ -247,6 +248,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .sitem{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid transparent}
 .sitem.on{border-color:#2fb36b}.sitem .si{font-size:40px;line-height:1.1}.sitem b{font-size:16px}
 .sitem .btn{min-height:42px;font-size:16px;display:flex;align-items:center;gap:3px;width:100%;justify-content:center}.sitem .btn svg{width:18px}
+.wishbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}.wishbar:empty{display:none}.wishbar>b{width:100%;text-align:center;color:#d04a7a;font-size:18px}.wishbar .wi{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 rgba(0,0,0,.08);min-width:170px}.wishbar .wi .si{font-size:32px}.wishbar .wn{display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:16px;flex:1}.wishbar .wn small{font-size:13px;opacity:.75}.wishbar .wn i{display:block;width:100%;height:8px;border-radius:9px;background:#f1e4d0;margin-top:3px;overflow:hidden}.wishbar .wn em{display:block;height:100%;background:#f0a43a}.wishbar .wi.ok{outline:3px solid #2fb36b}.wishbar .wi.ok em{background:#2fb36b}
 .eggshow{position:fixed;inset:0;z-index:15;background:rgba(10,30,50,.6);display:none;place-items:center}
 .eggshow.on{display:grid}
 .eggbox{background:#fffdf6;border-radius:30px;padding:28px 34px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:260px}
@@ -893,14 +895,14 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 #townPet[hidden],#townShop[hidden]{display:none}
 .tshop{width:min(100%,900px);align-self:flex-start;display:flex;flex-direction:column;gap:12px}
 .tshop h3{margin:0;font-size:24px;text-align:center}
-.tshop .shoptop .sp{width:150px;height:150px}
+.tshop .shoptop .sp{width:240px;height:240px}
 @media (max-width:380px){.tshop .egg.egg{flex-direction:column;gap:2px}.tshop .egg .eg{font-size:38px}}
 .tshop .egg{flex-direction:row;gap:12px}.tshop .egg .eg{font-size:46px}.tshop .egg b{font-size:24px}
 .tshop .sgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 @media (max-width:700px){
  #hub .map{gap:14px}#hub .stone{width:calc(50% - 10px);max-width:200px;height:auto;aspect-ratio:.86}
  .ghead .gpass{justify-self:stretch}
- .tshop .shoptop .sp{width:110px;height:110px}.tshop .egg .eg{font-size:36px}.tshop .egg b{font-size:20px}
+ .tshop .shoptop .sp{width:min(48vw,200px);height:min(48vw,200px)}
  .tshop .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
@@ -1026,7 +1028,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
   <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -1081,7 +1083,6 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="set"><div class="card"><h3>家長設定</h3><div id="setBody"></div><button class="btn" data-close>完成</button></div></div>
-<div class="eggshow" id="eggshow"></div>
 <div class="mod" id="book"><div class="card"><h3>📒 我的畫冊</h3><p class="bkn" id="bookN"></p><div class="bklist" id="bookList"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="mod" id="artAsk"><div class="card"><h3 id="artQ"></h3><div class="artcmp" id="artCmp"></div><div class="artbtns"><button class="btn" id="artOw"></button><button class="btn" id="artNew">➕ 存成新的一張</button><button class="btn" data-close>取消</button></div></div></div>
 <div class="mod" id="mixer"><div class="card"><h3>混色實驗室</h3><div class="mixpots" id="mixPots"></div><div class="mixres" id="mixRes"></div><button class="btn" data-close>關閉</button></div></div>
@@ -1578,6 +1579,7 @@ $('#map').onclick=e=>{const fc=e.target.closest('.fcard');if(fc){({story:openSto
 function drawHubScene(){const k=K(),st=stageOf(k),el=$('#hubScene'),hu=hungry(k);scene(el,k);
  el.insertAdjacentHTML('beforeend',`<span class="pname">${STN[k.pet][st]}<span class="love">♥ ${k.love||0}</span></span><span class="grow">${hu?'肚子餓了，餵我吃東西吧！':st<3?`再拿 ${GROW[st+1]-grown(k)} 顆星星就會長大`:'已經長到最大了！'}</span><div class="hearts" id="hearts"></div>`);
  $('#wal').innerHTML=star(1)+k.stars;
+ const wl=wishOf(k).map(id=>ITEMS[grp(k.pet)].find(i=>i.id===id));$('#wishBar').innerHTML=wl.length?`<b>♥ 願望清單</b>${wl.map(i=>{const pc=Math.min(100,Math.round(k.stars/i.p*100));return `<button class="wi${pc>=100?' ok':''}" data-wi="${i.id}"><span class="si">${i.i}</span><span class="wn">${i.n}<small>${pc>=100?'可以買了！':`${k.stars} / ${i.p}`}</small><i><em style="width:${pc}%"></em></i></span></button>`}).join('')}`:'';
  $('#tray').innerHTML=FOOD[k.pet].map((f,i)=>`<button class="food" data-f="${i}" aria-label="${f.n}"><span>${f.e}</span><small>${f.p}${star(1)}</small></button>`).join('');
 }
 const unlocked=k=>TRICKS.filter(t=>(k.love||0)>=t[0]);
@@ -1609,30 +1611,34 @@ window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;c
  requestAnimationFrame(()=>{d.g.style.left=(r.left+r.width/2)+'px';d.g.style.top=(r.top+r.height*.52)+'px';d.g.style.transform='translate(-50%,-50%) scale(.35)'});
  setTimeout(()=>{d.g.remove();feed(d.f)},470)});
 $('#shopBtn').onclick=()=>townGo('shop');
-let shopTab='head';
+let shopTab='head',shopTry={},shopKid=null;
+const wishOf=k=>(k.wish||[]).filter(id=>!(k.owned||[]).includes(id)&&ITEMS[grp(k.pet)].some(i=>i.id===id));
 function renderShop(){const k=K(),its=ITEMS[grp(k.pet)],slots=SLOTS[grp(k.pet)];if(!slots[shopTab])shopTab='head';
- const un=its.filter(i=>!k.owned.includes(i.id));
+ if(shopKid!==cur+k.pet){shopKid=cur+k.pet;shopTry={}}
+ for(const sl in shopTry)if(k.owned.includes(shopTry[sl]))delete shopTry[sl];
+ const w={...wearOf(k)};for(const sl in shopTry){w[sl]=shopTry[sl];if(shopTry[sl]==='sprout')w.sp=1}
+ const tried=Object.values(shopTry).map(id=>its.find(i=>i.id===id)).filter(Boolean),wish=wishOf(k);
  $('#shopT').innerHTML=`${PETN[k.pet]}的配件商店`;$('#twWal').innerHTML=`<span class="fw">${FM.coin}${FA().c}</span><span class="fw">${star(1)}${k.stars}</span>`;
- $('#shopList').innerHTML=`<div class="shoptop"><div class="scene ${k.pet} sp">${petSVG(k,false)}</div>
- <button class="egg" id="egg" ${k.stars<10||!un.length?'disabled':''}><span class="eg">🥚</span><b>${un.length?'驚喜蛋':'全部收集完成'}</b>${un.length?`<span class="pr">10${star(1)}</span>`:''}</button></div>
+ $('#shopList').innerHTML=`<div class="shoptop"><div class="scene ${k.pet} sp">${PET.svg(k.pet,stageOf(k),w,'')}</div>
+ <div class="tryinfo">${tried.length?`<b>試穿中</b><span>${tried.map(i=>i.n).join('、')}</span><button class="btn" id="tryReset">↩ 還原</button>`:`<b>點一下配件<br>就可以試穿！</b>`}</div></div>
  <div class="stabs">${Object.entries(slots).map(([s,n])=>`<button class="tab${s===shopTab?' on':''}" data-s="${s}">${n}</button>`).join('')}</div>
- <div class="sgrid">${its.filter(i=>i.s===shopTab).map(i=>{const o=k.owned.includes(i.id),on=k.wear[i.s]===i.id,wr=WEARABLE.includes(i.s)&&k.pet!=='eel'||i.s==='head';
-  const sp=i.id==='sprout',st=sp&&spSt(k),ic=sp?['','🌱','🌷','🌸'][st]:i.i,sub=sp&&o?`<small class="spg">${st<3?`吃 ${(+k.spr||0)%SPN}/${SPN} 個最愛的食物${st<2?'→花苞':'→開花'}`:'開花了！'}</small>`:'';
-  return `<div class="sitem${on?' on':''}"><span class="si">${ic}</span><b>${i.n}</b>${sub}${o?`<button class="btn" data-w="${i.id}">${on?(wr?'脫下':'收起'):(wr?'穿上':'放上')}</button>`:`<button class="btn" data-b="${i.id}" ${k.stars<i.p?'disabled':''}>${star(1)}${i.p}</button>`}</div>`}).join('')}</div>`;
+ <div class="sgrid">${its.filter(i=>i.s===shopTab).map(i=>{const o=k.owned.includes(i.id),on=k.wear[i.s]===i.id,tr=shopTry[i.s]===i.id,wr=WEARABLE.includes(i.s)&&k.pet!=='eel'||i.s==='head',need=i.p-k.stars,wi=wish.includes(i.id);
+  const sp=i.id==='sprout',st=sp&&spSt(k),ic=sp?['','🌱','🌷','🌸'][o?st:1]:i.i,sub=sp&&o?`<small class="spg">${st<3?`吃 ${(+k.spr||0)%SPN}/${SPN} 個最愛的食物${st<2?'→花苞':'→開花'}`:'開花了！'}</small>`:'';
+  const act=o?`<button class="btn" data-w="${i.id}">${on?(wr?'脫下':'收起'):(wr?'穿上':'放上')}</button>`
+   :!tr?`<span class="price">${star(1)}${i.p}</span>`
+   :need<=0?`<button class="btn buy" data-b="${i.id}">買下 ${star(1)}${i.p}</button>`
+   :`<span class="need">還差 ${need} ${star(1)}</span><button class="btn wish${wi?' on':''}" data-wish="${i.id}">${wi?'♥ 在願望清單':'♡ 我想要'}</button>`;
+  return `<div class="sitem${on?' on':''}${tr?' try':''}${o?'':' tryable'}" ${o?'':`data-t="${i.id}"`}>${wi&&!tr?'<i class="wmark">♥</i>':''}<span class="si">${ic}</span><b>${i.n}</b>${sub}${act}</div>`}).join('')}</div>`;
 }
-$('#shopList').onclick=e=>{const k=K(),s=e.target.closest('[data-s]'),b=e.target.closest('[data-b]'),w=e.target.closest('[data-w]'),eg=e.target.closest('#egg');
+$('#wishBar').onclick=e=>{const b=e.target.closest('[data-wi]');if(!b)return;const k=K(),it=ITEMS[grp(k.pet)].find(i=>i.id===b.dataset.wi);if(!it)return;shopKid=cur+k.pet;shopTry={[it.s]:it.id};shopTab=it.s;townGo('shop')};
+$('#shopList').onclick=e=>{const k=K(),its=ITEMS[grp(k.pet)],s=e.target.closest('[data-s]'),b=e.target.closest('[data-b]'),w=e.target.closest('[data-w]'),wi=e.target.closest('[data-wish]'),t=e.target.closest('[data-t]');
+ if(e.target.closest('#tryReset')){shopTry={};tone(500,.08);renderShop();return}
  if(s){shopTab=s.dataset.s;renderShop();return}
- if(b&&!b.disabled){const it=ITEMS[grp(k.pet)].find(i=>i.id===b.dataset.b);k.stars-=it.p;blog(cur,it.i,`買${it.n}`,-it.p,'s');k.owned.push(it.id);k.wear[it.s]=it.id;save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
- if(w){const it=ITEMS[grp(k.pet)].find(i=>i.id===w.dataset.w);if(k.wear[it.s]===it.id)delete k.wear[it.s];else k.wear[it.s]=it.id;save();tone(600,.1);renderShop();drawHubScene();return}
- if(eg&&!eg.disabled)openEgg();
+ if(b){const it=its.find(i=>i.id===b.dataset.b);if(k.stars<it.p)return;k.stars-=it.p;blog(cur,it.i,`買${it.n}`,-it.p,'s');k.owned.push(it.id);k.wear[it.s]=it.id;k.wish=(k.wish||[]).filter(x=>x!==it.id);delete shopTry[it.s];save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
+ if(wi){const id=wi.dataset.wish,l=k.wish||[];k.wish=l.includes(id)?l.filter(x=>x!==id):[...l,id];save();tone(k.wish.includes(id)?760:420,.1);if(k.wish.includes(id))T('加到願望清單了，加油存星星！','Added to your wish list. Keep saving stars!');renderShop();return}
+ if(w){const it=its.find(i=>i.id===w.dataset.w);if(k.wear[it.s]===it.id)delete k.wear[it.s];else k.wear[it.s]=it.id;delete shopTry[it.s];save();tone(600,.1);renderShop();drawHubScene();return}
+ if(t){const it=its.find(i=>i.id===t.dataset.t);if(shopTry[it.s]===it.id){delete shopTry[it.s];tone(420,.08)}else{shopTry[it.s]=it.id;tone(700,.08);say(it.n,'zh-TW');say(it.e,'en-US',true)}renderShop()}
 };
-function openEgg(){const k=K(),un=ITEMS[grp(k.pet)].filter(i=>!k.owned.includes(i.id));if(k.stars<10||!un.length)return;
- const it=pick(un);k.stars-=10;blog(cur,'🥚','驚喜蛋',-10,'s');k.owned.push(it.id);k.wear[it.s]=it.id;save();
- const o=$('#eggshow');o.innerHTML='<div class="eggbox"><span class="bigegg">🥚</span><p>搖一搖…</p></div>';o.classList.add('on');
- T('驚喜蛋！會開出什麼呢？','Surprise egg! What will it be?');[0,.3,.6,.9].forEach(d=>tone(500+d*300,.1,'triangle',d));
- setTimeout(()=>{o.innerHTML=`<div class="eggbox open"><span class="got">${it.i}</span><b>${it.n}</b><p>已經幫${PETN[k.pet]}換上了！</p><button class="act main" id="eggok">好耶！</button></div>`;ding();heartsFx(6);
-  T(`哇！你得到了${it.n}！`,`Wow! You got the ${it.e}!`);$('#eggok').onclick=()=>{o.classList.remove('on');renderShop();drawHubScene()}},1600);
-}
 
 /* ---------- questions ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
