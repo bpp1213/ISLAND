@@ -776,7 +776,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .fqh{margin:0;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900}.fqh svg{width:30px}
 .fqs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:80px;align-items:center}.fqs svg{width:clamp(50px,9vw,80px);height:clamp(50px,9vw,80px)}
 .fsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.fsum svg{width:clamp(36px,6vw,54px)!important;height:clamp(36px,6vw,54px)!important}.fsum em{font-style:normal;font-size:40px;font-weight:900;margin:0 6px}
-.fqo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fqo .btn{font-size:28px;min-height:70px}
+.fqo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fqo .btn{font-size:28px;min-height:70px}.fqo .btn{min-width:0;overflow-wrap:anywhere}.fqo.word{grid-template-columns:1fr}.fqs.word svg{width:clamp(90px,24vw,120px);height:clamp(90px,24vw,120px)}.fqo.word .btn{min-height:58px}
 .fqo .btn.ok{background:#7cc46a;color:#fff}.fqo .btn.no{opacity:.4}
 .fqg{margin:0;font-weight:900;color:#2f9e5b;display:flex;align-items:center;justify-content:center;gap:4px}.fqg svg{width:24px}
 @media (orientation:portrait){.fwrap{grid-template-columns:1fr;justify-items:center}.fgrid{width:min(92vw,56vh)}.fside{width:min(92vw,640px)}}
@@ -3243,7 +3243,7 @@ function fquiz(c,n,big){const C=IT(c),L=PRE(),GK=PRODS[c]?PRODK:CROPK,ic=ricon(c
  if(L){const m=rnd(1,5);q={zh:`數一數，有幾個${C.n}？`,en:`How many ${C.en}s?`,show:Array(m).fill(ic).join(''),ans:String(m),opts:shuffle([m,...shuffle([1,2,3,4,5].filter(x=>x!==m)).slice(0,2)]).map(String)}}
  else if(Math.random()<.5){q={zh:'這是哪個英文單字？',en:'Which word is this?',show:ic,ans:C.en,opts:shuffle([C.en,...shuffle(GK.filter(x=>x!==c)).slice(0,2).map(x=>IT(x).en)]),word:1}}
  else{const a=rnd(1,5),b=rnd(1,4);q={zh:`${a} 加 ${b} 等於多少？`,en:`What is ${a} plus ${b}?`,show:`<span class="fsum">${Array(a).fill(ic).join('')}<em>+</em>${Array(b).fill(ic).join('')}</span>`,ans:String(a+b),opts:shuffle([a+b,...shuffle([2,3,4,5,6,7,8,9].filter(x=>x!==a+b)).slice(0,2)]).map(String)}}
- F.q=q;$('#fQBody').innerHTML=`<p class="fqh">${PRODS[c]?'收集':'收成'} ${ic}×${n}${big?'　超大顆！':''}</p><h3>${q.zh}</h3><div class="fqs">${q.show}</div><div class="fqo">${q.opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div>`;
+ F.q=q;$('#fQBody').innerHTML=`<p class="fqh">${PRODS[c]?'收集':'收成'} ${ic}×${n}${big?'　超大顆！':''}</p><h3>${q.zh}</h3><div class="fqs${q.word?' word':''}">${q.show}</div><div class="fqo${q.word?' word':''}">${q.opts.map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div>`;
  openMod('fQ');T(q.zh,q.en)}
 $('#fQ').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||!F.q||F.q.done)return;const q=F.q;
  if(b.dataset.o===q.ans){q.done=1;b.classList.add('ok');FA().c+=2;blog(cur,'✏️','答對小題目',2,'c');save();praise();if(q.word)setTimeout(()=>say(q.ans,'en-US',true),900);
