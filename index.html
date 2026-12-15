@@ -1408,58 +1408,13 @@ const PET=(()=>{
    b+=`<path d="M${P(cx+nx*(h1+1.5),cy+ny*(h1+1.5))}L${P(cx-nx*(h1+1.5),cy-ny*(h1+1.5))}" stroke="${B}" stroke-width="4.5" stroke-linecap="round"/>`}
   return {a,b}}
  const PD={
- cat:{a:{top:40,eye:96,neck:128,ear:[128,54]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#ffdcb0','#f2a259')}</defs>
-  <path d="M136 176C172 178 180 148 168 126C162 116 150 122 156 132C164 148 158 162 138 165" fill="url(#g${u})" ${S5}/>
-  ${seat('g'+u,'#fff6ea')}${cl?cl.a+cl.b:arms('g'+u)}
-  <path d="M52 72L48 30L88 48Z" fill="url(#g${u})" ${S5}/><path d="M148 72L152 30L112 48Z" fill="url(#g${u})" ${S5}/>
-  <path d="M58 61L56 42L76 51Z" fill="#ffb8c4"/><path d="M142 61L144 42L124 51Z" fill="#ffb8c4"/>
-  <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/><ellipse cx="100" cy="112" rx="30" ry="17" fill="#fff6ea"/>
-  <path d="M89 44l2 11M100 42v12M111 44l-2 11" stroke="#d9823c" stroke-width="4.5" stroke-linecap="round"/>
-  ${hl('M56 68Q62 52 80 45')}${face(96,108,m)}${nose(103)}
-  <path d="M46 104h-14M46 112l-13 4M154 104h14M154 112l13 4" ${S3}/>
-  ${nk?'':collar(128)+`<circle cx="100" cy="141" r="7" fill="#ffd23f" ${S3}/><path d="M96 142h8" ${S3}/>`}`},
+ cat:{a:{top:36,eye:79,neck:110,ear:[130,43]},draw:(m,u,nk,cl)=>`<image href="art/pet-cat-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="39.4" y="22.8" width="129" height="165.2"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(160,30):m==='hungry'?drop(149,47):''}`},
  dog:{a:{top:36,eye:74,neck:112,ear:[128,42]},draw:(m,u,nk,cl)=>`<image href="art/pet-dog-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="29.3" y="16" width="124" height="172"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(142,40):m==='hungry'?drop(150,46):''}`},
- rabbit:{a:{top:44,eye:98,neck:130,ear:[124,58]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#ffffff','#f1e2d6')}${grad('c'+u,'#ffb36b','#f07a2c')}</defs>
-  <circle cx="146" cy="172" r="12" fill="#fff" ${S5}/>${seat('g'+u,'#fffaf6')}${cl?cl.a:''}
-  <path d="M80 52C72 22 74 4 87 4C100 6 97 32 93 54Z" fill="url(#g${u})" ${S5}/><path d="M83 46C78 24 80 13 87 13C93 15 91 34 89 48Z" fill="#ffc2cc"/>
-  <path d="M110 54C116 28 130 14 146 22C155 28 148 38 137 36C128 36 125 46 123 58Z" fill="url(#g${u})" ${S5}/><path d="M116 48C121 32 131 23 141 27C146 31 141 33 135 31C126 31 122 41 120 50Z" fill="#ffc2cc"/>
-  <ellipse cx="100" cy="88" rx="57" ry="45" fill="url(#g${u})" ${S5}/>
-  ${hl('M56 70Q62 54 80 47')}${face(98,108,m)}${nose(104)}
-  ${m==='sleep'||m==='hungry'?'':`<rect x="96" y="112" width="8" height="6" rx="1.5" fill="#fff" ${S3}/>`}
-  ${cl?'':`<path d="M88 178C82 162 98 144 114 140C124 140 122 154 106 168Z" fill="url(#c${u})" ${S5}/><path d="M96 160l7 3M101 152l6 3" ${S3}/>
-  <path d="M114 141C106 126 114 120 120 131C124 119 136 122 126 137Z" fill="#6cc070" ${S3}/>`}
-  ${cl?cl.b:`<ellipse cx="84" cy="164" rx="8" ry="8" fill="#fff" ${S5}/><ellipse cx="120" cy="154" rx="8" ry="8" fill="#fff" ${S5}/>`}`},
- hamster:{a:{bs:[1.28,1.05,2],top:40,eye:100,neck:134,ns:1.3,ear:[140,60]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#ffe6c2','#eeac68')}</defs>
-  <circle cx="58" cy="54" r="15" fill="url(#g${u})" ${S5}/><circle cx="58" cy="54" r="7" fill="#ffb8c4"/><circle cx="142" cy="54" r="15" fill="url(#g${u})" ${S5}/><circle cx="142" cy="54" r="7" fill="#ffb8c4"/>
-  <path d="M100 40C152 40 172 82 168 124C164 166 136 186 100 186C64 186 36 166 32 124C28 82 48 40 100 40Z" fill="url(#g${u})" ${S5}/>
-  <path d="M100 118C132 118 146 140 142 160C138 178 120 182 100 182C80 182 62 178 58 160C54 140 68 118 100 118Z" fill="#fff6ea"/>
-  ${cl?cl.a:''}<ellipse cx="56" cy="116" rx="21" ry="17" fill="#fff6ea"/><ellipse cx="144" cy="116" rx="21" ry="17" fill="#fff6ea"/>
-  ${hl('M50 76Q58 56 80 48')}${face(100,112,m)}${nose(107)}
-  ${cl?'':`<path d="M100 128C111 136 109 152 100 156C91 152 89 136 100 128Z" fill="#6a564a" ${S3}/><path d="M100 134v16" stroke="#e8dccb" stroke-width="2.5" stroke-linecap="round"/>`}
-  ${cl?cl.b:`<ellipse cx="87" cy="146" rx="9" ry="8" fill="url(#g${u})" ${S5}/><ellipse cx="113" cy="146" rx="9" ry="8" fill="url(#g${u})" ${S5}/>`}
-  <ellipse cx="78" cy="184" rx="13" ry="7" fill="#ffc2cc" ${S5}/><ellipse cx="122" cy="184" rx="13" ry="7" fill="#ffc2cc" ${S5}/>`},
- penguin:{a:{bs:[1.22,1.05,2],top:32,eye:98,neck:128,ns:1.4,ear:[138,50]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#6684c2','#3b5998')}${grad('w'+u,'#ffffff','#eef1f6')}</defs>
-  ${cl?'':`<path d="M46 108C28 124 28 148 40 154C48 144 52 128 52 112Z" fill="url(#g${u})" ${S5}/><path d="M154 108C172 124 172 148 160 154C152 144 148 128 148 112Z" fill="url(#g${u})" ${S5}/>`}
-  <ellipse cx="80" cy="184" rx="15" ry="7" fill="#ffc23c" ${S5}/><ellipse cx="120" cy="184" rx="15" ry="7" fill="#ffc23c" ${S5}/>
-  <path d="M100 32C150 32 164 78 162 118C160 164 136 184 100 184C64 184 40 164 38 118C36 78 50 32 100 32Z" fill="url(#g${u})" ${S5}/>
-  <path d="M100 72C108 62 136 60 142 84C148 110 140 132 132 150C124 168 112 176 100 176C88 176 76 168 68 150C60 132 52 110 58 84C64 60 92 62 100 72Z" fill="url(#w${u})"/>
-  ${cl?cl.a+cl.b:''}${hl('M54 74Q60 50 82 40')}${blush(98)}${eyes(98,m)}
-  ${m==='hungry'?`<ellipse cx="100" cy="122" rx="4" ry="5" fill="#c4505f" ${S3}/>`:''}<path d="M90 106L110 106L100 117Z" fill="#ffc23c" ${S3}/>`},
- duck:{a:{bs:[1.12,1,1],top:34,eye:94,neck:132,ns:1.15,ear:[134,48]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#fff2a8','#ffd43a')}</defs>
-  <ellipse cx="100" cy="156" rx="46" ry="30" fill="url(#g${u})" ${S5}/>
-  ${cl?cl.a+cl.b:`<path d="M54 150C42 140 44 126 56 128C64 132 64 144 60 154Z" fill="url(#g${u})" ${S5}/><path d="M146 150C158 140 156 126 144 128C136 132 136 144 140 154Z" fill="url(#g${u})" ${S5}/>`}
-  <ellipse cx="80" cy="184" rx="14" ry="6" fill="#ff9f43" ${S5}/><ellipse cx="120" cy="184" rx="14" ry="6" fill="#ff9f43" ${S5}/>
-  <path d="M96 36C90 20 96 12 103 18M104 36C106 20 118 18 118 28" fill="none" stroke="${B}" stroke-width="9" stroke-linecap="round"/><path d="M96 36C90 20 96 12 103 18M104 36C106 20 118 18 118 28" fill="none" stroke="#ffe066" stroke-width="4" stroke-linecap="round"/>
-  <ellipse cx="100" cy="84" rx="56" ry="50" fill="url(#g${u})" ${S5}/>
-  ${hl('M54 70Q60 50 80 42')}${blush(94)}${eyes(94,m)}
-  <path d="M82 108C90 101 110 101 118 108C114 119 86 119 82 108Z" fill="#ff9f43" ${S5}/><path d="M86 109q14 4 28 0" fill="none" ${S3}/>`},
- bear:{a:{top:40,eye:96,neck:128,ear:[140,62]},draw:(m,u,nk,cl)=>`<defs>${grad('g'+u,'#d6a070','#b5794b')}</defs>
-  ${seat('g'+u,'#f3dcc0')}${cl?cl.a:''}
-  <circle cx="54" cy="50" r="18" fill="url(#g${u})" ${S5}/><circle cx="54" cy="50" r="9" fill="#f3dcc0"/><circle cx="146" cy="50" r="18" fill="url(#g${u})" ${S5}/><circle cx="146" cy="50" r="9" fill="#f3dcc0"/>
-  <ellipse cx="100" cy="86" rx="58" ry="46" fill="url(#g${u})" ${S5}/><ellipse cx="100" cy="112" rx="19" ry="14" fill="#f3dcc0" ${S3}/>
-  ${hl('M56 68Q62 52 80 45')}${blush(96)}${eyes(96,m)}${mouth(111,m)}<ellipse cx="100" cy="105" rx="6.5" ry="4.8" fill="#3d2314"/>
-  ${cl?'':`<path d="M100 146C90 132 70 140 80 156Q90 166 100 172Q110 166 120 156C130 140 110 132 100 146Z" fill="#ff7f9c" ${S5}/>`}
-  ${cl?cl.b:`<ellipse cx="78" cy="150" rx="10" ry="12" fill="url(#g${u})" ${S5}/><ellipse cx="122" cy="150" rx="10" ry="12" fill="url(#g${u})" ${S5}/>`}`}
+ rabbit:{a:{top:42,eye:81,neck:110,ear:[131,39]},draw:(m,u,nk,cl)=>`<image href="art/pet-rabbit-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="42" y="6" width="118.3" height="182"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(160,30):m==='hungry'?drop(146,44):''}`},
+ hamster:{a:{bs:[1.28,1.05,2],top:36,eye:78,neck:111,ns:1.3,ear:[137,44]},draw:(m,u,nk,cl)=>`<image href="art/pet-hamster-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="37.3" y="28" width="128" height="160"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(160,30):m==='hungry'?drop(146,51):''}`},
+ penguin:{a:{bs:[1.22,1.05,2],top:36,eye:81,neck:110,ns:1.4,ear:[128,52]},draw:(m,u,nk,cl)=>`<image href="art/pet-penguin-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="37.4" y="32.9" width="125.3" height="155.1"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(160,30):m==='hungry'?drop(144,56):''}`},
+ duck:{a:{bs:[1.12,1,1],top:36,eye:73,neck:107,ns:1.15,ear:[128,44]},draw:(m,u,nk,cl)=>`<image href="art/pet-duck-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="29.2" y="19.1" width="141.6" height="168.9"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(160,30):m==='hungry'?drop(150,43):''}`},
+ bear:{a:{top:36,eye:78,neck:108,ear:[136,41]},draw:(m,u,nk,cl)=>`<image href="art/pet-bear-${({happy:'h',sleep:'s',hungry:'g',sad:'g'})[m]||'n'}.webp" x="42.9" y="28" width="116.6" height="160"/>${cl?cl.a+cl.b:''}${m==='sleep'?zz(160,30):m==='hungry'?drop(142,51):''}`},
  };
  // 花園鰻：階段 0~3 = 1~4 隻
  const rep=(a,b,end)=>{const o=[];let t=0;while(t+a+b<end){o.push(a,b);t+=a+b}o.push(0,200);return o.join(' ')};
@@ -1513,8 +1468,8 @@ function eelSVG(st, w, mode) {
   cfg.forEach((c, i) => {
     const baseY = +sandY(c.x).toFixed(1);
     const h = sl ? 22 : hu ? c.h * 0.58 : c.h;
-    holes += `<ellipse cx="${c.x}" cy="${baseY}" rx="16.5" ry="6" fill="#a07a48" stroke="#8a6a40" stroke-width="1.5" opacity=".75"/><ellipse cx="${c.x}" cy="${baseY + .6}" rx="11" ry="3.4" fill="#4a2e1b" opacity=".55"/>`;
-    rims += `<path d="M${c.x - 17.5} ${baseY} Q${c.x} ${baseY + 8.5} ${c.x + 17.5} ${baseY}" fill="#f3dca0" stroke="#c9a66a" stroke-width="2" stroke-linecap="round"/>`;
+    holes += `<image href="art/pet-eel-hole-b.webp" x="${(c.x - 25.5).toFixed(1)}" y="${(baseY - 13).toFixed(1)}" width="50" height="18.7"/>`;
+    rims += `<image href="art/pet-eel-hole-f.webp" x="${(c.x - 25.5).toFixed(1)}" y="${(baseY - 5.5).toFixed(1)}" width="50" height="14.9"/>`;
 
     const sp = c.spot, nm = sl ? (sp ? 'ws' : 'os') : (sp ? 'w' : 'o');
     const [Hh, rat, bx, fx, fy] = sl ? [50, .867, .2, .72, .35] : [h + 26, .407, .48, .73, .07];
