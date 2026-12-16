@@ -1681,7 +1681,7 @@ $('#wishBar').onclick=e=>{const b=e.target.closest('[data-wi]');if(!b)return;con
 $('#shopList').onclick=e=>{const k=K(),its=ITEMS[grp(k.pet)],s=e.target.closest('[data-s]'),b=e.target.closest('[data-b]'),w=e.target.closest('[data-w]'),wi=e.target.closest('[data-wish]'),t=e.target.closest('[data-t]');
  if(e.target.closest('#tryReset')){shopTry={};tone(500,.08);renderShop();return}
  if(s){shopTab=s.dataset.s;renderShop();return}
- if(b){const it=its.find(i=>i.id===b.dataset.b);if(k.stars<it.p)return;k.stars-=it.p;blog(cur,it.i,`買${it.n}`,-it.p,'s');k.owned.push(it.id);k.wear[it.s]=it.id;k.wish=(k.wish||[]).filter(x=>x!==it.id);delete shopTry[it.s];save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
+ if(b){const it=its.find(i=>i.id===b.dataset.b);if(k.stars<it.p)return;k.stars-=it.p;blog(cur,it.i,`買${it.n}`,-it.p,'s');k.owned.push(it.id);k.wear[it.s]=it.id;avShow('wow');k.wish=(k.wish||[]).filter(x=>x!==it.id);delete shopTry[it.s];save();ding();T(`買到${it.n}了！`,`You got the ${it.e}!`);renderShop();drawHubScene();return}
  if(wi){const id=wi.dataset.wish,l=k.wish||[];k.wish=l.includes(id)?l.filter(x=>x!==id):[...l,id];save();tone(k.wish.includes(id)?760:420,.1);if(k.wish.includes(id))T('加到願望清單了，加油存星星！','Added to your wish list. Keep saving stars!');renderShop();return}
  if(w){const it=its.find(i=>i.id===w.dataset.w);if(k.wear[it.s]===it.id)delete k.wear[it.s];else k.wear[it.s]=it.id;delete shopTry[it.s];save();tone(600,.1);renderShop();drawHubScene();return}
  if(t){const it=its.find(i=>i.id===t.dataset.t);if(shopTry[it.s]===it.id){delete shopTry[it.s];tone(420,.08)}else{shopTry[it.s]=it.id;tone(700,.08);say(it.n,'zh-TW');say(it.e,'en-US',true)}renderShop()}
@@ -2000,12 +2000,12 @@ $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled||R.loc
  if(q.spell){
   if(o.val===q.spell[q.pos]){$$('#sw u')[q.pos].textContent=o.val;b.classList.add('ok');b.disabled=true;q.pos++;tone(520+q.pos*90,.15);
    if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
-  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();R.miss=true}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();if(!R.miss)think();R.miss=true}
   return}
  if(o.say)say(o.say,o.sl||'en-US');
  if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();
   praise(!!o.say);if(q.after)say(q.after,q.al||'en-US',true);if(q.after2)say(q.after2,q.al2||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1700)}
- else{b.classList.add('no');b.disabled=true;boop();R.miss=true;T('再試試看','Try again!',!!o.say)}
+ else{b.classList.add('no');b.disabled=true;boop();if(!R.miss)think();R.miss=true;T('再試試看','Try again!',!!o.say)}
 };
 
 /* ---------- writing data (0-100 grid, y down) ---------- */
@@ -2209,7 +2209,7 @@ function wjudge(u){const g=WR.g;let hit=-1;
   $('#wmsg').textContent=WR.miss===0?'完美！一次就寫對了！':'寫完了，好棒！';praise();wsay(WR.gl,true);
   setTimeout(()=>{if(screen==='write')wanim(g.map((_,i)=>i),'#2fb36b',260,()=>setTimeout(()=>screen==='write'&&nextGlyph(),500))},900);return}
  $('#wmsg').textContent=WR.strict?`很好！接下來寫第 ${WR.si+1} 筆`:'很好！繼續寫';wbase()}
-function wmiss(zh,en){WR.miss++;WR.smiss++;boop();const p=$('#wpad');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
+function wmiss(zh,en){WR.miss++;WR.smiss++;boop();if(WR.smiss===1)think();const p=$('#wpad');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
  $('#wmsg').textContent=zh;
  if(WR.smiss>=2){WR.smiss=0;T('看橘色的線怎麼寫','Watch the orange line.');const nx=WR.strict?[WR.si]:[WR.g.findIndex((_,i)=>!WR.done[i])];setTimeout(()=>wanim(nx,WCOL.hint,700),300)}else T(zh,en)}
 $('#wdemo').onclick=()=>{if(WR.busy)return;const left=WR.g.map((_,i)=>i);wanim(left,WCOL.hint,500)};
@@ -2736,7 +2736,10 @@ $('#stList').onclick=e=>{
  const b=e.target.closest('.stc');if(!b)return;const s=allStories().find(x=>x.id===b.dataset.id);if(!s)return;
  if(ST.pickBed){if(bedUsed())return;ST.pickBed=false;ST.bed=true;stBedUI()}startStory(s)};
 $('#sleepBed').onclick=()=>{if(bedUsed()){boop();T('今晚的睡前故事讀過囉，明天見！','You already had tonight\'s story. See you tomorrow!');return}openStory(true)};
-function startStory(s){const pre=PRE();Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
+/* 打開故事時，在背景把這本的插圖先抓下來（service worker 會存起來，之後離線也能看） */
+function stPrefetch(s){if(!s.fab)return;const seen=new Set();const add=im=>{if(im==null||seen.has(im))return;seen.add(im);setTimeout(()=>{try{fetch(`art/st-${s.id}-${im}.webp`).catch(()=>{})}catch(e){}},200+seen.size*120)};
+ s.pages.forEach(p=>{add(p.im);if(p.ch)p.ch.o.forEach(o=>o[3]&&add(o[3].im))})}
+function startStory(s){const pre=PRE();stPrefetch(s);Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
 function stMode(){return S.stMode||'both'}
 function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');ST.dir=ST.lp==null?0:Math.sign(ST.p-ST.lp);ST.lp=ST.p;box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
  const bt=ST.s.beats,cb=p&&p.b!=null?p.b:(p?-1:99);$('#stBeats').innerHTML=bt?bt.map((b,i)=>`<span class="${i===cb?'on':i<cb?'ok':''}">${i<cb?'✓ ':''}${b[0]}</span>`).join(''):'';
@@ -3976,7 +3979,12 @@ const AVM={smile:'smile',happy:'happy',curious:'curious',wow:'wow',yawn:'yawn',s
 const AVI=(id,m)=>`art/av-${AVS(id)==='girl'?'girl':'boy'}-${AVM[m]||'smile'}.webp`;
 const avatarSVG=(id,m)=>avPet(id)?`<div class="avpet">${petSVG(S.kids[id],m==='sleep',undefined,true)}</div>`:`<img class="avimg" src="${AVI(id,m)}" alt="" draggable="false">`;
 const avPop=$('#avPop');
-function cheer(){if(!cur||!avPop)return;avPop.innerHTML=avatarSVG(cur,'cheer');avPop.classList.remove('on');void avPop.offsetWidth;avPop.classList.add('on')}
+let STRK=0;
+function avShow(m){if(!cur||!avPop)return;avPop.innerHTML=avatarSVG(cur,m);avPop.classList.remove('on');void avPop.offsetWidth;avPop.classList.add('on')}
+/* 答對：連對越多表情越興奮；第 3、6…題比讚，第 5、10…題驚喜 */
+function cheer(){STRK++;avShow(STRK%5===0?'wow':STRK%3===0?'wink':STRK<2?'cheer':pick(['cheer','happy']))}
+/* 答錯：頭像歪頭想一想，連對歸零 */
+function think(){STRK=0;avShow('curious')}
 const resAv=(el,m)=>el.insertAdjacentHTML('beforeend',`<span class="rav">${avatarSVG(cur,m)}</span>`);
 
 /* ---------- islands: look, growth, treasure, passport ---------- */
@@ -4039,7 +4047,7 @@ function resExtra(X){const w=W(),ch=[];
  if(X.gold)T('護照這一頁集滿了！島上插了金色旗子！','This passport page is full! A golden flag is on your island!',true);
  if(X.stamp)setTimeout(()=>stampFx(cur,w.k,X),650)}
 function thud(){tone(120,.16,'square');tone(70,.3,'sine',.02)}
-function stampFx(id,key,X){const el=document.createElement('div');el.className='stampfx';el.innerHTML=stampSVG(id,key,today());document.body.appendChild(el);
+function stampFx(id,key,X){if(id===cur)setTimeout(()=>avShow('wow'),700);const el=document.createElement('div');el.className='stampfx';el.innerHTML=stampSVG(id,key,today());document.body.appendChild(el);
  setTimeout(thud,240);
  if(!el.animate){setTimeout(()=>el.remove(),1000);return}
  el.animate([{transform:'translate(-50%,-50%) scale(2.6) rotate(-25deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1) rotate(-6deg)',opacity:1,offset:.22},{transform:'translate(-50%,-50%) scale(1.06) rotate(-6deg)',opacity:1,offset:.62},{transform:'translate(calc(40vw - 50%),calc(-40vh - 50%)) scale(.2) rotate(0deg)',opacity:0}],{duration:1100,easing:'ease-out',fill:'forwards'}).onfinish=()=>el.remove()}
@@ -4187,14 +4195,14 @@ function gSay(){const w=gW(),ch=trHere(cur,w.k);
  T(w.n+(ch?'！這裡有寶藏喔！':'！'),w.e+(ch?'! There is treasure here!':'!'));
  $('#gBub').textContent=ch?'這裡有寶藏！':`${w.n}！`}
 // arrows and island taps still turn the globe to that island
-function gGoTo(t,speak,i){G.ty=t;G.idx=i;G.tp=ISL_LAT[G.idx%ISL_LAT.length]+TILT;G.free=false;G.settled=false;gPlate();if(speak)gSay();setMood('curious');gStart()}
+function gGoTo(t,speak,i){G.ty=t;G.idx=i;G.tp=ISL_LAT[G.idx%ISL_LAT.length]+TILT;G.free=false;G.settled=false;gPlate();if(speak)gSay();setMood(trHere(cur,gW().k)?'wow':'curious');gStart()}
 function gToIsland(i,quiet){const base=G.free?G.yaw:G.ty;let d=(iA(i)-base)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;gGoTo(base+d,!quiet,i)}
 function setMood(m){if(G.mood===m)return;G.mood=m;$('#gAv').innerHTML=avatarSVG(cur,m)}
 function gArrow(dir){if(FL.on||G.sw||screen!=='globe')return;gAct();if(!G.free&&Math.abs(G.ty-G.yaw)>2.2*G.step)return;gToIsland((G.idx+dir+G.n)%G.n);tone(dir>0?560:500,.08,'triangle')}
 $('#gL').onclick=()=>gArrow(-1);$('#gR').onclick=()=>gArrow(1);
 $('#gGo').onclick=()=>{if(FL.on||G.sw)return;depart(G.list[G.idx])};
 $('#gPass').onclick=()=>{if(FL.on)return;passI=G.list[G.idx];renderPass();openMod('pass');T('這是你的飛行護照！','This is your flight passport!')};
-$('#gAv').onclick=()=>{if(FL.on||!fxOK())return;setMood('happy');const k=K();T(`我是${k.name}！`,`I am ${k.name}!`);tone(660,.1);tone(990,.15,'sine',.1);clearTimeout(G.mt);G.mt=setTimeout(()=>{G.mood='';setMood(baseMood())},1400)};
+$('#gAv').onclick=()=>{if(FL.on||!fxOK())return;G.mood='';setMood(pick(['happy','wink','cheer'].filter(m=>m!==G.lm)));G.lm=G.mood;const k=K();T(`我是${k.name}！`,`I am ${k.name}!`);tone(660,.1);tone(990,.15,'sine',.1);clearTimeout(G.mt);G.mt=setTimeout(()=>{G.mood='';setMood(baseMood())},1400)};
 function gSwitch(){if(FL.on||G.sw)return;G.sw=1;gAct();const np=1-G.pl,p=PL[np],k=K();
  T(`飛到${p.n}囉！`,`Off to ${p.e}!`);whoosh();
  const done=()=>{renderGlobe(np);const tr=G.list.find(i=>trHere(cur,WL(cur)[i].k));if(tr!==undefined){G.idx=G.list.indexOf(tr);G.yaw=G.ty=iA(G.idx);G.pitch=G.tp=ISL_LAT[G.idx%ISL_LAT.length]+TILT;gPlate()}
@@ -4251,7 +4259,7 @@ function decoTap(el){if(!fxOK())return;const t=el.dataset.deco;el.classList.remo
 function shipHTML(k){const c=THC[AVS(cur)]||THC.boy,sb=tintArt('body','fins',c);
  return `<div class="ship">${sb?`<svg class="bal" viewBox="0 0 220 120" aria-hidden="true"><path d="M90 98L98 120M150 98L140 120" stroke="#7a5230" stroke-width="2.6"/><image href="${sb}" x="2" y="0" width="216" height="114"/><text x="128" y="62" font-size="22" font-weight="800" text-anchor="middle" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="3" paint-order="stroke">${k.name}</text></svg>`:`<svg class="bal" viewBox="0 0 220 110" aria-hidden="true"><path d="M34 55L10 24L44 40ZM34 55L10 86L44 70Z" fill="#ffc93c" stroke="#e0a100" stroke-width="2" stroke-linejoin="round"/><ellipse cx="117" cy="55" rx="88" ry="40" fill="${c}"/><path d="M117 15Q95 55 117 95M117 15Q139 55 117 95" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/><ellipse cx="96" cy="37" rx="42" ry="10" fill="#fff" opacity=".28"/><circle cx="196" cy="55" r="6" fill="#ffc93c"/><text x="117" y="63" font-size="22" font-weight="800" text-anchor="middle" fill="#fff">${k.name}</text><path d="M86 93L96 108M148 93L138 108" stroke="#7a5230" stroke-width="2.6"/></svg>`}<div class="gon"><span class="sav">${avatarSVG(cur,'happy')}</span><span class="spt">${petSVG(k,false,1,true)}</span><i class="bk"></i></div></div>`}
 function depart(i){if(FL.on||screen!=='globe')return;FL.on=true;FL.skip=false;FL.done=false;FL.anims=[];wi[cur]=i;const w=WL(cur)[i],li=G.list.indexOf(i);
- T(`出發！飛去${w.n}！`,`Let's fly to ${w.e}!`);whoosh();setMood('happy');G.auto=false;G.spin=0;
+ T(`出發！飛去${w.n}！`,`Let's fly to ${w.e}!`);whoosh();setMood('cheer');G.auto=false;G.spin=0;
  const ov=document.createElement('div');ov.className='fly';document.body.appendChild(ov);FL.ov=ov;
  ov.addEventListener('pointerdown',e=>{e.preventDefault();if(FL.done||FL.skip)return;FL.skip=true;if(!FL.anims.length)return land();FL.anims.forEach(a=>{try{a.finish()}catch(_){}})});
  if(!gw.animate||RM)return setTimeout(land,350);
