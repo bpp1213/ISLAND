@@ -246,7 +246,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .stabs{display:flex;gap:8px;flex-wrap:wrap}.stabs .tab{font-size:17px;min-height:44px;padding:6px 14px;background:#eef3f5}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .sitem{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid transparent}
-.sitem.on{border-color:#2fb36b}.sitem .si{font-size:40px;line-height:1.1}.sitem b{font-size:16px}
+.sitem.on{border-color:#2fb36b}.sitem .si{font-size:40px;line-height:1.1}.si .sii{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto}.si .sii.bg{object-fit:cover;border-radius:14px}.wi .si .sii{width:44px;height:44px}.sitem b{font-size:16px}
 .sitem .btn{min-height:42px;font-size:16px;display:flex;align-items:center;gap:3px;width:100%;justify-content:center}.sitem .btn svg{width:18px}
 .wishbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}.wishbar:empty{display:none}.wishbar>b{width:100%;text-align:center;color:#d04a7a;font-size:18px}.wishbar .wi{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:6px 12px;box-shadow:0 3px 0 rgba(0,0,0,.08);min-width:170px}.wishbar .wi .si{font-size:32px}.wishbar .wn{display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:16px;flex:1}.wishbar .wn small{font-size:13px;opacity:.75}.wishbar .wn i{display:block;width:100%;height:8px;border-radius:9px;background:#f1e4d0;margin-top:3px;overflow:hidden}.wishbar .wn em{display:block;height:100%;background:#f0a43a}.wishbar .wi.ok{outline:3px solid #2fb36b}.wishbar .wi.ok em{background:#2fb36b}
 .eggshow{position:fixed;inset:0;z-index:15;background:rgba(10,30,50,.6);display:none;place-items:center}
@@ -1241,6 +1241,10 @@ const ITEMS={cat:[
  ['sgarden','海底花園','sea garden','🌸',24,'bg'],['ebnight','海底魔法夜','magic sea night','🌙',36,'bg'],['iceberg','冰山','icebergs','🧊',30,'bg'],['splay','海底樂園','sea playland','🎠',44,'bg'],['rbsea','彩虹海','rainbow sea','🌈',40,'bg'],['moonbch','月光海灘','moonlit beach','🌕',34,'bg'],
  ['reef','珊瑚礁','coral reef','🐠',20,'bg'],['wreck','沉船','shipwreck','🚢',30,'bg'],['castle','海底城堡','sea castle','🏰',40,'bg'],['deep','深海螢光','glowing deep sea','✨',50,'bg']]};
 for(const p in ITEMS)ITEMS[p]=ITEMS[p].map(([id,n,e,i,pr,s])=>({id,n,e,i,p:pr,s}));
+/* 商店圖示：水彩圖（配件圖 → 寵物試穿圖層；鰻魚擺飾 ea-；背景 bg-），沒有就用表情符號 */
+const ACCI=new Set('ball bcclip bcdoll bcglass bell bfly bow bubble chef crown dinodoll dress fishtoy flower flowerg funnyg glasses goggle heartclip heartg leafclip monocle mouse party pinw rainbowclip santa scarf shades ski snowclip spdoll starclip starg strawclip stripe tie train xmas yarn'.split(' '));
+function itIcon(pet,i,st){let f;if(i.s==='bg')f=`bg-${i.id}`;else if(i.id==='sprout')f=`wear-${pet}-sprout${st>1?st:''}`;else if(pet==='eel')f=i.s==='head'?`wear-eel-${i.id}`:`ea-${i.id}`;else if(ACCI.has(i.id))f=`acc-${i.id}`;else f=`wear-${pet}-${i.id}`;
+ return `<img class="sii${i.s==='bg'?' bg':''}" src="art/${f}.webp" alt="${i.n}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${i.i}'))">`}
 const FOOD={cat:[{n:'小魚乾',en:'dried fish',e:'🐟',p:1},{n:'牛奶',en:'milk',e:'🥛',p:1},{n:'貓罐頭',en:'cat food',e:'🥫',p:2},{n:'小蛋糕',en:'cake',e:'🍰',p:3,fav:1}],
  eel:[{n:'浮游生物',en:'plankton',e:'🦠',p:1},{n:'小蝦',en:'shrimp',e:'🦐',p:1},{n:'小魚',en:'little fish',e:'🐟',p:2},{n:'海鮮大餐',en:'seafood feast',e:'🍱',p:3,fav:1}],
  dog:[{n:'骨頭',en:'bone',e:'🦴',p:1},{n:'牛奶',en:'milk',e:'🥛',p:1},{n:'狗罐頭',en:'dog food',e:'🥫',p:2},{n:'小蛋糕',en:'cake',e:'🍰',p:3,fav:1}],
@@ -1600,7 +1604,7 @@ $('#map').onclick=e=>{const fc=e.target.closest('.fcard');if(fc){({story:openSto
 function drawHubScene(){const k=K(),st=stageOf(k),el=$('#hubScene'),hu=hungry(k);scene(el,k);
  el.insertAdjacentHTML('beforeend',`<span class="pname">${STN[k.pet][st]}<span class="love">♥ ${k.love||0}</span></span><span class="grow">${hu?'肚子餓了，餵我吃東西吧！':st<3?`再拿 ${GROW[st+1]-grown(k)} 顆星星就會長大`:'已經長到最大了！'}</span><div class="hearts" id="hearts"></div>`);
  $('#wal').innerHTML=star(1)+k.stars;
- const wl=wishOf(k).map(id=>ITEMS[grp(k.pet)].find(i=>i.id===id));$('#wishBar').innerHTML=wl.length?`<b>♥ 願望清單</b>${wl.map(i=>{const pc=Math.min(100,Math.round(k.stars/i.p*100));return `<button class="wi${pc>=100?' ok':''}" data-wi="${i.id}"><span class="si">${i.i}</span><span class="wn">${i.n}<small>${pc>=100?'可以買了！':`${k.stars} / ${i.p}`}</small><i><em style="width:${pc}%"></em></i></span></button>`}).join('')}`:'';
+ const wl=wishOf(k).map(id=>ITEMS[grp(k.pet)].find(i=>i.id===id));$('#wishBar').innerHTML=wl.length?`<b>♥ 願望清單</b>${wl.map(i=>{const pc=Math.min(100,Math.round(k.stars/i.p*100));return `<button class="wi${pc>=100?' ok':''}" data-wi="${i.id}"><span class="si">${itIcon(k.pet,i,1)}</span><span class="wn">${i.n}<small>${pc>=100?'可以買了！':`${k.stars} / ${i.p}`}</small><i><em style="width:${pc}%"></em></i></span></button>`}).join('')}`:'';
  $('#tray').innerHTML=FOOD[k.pet].map((f,i)=>`<button class="food" data-f="${i}" aria-label="${f.n}"><span>${f.e}</span><small>${f.p}${star(1)}</small></button>`).join('');
 }
 const unlocked=k=>TRICKS.filter(t=>(k.love||0)>=t[0]);
@@ -1644,7 +1648,7 @@ function renderShop(){const k=K(),its=ITEMS[grp(k.pet)],slots=SLOTS[grp(k.pet)];
  <div class="tryinfo">${tried.length?`<b>試穿中</b><span>${tried.map(i=>i.n).join('、')}</span><button class="btn" id="tryReset">↩ 還原</button>`:`<b>點一下配件<br>就可以試穿！</b>`}</div></div>
  <div class="stabs">${Object.entries(slots).map(([s,n])=>`<button class="tab${s===shopTab?' on':''}" data-s="${s}">${n}</button>`).join('')}</div>
  <div class="sgrid">${its.filter(i=>i.s===shopTab).map(i=>{const o=k.owned.includes(i.id),on=k.wear[i.s]===i.id,tr=shopTry[i.s]===i.id,wr=WEARABLE.includes(i.s)&&k.pet!=='eel'||i.s==='head',need=i.p-k.stars,wi=wish.includes(i.id);
-  const sp=i.id==='sprout',st=sp&&spSt(k),ic=sp?['','🌱','🌷','🌸'][o?st:1]:i.i,sub=sp&&o?`<small class="spg">${st<3?`吃 ${(+k.spr||0)%SPN}/${SPN} 個最愛的食物${st<2?'→花苞':'→開花'}`:'開花了！'}</small>`:'';
+  const sp=i.id==='sprout',st=sp&&spSt(k),ic=itIcon(k.pet,i,sp?(o?st:1):0),sub=sp&&o?`<small class="spg">${st<3?`吃 ${(+k.spr||0)%SPN}/${SPN} 個最愛的食物${st<2?'→花苞':'→開花'}`:'開花了！'}</small>`:'';
   const act=o?`<button class="btn" data-w="${i.id}">${on?(wr?'脫下':'收起'):(wr?'穿上':'放上')}</button>`
    :!tr?`<span class="price">${star(1)}${i.p}</span>`
    :need<=0?`<button class="btn buy" data-b="${i.id}">買下 ${star(1)}${i.p}</button>`
