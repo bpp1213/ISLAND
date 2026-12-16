@@ -678,6 +678,10 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 /* 3～4 位孩子：手機直式改成小卡，對戰按鈕才放得下 */
 @media (max-width:480px){.kids.many{gap:10px}.kids.many .hv{width:68px}.kids.many .kid.hk{padding:8px 14px;gap:16px;border-radius:24px}.kids.many .kid.hk strong{font-size:26px}}
 .avpet{width:100%;height:100%;transform:scale(1.45) translateY(8%)}.avpet svg{width:100%;height:100%;display:block}
+.avimg{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;-webkit-user-select:none;user-select:none;pointer-events:none}
+.ico{position:relative;display:inline-grid;place-items:center;width:1.3em;height:1.3em;vertical-align:middle;font-style:normal}
+.ico img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));-webkit-user-select:none;user-select:none;pointer-events:none}
+.ico b{position:absolute;inset:0;display:grid;place-items:center;font-size:.62em;font-weight:800;color:#5a3a1a;line-height:1}
 /* avatars elsewhere */
 .kid .pv{position:relative}
 .av{position:absolute;left:5%;bottom:5%;width:40%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--kc);overflow:hidden}
@@ -1605,7 +1609,7 @@ $('#pickOpts').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;con
 /* ---------- hub ---------- */
 const faceHTML=w=>S.faces[w]?`<img src="${S.faces[w]}" alt="">`:`<span class="ff">${w==='dad'?'爸':'媽'}</span>`;
 function renderHub(){setTimeout(tradeBadge);setTimeout(townDot,50);const k=K(),w=W();$('#wal').innerHTML=star(1)+k.stars;
- {const [em,c]=imeta(cur,w.k),tr=trHere(cur,w.k);$('#tabs').innerHTML=`<div class="ihead" style="--ic:${c}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${tr?`<span class="chip gold">${chestSVG()} 寶藏：過一關就打開！</span>`:''}<button class="htown" data-town="1">🏡 我的小鎮</button></div>`}
+ {const [em,c]=imeta(cur,w.k),tr=trHere(cur,w.k);$('#tabs').innerHTML=`<div class="ihead" style="--ic:${c}"><span class="ibadge">${icoH(cur,w.k)}</span><b>${w.n}</b>${tr?`<span class="chip gold">${chestSVG()} 寶藏：過一關就打開！</span>`:''}<button class="htown" data-town="1">🏡 我的小鎮</button></div>`}
  if(w.k==='fun'){$('#map').innerHTML=`<div class="funcards"><button class="fcard" data-f="story"><span>📖</span><b>故事島</b><small>中英雙語有聲故事</small></button><button class="fcard" data-f="color"><span>🎨</span><b>著色本</b><small>塗顏色、認識顏色</small></button><button class="fcard" data-f="music"><span>🎹</span><b>音樂島</b><small>彈琴、打鼓</small></button></div>`;return}
  if(w.k==='pop'){
   $('#map').innerHTML=`<div class="popcard"><h3>一分鐘點點樂</h3><p>${PRE()?'點掉':'點掉或用手指劃過'}跟「目標」一樣的東西！</p>
@@ -3093,7 +3097,7 @@ function stopRec(){try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}}
 function adapt(ok){if(!PRE())return;if(ok){R.okRun=(R.okRun||0)+1;R.badRun=0;if(R.easy&&R.okRun>=2){R.easy=0;R.okRun=0}}else{R.badRun=(R.badRun||0)+1;R.okRun=0;if(R.badRun>=2){R.easy=1;R.badRun=0}}}
 function finish(){if(PRE()&&R.lv){const kk=K();kk.easy=kk.easy||{};kk.easy[R.lv.id]=R.easy?1:0}const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,id=R.lv.id,s0=islStage(k,W());
  k.best[id]=Math.max(k.best[id]||0,got);k.stars+=got;blog(cur,'🏝️','闖關',got,'s');k.earned+=got;save();const X=islandDone(s0,{c:R.score,q:R.n||5});
- const grew=stageOf(k)>before;scene($('#resScene'),k);resAv($('#resScene'),got>=2?'happy':'smile');
+ const grew=stageOf(k)>before;scene($('#resScene'),k);resAv($('#resScene'),got>=2?'cheer':'happy');
  $('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`拿到 ${got} 顆星星！`;
  $('#resS').textContent=grew?`哇！${PETN[k.pet]}長大了，變成「${STN[k.pet][stageOf(k)]}」！`:`答對 ${R.score} 題，${PETN[k.pet]}好開心！`;
@@ -3174,7 +3178,7 @@ pa.addEventListener('pointermove',e=>{if(pdown&&!P.L)probe(e,true)});
 function endPop(){P.run=false;clearPop();const k=K(),before=stageOf(k),L=P.L,sc=P.score,s0=islStage(k,W());
  const got=sc>=(L?12:25)?3:sc>=(L?6:15)?2:1,rec=sc>(k.popBest||0);if(rec)k.popBest=sc;
  k.stars+=got;blog(cur,'🏝️','闖關',got,'s');k.earned+=got;save();const X=islandDone(s0,null);const grew=stageOf(k)>before;
- scene($('#resScene'),k);resAv($('#resScene'),got>=2?'happy':'smile');$('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
+ scene($('#resScene'),k);resAv($('#resScene'),got>=2?'cheer':'happy');$('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`點點樂 ${sc} 分！`;
  $('#resS').textContent=(rec&&sc>0?'新紀錄！':`最高紀錄 ${k.popBest||0} 分`)+(grew?`　${PETN[k.pet]}長大了！`:'');
  show('result');ding();T(`時間到！你得到${sc}分`+(rec&&sc>0?'，是新紀錄！':''),`Time is up! You got ${sc} point${sc===1?'':'s'}`+(rec&&sc>0?'. A new record!':'!'));resExtra(X);
@@ -3968,15 +3972,21 @@ function avG(id,m){
 <path d="M30 22Q42 16 56 18" stroke="#fff" stroke-width="3" opacity=".22" fill="none" stroke-linecap="round"/>${avFace(m,id)}`}
 /* 寵物頭像：還沒領養寵物時先用男孩頭像 */
 const avPet=id=>AVS(id)==='pet'&&S.kids[id]&&S.kids[id].pet;
-const avatarSVG=(id,m)=>avPet(id)?`<div class="avpet">${petSVG(S.kids[id],m==='sleep',undefined,true)}</div>`:`<svg viewBox="0 0 100 100" aria-hidden="true">${avG(id,m||'smile')}</svg>`;
+const AVM={smile:'smile',happy:'happy',curious:'curious',wow:'wow',yawn:'yawn',sleep:'sleep',wink:'wink',cheer:'cheer'};
+const AVI=(id,m)=>`art/av-${AVS(id)==='girl'?'girl':'boy'}-${AVM[m]||'smile'}.webp`;
+const avatarSVG=(id,m)=>avPet(id)?`<div class="avpet">${petSVG(S.kids[id],m==='sleep',undefined,true)}</div>`:`<img class="avimg" src="${AVI(id,m)}" alt="" draggable="false">`;
 const avPop=$('#avPop');
-function cheer(){if(!cur||!avPop)return;avPop.innerHTML=avatarSVG(cur,'happy');avPop.classList.remove('on');void avPop.offsetWidth;avPop.classList.add('on')}
+function cheer(){if(!cur||!avPop)return;avPop.innerHTML=avatarSVG(cur,'cheer');avPop.classList.remove('on');void avPop.offsetWidth;avPop.classList.add('on')}
 const resAv=(el,m)=>el.insertAdjacentHTML('beforeend',`<span class="rav">${avatarSVG(cur,m)}</span>`);
 
 /* ---------- islands: look, growth, treasure, passport ---------- */
 const IMETA={en:['🔤','#7fd68f'],zy:['ㄅ','#ffbb73'],cn:['字','#ff9aae'],amath:['🔢','#73c6ff'],geo:['🌏','#a6e07a'],write:['✏️','#c8a2ff'],fun:['🎠','#ffd864'],pop:['🎈','#ffa3e4'],math:['🌼','#ffaecb'],len:['🔤','#7fd68f'],lzy:['ㄅ','#ffbb73']};
 const imeta=(id,k)=>PRE(id)&&k==='write'?['🖍️','#c8a2ff']:IMETA[k]||['🏝️','#9be08a'];
 const isTxt=em=>/^[ㄅ字]$/.test(em);
+const ICO={en:'abc',len:'abc',amath:'123',geo:'globe',write:'pencil',fun:'carousel',pop:'balloon',math:'flower',zy:'board',lzy:'board',cn:'scroll'};
+const icoN=(id,k)=>PRE(id)&&k==='write'?'crayon':ICO[k];
+const icoH=(id,k)=>{const n=icoN(id,k),em=imeta(id,k)[0];if(!n)return em;return `<i class="ico${isTxt(em)?' ict':''}"><img src="art/ic-${n}.webp" alt="" draggable="false">${isTxt(em)?`<b>${em}</b>`:''}</i>`};
+const icoSVG=(id,k,em)=>{const n=icoN(id,k);if(!n)return `<text x="50" y="50" font-size="30" font-weight="800" fill="#173a5e" text-anchor="middle" dominant-baseline="middle">${em}</text>`;return `<image href="art/ic-${n}.webp" x="27" y="18" width="46" height="46"/>${isTxt(em)?`<text x="50" y="42" font-size="22" font-weight="800" fill="#5a3a1a" text-anchor="middle" dominant-baseline="middle">${em}</text>`:''}`};
 const stampsOf=(k,key)=>((k.pass||{})[key]||[]);
 function islStage(k,w){if(w.lv){const tot=w.lv.reduce((a,l)=>a+(k.best[l.id]||0),0),f=tot/(w.lv.length*3);return !tot?0:f<.2?1:f<.45?2:f<.75?3:4}
  const n=stampsOf(k,w.k).length;return n>=10?4:n>=6?3:n>=3?2:n?1:0}
@@ -4008,7 +4018,7 @@ function islandSVG0(c,st,o){const nt=o.night;let s=`<svg viewBox="0 0 120 100" a
  if(o.chest)s+='<g class="chest" transform="translate(59 70) scale(1.4) translate(-59 -70)"><rect x="49" y="63" width="20" height="13" rx="2" fill="#a0612b"/><path d="M49 67Q59 56 69 67Z" fill="#c07a36"/><rect x="49" y="66" width="20" height="2.8" fill="#ffd23f"/><rect x="57.5" y="66" width="3" height="5.5" rx="1" fill="#ffd23f"/><text x="72" y="62" font-size="11">✨</text></g>';
  return s+'</svg>'}
 function stampSVG(id,key,date){const [em,c]=imeta(id,key),p=date.split('-'),r=(hsh(date+key)%17)-8;
- return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><circle cx="50" cy="50" r="45" fill="${c}" opacity=".25"/><circle cx="50" cy="50" r="45" fill="none" stroke="${c}" stroke-width="4.5"/><circle cx="50" cy="50" r="37" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="50" font-size="30" font-weight="800" fill="#173a5e" text-anchor="middle" dominant-baseline="middle">${em}</text><text x="50" y="80" font-size="12" font-weight="800" text-anchor="middle" fill="#173a5e">${+p[1]}/${+p[2]}</text></g><svg x="62" y="0" width="38" height="38" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#fff"/>${avG(id,'happy')}</svg></svg>`}
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><circle cx="50" cy="50" r="45" fill="${c}" opacity=".25"/><circle cx="50" cy="50" r="45" fill="none" stroke="${c}" stroke-width="4.5"/><circle cx="50" cy="50" r="37" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 3"/>${icoSVG(id,key,em)}<text x="50" y="80" font-size="12" font-weight="800" text-anchor="middle" fill="#173a5e">${+p[1]}/${+p[2]}</text></g><svg x="62" y="0" width="38" height="38" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#fff"/><clipPath id="sc${r+8}"><circle cx="50" cy="50" r="48"/></clipPath><image href="${AVI(id,'happy')}" x="2" y="4" width="96" height="96" clip-path="url(#sc${r+8})"/></svg></svg>`}
 function hsh(s){let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0}
 function trKey(id){const el=WL(id).filter(w=>w.k!=='fun').map(w=>w.k),h=hsh(today()+id),pref=(S.trPref||{})[id];
  if(pref&&el.includes(pref)&&h%10<6)return pref;return el[(h>>>4)%el.length]}
@@ -4157,14 +4167,14 @@ function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);tint
  const op=1-pl,trO=plList(cur,op).some(i=>trHere(cur,WL(cur)[i].k));
  let h='<div class="ocean"></div>';
  DECO.forEach(d=>{h+=d.t==='cloud'?`<button class="gi deco cloud" data-deco="cloud" aria-label="雲朵"><img src="${GIM('gs-cloud')}" alt=""></button>`:`<button class="gi deco ${d.t}" data-deco="${d.t}" aria-label="${d.t==='star'?'星星':'海洋動物'}">${d.t==='whale'?`<span class="sw"><img src="${GIM('gs-'+({'🐳':'whale','🐢':'turtle','🐠':'fish','🐬':'dolphin'})[d.e])}" alt=""></span>`:d.e==='⭐'?`<img class="gst" src="${GIM('gi-star')}" alt="">`:d.e}</button>`});
- ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}${ch?'，有寶藏':''}"><span class="ibadge${isTxt(em)?' tx':''}">${em}</span>${islandSVG(c,islStage(k,w),{night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:ch})}${ch?'<span class="tglow"></span><span class="tspark">✨</span>':''}</button>`});
+ ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}${ch?'，有寶藏':''}"><span class="ibadge">${icoH(cur,w.k)}</span>${islandSVG(c,islStage(k,w),{night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:ch})}${ch?'<span class="tglow"></span><span class="tspark">✨</span>':''}</button>`});
  h+=`<button class="gpl p${op}" aria-label="飛去${PL[op].n}"><span class="gpo art"><img src="${GIM(op?'gp-fun':'gp-know')}" alt="">${trO?'<i class="gplt">✨</i>':''}</span><small>${PL[op].n}</small></button>`;
  // only rebuild when something changed: rebuilding restarts the CSS animations and redraws the emoji, which shows as a flash
  if(!(soft&&h===G.h)){G.h=h;gw.innerHTML=h;gw.insertBefore(cv,gw.children[1]);const els=[...gw.querySelectorAll('.gi')];
  G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:iA(i),lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))]}
  if(soft){G.idx=Math.min(G.idx,G.n-1)}
  else{const i0=Math.max(0,G.list.indexOf(wi[cur]));G.yaw=G.ty=iA(i0);G.pitch=G.tp=ISL_LAT[i0%ISL_LAT.length]+TILT;G.vy=G.vp=0;G.idx=i0;G.free=true;G.auto=!RM;G.spin=0;G.mood='';G.settled=true;G.still=G.act=performance.now();gWake()}
-const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch" data-c="${i}" style="--ic:${c}" aria-label="${w.n}"><span class="cb${isTxt(em)?' tx':''}">${em}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
+const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch" data-c="${i}" style="--ic:${c}" aria-label="${w.n}"><span class="cb">${icoH(cur,w.k)}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
  gResize();gPlate();$('#gWal').innerHTML=star(1)+k.stars;
  const pn=WL(cur).reduce((a,w)=>a+Math.min(7,stampsOf(k,w.k).length),0);$('#gPassN').textContent=`護照 ${pn}`;
  if(!soft){setMood(baseMood());$('#gBub').textContent=dp==='night'?'天黑了，星星出來囉！':`${k.name}，要去哪個島？`}
@@ -4261,10 +4271,10 @@ $('#hubBack').onclick=()=>{stopRec();renderGlobe();show('globe');T('回到地球
 let passI=0;
 function renderPass(){const k=K(),ws=WL(cur);passI=Math.min(passI,ws.length-1);
  $('#passT').innerHTML=`<span class="pav">${avatarSVG(cur,'happy')}</span>${k.name} 的飛行護照`;
- $('#passTabs').innerHTML=ws.map((w,i)=>{const n=stampsOf(k,w.k).length,em=imeta(cur,w.k)[0];return `<button class="ptab${i===passI?' on':''}${n>=7?' gold':''}" data-pi="${i}" aria-label="${w.n}"><span>${em}</span><small>${Math.min(n,7)}/7</small></button>`}).join('');
+ $('#passTabs').innerHTML=ws.map((w,i)=>{const n=stampsOf(k,w.k).length,em=imeta(cur,w.k)[0];return `<button class="ptab${i===passI?' on':''}${n>=7?' gold':''}" data-pi="${i}" aria-label="${w.n}"><span>${icoH(cur,w.k)}</span><small>${Math.min(n,7)}/7</small></button>`}).join('');
  const w=ws[passI],ps=stampsOf(k,w.k),gold=ps.length>=7,em=imeta(cur,w.k)[0],pg=$('#passPage');
  pg.className='ppage'+(gold?' gold':'');
- pg.innerHTML=`<div class="phead"><b>${em} ${w.n}</b><span>${gold?`集滿了！一共蓋了 ${ps.length} 個章`:`再 ${7-ps.length} 個章就集滿`}</span></div><div class="pgrid">${Array.from({length:7},(_,j)=>ps[j]?`<span class="pst">${stampSVG(cur,w.k,ps[j])}</span>`:'<span class="pst empty"></span>').join('')}<span class="pst prize">${gold?'🏅':'🎁'}</span></div><p class="hint">${gold?'這座島插上了金色旗子！':'在這座島過一關，就能蓋一個章（每座島每天一個）'}</p>`}
+ pg.innerHTML=`<div class="phead"><b>${icoH(cur,w.k)} ${w.n}</b><span>${gold?`集滿了！一共蓋了 ${ps.length} 個章`:`再 ${7-ps.length} 個章就集滿`}</span></div><div class="pgrid">${Array.from({length:7},(_,j)=>ps[j]?`<span class="pst">${stampSVG(cur,w.k,ps[j])}</span>`:'<span class="pst empty"></span>').join('')}<span class="pst prize">${gold?'🏅':'🎁'}</span></div><p class="hint">${gold?'這座島插上了金色旗子！':'在這座島過一關，就能蓋一個章（每座島每天一個）'}</p>`}
 $('#passTabs').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;passI=+b.dataset.pi;renderPass();tone(600,.08,'triangle');const w=WL(cur)[passI];T(w.n,w.e)};
 
 /* ---------- cloud sync (Supabase, no library) ---------- */
