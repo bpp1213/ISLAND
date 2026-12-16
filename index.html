@@ -2736,7 +2736,10 @@ $('#stList').onclick=e=>{
  const b=e.target.closest('.stc');if(!b)return;const s=allStories().find(x=>x.id===b.dataset.id);if(!s)return;
  if(ST.pickBed){if(bedUsed())return;ST.pickBed=false;ST.bed=true;stBedUI()}startStory(s)};
 $('#sleepBed').onclick=()=>{if(bedUsed()){boop();T('今晚的睡前故事讀過囉，明天見！','You already had tonight\'s story. See you tomorrow!');return}openStory(true)};
-function startStory(s){const pre=PRE();Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
+/* 打開故事時，在背景把這本的插圖先抓下來（service worker 會存起來，之後離線也能看） */
+function stPrefetch(s){if(!s.fab)return;const seen=new Set();const add=im=>{if(im==null||seen.has(im))return;seen.add(im);setTimeout(()=>{try{fetch(`art/st-${s.id}-${im}.webp`).catch(()=>{})}catch(e){}},200+seen.size*120)};
+ s.pages.forEach(p=>{add(p.im);if(p.ch)p.ch.o.forEach(o=>o[3]&&add(o[3].im))})}
+function startStory(s){const pre=PRE();stPrefetch(s);Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
 function stMode(){return S.stMode||'both'}
 function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');ST.dir=ST.lp==null?0:Math.sign(ST.p-ST.lp);ST.lp=ST.p;box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
  const bt=ST.s.beats,cb=p&&p.b!=null?p.b:(p?-1:99);$('#stBeats').innerHTML=bt?bt.map((b,i)=>`<span class="${i===cb?'on':i<cb?'ok':''}">${i<cb?'✓ ':''}${b[0]}</span>`).join(''):'';
