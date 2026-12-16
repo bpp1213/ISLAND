@@ -344,6 +344,18 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 #stRead.lz .en,#stRead.lz .stopt small,#stRead.lz .hbub small,#stRead.le .zh,#stRead.le .stopt b,#stRead.le .hbub b{display:none}
 #stRead.le .stopt small{font-size:22px;font-weight:700;opacity:1}#stRead.le .hbub small{font-size:clamp(18px,2.4vw,25px);opacity:1;line-height:1.4}
 #story.reading .svsc{width:min(100%,660px,70vh,var(--sw,9999px))}
+/* 經典童話互動頁：點點看／找找看 */
+.sscene{position:relative}.sscene.tapme,.sscene.findme{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sscene .sem,.sscene .spet{position:relative;transition:translate .35s ease-out,opacity .35s,scale .35s}
+.sscene .sem.hit{animation:boing .45s}.sscene .sem.nope{animation:shake .4s}
+.sscene.findme:not(.done) .sem{filter:drop-shadow(0 0 0 #fff)}.sscene.findme:not(.done) .sem:hover{filter:drop-shadow(0 0 10px #fff8b0)}
+.tfx{position:absolute;font-style:normal;font-size:44px;pointer-events:none;transform:translate(-50%,-50%);animation:tfx .9s ease-out forwards;z-index:2}
+@keyframes tfx{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(-50%,-190%) scale(1.3)}}
+.sttap{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:8px 18px;border-radius:999px;background:#fffbe6;border:3px dashed #f0a020;box-shadow:0 5px 0 rgba(0,0,0,.1);animation:pulse 1.6s ease-in-out infinite;color:#3a2e1f;max-width:100%}
+.sttap.done{animation:none;border-style:solid;border-color:#7cc36b;background:#effbe9}
+.sttap .tpi{font-size:calc(34px*var(--k,1))}.sttap .tpt{display:flex;flex-direction:column;text-align:left;line-height:1.25}
+#stRead .sttap .zh{font-size:calc(22px*var(--k,1));font-weight:800}#stRead .sttap .en{font-size:calc(16px*var(--k,1))}#stRead.le .sttap .en{font-size:calc(21px*var(--k,1))}
+.sttap .tpc{font-size:calc(24px*var(--k,1));color:#e07b00;white-space:nowrap}
 #stRead .stopt span{font-size:calc(54px*var(--k,1))}#stRead .stopt b{font-size:calc(24px*var(--k,1))}#stRead .stopt small{font-size:calc(16px*var(--k,1))}#stRead.le .stopt small{font-size:calc(22px*var(--k,1))}#stRead .sscene{min-height:0}#stRead .sem{font-size:calc(clamp(70px,11vw,120px)*var(--k,1))}
 @media (orientation:landscape) and (min-width:700px){
  #story.reading .stbody.sv{flex-direction:row;gap:clamp(16px,2.5vw,32px)}
@@ -357,6 +369,8 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
  #story.reading .stctl{flex-wrap:nowrap;gap:8px}#story.reading .stctl .act{flex:1 1 0;padding:0 6px;min-height:54px;font-size:17px}
  #story.reading .stopts2{display:none;position:fixed;z-index:30;top:calc(max(14px,env(safe-area-inset-top)) + 66px);right:max(18px,env(safe-area-inset-right));flex-direction:column;gap:10px;background:#fff;padding:12px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
  #story.reading.cfgon .stopts2{display:flex}#story.reading .stopts2 .act{flex:none;min-height:56px;padding:0 18px;font-size:18px}}
+/* 手機橫放：故事圖放左邊、字放右邊，不會疊在一起 */
+@media (orientation:landscape) and (max-height:500px){#story.reading .stbody:not(.sv)>.sscene{flex:0 0 36%;gap:4px 8px;align-content:center}#story.reading .stbody:not(.sv){flex-direction:row;align-items:center}#story.reading .stbody:not(.sv)>.sttext{flex:1;min-width:0}#story.reading .stbody:not(.sv) .sem{font-size:calc(clamp(44px,8vw,70px)*var(--k,1))}}
 .stctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.stctl .act{flex:0 1 auto;padding:0 18px;min-height:56px;font-size:19px}
 .act.on{outline:3px solid var(--c)}
 .cbox{flex:1;display:flex;gap:18px;align-items:center;justify-content:center;padding:10px 0}
@@ -2179,87 +2193,126 @@ if(window.ResizeObserver)new ResizeObserver(()=>{const w=$('#wpad').clientWidth;
 
 
 /* ---------- stories (zh + en) ---------- */
+/* 經典童話（公有領域寓言，改寫成適合幼兒的溫和版本）
+   lg:1＝只給小學模式（學齡前會自動跳過）；quiz 第 4 欄 1＝只給小學模式
+   tap:{n 點幾下, t 哪個圖, fx 動作, f 飄出來的圖, end 完成後換成的圖, zh/en 提示}
+   find:{t 正確的圖, zh/en 提示} */
 const STORIES=[
-{id:'s1',zh:'害羞的花園鰻',en:'The Shy Garden Eel',cover:'#eel',bg:'#bfe6f5',pages:[
- {s:'#eel 🌊 🐟',zh:'在藍藍的大海底下，住著一群花園鰻。',en:'Deep in the blue sea lived a family of garden eels.'},
- {s:'#eel',zh:'最小的花園鰻叫小沙，牠很害羞，總是躲在沙子裡。',en:'The smallest eel, Sandy, was very shy and always hid in the sand.'},
- {s:'🐠 #eel',zh:'有一天，一條彩色的小魚游過來說：「你好！要一起玩嗎？」',en:'One day, a colorful fish swam by and said, "Hello! Do you want to play?"'},
- {ch:{zh:'小沙要怎麼做？',en:'What should Sandy do?',o:[['探出頭說你好','Pop out and say hello','👋',{s:'#eel 🐠 😊',zh:'小沙慢慢探出頭，小聲的說：「你……你好。」小魚開心的笑了。',en:'Sandy slowly popped out and whispered, "H-hello." The fish smiled happily.'}],['先躲起來','Hide first','🙈',{s:'🐠 💭',zh:'小沙躲回沙子裡。可是小魚沒有走，牠在旁邊等著小沙。',en:'Sandy hid in the sand. But the fish did not leave. It waited nearby.'}]]}},
- {s:'#eel 🐠 🫧',zh:'後來，小沙鼓起勇氣，和小魚一起玩捉迷藏。',en:'Then Sandy found her courage and played hide-and-seek with the fish.'},
- {s:'#eel 🐠 💖',zh:'小沙發現，交朋友一點也不可怕！',en:'Sandy learned that making friends is not scary at all!'}],
- quiz:[['小沙一開始為什麼躲起來？','Why did Sandy hide at first?',[['很害羞','She was shy','😳'],['很生氣','She was angry','😠'],['想睡覺','She was sleepy','😴']]],['誰來找小沙玩？','Who came to play with Sandy?',[['小魚','A fish','🐠'],['小貓','A cat','🐱'],['小鳥','A bird','🐦']]]]},
-{id:'s2',zh:'小貓的影子不見了',en:"Where Is Kitty's Shadow?",cover:'#cat',bg:'#fff1c9',pages:[
- {s:'#cat ☀️',zh:'小貓咪咪在院子裡玩，牠發現地上有一個黑黑的影子。',en:'Mimi the kitty was playing in the yard. She saw a dark shadow on the ground.'},
- {s:'#cat 👣',zh:'咪咪走，影子也走；咪咪跳，影子也跳！',en:'When Mimi walked, the shadow walked. When Mimi jumped, the shadow jumped too!'},
- {s:'🌇 #cat',zh:'到了傍晚，太陽慢慢下山了。',en:'In the evening, the sun went down slowly.'},
- {ch:{zh:'咪咪的影子會怎麼樣？',en:"What will happen to Mimi's shadow?",o:[['變得好長','It gets longer','📏',{s:'#cat 📏',zh:'影子變得好長好長，像一條長長的尾巴！',en:'The shadow grew long, long, long, like a giant tail!'}],['變成兩個','It turns into two','👯',{s:'#cat ❓',zh:'咪咪想：影子會變成兩個嗎？可是影子還是只有一個，只是越來越長。',en:'Mimi wondered if there would be two shadows. But there was still one, just longer and longer.'}]]}},
- {s:'🌙 #cat 😿',zh:'天黑了，影子不見了！咪咪好著急。',en:'When it got dark, the shadow was gone! Mimi was worried.'},
- {s:'💡 #cat 😺',zh:'媽媽打開燈，影子又出現了。原來，有光才會有影子！',en:'Mom turned on the light, and the shadow came back. You need light to make a shadow!'}],
- quiz:[['影子為什麼不見了？','Why did the shadow disappear?',[['天黑了','It got dark','🌙'],['下雨了','It rained','🌧️'],['咪咪睡著了','Mimi fell asleep','😴']]],['影子什麼時候又出現？','When did the shadow come back?',[['打開燈的時候','When the light was on','💡'],['吃飯的時候','At dinner','🍚'],['洗澡的時候','At bath time','🛁']]]]},
-{id:'s3',zh:'紙飛機環遊世界',en:"The Paper Plane's World Trip",cover:'✈️',bg:'#d8f0ff',pages:[
- {s:'📄 ✈️ 🌬️',zh:'小明摺了一架紙飛機，一陣風把它吹上了天空。',en:'Leo folded a paper plane, and the wind carried it up into the sky.'},
- {s:'✈️ 🗻 🇯🇵',zh:'紙飛機飛到日本，看到了白白的富士山。',en:'It flew to Japan and saw snowy Mount Fuji.'},
- {s:'✈️ 🏯 🇰🇷',zh:'接著飛到韓國，一個小朋友對它說：「안녕하세요！」',en:'Next it flew to Korea, where a child said, "Annyeonghaseyo!"'},
- {ch:{zh:'紙飛機接下來要去哪裡？',en:'Where should the plane go next?',o:[['澳洲','Australia','🇦🇺',{s:'✈️ 🦘 🇦🇺',zh:'紙飛機飛到澳洲，看到袋鼠跳來跳去，還有雪梨歌劇院。',en:'In Australia it saw kangaroos hopping and the Sydney Opera House.'}],['哥倫比亞','Colombia','🇨🇴',{s:'✈️ ☕ 🇨🇴',zh:'紙飛機飛到哥倫比亞，聞到香香的咖啡，看到高高的巨石。',en:'In Colombia it smelled yummy coffee and saw a giant rock.'}]]}},
- {s:'✈️ 🌍',zh:'紙飛機飛了好久好久，繞了地球一大圈。',en:'The plane flew for a long, long time, all the way around the world.'},
- {s:'🏠 ✈️ 👦',zh:'最後，它輕輕的落回小明的家。小明說：「歡迎回家！」',en:'At last it landed softly back at Leo\'s home. Leo said, "Welcome home!"'}],
- quiz:[['紙飛機在日本看到什麼？','What did the plane see in Japan?',[['富士山','Mount Fuji','🗻'],['袋鼠','Kangaroos','🦘'],['金字塔','Pyramids','🔺']]],['最後紙飛機飛到哪裡？','Where did the plane land at last?',[['小明的家','Leo\'s home','🏠'],['學校','A school','🏫'],['大海','The sea','🌊']]]]},
-{id:'s4',zh:'數字國的生日蛋糕',en:'The Birthday Cake in Number Town',cover:'🎂',bg:'#ffe3ee',pages:[
- {s:'🐻 🎂',zh:'數字國的小熊今天過生日，熊媽媽做了一個大蛋糕。',en:'In Number Town, Little Bear had a birthday. Mom baked a big cake.'},
- {s:'🐰 🐱 🐶 🐷',zh:'來了好多客人：兔子、貓咪、小狗……一共有 8 位朋友！',en:'Many guests came: a rabbit, a cat, a dog... 8 friends in all!'},
- {s:'🐻 🤔 🍰',zh:'小熊想：要把蛋糕切成幾塊，每個人才都有呢？',en:'Little Bear wondered: how many pieces should I cut so everyone gets one?'},
- {ch:{zh:'要切成幾塊？',en:'How many pieces?',o:[['8 塊','8 pieces','8️⃣',{s:'🍰 🐻 😮',zh:'切成 8 塊，可是……小熊自己沒有！',en:'He cut 8 pieces, but... there was none for Little Bear!'}],['9 塊','9 pieces','9️⃣',{s:'🍰 🐻 😄',zh:'切成 9 塊，8 位朋友加上小熊，剛剛好！',en:'He cut 9 pieces. 8 friends plus Little Bear, just right!'}]]}},
- {s:'🍰 🍰 🍰',zh:'最後蛋糕切成 9 塊，大家都吃到了。',en:'In the end, the cake was cut into 9 pieces, and everyone got some.'},
- {s:'🎉 🐻 🎶',zh:'大家一起唱生日快樂歌，小熊笑得好開心！',en:'Everyone sang Happy Birthday, and Little Bear smiled a big smile!'}],
- quiz:[['一共來了幾位朋友？','How many friends came?',[['8 位','8 friends','8️⃣'],['5 位','5 friends','5️⃣'],['10 位','10 friends','🔟']]],['為什麼要切 9 塊？','Why did he cut 9 pieces?',[['小熊自己也要一塊','Bear needs one too','🐻'],['蛋糕太大了','The cake was too big','🎂'],['有人要吃兩塊','Someone wanted two','🍰']]]]},
-{id:'s5',zh:'彩虹雨傘',en:'The Rainbow Umbrellas',cover:'🌈',bg:'#e6f3ff',pages:[
- {s:'🌧️ ☂️ ☂️',zh:'下雨了，街上開出一朵一朵的雨傘花。',en:'It started to rain, and umbrellas bloomed like flowers on the street.'},
- {s:'🔴 ☂️ 🍎',zh:'紅色的雨傘，像一顆大蘋果。',en:'The red umbrella looked like a big apple.'},
- {s:'🟡 🍌 🔵 🌊',zh:'黃色的雨傘像香蕉，藍色的雨傘像大海。',en:'The yellow one looked like a banana, and the blue one like the sea.'},
- {ch:{zh:'你最喜歡哪一把雨傘？',en:'Which umbrella do you like best?',o:[['綠色','Green','🟢',{s:'🟢 🍃 🐸',zh:'綠色的雨傘像一片大葉子，連青蛙都想躲進來！',en:'The green umbrella was like a big leaf. Even a frog wanted to hide under it!'}],['紫色','Purple','🟣',{s:'🟣 🍇',zh:'紫色的雨傘像一串葡萄，看起來好好吃！',en:'The purple umbrella was like a bunch of grapes. Yum!'}]]}},
- {s:'☀️ 🌈',zh:'雨停了，太陽出來了，天上出現一道彩虹。',en:'The rain stopped, the sun came out, and a rainbow appeared.'},
- {s:'🌈 ☂️ 😊',zh:'彩虹有紅、橙、黃、綠、藍、靛、紫，就像所有的雨傘排在一起！',en:'The rainbow had red, orange, yellow, green, blue, indigo and violet, just like all the umbrellas in a row!'}],
- quiz:[['黃色的雨傘像什麼？','What did the yellow umbrella look like?',[['香蕉','A banana','🍌'],['蘋果','An apple','🍎'],['大海','The sea','🌊']]],['雨停了以後出現什麼？','What appeared after the rain?',[['彩虹','A rainbow','🌈'],['月亮','The moon','🌙'],['雪','Snow','❄️']]]]},
-{id:'s6',zh:'有禮貌的鸚鵡',en:'The Polite Parrot',cover:'🦜',bg:'#e5f8dc',pages:[
- {s:'🦜 🏞️',zh:'動物園裡有一隻鸚鵡，牠會說好多英文。',en:'At the zoo there was a parrot that could say many English words.'},
- {s:'🐵 🍌 🦜',zh:'猴子想要香蕉，鸚鵡說：「要說 Please 喔！」',en:'The monkey wanted a banana. The parrot said, "Say please!"'},
- {s:'🐵 🍌 😋',zh:'猴子說：「Please！」管理員就給了牠一根香蕉。',en:'The monkey said, "Please!" and the zookeeper gave it a banana.'},
- {ch:{zh:'猴子拿到香蕉後，要說什麼？',en:'After getting the banana, what should the monkey say?',o:[['Thank you 謝謝','Thank you','🙏',{s:'🐵 🙏 😊',zh:'猴子說：「Thank you！」管理員笑得好開心。',en:'The monkey said, "Thank you!" The zookeeper smiled.'}],['什麼都不說','Say nothing','🤐',{s:'🐵 🦜 ❗',zh:'猴子什麼都沒說，鸚鵡提醒牠：「要說 Thank you 喔！」',en:'The monkey said nothing. The parrot reminded it, "Say thank you!"'}]]}},
- {s:'🐘 🪣 🦒',zh:'大象不小心撞倒了長頸鹿的水桶，牠說：「Sorry！」',en:'The elephant knocked over the giraffe\'s bucket by accident. It said, "Sorry!"'},
- {s:'🦒 😊 🐘',zh:'長頸鹿說：「沒關係！」大家都變成了有禮貌的好朋友。',en:'The giraffe said, "That\'s okay!" Everyone became polite, good friends.'}],
- quiz:[['想要東西的時候要說什麼？','What do you say when you want something?',[['Please 請','Please','🙏'],['Sorry 對不起','Sorry','😔'],['Bye 再見','Bye','👋']]],['撞倒別人的東西要說什麼？','What do you say when you knock something over?',[['Sorry 對不起','Sorry','😔'],['Hello 你好','Hello','👋'],['Yummy 好吃','Yummy','😋']]]]},
-{id:'s7',zh:'兄妹的寶藏地圖',en:'The Treasure Map',cover:'🗺️',bg:'#fff0d4',pages:[
- {s:'👦 👧 🗺️',zh:'哥哥和妹妹在書架上找到一張寶藏地圖。',en:'Brother and Sister found a treasure map on the bookshelf.'},
- {s:'🗺️ 👣 ➡️',zh:'地圖上寫著：往前走三步，再往右轉。',en:'The map said: walk three steps forward, then turn right.'},
- {s:'🌳 ⬅️',zh:'他們找到一棵大樹，樹下有一個箭頭指向左邊。',en:'They found a big tree. Under it, an arrow pointed left.'},
- {ch:{zh:'要往哪邊走？',en:'Which way should they go?',o:[['左邊','Left','⬅️',{s:'🌿 📦 😮',zh:'往左邊走，他們看到一個藏在草叢裡的盒子！',en:'They went left and saw a box hidden in the grass!'}],['右邊','Right','➡️',{s:'➡️ ❓ 👧',zh:'往右邊走，什麼都沒有。妹妹說：「箭頭是指左邊啦！」他們又轉回去。',en:'They went right and found nothing. Sister said, "The arrow points left!" So they turned back.'}]]}},
- {s:'👦 📦 👧',zh:'哥哥負責看地圖，妹妹負責找記號，他們一起打開了盒子。',en:'Brother read the map, Sister looked for clues, and together they opened the box.'},
- {s:'🍪 💌 😄',zh:'盒子裡有餅乾和一張卡片：「一起合作，就是最棒的寶藏！」',en:'Inside were cookies and a card: "Working together is the best treasure!"'}],
- quiz:[['大樹下的箭頭指向哪一邊？','Which way did the arrow point?',[['左邊','Left','⬅️'],['右邊','Right','➡️'],['上面','Up','⬆️']]],['寶藏盒裡有什麼？','What was in the box?',[['餅乾','Cookies','🍪'],['玩具','Toys','🧸'],['金幣','Gold coins','💰']]]]},
-{id:'s8',zh:'月亮想睡覺',en:'The Sleepy Moon',cover:'🌙',bg:'#dcd9f7',pages:[
- {s:'🌙 ⭐ 🥱',zh:'夜深了，月亮打了一個大哈欠。',en:'It was late at night, and the moon gave a big yawn.'},
- {s:'🌙 ⭐ ⭐ ⭐',zh:'月亮說：「我想睡覺了，可是星星們還在玩。」',en:'The moon said, "I want to sleep, but the stars are still playing."'},
- {s:'🌙 ⭐ 😴',zh:'月亮對第一顆星星說：「晚安。」星星眨眨眼睛，睡著了。',en:'The moon said goodnight to the first star. It blinked and fell asleep.'},
- {ch:{zh:'接下來月亮要跟誰說晚安？',en:'Who should the moon say goodnight to next?',o:[['雲朵','The cloud','☁️',{s:'☁️ 🛏️ 🌙',zh:'雲朵輕輕的蓋上被子，說：「晚安，月亮。」',en:'The cloud pulled up its blanket and said, "Goodnight, Moon."'}],['貓頭鷹','The owl','🦉',{s:'🦉 🌙',zh:'貓頭鷹說：「我晚上要工作，你先睡吧！」',en:'The owl said, "I work at night. You go to sleep!"'}]]}},
- {s:'⭐ ⭐ ⭐ 💤',zh:'一顆、兩顆、三顆……所有的星星都睡著了。',en:'One, two, three... all the stars fell asleep.'},
- {s:'🌅 ☀️ 😊',zh:'月亮也閉上眼睛，太陽公公慢慢起床。早安！',en:'The moon closed its eyes too, and the sun slowly woke up. Good morning!'}],
- quiz:[['月亮想做什麼？','What did the moon want to do?',[['睡覺','Sleep','😴'],['吃飯','Eat','🍚'],['跳舞','Dance','💃']]],['誰晚上要工作？','Who works at night?',[['貓頭鷹','The owl','🦉'],['太陽','The sun','☀️'],['小貓','The kitty','🐱']]]]},
-{id:'s9',zh:'大象學跳舞',en:'Baby Elephant Learns to Dance',cover:'🐘',bg:'#e3f1e6',pages:[
- {s:'🐘 💃',zh:'大象寶寶好想學跳舞。',en:'Baby Elephant really wanted to learn to dance.'},
- {s:'🐘 💫 💥',zh:'可是牠一轉圈，就「咚」的一聲跌倒了。',en:'But every time he spun around, thump! He fell down.'},
- {s:'🐒 😆 🐘 😢',zh:'猴子在旁邊哈哈笑，大象寶寶好難過。',en:'The monkey laughed. Baby Elephant felt sad.'},
- {ch:{zh:'大象寶寶要怎麼辦？',en:'What should Baby Elephant do?',o:[['再試一次','Try again','💪',{s:'🐘 💪',zh:'大象寶寶擦擦眼淚，說：「我要再試一次！」',en:'He wiped his tears and said, "I will try again!"'}],['請朋友幫忙','Ask a friend for help','🤝',{s:'🐦 🐘 🤝',zh:'大象寶寶請小鳥教牠，小鳥說：「慢慢來，先抬起一隻腳。」',en:'He asked the bird for help. The bird said, "Go slowly. Lift one foot first."'}]]}},
- {s:'🐘 📅 ⭐',zh:'每天練習一點點，大象寶寶越跳越好。',en:'He practiced a little every day and got better and better.'},
- {s:'🎉 🐘 👏',zh:'在森林音樂會上，大象寶寶跳了一支好棒的舞，大家都拍手！',en:'At the forest concert, he danced a wonderful dance, and everyone clapped!'}],
- quiz:[['大象寶寶想學什麼？','What did Baby Elephant want to learn?',[['跳舞','To dance','💃'],['游泳','To swim','🏊'],['畫畫','To draw','🎨']]],['他是怎麼學會的？','How did he learn?',[['每天練習','Practicing every day','💪'],['吃很多香蕉','Eating lots of bananas','🍌'],['一直睡覺','Sleeping a lot','😴']]]]},
-{id:'s10',zh:'小種子去旅行',en:"The Little Seed's Journey",cover:'🌻',bg:'#fff6cf',pages:[
- {s:'🌻 🌰',zh:'向日葵媽媽有好多小種子。',en:'Mother Sunflower had many little seeds.'},
- {s:'🌬️ 🌰 ☁️',zh:'一陣風吹來，一顆小種子飛上了天空。',en:'A gust of wind came, and one little seed flew up into the sky.'},
- {s:'🏞️ ⛰️ 🌰',zh:'小種子飛過小河，飛過山坡，最後掉進了泥土裡。',en:'It flew over a river and a hill, and finally fell into the soil.'},
- {ch:{zh:'小種子需要什麼才能長大？',en:'What does the seed need to grow?',o:[['水','Water','💧',{s:'🌧️ 💧 🌱',zh:'下雨了，小種子喝了好多水，冒出了小小的芽。',en:'It rained. The seed drank lots of water and grew a tiny sprout.'}],['陽光','Sunshine','☀️',{s:'☀️ 🌱',zh:'太陽照著泥土，暖暖的，小種子冒出了小小的芽。',en:'The sun warmed the soil, and the seed grew a tiny sprout.'}]]}},
- {s:'🌱 💧 ☀️',zh:'小芽每天喝水、曬太陽，慢慢長出了葉子。',en:'Every day the sprout drank water and soaked up the sun, slowly growing leaves.'},
- {s:'🌻 😊',zh:'夏天到了，小種子變成了一朵高高的向日葵！',en:'When summer came, the little seed became a tall sunflower!'}],
- quiz:[['小種子是被什麼吹走的？','What carried the seed away?',[['風','The wind','🌬️'],['小鳥','A bird','🐦'],['小狗','A dog','🐶']]],['小種子最後變成什麼？','What did the seed become?',[['向日葵','A sunflower','🌻'],['大樹','A big tree','🌳'],['蘋果','An apple','🍎']]]]}
+{id:'f1',fab:1,zh:'三隻小豬',en:'The Three Little Pigs',cover:'🐷',bg:'#ffe9d6',pages:[
+ {s:'🐖 🐷 🐷 🐷',zh:'豬媽媽說：「孩子們長大了，去蓋自己的房子吧！」',en:'Mother Pig said, "You are all grown up. Go and build your own houses!"'},
+ {s:'🐷 🌾 🛖',zh:'豬大哥用稻草，一下子就把房子蓋好了。',en:'The first pig built a house of straw. It was done in no time.'},
+ {s:'🐷 🪵 🏠',zh:'豬二哥用木頭，叮叮咚咚，也很快蓋好了。',en:'The second pig built a house of sticks. Tap, tap, tap! It was done quickly too.'},
+ {s:'🐷 🧱 🏡',zh:'豬小弟用磚頭，一塊一塊慢慢疊，蓋了好久好久。',en:'The third pig built a house of bricks, one by one. It took a long, long time.'},
+ {s:'🐺 🛖 🐷',zh:['大野狼來了！「小豬小豬，讓我進去！」','「不要不要，不讓你進來！」'],en:['Here comes the big bad wolf! "Little pig, little pig, let me come in!"','"No, no! We will not let you in!"']},
+ {s:'🐺 💨 🛖',zh:'「那我就呼——呼——把房子吹倒！」',en:'"Then I will huff and puff and blow your house down!"',tap:{n:3,t:2,fx:'shake',f:'💨',end:'💥',zh:'點三下，幫大野狼吹氣！',en:'Tap 3 times to help the wolf blow!'}},
+ {s:'🌾 🌾 🐷 🏃',zh:'稻草屋倒了！豬大哥趕快跑到二哥家。',en:'The straw house fell down! The first pig ran to his brother’s house.'},
+ {lg:1,s:'🐺 💨 🪵',zh:'大野狼又呼——呼——，木頭屋也倒了！兩隻小豬趕快跑到小弟家。',en:'The wolf huffed and puffed again, and the stick house fell down too! The two pigs ran to their little brother’s house.'},
+ {s:'🐺 💨 🏡',zh:'大野狼用力吹、用力吹……磚頭屋一動也不動！',en:'The wolf huffed and puffed with all his might... but the brick house did not move at all!'},
+ {ch:{zh:'大野狼想從煙囪爬進來！小豬要怎麼辦？',en:'The wolf wants to climb down the chimney! What should the pigs do?',o:[
+  ['燒一大鍋熱水','Boil a big pot of water','🔥',{s:'🐺 🔥 💨',zh:'大野狼「撲通」掉進鍋子裡：「好燙好燙！」屁股紅通通，一溜煙逃走了。',en:'Splash! The wolf fell into the pot. "Hot, hot, hot!" With a red bottom, he ran far away.'}],
+  ['把煙囪蓋起來','Cover the chimney','🧱',{s:'🐷 🧱 🐺',zh:'小豬們搬來大石頭蓋住煙囪。大野狼進不來，只好垂頭喪氣的走了。',en:'The pigs put a big rock on the chimney. The wolf could not get in, so he gave up and went away.'}]]}},
+ {s:'🐷 🐷 🐷 🎉',zh:'三隻小豬住在堅固的磚頭屋裡，再也不怕大野狼了。',en:'The three little pigs lived safely in the strong brick house and were never afraid of the wolf again.'},
+ {lg:1,s:'💡 🧱',zh:'這個故事告訴我們：做事情要認真，不怕辛苦，才能把事情做好。',en:'The lesson: work hard and do your best, even when it takes a long time.'}],
+ quiz:[['誰的房子最堅固？','Whose house was the strongest?',[['磚頭屋','The brick house','🧱'],['稻草屋','The straw house','🌾'],['木頭屋','The stick house','🪵']]],
+  ['大野狼怎麼把房子弄倒？','How did the wolf knock the houses down?',[['用吹的','He blew','💨'],['用踢的','He kicked','🦶'],['用推的','He pushed','✋']]],
+  ['豬小弟花了好久蓋房子，值得嗎？','The third pig took a long time. Was it worth it?',[['值得，房子很堅固','Yes, the house was strong','💪'],['不值得，太慢了','No, it was too slow','🐌'],['不知道','I don’t know','🤷']],1]]},
+
+{id:'f2',fab:1,zh:'龜兔賽跑',en:'The Tortoise and the Hare',cover:'🐢',bg:'#e3f4d7',pages:[
+ {s:'🐇 💨 🐢',zh:'兔子跑得好快，烏龜走得好慢。',en:'The hare was very fast. The tortoise was very slow.'},
+ {s:'🐇 😝 🐢',zh:'兔子笑烏龜：「慢吞吞，慢吞吞！」烏龜說：「那我們來比賽吧！」',en:'The hare laughed, "Slowpoke, slowpoke!" The tortoise said, "Then let’s have a race!"'},
+ {lg:1,s:'🦉 🏁',zh:'貓頭鷹當裁判：「預備——跑！」',en:'The owl was the judge. "Ready, set, go!"'},
+ {s:'🐇 💨 💨',zh:'兔子「咻——」的一聲，一下子就跑不見了。',en:'Whoosh! The hare ran off and was out of sight.'},
+ {s:'🌳 🐇 💤',zh:'兔子回頭一看：「烏龜還好遠呢！我先睡個午覺。」',en:'The hare looked back. "The tortoise is far behind. I will take a nap!"'},
+ {s:'🐢 🌼 🌼 🏁',zh:'烏龜一步一步，慢慢的往前爬。',en:'Step by step, the tortoise kept on going.',tap:{n:5,t:0,fx:'mv',f:'💪',zh:'點五下，幫烏龜往前走！',en:'Tap 5 times to help the tortoise walk!'}},
+ {lg:1,s:'🐢 💦 ☀️',zh:'太陽好大，烏龜好累，可是牠說：「我不放棄！」',en:'The sun was hot and the tortoise was tired, but he said, "I won’t give up!"'},
+ {s:'🌼 🐇 🌳 🐢',zh:'烏龜爬過大樹，兔子還在呼呼大睡呢。',en:'The tortoise passed the big tree. The hare was still fast asleep.',find:{t:1,zh:'點點看，兔子在哪裡？',en:'Can you find the hare?'}},
+ {s:'🐢 🏁 🎉',zh:'烏龜終於爬到終點了！',en:'At last, the tortoise reached the finish line!'},
+ {s:'🐇 😲 🐢 🏆',zh:'兔子醒來，趕快跑，可是已經來不及了。烏龜贏了！',en:'The hare woke up and ran, but it was too late. The tortoise won!'},
+ {lg:1,ch:{zh:'兔子輸了，牠應該說什麼？',en:'The hare lost. What should he say?',o:[
+  ['恭喜你！','Congratulations!','🤝',{s:'🐇 🤝 🐢',zh:'兔子說：「恭喜你！我以後不會再笑別人慢了。」牠們變成了好朋友。',en:'The hare said, "Congratulations! I won’t laugh at anyone for being slow again." They became good friends.'}],
+  ['不公平！','Not fair!','😤',{s:'🐇 😤 🦉',zh:'兔子說：「不公平！」貓頭鷹說：「是你自己睡著的喔。」兔子紅著臉說：「對不起，恭喜你。」',en:'"Not fair!" said the hare. The owl said, "You fell asleep." The hare blushed. "Sorry. Congratulations."'}]]}},
+ {lg:1,s:'💡 🐢',zh:'這個故事告訴我們：慢慢來沒關係，只要不放棄，就能走到終點。',en:'The lesson: slow and steady wins the race. Never give up!'}],
+ quiz:[['誰贏了比賽？','Who won the race?',[['烏龜','The tortoise','🐢'],['兔子','The hare','🐇'],['貓頭鷹','The owl','🦉']]],
+  ['兔子比賽的時候做了什麼？','What did the hare do during the race?',[['睡覺','He took a nap','💤'],['吃紅蘿蔔','He ate carrots','🥕'],['游泳','He went swimming','🏊']]],
+  ['烏龜為什麼會贏？','Why did the tortoise win?',[['一直不放棄','He never gave up','💪'],['跑得最快','He was the fastest','💨'],['會飛','He could fly','🪽']],1]]},
+
+{id:'f3',fab:1,zh:'小紅帽',en:'Little Red Riding Hood',cover:'👧',bg:'#ffe1e1',pages:[
+ {s:'👧 🔴 🧺',zh:'有個小女孩總是戴著紅色的帽子，大家都叫她小紅帽。',en:'A little girl always wore a red hood, so everyone called her Little Red Riding Hood.'},
+ {s:'👩 🧺 🍰',zh:'媽媽說：「把蛋糕送去給奶奶。要走大路，不要跟陌生人說話喔！」',en:'Mom said, "Take this cake to Grandma. Stay on the path, and don’t talk to strangers!"'},
+ {s:'👧 🌲 🌸 🌲',zh:'小紅帽走進森林，路邊的花好漂亮。',en:'Little Red walked into the woods. The flowers were so pretty.'},
+ {s:'🌲 🐺 👧',zh:'大野狼跳出來：「小妹妹，你要去哪裡呀？」',en:'A wolf jumped out. "Little girl, where are you going?"'},
+ {ch:{zh:'小紅帽應該怎麼做？',en:'What should Little Red do?',o:[
+  ['不說話，快快走','Say nothing, walk away','🙅',{s:'👧 🏃 🐺',zh:'小紅帽想起媽媽的話，不理大野狼，快快的走。可是大野狼偷偷抄小路，先跑到奶奶家了！',en:'Little Red remembered Mom’s words and walked away fast. But the wolf took a shortcut to Grandma’s house!'}],
+  ['告訴牠要去奶奶家','Tell him about Grandma','🗣️',{s:'👧 🗣️ 🐺',zh:'小紅帽說：「我要去奶奶家。」大野狼眼睛一亮，抄小路先跑到奶奶家了！',en:'"I’m going to Grandma’s," said Little Red. The wolf’s eyes lit up, and he took a shortcut there!'}]]}},
+ {s:'🐺 🏠 👵',zh:'大野狼敲敲門。奶奶一看是大野狼，趕快躲進衣櫃裡。',en:'The wolf knocked on the door. Grandma saw it was a wolf and hid in the closet.'},
+ {lg:1,s:'🐺 👓 🛏️',zh:'大野狼戴上奶奶的眼鏡、穿上睡衣，躺在床上等小紅帽。',en:'The wolf put on Grandma’s glasses and nightgown, and lay in bed waiting.'},
+ {s:'👧 🏠 🛏️',zh:'小紅帽來了，覺得奶奶怪怪的……',en:'Little Red arrived. Grandma looked a little strange...'},
+ {lg:1,s:'👧 👂 🐺',zh:['「奶奶，你的耳朵怎麼這麼大？」','「這樣才聽得清楚呀。」'],en:['"Grandma, what big ears you have!"','"All the better to hear you with."']},
+ {s:'👧 👀 🐺',zh:['「奶奶，你的嘴巴怎麼這麼大？」','「這樣才可以一口把你吃掉！」'],en:['"Grandma, what a big mouth you have!"','"All the better to eat you with!"']},
+ {s:'🧔 🐺 🏠',zh:'小紅帽大喊：「救命啊！」樵夫叔叔聽到了，衝進來大喊：「走開！」',en:'"Help!" cried Little Red. A woodcutter heard her and rushed in. "Go away!"',tap:{n:3,t:1,fx:'away',f:'👏',zh:'點三下，幫叔叔把大野狼趕走！',en:'Tap 3 times to chase the wolf away!'}},
+ {s:'🐺 💨 🌲',zh:'大野狼嚇得夾著尾巴逃走，再也不敢回來了。',en:'The wolf ran off with his tail between his legs and never came back.'},
+ {s:'👵 👧 🍰 💖',zh:'奶奶從衣櫃走出來，大家一起開開心心的吃蛋糕。',en:'Grandma came out of the closet, and everyone shared the cake happily.'},
+ {lg:1,s:'💡 🔴',zh:'這個故事告訴我們：不要跟陌生人說話，也不要告訴陌生人你要去哪裡。遇到危險要大聲求救。',en:'The lesson: don’t talk to strangers or tell them where you are going. If you are in danger, shout for help.'}],
+ quiz:[['小紅帽要去看誰？','Who was Little Red visiting?',[['奶奶','Grandma','👵'],['老師','Her teacher','👩‍🏫'],['小狗','A puppy','🐶']]],
+  ['媽媽說不可以做什麼？','What did Mom say not to do?',[['跟陌生人說話','Talk to strangers','🙅'],['吃蛋糕','Eat cake','🍰'],['戴帽子','Wear a hood','👒']]],
+  ['遇到危險要怎麼辦？','What should you do when you are in danger?',[['大聲求救','Shout for help','📣'],['不出聲','Stay quiet','🤫'],['跟陌生人走','Go with a stranger','🚶']],1]]},
+
+{id:'f4',fab:1,zh:'獅子與老鼠',en:'The Lion and the Mouse',cover:'🦁',bg:'#fff1c9',pages:[
+ {s:'🌳 🦁 💤',zh:'森林之王獅子，正在大樹下睡覺。',en:'The lion, king of the forest, was sleeping under a big tree.'},
+ {s:'🐭 🦁',zh:'一隻小老鼠跑來跑去，不小心跑到獅子的鼻子上。',en:'A little mouse was running around and ran right onto the lion’s nose.'},
+ {s:'🦁 😠 🐭',zh:'獅子醒來，一把抓住小老鼠：「吼——！我要吃掉你！」',en:'The lion woke up and grabbed the mouse. "ROAR! I am going to eat you!"'},
+ {s:'🐭 🙏 🦁',zh:'小老鼠說：「請放了我！以後我一定會幫你。」獅子哈哈大笑，還是放了牠。',en:'"Please let me go! One day I will help you," said the mouse. The lion laughed, but he let the mouse go.'},
+ {lg:1,s:'🦁 😂',zh:'獅子心想：「這麼小的老鼠，怎麼可能幫得了我？」',en:'The lion thought, "How could a tiny mouse ever help me?"'},
+ {s:'🦁 🕸️ 😢',zh:'過了幾天，獅子被獵人的大網子困住了，怎麼也掙不開。',en:'A few days later, the lion was caught in a hunter’s net. He could not get out.'},
+ {s:'🦁 📣 🐭',zh:'「吼——救命！」小老鼠聽到了，趕快跑過來。',en:'"ROAR! Help!" The little mouse heard him and came running.'},
+ {s:'🐭 🕸️ 🦁',zh:'小老鼠用尖尖的牙齒咬繩子，喀滋、喀滋！',en:'The mouse chewed the ropes with its sharp teeth. Crunch, crunch!',tap:{n:5,t:1,fx:'cut',f:'🦷',zh:'點五下，幫小老鼠咬斷網子！',en:'Tap 5 times to help the mouse chew the net!'}},
+ {s:'🦁 🎉 🐭',zh:'網子破了，獅子自由了！',en:'The net broke, and the lion was free!'},
+ {s:'🦁 🤝 🐭',zh:'獅子說：「謝謝你！原來小小的你，也能幫大大的忙。」',en:'"Thank you!" said the lion. "Even someone small can be a big help."'},
+ {lg:1,ch:{zh:'獅子要怎麼謝謝小老鼠？',en:'How should the lion thank the mouse?',o:[
+  ['當好朋友','Be best friends','💛',{s:'🦁 💛 🐭',zh:'從此以後，獅子和小老鼠變成好朋友，天天一起在森林裡玩。',en:'From then on, the lion and the mouse were best friends and played in the forest every day.'}],
+  ['送牠起司','Give it some cheese','🧀',{s:'🦁 🧀 🐭',zh:'獅子送小老鼠一大塊起司。小老鼠說：「謝謝！」牠們變成了好朋友。',en:'The lion gave the mouse a big piece of cheese. "Thank you!" said the mouse. They became good friends.'}]]}},
+ {lg:1,s:'💡 🐭',zh:'這個故事告訴我們：不要看不起比你小的人，每個人都有自己的本領。',en:'The lesson: never look down on anyone small. Everyone can help in their own way.'}],
+ quiz:[['誰救了獅子？','Who saved the lion?',[['小老鼠','The mouse','🐭'],['大象','An elephant','🐘'],['小鳥','A bird','🐦']]],
+  ['獅子被什麼困住了？','What trapped the lion?',[['網子','A net','🕸️'],['箱子','A box','📦'],['樹洞','A hole','🕳️']]],
+  ['小老鼠怎麼救獅子？','How did the mouse help?',[['咬斷繩子','It chewed the ropes','🦷'],['唱歌','It sang a song','🎤'],['用力推','It pushed hard','✋']],1]]},
+
+{id:'f5',fab:1,zh:'醜小鴨',en:'The Ugly Duckling',cover:'🦢',bg:'#dff1fb',pages:[
+ {s:'🦆 🥚 🥚 🥚',zh:'鴨媽媽坐在蛋上，等寶寶出生。',en:'Mother Duck sat on her eggs, waiting for her babies.'},
+ {s:'🦆 🥚',zh:'蛋殼裂開了，喀——喀——！',en:'Crack, crack! The eggs began to open.',tap:{n:3,t:1,fx:'shake',f:'✨',end:'🐣',zh:'點三下，幫小鴨子出來！',en:'Tap 3 times to help the duckling hatch!'}},
+ {s:'🐥 🐥 🐥 🐣',zh:'小鴨子一隻一隻出來了。最後一隻灰灰的、大大的，和大家都不一樣。',en:'One by one, the ducklings came out. The last one was big and gray, and looked different from the rest.'},
+ {s:'🐥 😝 🐣',zh:'大家都笑牠：「醜小鴨，醜小鴨！」醜小鴨好難過。',en:'Everyone laughed, "Ugly duckling, ugly duckling!" The duckling felt very sad.'},
+ {ch:{zh:'如果你看到大家在笑醜小鴨，你會怎麼做？',en:'If you saw everyone laughing at the duckling, what would you do?',o:[
+  ['跟牠做朋友','Be its friend','🤝',{s:'🐣 🤝 😊',zh:'你說：「我們一起玩吧！」醜小鴨笑了。可是農場裡的其他動物還是一直笑牠……',en:'You said, "Let’s play together!" The duckling smiled. But the other farm animals kept laughing...'}],
+  ['請大家不要笑','Ask them to stop','✋',{s:'🐣 ✋ 🐥',zh:'你說：「不可以笑別人！」大家安靜了一下。可是醜小鴨還是覺得自己跟大家不一樣……',en:'You said, "Please don’t laugh at others!" Everyone went quiet. But the duckling still felt different...'}]]}},
+ {s:'🐣 🌾 🛤️',zh:'醜小鴨決定離開農場，自己去旅行。',en:'The duckling decided to leave the farm and go on a journey.'},
+ {lg:1,s:'🍂 ❄️ 🐣',zh:'秋天過去，冬天來了。醜小鴨又冷又孤單，躲在蘆葦裡。',en:'Autumn passed and winter came. The duckling was cold and lonely, hiding in the reeds.'},
+ {s:'🌸 ☀️ 🦢 🦢',zh:'春天來了，醜小鴨游到湖邊，看到好美的白天鵝。',en:'Spring came. The duckling swam to a lake and saw beautiful white swans.'},
+ {s:'🐣 💧',zh:'牠低下頭，看看水裡的自己……',en:'It looked down at its reflection in the water...',tap:{n:3,t:1,fx:'shake',f:'💧',end:'🦢',zh:'點三下，看看水裡是誰！',en:'Tap 3 times to see who is in the water!'}},
+ {s:'🦢 ✨',zh:'哇！原來牠不是醜小鴨，牠是一隻美麗的白天鵝！',en:'Wow! It was not an ugly duckling at all. It was a beautiful swan!'},
+ {s:'🦢 🦢 🦢 💖',zh:'天鵝們說：「歡迎回家！」牠開心的張開翅膀，飛上天空。',en:'"Welcome home!" said the swans. It spread its wings and flew happily into the sky.'},
+ {lg:1,s:'💡 🦢',zh:'這個故事告訴我們：每個人都不一樣，不要因為別人長得不同就笑他。',en:'The lesson: everyone is different. Never laugh at someone because they look different.'}],
+ quiz:[['醜小鴨長大變成什麼？','What did the duckling grow up to be?',[['白天鵝','A swan','🦢'],['大公雞','A rooster','🐓'],['小貓','A cat','🐱']]],
+  ['大家笑醜小鴨的時候，牠覺得怎麼樣？','How did the duckling feel when others laughed?',[['難過','Sad','😢'],['開心','Happy','😄'],['想睡覺','Sleepy','😴']]],
+  ['看到和我們不一樣的人，應該怎麼做？','What should we do when someone is different from us?',[['友善對待','Be kind','🤝'],['笑他','Laugh at them','😝'],['不理他','Ignore them','🙈']],1]]},
+
+{id:'f6',fab:1,zh:'狼來了',en:'The Boy Who Cried Wolf',cover:'🐑',bg:'#e8f5e0',pages:[
+ {s:'👦 🐑 🐑 ⛰️',zh:'山上有個放羊的小男孩。',en:'A boy looked after sheep on a hill.'},
+ {s:'👦 🥱 🐑',zh:'每天看著羊吃草，好無聊喔。',en:'Watching sheep eat grass all day was so boring.'},
+ {s:'👦 📣',zh:'他想到一個「好玩」的點子，大喊：「狼來了！狼來了！」',en:'He had a "fun" idea and shouted, "Wolf! Wolf!"'},
+ {s:'⛰️ 🏃 🏃',zh:'村子裡的人聽到了，趕快跑上山幫忙。',en:'The villagers heard him and ran up the hill to help.',tap:{n:3,t:1,fx:'mv',f:'💨',zh:'點三下，幫大家跑上山！',en:'Tap 3 times to help them run up the hill!'}},
+ {s:'👦 😂 😠',zh:'「哈哈，騙你們的！」大家很生氣的回去了。',en:'"Ha ha, I tricked you!" The villagers went home angry.'},
+ {lg:1,s:'👦 📣 😠',zh:'過了幾天，男孩又大喊：「狼來了！」大家又跑上山，結果又被騙了。',en:'A few days later, he shouted "Wolf!" again. The villagers ran up again, and were tricked again.'},
+ {s:'🐺 🐑 😱',zh:'有一天，狼真的來了！',en:'Then one day, a wolf really came!'},
+ {s:'👦 📣 🏠',zh:'男孩大喊：「狼來了！是真的！」可是大家說：「他又在騙人了。」沒有人來。',en:'"Wolf! It’s real this time!" cried the boy. But the villagers said, "He is tricking us again." Nobody came.'},
+ {s:'🐺 🐑 💨',zh:'狼把羊群嚇得到處亂跑，男孩難過的哭了。',en:'The wolf scared the sheep away in every direction, and the boy cried.'},
+ {ch:{zh:'男孩要怎麼做，大家才會再相信他？',en:'What should the boy do so people will trust him again?',o:[
+  ['說對不起，以後說實話','Say sorry, tell the truth','🙇',{s:'👦 🙇 🐑',zh:'男孩對大家說：「對不起，我以後都會說實話。」大家幫他把羊找回來，慢慢的又相信他了。',en:'"I’m sorry. I will always tell the truth," said the boy. Everyone helped find the sheep, and slowly they trusted him again.'}],
+  ['再大喊一次','Shout again','📣',{s:'👦 📣 😢',zh:'男孩又喊了一次，還是沒有人來。他終於明白了，跑去向大家說對不起。',en:'He shouted again, but still nobody came. At last he understood, and went to say sorry to everyone.'}]]}},
+ {s:'👦 🐑 🐑 ☀️',zh:'從此以後，男孩每天都說實話，認真的照顧小羊。',en:'From then on, the boy always told the truth and took good care of his sheep.'},
+ {lg:1,s:'💡 👦',zh:'這個故事告訴我們：要說實話。常常說謊，別人就不會再相信你了。',en:'The lesson: always tell the truth. If you tell lies, people won’t believe you even when you are telling the truth.'}],
+ quiz:[['男孩一直大喊什麼？','What did the boy keep shouting?',[['狼來了','Wolf!','🐺'],['下雨了','It’s raining!','🌧️'],['吃飯了','Dinner time!','🍚']]],
+  ['狼真的來時，為什麼沒有人來？','Why did nobody come when the wolf was real?',[['他以前說謊','He lied before','🤥'],['大家在睡覺','They were asleep','😴'],['路太遠','It was too far','🛣️']]],
+  ['我們應該怎麼做？','What should we do?',[['說實話','Tell the truth','😊'],['說謊騙人','Tell lies','🤥'],['大喊大叫','Shout a lot','📣']],1]]}
 ];
 
 /* ---------- fun: rewards ---------- */
@@ -2643,19 +2696,19 @@ function artRefresh(){if(modal&&$('#set').classList.contains('on')&&$('.artd'))r
 function tripScene(p){const cu=ART.u[p.sv];const svg=cu?`<image href="${cu}" width="400" height="240" preserveAspectRatio="xMidYMid slice"/>`:TSV[p.sv]||'',seen=new Map();const av=(cu?[]:p.av||[]).map(([c,x,y,w,m])=>{const id=tKid(c);if(!id||(seen.has(id)&&seen.get(id)!==c))return '';seen.set(id,c);return `<span class="sva" style="left:${x}%;top:${y}%;width:${w}%">${avatarSVG(id,m)}</span>`}).join('');
  const ah=cu&&p.hot&&ARTH[p.sv],h=ah?{...p.hot,x:ah[0],y:ah[1]}:p.hot,fg=cu?'':TSVF[p.sv];return `<div class="svsc"><svg viewBox="0 0 400 240" aria-hidden="true">${svg}</svg>${av}${fg?`<svg class="svfg" viewBox="0 0 400 240" aria-hidden="true">${fg}</svg>`:''}${h?`<button class="hot${ST.hd&&ST.hd.has(p)?' done':''}" style="left:${h.x}%;top:${h.y}%" aria-label="線索"></button><div class="hbub" hidden><b>${tn(h.zh)}</b><small>${tn(h.en)}</small></div>`:''}</div>`}
 
-function sceneHTML(s){return `<div class="sscene">${s.split(' ').filter(Boolean).map((t,i)=>t==='#cat'||t==='#eel'?`<span class="spet">${(t==='#cat'?catSVG:eelSVG)(t==='#cat'?2:1,{},'')}</span>`:`<span class="sem" style="animation-delay:${i*.15}s">${t}</span>`).join('')}</div>`}
+function sceneHTML(s,c=''){return `<div class="sscene ${c}">${s.split(' ').filter(Boolean).map((t,i)=>t==='#cat'||t==='#eel'?`<span class="spet" data-i="${i}">${(t==='#cat'?catSVG:eelSVG)(t==='#cat'?2:1,{},'')}</span>`:`<span class="sem" data-i="${i}" style="animation-delay:${i*.15}s">${t}</span>`).join('')}</div>`}
 function openStory(bed){ST.bed=false;ST.pickBed=!!bed;ST.from=bed?'sleep':'hub';show('story');$('#stList').style.display='';$('#stRead').style.display='none';$('#story').classList.remove('reading','cfgon');stBedUI();renderStoryList();loadExtraStories();bed?T('選一本睡前故事吧','Pick a bedtime story'):T('選一個故事吧！','Pick a story!')}
 const bedUsed=()=>{const k=K();return !!k&&k.bedD===today()};
 function stBedUI(){$('#story').classList.toggle('bed',!!(ST.pickBed||ST.bed))}
-function renderStoryList(){const k=K();if(!k)return;const read=k.read||{},used=bedUsed(),card=s=>`<button class="stc" data-id="${s.id}" style="background:${s.bg||'#fff'}"><span class="stcv">${s.cover==='#cat'||s.cover==='#eel'?(s.cover==='#cat'?catSVG:eelSVG)(1,{},''):s.cover||'📖'}</span><b>${tn(s.zh)}</b><small>${tn(s.en)}</small>${read[s.id]?'<i>已讀 ✓</i>':''}</button>`,old=[...STORIES,...STX];
+function renderStoryList(){const k=K();if(!k)return;const read=k.read||{},used=bedUsed(),card=s=>`<button class="stc" data-id="${s.id}" style="background:${s.bg||'#fff'}"><span class="stcv">${s.cover==='#cat'||s.cover==='#eel'?(s.cover==='#cat'?catSVG:eelSVG)(1,{},''):s.cover||'📖'}</span><b>${tn(s.zh)}</b><small>${tn(s.en)}</small>${read[s.id]?'<i>已讀 ✓</i>':''}</button>`,fab=[...STORIES,...STX];
  const bed=ST.pickBed?`<button class="stbed on" id="stBedT" ${k.left<=0?'disabled':''}>🌙 睡前故事：選一本，唸完就晚安（今晚 1 本）${k.left>0?'　按這裡取消':''}</button>`:`<button class="stbed" id="stBedT" ${used?'disabled':''}>${used?'🌙 今晚的睡前故事讀過囉，明天見':'🌙 睡前故事（今晚 1 本，不算遊戲時間）'}</button>`;
- $('#stList').innerHTML=bed+`<p class="sthd">🗺️ 旅行任務繪本</p>`+TRIPS.map(card).join('')+(ST.pickBed?'':`<button class="stmore" id="stMore">📚 短篇故事（${old.length} 本）${ST.more?'▴':'▾'}</button>`+(ST.more?old.map(card).join(''):''))}
-$('#stList').onclick=e=>{if(e.target.closest('#stMore')){ST.more=!ST.more;renderStoryList();return}
+ $('#stList').innerHTML=bed+`<p class="sthd">📖 經典童話</p>`+fab.map(card).join('')+`<p class="sthd">🗺️ 旅行任務繪本</p>`+TRIPS.map(card).join('')}
+$('#stList').onclick=e=>{
  if(e.target.closest('#stBedT')){if(!ST.pickBed&&bedUsed())return;ST.pickBed=!ST.pickBed;stBedUI();renderStoryList();return}
  const b=e.target.closest('.stc');if(!b)return;const s=allStories().find(x=>x.id===b.dataset.id);if(!s)return;
  if(ST.pickBed){if(bedUsed())return;ST.pickBed=false;ST.bed=true;stBedUI()}startStory(s)};
 $('#sleepBed').onclick=()=>{if(bedUsed()){boop();T('今晚的睡前故事讀過囉，明天見！','You already had tonight\'s story. See you tomorrow!');return}openStory(true)};
-function startStory(s){Object.assign(ST,{s,p:0,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null});s.pages.forEach(p=>ST.pages.push(p));$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
+function startStory(s){const pre=PRE();Object.assign(ST,{s,p:0,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
 function stMode(){return S.stMode||'both'}
 function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
  const bt=ST.s.beats,cb=p&&p.b!=null?p.b:(p?-1:99);$('#stBeats').innerHTML=bt?bt.map((b,i)=>`<span class="${i===cb?'on':i<cb?'ok':''}">${i<cb?'✓ ':''}${b[0]}</span>`).join(''):'';
@@ -2663,9 +2716,11 @@ function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');box.classList.togg
  if(p.ch){box.innerHTML=`<div class="stq"><p class="zh">${p.ch.zh}</p><p class="en">${p.ch.en}</p><div class="stopts">${p.ch.o.map((o,i)=>`<button class="stopt" data-c="${i}"><span>${o[2]}</span><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div></div>`;
   seq(lineItems(p.ch.zh,p.ch.en,box))}
  else{const zs=[].concat(p.zh).map(tn),es=[].concat(p.en==null?[]:p.en).map(tn),sp=a=>a.map(t=>`<span class="sn">${t}</span>`).join('');
-  box.innerHTML=(p.sv?tripScene(p):sceneHTML(p.s))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p></div>`;
+  const ia=p.tap||p.find,dn=ST.hd.has(p);ST.tc=dn&&p.tap?p.tap.n:0;
+  box.innerHTML=(p.sv?tripScene(p):sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):''))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p>${ia?`<button class="sttap${dn?' done':''}"><span class="tpi">${dn?'✅':'👆'}</span><span class="tpt"><span class="zh"><span class="sn">${tn(ia.zh)}</span></span><span class="en"><span class="sn">${tn(ia.en)}</span></span></span>${p.tap?`<b class="tpc">${ST.tc}／${p.tap.n}</b>`:''}</button>`:''}</div>`;
+  if(p.tap&&dn&&p.tap.end){const e=box.querySelector(`.sscene [data-i="${p.tap.t}"]`);if(e)e.textContent=p.tap.end}
   const adv=el=>{if(ST.auto&&screen==='story'&&ST.pages[ST.p]===p)setTimeout(()=>{if(ST.pages[ST.p]===p&&screen==='story'){ST.p++;renderPage()}},Math.max(ST.bed?1600:900,4000-el))};
-  seq(sentItems(box),el=>{if(p.hot&&!ST.bed&&!ST.hd.has(p)){ST.pend=()=>adv(0);return}adv(el)})}
+  seq(sentItems(box),el=>{if((p.hot||ia)&&!ST.bed&&!ST.hd.has(p)){ST.pend=()=>adv(ia?2400:0);return}adv(el)})}
  $('#stPrev').disabled=ST.p===0;stFit()}
 function sentItems(box){const m=stMode(),z=[...box.querySelectorAll('.zh .sn')],e=[...box.querySelectorAll('.en .sn')],a=[];
  for(let i=0;i<Math.max(z.length,e.length);i++){if(m!=='en'&&z[i])a.push([z[i].textContent,'zh-TW',z[i]]);if(m!=='zh'&&e[i])a.push([e[i].textContent,'en-US',e[i]])}return a}
@@ -2675,6 +2730,7 @@ function lineItems(zh,en,box){const m=stMode(),a=[];if(m!=='en')a.push([zh,'zh-T
 document.addEventListener('pointerdown',e=>{const bb=document.querySelector('#stBody .hbub:not([hidden])');if(!bb||e.target.closest('.hot'))return;bb.hidden=true;clearTimeout(ST.hbT)},true);
 $('#stBody').onclick=e=>{const hb=e.target.closest('.hbub');if(hb){hb.hidden=true;clearTimeout(ST.hbT);return}const h=e.target.closest('.hot');if(h){const p=ST.pages[ST.p];if(!p||!p.hot)return;ST.hd.add(p);h.classList.add('done');const bb=$('#stBody .hbub');bb.hidden=false;clearTimeout(ST.hbT);ST.hbT=setTimeout(()=>{bb.hidden=true},15000);ding();const m=stMode(),it=[];if(m!=='en')it.push([tn(p.hot.zh),'zh-TW',bb.querySelector('b')]);if(m!=='zh')it.push([tn(p.hot.en),'en-US',bb.querySelector('small')]);
   seq(it,()=>{clearTimeout(ST.hbT);ST.hbT=setTimeout(()=>{bb.hidden=true},2500);if(ST.pend&&ST.pages[ST.p]===p){const f=ST.pend;ST.pend=null;f()}});return}
+ {const p=ST.pages[ST.p];if(p&&(p.tap||p.find)&&!ST.hd.has(p)&&stInteract(p,e))return}
  const b=e.target.closest('.stopt');if(!b)return;const p=ST.pages[ST.p];if(!p||!p.ch)return;const o=p.ch.o[+b.dataset.c];ding();ST.pages.splice(ST.p+1,0,o[3]);ST.pages.splice(ST.p,1);renderPage()};
 $('#stNext').onclick=()=>{if(ST.pages[ST.p]&&ST.pages[ST.p].ch)return;try{synth.cancel()}catch(e){}ST.p++;renderPage()};
 $('#stPrev').onclick=()=>{if(ST.p>0){try{synth.cancel()}catch(e){}ST.p--;while(ST.p>0&&ST.pages[ST.p].ch)ST.p--;renderPage()}};
@@ -2696,10 +2752,22 @@ function stFit(){const r=$('#stRead'),b=$('#stBody');if(!$('#story').classList.c
 addEventListener('resize',()=>{clearTimeout(ST.fitT);ST.fitT=setTimeout(stFit,120)});document.fonts&&document.fonts.ready.then(()=>stFit());
 $('#stBack').onclick=()=>{try{synth.cancel()}catch(e){}seqT++;const k=K();if(ST.bed&&k&&ST.pages&&ST.p*2>=ST.pages.length&&k.bedD!==today()){k.bedD=today();save()}/* 讀超過一半才離開也算今晚的一本，避免一直重來 */
  if(ST.bed||(k&&k.left<=0)){ST.bed=ST.pickBed=false;stBedUI();return k&&k.left<=0?sleep():(renderHub(),show('hub'))}if($('#stRead').style.display!=='none'){$('#stRead').style.display='none';$('#story').classList.remove('reading','cfgon');$('#stList').style.display='';renderStoryList()}else{ST.pickBed=false;stBedUI();renderHub();show('hub')}};
-function startQuiz(){const q=ST.s.quiz||[];if(ST.qi>=q.length)return endStory();let [zh,en,opts]=q[ST.qi];zh=tn(zh);en=tn(en);const box=$('#stBody');
+/* 互動頁：tap＝點 n 下讓故事往下走；find＝找到對的圖。完成前不自動翻頁（睡前模式不擋） */
+function stFx(sc,el,f){if(!sc||!el)return;const i=document.createElement('i');i.className='tfx';i.textContent=f;const a=sc.getBoundingClientRect(),b=el.getBoundingClientRect();i.style.left=(b.left-a.left+b.width/2)+'px';i.style.top=(b.top-a.top+b.height*.3)+'px';sc.appendChild(i);setTimeout(()=>i.remove(),900)}
+function stInteract(p,e){const box=$('#stBody'),sc=box.querySelector('.sscene');if(!sc)return false;
+ const fin=()=>{ST.hd.add(p);sc.classList.add('done');const bt=box.querySelector('.sttap');if(bt){bt.classList.add('done');bt.querySelector('.tpi').textContent='✅'}ding();setTimeout(()=>{tone(784,.12);tone(1047,.25,'sine',.1)},180);if(ST.pend&&ST.pages[ST.p]===p){const f=ST.pend;ST.pend=null;f()}};
+ if(p.find){const el=e.target.closest('.sscene [data-i]');if(!el)return !!e.target.closest('.sttap');
+  if(+el.dataset.i===p.find.t){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');stFx(sc,el,'⭐');fin()}else{el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope');boop()}return true}
+ if(!e.target.closest('.sscene,.sttap'))return false;const t=p.tap,el=sc.querySelector(`[data-i="${t.t}"]`);ST.tc++;tone(440+ST.tc*70,.12,'triangle');
+ const c=box.querySelector('.tpc');if(c)c.textContent=`${Math.min(ST.tc,t.n)}／${t.n}`;
+ if(el){const r=ST.tc/t.n;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+  if(t.fx==='mv')el.style.translate=`${r*18}vw 0`;if(t.fx==='away'){el.style.translate=`${r*30}vw 0`;el.style.opacity=1-r*.85}if(t.fx==='cut'){el.style.opacity=1-r*.9;el.style.scale=1-r*.5}if(t.fx==='shake'){el.classList.remove('hit','nope');void el.offsetWidth;el.classList.add('nope')}
+  stFx(sc,el,t.f||'✨')}
+ if(ST.tc>=t.n){if(t.end&&el){el.textContent=t.end;el.style.animation='pop .6s'}fin()}return true}
+function startQuiz(){const q=ST.q||[];if(ST.qi>=q.length)return endStory();let [zh,en,opts]=q[ST.qi];zh=tn(zh);en=tn(en);const box=$('#stBody');
  box.innerHTML=`<div class="stq"><p class="qtag">小問題 ${ST.qi+1}／${q.length}</p><p class="zh">${zh}</p><p class="en">${en}</p><div class="stopts">${shuffle(opts.map((o,i)=>[o,i])).map(([o,i])=>`<button class="stopt" data-q="${i}"><span>${o[2]}</span><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div></div>`;
  ST.miss=0;stFit();seq(lineItems(zh,en,box))}
-$('#stBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled)return;const q=ST.s.quiz[ST.qi];
+$('#stBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled)return;const q=ST.q[ST.qi];
  if(+b.dataset.q===0){b.classList.add('ok');ding();if(!ST.miss)ST.qok++;seq([[pick(['答對了！','好棒！']),'zh-TW'],[pick(['Correct!','Great job!']),'en-US']]);setTimeout(()=>{ST.qi++;startQuiz()},1500)}
  else{b.classList.add('no');b.disabled=true;boop();ST.miss=1;seq([['再想想看','zh-TW'],['Try again','en-US']])}});
 function endStory(){const k=K();k.read=k.read||{};k.read[ST.s.id]=1;const got=funReward('story:'+ST.s.id,ST.qok>=2?2:1);save();$('#stProg').style.width='100%';
