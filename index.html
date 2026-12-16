@@ -371,12 +371,20 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
  #story.reading.cfgon .stopts2{display:flex}#story.reading .stopts2 .act{flex:none;min-height:56px;padding:0 18px;font-size:18px}}
 /* 手機橫放：故事圖放左邊、字放右邊，不會疊在一起 */
 .stcv.fimg{width:120px;height:120px}.stcv.fimg img{width:120px;height:120px;object-fit:cover;border-radius:18px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
-#stRead .simg img{display:block;height:calc(min(44vh,380px)*var(--k,1));aspect-ratio:1;max-width:100%;object-fit:cover;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:pop .4s}
+#stRead .simg .fr{display:block;position:relative;overflow:hidden;height:calc(min(44vh,380px)*var(--k,1));aspect-ratio:1;max-width:100%;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:sfade .7s ease-out;isolation:isolate}
+#stRead .simg img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);animation:kb 16s ease-in-out .2s infinite alternate;will-change:transform}
+@keyframes sfade{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
+@keyframes kb{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.13) translate(var(--dx,0),var(--dy,0))}}
+#stRead .simg.k0 img{--ox:30%;--oy:35%;--dx:2%;--dy:1.5%}#stRead .simg.k1 img{--ox:70%;--oy:40%;--dx:-2%;--dy:1%}#stRead .simg.k2 img{--ox:50%;--oy:70%;--dx:0%;--dy:-2%}#stRead .simg.k3 img{--ox:40%;--oy:25%;--dx:-1.5%;--dy:2%}
+#stRead .simg .fr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 28px rgba(80,50,20,.18);pointer-events:none}
+#stRead .simg .fr.turn{animation:sturn .7s ease-out}@keyframes sturn{0%{opacity:0;transform:perspective(900px) rotateY(-28deg) translateX(18%)}100%{opacity:1;transform:none}}
+#stRead .simg .fr.turnb{animation:sturnb .7s ease-out}@keyframes sturnb{0%{opacity:0;transform:perspective(900px) rotateY(28deg) translateX(-18%)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#stRead .simg img{animation:none}#stRead .simg .fr,#stRead .simg .fr.turn,#stRead .simg .fr.turnb{animation:sfade .3s}}
 #stRead .simg{position:relative;display:flex;justify-content:center}#stRead .simg img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#stRead .simg img.hit{animation:boing .45s}#stRead .simg img.nope{animation:shake .4s}
+#stRead .simg .fr.hit{animation:boing .45s}#stRead .simg .fr.nope{animation:shake .4s}
 .simg .sendx{position:absolute;left:50%;top:45%;translate:-50% -50%;font-style:normal;font-size:calc(90px*var(--k,1));pointer-events:none;animation:pop .6s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .simg .sring{position:absolute;translate:-50% -50%;border:5px solid #ffd23f;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.8),0 0 18px #ffd23f;pointer-events:none;animation:pop .5s}
-@media (orientation:landscape) and (max-height:500px){#stRead .simg img{height:calc(min(70vh,300px)*var(--k,1))}}
+@media (orientation:landscape) and (max-height:500px){#stRead .simg .fr{height:calc(min(70vh,300px)*var(--k,1))}}
 @media (orientation:landscape) and (max-height:500px){#story.reading .stbody:not(.sv)>.sscene{flex:0 0 36%;gap:4px 8px;align-content:center}#story.reading .stbody:not(.sv){flex-direction:row;align-items:center}#story.reading .stbody:not(.sv)>.sttext{flex:1;min-width:0}#story.reading .stbody:not(.sv) .sem{font-size:calc(clamp(44px,8vw,70px)*var(--k,1))}}
 .stctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.stctl .act{flex:0 1 auto;padding:0 18px;min-height:56px;font-size:19px}
 .act.on{outline:3px solid var(--c)}
@@ -2724,16 +2732,16 @@ $('#stList').onclick=e=>{
  const b=e.target.closest('.stc');if(!b)return;const s=allStories().find(x=>x.id===b.dataset.id);if(!s)return;
  if(ST.pickBed){if(bedUsed())return;ST.pickBed=false;ST.bed=true;stBedUI()}startStory(s)};
 $('#sleepBed').onclick=()=>{if(bedUsed()){boop();T('今晚的睡前故事讀過囉，明天見！','You already had tonight\'s story. See you tomorrow!');return}openStory(true)};
-function startStory(s){const pre=PRE();Object.assign(ST,{s,p:0,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
+function startStory(s){const pre=PRE();Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
 function stMode(){return S.stMode||'both'}
-function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
+function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');ST.dir=ST.lp==null?0:Math.sign(ST.p-ST.lp);ST.lp=ST.p;box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
  const bt=ST.s.beats,cb=p&&p.b!=null?p.b:(p?-1:99);$('#stBeats').innerHTML=bt?bt.map((b,i)=>`<span class="${i===cb?'on':i<cb?'ok':''}">${i<cb?'✓ ':''}${b[0]}</span>`).join(''):'';
  if(!p){return ST.bed?endBed():startQuiz()}
  if(p.ch){box.innerHTML=`<div class="stq"><p class="zh">${p.ch.zh}</p><p class="en">${p.ch.en}</p><div class="stopts">${p.ch.o.map((o,i)=>`<button class="stopt" data-c="${i}"><span>${o[2]}</span><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div></div>`;
   seq(lineItems(p.ch.zh,p.ch.en,box))}
  else{const zs=[].concat(p.zh).map(tn),es=[].concat(p.en==null?[]:p.en).map(tn),sp=a=>a.map(t=>`<span class="sn">${t}</span>`).join('');
   const ia=p.tap||p.find,dn=ST.hd.has(p);ST.tc=dn&&p.tap?p.tap.n:0;
-  box.innerHTML=(p.sv?tripScene(p):p.im!=null?`<div class="sscene simg${ia?(p.tap?' tapme':' findme')+(dn?' done':''):''}"><img src="art/st-${ST.s.id}-${p.im}.webp" alt="" draggable="false" onerror="this.parentNode.innerHTML=''">${dn&&p.tap&&p.tap.end?`<i class="sendx">${p.tap.end}</i>`:''}</div>`:sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):''))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p>${ia?`<button class="sttap${dn?' done':''}"><span class="tpi">${dn?'✅':'👆'}</span><span class="tpt"><span class="zh"><span class="sn">${tn(ia.zh)}</span></span><span class="en"><span class="sn">${tn(ia.en)}</span></span></span>${p.tap?`<b class="tpc">${ST.tc}／${p.tap.n}</b>`:''}</button>`:''}</div>`;
+  box.innerHTML=(p.sv?tripScene(p):p.im!=null?`<div class="sscene simg k${ST.p%4}${ia?(p.tap?' tapme':' findme')+(dn?' done':''):''}"><span class="fr${ST.dir<0?' turnb':ST.dir>0?' turn':''}"><img src="art/st-${ST.s.id}-${p.im}.webp" alt="" draggable="false" onerror="this.closest('.simg').innerHTML=''"></span>${dn&&p.tap&&p.tap.end?`<i class="sendx">${p.tap.end}</i>`:''}</div>`:sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):''))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p>${ia?`<button class="sttap${dn?' done':''}"><span class="tpi">${dn?'✅':'👆'}</span><span class="tpt"><span class="zh"><span class="sn">${tn(ia.zh)}</span></span><span class="en"><span class="sn">${tn(ia.en)}</span></span></span>${p.tap?`<b class="tpc">${ST.tc}／${p.tap.n}</b>`:''}</button>`:''}</div>`;
   if(p.tap&&dn&&p.tap.end){const e=box.querySelector(`.sscene [data-i="${p.tap.t}"]`);if(e)e.textContent=p.tap.end}
   const adv=el=>{if(ST.auto&&screen==='story'&&ST.pages[ST.p]===p)setTimeout(()=>{if(ST.pages[ST.p]===p&&screen==='story'){ST.p++;renderPage()}},Math.max(ST.bed?1600:900,4000-el))};
   seq(sentItems(box),el=>{if((p.hot||ia)&&!ST.bed&&!ST.hd.has(p)){ST.pend=()=>adv(ia?2400:0);return}adv(el)})}
@@ -2785,7 +2793,7 @@ function stInteract(p,e){const box=$('#stBody'),sc=box.querySelector('.sscene');
 function stPicFx(sc,x,y,f){const i=document.createElement('i');i.className='tfx';i.textContent=f;i.style.left=x+'px';i.style.top=y+'px';sc.appendChild(i);setTimeout(()=>i.remove(),900)}
 function stPicInteract(p,e,box,sc){const img=sc.querySelector('img');if(!img)return false;const onPic=e.target.closest('.sscene'),onBtn=e.target.closest('.sttap');if(!onPic&&!onBtn)return false;
  const a=sc.getBoundingClientRect(),r=img.getBoundingClientRect(),px=onPic?e.clientX:r.left+r.width/2,py=onPic?e.clientY:r.top+r.height*.45,x=px-a.left,y=py-a.top;
- const anim=c=>{img.classList.remove('hit','nope');void img.offsetWidth;img.classList.add(c)};
+ const fr=img.parentNode,anim=c=>{fr.classList.remove('hit','nope','turn','turnb');void fr.offsetWidth;fr.classList.add(c)};
  const fin=()=>{ST.hd.add(p);sc.classList.add('done');const bt=box.querySelector('.sttap');if(bt){bt.classList.add('done');bt.querySelector('.tpi').textContent='✅'}ding();setTimeout(()=>{tone(784,.12);tone(1047,.25,'sine',.1)},180);if(ST.pend&&ST.pages[ST.p]===p){const f=ST.pend;ST.pend=null;f()}};
  if(p.find){if(!onPic)return true;const b=p.find.box||[0,0,1,1],u=(px-r.left)/r.width,v=(py-r.top)/r.height;
   if(u>=b[0]&&u<=b[2]&&v>=b[1]&&v<=b[3]){const ring=document.createElement('i');ring.className='sring';ring.style.left=(r.left-a.left+(b[0]+b[2])/2*r.width)+'px';ring.style.top=(r.top-a.top+(b[1]+b[3])/2*r.height)+'px';ring.style.width=((b[2]-b[0])*r.width)+'px';ring.style.height=((b[3]-b[1])*r.height)+'px';sc.appendChild(ring);stPicFx(sc,x,y,'⭐');fin()}
