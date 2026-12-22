@@ -371,7 +371,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
  #story.reading.cfgon .stopts2{display:flex}#story.reading .stopts2 .act{flex:none;min-height:56px;padding:0 18px;font-size:18px}}
 /* 手機橫放：故事圖放左邊、字放右邊，不會疊在一起 */
 .stcv.fimg{width:120px;height:120px}.stcv.fimg img{width:120px;height:120px;object-fit:cover;border-radius:18px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
-#stRead .simg .fr{display:block;position:relative;overflow:hidden;height:calc(min(44vh,380px)*var(--k,1));aspect-ratio:1;max-width:100%;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:sfade .7s ease-out;isolation:isolate}
+#stRead .simg .fr{display:block;position:relative;overflow:hidden;--fs:calc(min(44vh,380px)*var(--k,1));width:var(--fs);height:var(--fs);flex:0 0 auto;max-width:100%;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.18);animation:sfade .7s ease-out;isolation:isolate}
 #stRead .simg img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);animation:kb 16s ease-in-out .2s infinite alternate;will-change:transform}
 @keyframes sfade{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
 @keyframes kb{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.13) translate(var(--dx,0),var(--dy,0))}}
@@ -380,11 +380,11 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 #stRead .simg .fr.turn{animation:sturn .7s ease-out}@keyframes sturn{0%{opacity:0;transform:perspective(900px) rotateY(-28deg) translateX(18%)}100%{opacity:1;transform:none}}
 #stRead .simg .fr.turnb{animation:sturnb .7s ease-out}@keyframes sturnb{0%{opacity:0;transform:perspective(900px) rotateY(28deg) translateX(-18%)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#stRead .simg img{animation:none}#stRead .simg .fr,#stRead .simg .fr.turn,#stRead .simg .fr.turnb{animation:sfade .3s}}
-#stRead .simg{position:relative;display:flex;justify-content:center}#stRead .simg img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#stRead .simg{position:relative;display:flex;justify-content:center;width:100%}#stRead .simg img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stRead .simg .fr.hit{animation:boing .45s}#stRead .simg .fr.nope{animation:shake .4s}
 .simg .sendx{position:absolute;left:50%;top:45%;translate:-50% -50%;font-style:normal;font-size:calc(90px*var(--k,1));pointer-events:none;animation:pop .6s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .simg .sring{position:absolute;translate:-50% -50%;border:5px solid #ffd23f;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.8),0 0 18px #ffd23f;pointer-events:none;animation:pop .5s}
-@media (orientation:landscape) and (max-height:500px){#stRead .simg .fr{height:calc(min(70vh,300px)*var(--k,1))}}
+@media (orientation:landscape) and (max-height:500px){#stRead .simg .fr{--fs:calc(min(70vh,300px)*var(--k,1))}}
 @media (orientation:landscape) and (max-height:500px){#story.reading .stbody:not(.sv)>.sscene{flex:0 0 36%;gap:4px 8px;align-content:center}#story.reading .stbody:not(.sv){flex-direction:row;align-items:center}#story.reading .stbody:not(.sv)>.sttext{flex:1;min-width:0}#story.reading .stbody:not(.sv) .sem{font-size:calc(clamp(44px,8vw,70px)*var(--k,1))}}
 .stctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.stctl .act{flex:0 1 auto;padding:0 18px;min-height:56px;font-size:19px}
 .act.on{outline:3px solid var(--c)}
@@ -2863,6 +2863,11 @@ $('#stList').onclick=e=>{
  if(ST.pickBed){if(bedUsed())return;ST.pickBed=false;ST.bed=true;stBedUI()}startStory(s)};
 $('#sleepBed').onclick=()=>{if(bedUsed()){boop();T('今晚的睡前故事讀過囉，明天見！','You already had tonight\'s story. See you tomorrow!');return}openStory(true)};
 /* 打開故事時，在背景把這本的插圖先抓下來（service worker 會存起來，之後離線也能看） */
+function stImgErr(img){if(!img.dataset.r){img.dataset.r=1;setTimeout(()=>{img.src=img.src.split('?')[0]+'?r='+Date.now()},800);return}
+ const p=ST.pages[ST.p],box=img.closest('.simg');if(!p||!box||!p.s)return;const ia=p.tap||p.find,dn=ST.hd.has(p);box.outerHTML=sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):'')}
+/* 有網路時，背景慢慢把所有童話插圖存進離線快取（一張一張抓，不搶畫面） */
+function stWarm(){if(!navigator.onLine||!('caches' in window))return;const L=[];STORIES.forEach(s=>{if(!s.fab)return;const add=im=>{const f=`art/st-${s.id}-${im}.webp`;if(im!=null&&!L.includes(f))L.push(f)};s.pages.forEach(p=>{add(p.im);if(p.ch)p.ch.o.forEach(o=>o[3]&&add(o[3].im))})});
+ caches.open('island-art-1').then(c=>{let i=0;const next=()=>{if(i>=L.length||!navigator.onLine)return;const f=L[i++];c.match(f).then(h=>h?next():fetch(f).then(r=>{if(r.ok&&!(navigator.serviceWorker&&navigator.serviceWorker.controller))return c.put(f,r)}).catch(()=>{}).then(()=>setTimeout(next,250)))};next()}).catch(()=>{})}
 function stPrefetch(s){if(!s.fab)return;const seen=new Set();const add=im=>{if(im==null||seen.has(im))return;seen.add(im);setTimeout(()=>{try{fetch(`art/st-${s.id}-${im}.webp`).catch(()=>{})}catch(e){}},200+seen.size*120)};
  s.pages.forEach(p=>{add(p.im);if(p.ch)p.ch.o.forEach(o=>o[3]&&add(o[3].im))})}
 function startStory(s){const pre=PRE();stPrefetch(s);Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
@@ -2874,7 +2879,7 @@ function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');ST.dir=ST.lp==null
   seq(lineItems(p.ch.zh,p.ch.en,box))}
  else{const zs=[].concat(p.zh).map(tn),es=[].concat(p.en==null?[]:p.en).map(tn),sp=a=>a.map(t=>`<span class="sn">${t}</span>`).join('');
   const ia=p.tap||p.find,dn=ST.hd.has(p);ST.tc=dn&&p.tap?p.tap.n:0;
-  box.innerHTML=(p.sv?tripScene(p):p.im!=null?`<div class="sscene simg k${ST.p%4}${ia?(p.tap?' tapme':' findme')+(dn?' done':''):''}"><span class="fr${ST.dir<0?' turnb':ST.dir>0?' turn':''}"><img src="art/st-${ST.s.id}-${p.im}.webp" alt="" draggable="false" onerror="this.closest('.simg').innerHTML=''"></span>${dn&&p.tap&&p.tap.end?`<i class="sendx">${p.tap.end}</i>`:''}</div>`:sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):''))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p>${ia?`<button class="sttap${dn?' done':''}"><span class="tpi">${dn?'✅':'👆'}</span><span class="tpt"><span class="zh"><span class="sn">${tn(ia.zh)}</span></span><span class="en"><span class="sn">${tn(ia.en)}</span></span></span>${p.tap?`<b class="tpc">${ST.tc}／${p.tap.n}</b>`:''}</button>`:''}</div>`;
+  box.innerHTML=(p.sv?tripScene(p):p.im!=null?`<div class="sscene simg k${ST.p%4}${ia?(p.tap?' tapme':' findme')+(dn?' done':''):''}"><span class="fr${ST.dir<0?' turnb':ST.dir>0?' turn':''}"><img src="art/st-${ST.s.id}-${p.im}.webp" alt="" draggable="false" onerror="stImgErr(this)"></span>${dn&&p.tap&&p.tap.end?`<i class="sendx">${p.tap.end}</i>`:''}</div>`:sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):''))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p>${ia?`<button class="sttap${dn?' done':''}"><span class="tpi">${dn?'✅':'👆'}</span><span class="tpt"><span class="zh"><span class="sn">${tn(ia.zh)}</span></span><span class="en"><span class="sn">${tn(ia.en)}</span></span></span>${p.tap?`<b class="tpc">${ST.tc}／${p.tap.n}</b>`:''}</button>`:''}</div>`;
   if(p.tap&&dn&&p.tap.end){const e=box.querySelector(`.sscene [data-i="${p.tap.t}"]`);if(e)e.textContent=p.tap.end}
   const adv=el=>{if(ST.auto&&screen==='story'&&ST.pages[ST.p]===p)setTimeout(()=>{if(ST.pages[ST.p]===p&&screen==='story'){ST.p++;renderPage()}},Math.max(ST.bed?1600:900,4000-el))};
   seq(sentItems(box),el=>{if((p.hot||ia)&&!ST.bed&&!ST.hd.has(p)){ST.pend=()=>adv(ia?2400:0);return}adv(el)})}
@@ -2995,11 +3000,14 @@ const PICS=[
 const MIX={'red+yellow':2,'yellow+blue':3,'red+blue':5,'red+white':6,'blue+white':8,'black+white':9};
 const CB={col:2,pic:0,fills:{},undo:[]};
 const picOk=(p,id)=>PRE(id)?p[3]===2:!p[3];
-function openColor(){show('color');if(CB.kid!==cur){CB.kid=cur;renderPics();if(!CB.loaded||!picOk(PICS[CB.pic],cur)){loadPic(PICS.findIndex(p=>picOk(p,cur)));CB.loaded=1}}renderPal();T('選一張圖來塗顏色吧！','Pick a picture to color!')}
+const CDK=()=>'island-cdraft-'+cur;
+function cDraftSave(){try{localStorage.setItem(CDK(),JSON.stringify({p:PICS[CB.pic][0],f:CB.fills,from:CB.from||0}))}catch(e){}}
+function cDraftLoad(){try{const d=JSON.parse(localStorage.getItem(CDK())||'null'),i=d?PICS.findIndex(x=>x[0]===d.p):-1;if(i>=0&&picOk(PICS[i],cur)){loadPic(i,d.f||{},d.from||0);return 1}}catch(e){}return 0}
+function openColor(){show('color');if(CB.kid!==cur){CB.kid=cur;renderPics();if(!cDraftLoad()&&(!CB.loaded||!picOk(PICS[CB.pic],cur)))loadPic(PICS.findIndex(p=>picOk(p,cur)));CB.loaded=1}renderPal();T('選一張圖來塗顏色吧！','Pick a picture to color!')}
 function renderPal(){$('#cMagic').classList.toggle('on',CB.col<0);$('#cPal').innerHTML=PAL.map((c,i)=>`<button class="pc${i===CB.col?' on':''}" data-c="${i}" style="background:${c[2]}" aria-label="${c[0]}"></button>`).join('');$$('#cPics .cpk').forEach(b=>b.classList.toggle('on',+b.dataset.p===CB.pic))}
 function renderPics(){$('#cPics').innerHTML=PICS.map((p,i)=>!picOk(p,cur)?'':`<button class="cpk" data-p="${i}" aria-label="${p[1]}"><svg viewBox="0 0 300 300" aria-hidden="true">${p[2].replace(/(id="|url\(#)([a-z]+)/g,'$1$2t')}</svg>${p[1]}</button>`).join('')}
 function loadPic(i,fills,from){CB.pic=i;CB.fills=fills||{};CB.undo=[];CB.from=from||0;const svg=$('#cSvg');svg.innerHTML=PICS[i][2];svg.classList.toggle('easy',PICS[i][3]===2);czoom(null);
- $$('#cSvg .rg').forEach((el,j)=>{el.dataset.j=j;el.setAttribute('fill',CB.fills[j]||'#fff')});CB.cele=cfull();renderPal()}
+ $$('#cSvg .rg').forEach((el,j)=>{el.dataset.j=j;el.setAttribute('fill',CB.fills[j]||'#fff')});CB.cele=cfull();renderPal();cDraftSave()}
 const cfull=()=>{const n=$$('#cSvg .rg').length;return n>0&&Object.keys(CB.fills).length>=n};
 function czoom(v){CB.vb=v;$('#cSvg').setAttribute('viewBox',v?v.map(x=>x.toFixed(1)).join(' '):'0 0 300 300');$('#cZr').hidden=!v}
 function cparty(){const fx=document.createElement('div');fx.className='cfx';fx.innerHTML=[...Array(14)].map((_,i)=>`<i style="left:${5+Math.random()*85}%;top:${45+Math.random()*45}%;animation-delay:${(i*.07).toFixed(2)}s">${['⭐','✨','🌟','💖'][i%4]}</i>`).join('');$('.cpad').appendChild(fx);setTimeout(()=>fx.remove(),2400);ding();T('哇！全部塗好了！記得存到畫冊喔！','All done! Save it to your art book!')}
@@ -3015,7 +3023,7 @@ $('#cSvg').addEventListener('pointerdown',e=>{e.preventDefault();CP.set(e.pointe
   const [a,b]=[...CP.values()],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,[ax,ay]=csvgPt(mx,my);CZ={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,w:(CB.vb||[0,0,300,300])[2],ax,ay};return}
  if(CP.size>2)return;
  const el=e.target.closest('.rg');if(!el)return;const j=el.dataset.j,c=CB.col<0?PAL[(()=>{let n;do{n=Math.floor(Math.random()*9)}while(PAL[n][2]===CB.fills[j]);return n})()][2]:PAL[CB.col][2];if(CB.fills[j]===c)return;
- const u=[j,CB.fills[j]];CB.undo.push(u);CB.last={u,t:performance.now()};CB.fills[j]=c;el.setAttribute('fill',c);tone(500+Math.random()*300,.08);
+ const u=[j,CB.fills[j]];CB.undo.push(u);CB.last={u,t:performance.now()};CB.fills[j]=c;el.setAttribute('fill',c);tone(500+Math.random()*300,.08);cDraftSave();
  if(!CB.cele&&cfull()){CB.cele=1;setTimeout(cparty,250)}});
 $('#cSvg').addEventListener('pointermove',e=>{if(!CP.has(e.pointerId))return;CP.set(e.pointerId,[e.clientX,e.clientY]);if(!CZ||CP.size!==2)return;
  const [a,b]=[...CP.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1,w=Math.max(75,Math.min(300,CZ.w*CZ.d/d)),r=$('#cSvg').getBoundingClientRect(),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
@@ -3023,13 +3031,13 @@ $('#cSvg').addEventListener('pointermove',e=>{if(!CP.has(e.pointerId))return;CP.
  let x=CZ.ax-(mx-r.left)/r.width*w,y=CZ.ay-(my-r.top)/r.height*w;x=Math.max(0,Math.min(300-w,x));y=Math.max(0,Math.min(300-w,y));czoom([x,y,w,w])});
 const cpUp=e=>{CP.delete(e.pointerId);if(CP.size<2)CZ=null};
 $('#cSvg').addEventListener('pointerup',cpUp);$('#cSvg').addEventListener('pointercancel',cpUp);
-$('#cUndo').onclick=()=>{const u=CB.undo.pop();if(!u)return;const [j,c]=u;if(c)CB.fills[j]=c;else delete CB.fills[j];const el=$(`#cSvg .rg[data-j="${j}"]`);el&&el.setAttribute('fill',c||'#fff')};
+$('#cUndo').onclick=()=>{const u=CB.undo.pop();if(!u)return;const [j,c]=u;if(c)CB.fills[j]=c;else delete CB.fills[j];const el=$(`#cSvg .rg[data-j="${j}"]`);el&&el.setAttribute('fill',c||'#fff');cDraftSave()};
 $('#cClear').onclick=()=>loadPic(CB.pic,{},CB.from);
 const ARTMAX=30;
 function artList(k){k.art=Array.isArray(k.art)?k.art:[];k.art.forEach((a,i)=>{if(!a.id){a.id=Date.now()-i*1000-Math.floor(Math.random()*999);a.u=a.u||a.id}});return k.art}
 function artSVG(p,f){let j=0;return `<svg viewBox="0 0 300 300">${p[2].replace(/class="rg"/g,()=>`fill="${f[j++]||'#fff'}" class="rg"`)}</svg>`}
 const artDate=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
-function artDone(id,msg){const k=K(),got=funReward('color:'+PICS[CB.pic][0],1);CB.from=id;save();closeMods();ding();
+function artDone(id,msg){const k=K(),got=funReward('color:'+PICS[CB.pic][0],1);CB.from=id;cDraftSave();save();closeMods();ding();
  T(got?msg+'拿到一顆星星！':msg,got?'Saved! You got a star!':'Saved to your art book!')}
 function artAsk(old,full){const p=PICS.find(x=>x[0]===old.p),cp=PICS[CB.pic];CB.ask={id:old.id,full};
  $('#artQ').textContent=full?`畫冊滿了（${ARTMAX} 張）！要把最舊的這張換掉嗎？`:'要把原本的畫換成新的嗎？';
@@ -4636,6 +4644,7 @@ window.addEventListener('online',()=>syncNow());
 if(!BETA&&!CL.uid&&!CL.prevUid&&!CL.rt&&!CL.moved&&oldDefault(S)){S.kids={};cur=null;try{localStorage.setItem(KEY,jstr(S))}catch(e){}}
 renderHome();setCS(CS);if(cloudOn())setTimeout(syncNow,800);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+setTimeout(stWarm,15000);
 }
 </script>
 </body>
