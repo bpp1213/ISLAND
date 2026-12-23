@@ -39,8 +39,8 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   check('key 不變、星星和畫冊都在', r.keys.join() === 'alvin,lulu' && r.stars === 40 && r.art === 1, r);
   r = await ev(p, () => { TT.enterKid('alvin'); const a = { n: TT.WL('alvin').filter(w => !['fun', 'pop'].includes(w.k)).length, th: document.body.dataset.th, pre: document.body.dataset.pre, pics: TT.PICS.filter(x => TT.picOk(x, 'alvin')).map(x => x[3] || 0) };
     TT.goHome(); TT.enterKid('lulu'); const l = { n: TT.WL('lulu').filter(w => !['fun', 'pop'].includes(w.k)).length, th: document.body.dataset.th, pre: document.body.dataset.pre, pics: TT.PICS.filter(x => TT.picOk(x, 'lulu')).map(x => x[3] || 0) }; TT.goHome(); return { a, l } });
-  check('學齡：6 座學習島、藍色主題、精緻著色圖', r.a.n === 6 && r.a.th === 'boy' && !r.a.pre && r.a.pics.every(x => x === 0), r.a);
-  check('幼兒：5 座學習島、粉紅主題、大按鈕、簡單著色圖', r.l.n === 5 && r.l.th === 'girl' && r.l.pre === '1' && r.l.pics.every(x => x === 2), r.l);
+  check('學齡：9 座學習島、藍色主題、精緻著色圖', r.a.n === 9 && r.a.th === 'boy' && !r.a.pre && r.a.pics.every(x => x === 0), r.a);
+  check('幼兒：8 座學習島、粉紅主題、大按鈕、簡單著色圖', r.l.n === 8 && r.l.th === 'girl' && r.l.pre === '1' && r.l.pics.every(x => x === 2), r.l);
 
   console.log('2. 家長設定：新增孩子、改名字、模式、頭像');
   await ev(p, () => { TT.renderSet(); TT.openMod('set') });
@@ -55,7 +55,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   r = await ev(p, k => ({ ...TT.S.kids[k] }), k3);
   check('名字、幼兒模式、寵物頭像都存起來', r.name === '小寶' && r.mode === 'preschool' && r.avatar === 'pet', [r.name, r.mode, r.avatar]);
   r = await ev(p, k => { TT.S.kids[k].pet = 'rabbit'; TT.closeMods(); TT.enterKid(k); const o = { th: document.body.dataset.th, pre: document.body.dataset.pre, n: TT.WL(k).length }; TT.goHome(); return o }, k3);
-  check('寵物頭像 → 綠色主題、幼兒島', r.th === 'pet' && r.pre === '1' && r.n === 7, r);
+  check('寵物頭像 → 綠色主題、幼兒島', r.th === 'pet' && r.pre === '1' && r.n === 10, r);
   check('寵物頭像的家長確認預設開啟（幼兒）', await ev(p, k => { TT.renderSet(); return !!document.querySelector(`[data-tg="${k}"].on`) }, k3));
   await ev(p, () => TT.closeMods());
 
