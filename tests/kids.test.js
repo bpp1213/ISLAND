@@ -90,7 +90,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
   await ev(p, () => document.querySelector('[data-acc]').click()); await p.waitForTimeout(150);
   if (await ev(p, () => document.getElementById('gate').classList.contains('on'))) { // 幼兒模式預設要家長確認
     const q = await ev(p, () => document.getElementById('gateQ').textContent); const [x, y] = q.match(/\d+/g).map(Number);
-    for (const d of String(x * y)) await click(p, `#pad [data-x="${d}"]`); await click(p, '#pad [data-x="OK"]');
+    for (const d of String(q.includes('+') ? x + y : x * y)) await click(p, `#pad [data-x="${d}"]`); await click(p, '#pad [data-x="OK"]');
   }
   r = await ev(p, k => ({ got: TT.FAk(k).inv.carrot || 0, out: TT.FAk('alvin').out.length }), k3);
   check('小寶答應交換：拿到紅蘿蔔、交換單消失', r.got === 1 && r.out === 0, r);
@@ -145,7 +145,7 @@ const LEGACY=()=>{const k=/beta=1/.test(location.search)?'islandGame.v1.beta':'i
     return J({}, 404);
   });
   p = await ctx7.newPage(); p.on('pageerror', e => errs.push(e.message)); await p.goto(URL0); await p.waitForTimeout(500);
-  const gate = async () => { const t = await p.textContent('#gateQ'), [x, y] = t.match(/\d+/g).map(Number); for (const d of String(x * y)) await click(p, `#pad [data-x="${d}"]`); await click(p, '#pad [data-x="OK"]') };
+  const gate = async () => { const t = await p.textContent('#gateQ'), [x, y] = t.match(/\d+/g).map(Number); for (const d of String(t.includes('+') ? x + y : x * y)) await click(p, `#pad [data-x="${d}"]`); await click(p, '#pad [data-x="OK"]') };
   r = await ev(p, () => ({ n: TT.KIDS().length, cards: document.querySelectorAll('#kids .kid').length, add: !!document.querySelector('#wAdd'), login: !!document.querySelector('#wLogin'), duel: document.getElementById('duelBtn').hidden }));
   check('新裝置沒有任何孩子，只有歡迎卡', r.n === 0 && r.cards === 0 && r.add && r.login && r.duel, r);
   await click(p, '#wAdd');
