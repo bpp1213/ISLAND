@@ -404,10 +404,25 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .dgnew{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto;padding:6px 14px;background:#fff8e1;border-radius:14px;font-weight:800;color:#5a3d1a;width:fit-content}
 .dgnew i{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .gdraw{animation:bob 1.6s ease-in-out infinite}
+.gjr{position:absolute;left:max(18px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 200px);z-index:4;display:flex;flex-direction:column;gap:6px;align-items:stretch;width:150px}
+.gjr b{font-size:14px;font-weight:900;color:var(--ink);background:rgba(255,255,255,.85);border-radius:12px;padding:4px 8px;text-align:center}
+.gjr button{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;color:var(--ink);box-shadow:0 4px 0 var(--c);text-align:left}
+.gjr button span{font-size:20px;line-height:1}.gjr button.ok{background:#e4f8e8;box-shadow:0 4px 0 #7cc78f;opacity:.85}
+.gjr i{font-style:normal;font-weight:900;text-align:center;color:#d9480f}
+@media (max-height:520px) and (orientation:landscape){.gjr{top:calc(max(10px,env(safe-area-inset-top)) + 138px);width:auto;gap:5px}.gjr button{font-size:0;padding:4px;justify-content:center;border-radius:50%;width:36px;height:36px}.gjr button span{font-size:22px}.gjr button.ok::after{content:'✓';font-size:11px;position:absolute;margin:22px 0 0 26px;color:#2f7a2a}.gjr b{display:none}.gjr i{font-size:12px}}
+@media (max-width:700px){.gjr{position:static;grid-column:1/-1;grid-row:4;flex-direction:row;width:auto;flex-wrap:wrap;justify-content:center}.gjr b{width:100%}.gjr button{font-size:14px;padding:5px 9px}}
+.qtier{margin-left:8px;font-size:14px;font-weight:900;background:#fff1d6;color:#c2410c;border-radius:99px;padding:3px 10px;white-space:nowrap}.qtier.rv{background:#e7f7df;color:#2f7a2a}
+.opt.hintoff{opacity:.25;transform:scale(.9);transition:opacity .5s,transform .5s}
+.yawn{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%);z-index:60;background:#fff;border-radius:18px;padding:10px 18px;font-weight:900;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;animation:yawnIn 5.2s ease both;pointer-events:none}
+.yawn span{font-size:30px}
+@keyframes yawnIn{0%{opacity:0;transform:translate(-50%,-12px)}8%,88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.card.tree{text-align:center}.treeart svg{width:min(260px,60vw);height:auto}.treeinfo{font-weight:900;font-size:18px;margin:4px 0}
+.jrnote{margin-top:8px;font-weight:900;color:#1b6f7a}.jrnote.done{color:#d9480f;font-size:1.1em}
+body[data-pre="1"] #treeBtn{display:none}
 .gxmas{animation:bob 1.3s ease-in-out infinite;background:#fff3f3}
 .gpass.gdraw{top:calc(max(14px,env(safe-area-inset-top)) + 300px)}.gpass.gxmas{top:calc(max(14px,env(safe-area-inset-top)) + 414px)}
 .gpass.gdraw[hidden]+.gpass.gxmas{top:calc(max(14px,env(safe-area-inset-top)) + 300px)}
-@media (max-height:520px) and (orientation:landscape){.gpass.gdraw{top:calc(max(10px,env(safe-area-inset-top)) + 200px)}.gpass.gxmas,.gpass.gdraw[hidden]+.gpass.gxmas{top:calc(max(10px,env(safe-area-inset-top)) + 272px)}.gdraw span,.gxmas span{font-size:28px}}
+@media (max-height:520px) and (orientation:landscape){.gpass small{display:none}.gpass{padding:4px 8px}.gpass span{font-size:30px}.gpass.gdraw{top:calc(max(10px,env(safe-area-inset-top)) + 176px)}.gpass.gxmas,.gpass.gdraw[hidden]+.gpass.gxmas{top:calc(max(10px,env(safe-area-inset-top)) + 228px)}.gdraw span,.gxmas span,.gtown span{font-size:30px}}
 @media (max-width:700px){.gpass.gdraw,.gpass.gxmas{position:relative;top:auto;right:auto;grid-row:3}.gpass.gdraw{grid-column:1;justify-self:start}.gpass.gxmas{grid-column:2;justify-self:end}.gdraw span,.gxmas span{font-size:24px}}
 .snowfx{display:none;position:absolute;inset:0;pointer-events:none;z-index:3;background-image:radial-gradient(3px 3px at 10% 20%,#fff 90%,transparent),radial-gradient(2.5px 2.5px at 30% 60%,#fff 90%,transparent),radial-gradient(3px 3px at 55% 30%,#fff 90%,transparent),radial-gradient(2px 2px at 75% 75%,#fff 90%,transparent),radial-gradient(3px 3px at 88% 15%,#fff 90%,transparent),radial-gradient(2px 2px at 45% 88%,#fff 90%,transparent),radial-gradient(2.5px 2.5px at 20% 92%,#fff 90%,transparent),radial-gradient(2px 2px at 65% 50%,#fff 90%,transparent);background-size:340px 340px;animation:snowf 14s linear infinite;opacity:.9;filter:drop-shadow(0 0 2px rgba(120,150,200,.6))}
 #globe.xmas .snowfx{display:block}
@@ -1011,7 +1026,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 
 <section class="scr" id="globe"><div class="snowfx" aria-hidden="true"></div>
   <div class="top"><button class="ib" data-go="home" aria-label="回首頁"></button><div class="tbar"><i></i><b></b></div><div class="wallet" id="gWal"></div></div>
-  <div class="ghead"><div class="gav"><button class="avc" id="gAv" aria-label="我的頭像"></button><span class="bub" id="gBub"></span></div><button class="gpass" id="gPass" aria-label="飛行護照"><span>📘</span><small id="gPassN">護照</small></button><button class="gpass gtown" id="gTown" aria-label="我的小鎮"><span>🏡</span><small>我的小鎮</small></button><button class="gpass gdraw" id="gDraw" aria-label="今天的畫畫驚喜" hidden><span>🎨</span><small>畫畫驚喜</small></button><button class="gpass gxmas" id="gXmas" aria-label="聖誕禮物" hidden><span>🎁</span><small>聖誕禮物</small></button></div>
+  <div class="ghead"><div class="gav"><button class="avc" id="gAv" aria-label="我的頭像"></button><span class="bub" id="gBub"></span></div><button class="gpass" id="gPass" aria-label="飛行護照"><span>📘</span><small id="gPassN">護照</small></button><button class="gpass gtown" id="gTown" aria-label="我的小鎮"><span>🏡</span><small>我的小鎮</small></button><button class="gpass gdraw" id="gDraw" aria-label="今天的畫畫驚喜" hidden><span>🎨</span><small>畫畫驚喜</small></button><button class="gpass gxmas" id="gXmas" aria-label="聖誕禮物" hidden><span>🎁</span><small>聖誕禮物</small></button><div class="gjr" id="gJr"></div></div>
   <div class="gmain"><div class="gw" id="gw"></div><div class="glist" id="gList"></div><div class="gctl">
   <button class="garr l" id="gL" aria-label="往左轉"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M41 12Q31 21 19 32Q30 42 41 52" stroke="var(--c)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <button class="ggo" id="gGo"></button>
@@ -1084,7 +1099,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
   <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button><button class="act" id="treeBtn">🌳 錯題小樹</button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -1140,6 +1155,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="set"><div class="card"><h3>家長設定</h3><div id="setBody"></div><button class="btn" data-close>完成</button></div></div>
 <div class="mod" id="book"><div class="card"><h3>📒 我的畫冊</h3><p class="bkn" id="bookN"></p><div class="bklist" id="bookList"></div><button class="btn" data-close>關閉</button></div></div>
+<div class="mod" id="treeMod"><div class="card tree"><h3>🌳 錯題小樹</h3><div class="treeart" id="treeArt"></div><p class="treeinfo" id="treeInfo"></p><p class="hint" id="treeTxt"></p><div class="artbtns"><button class="btn main" id="treeGo"></button><button class="btn" data-close>關閉</button></div></div></div>
 <div class="mod" id="artAsk"><div class="card"><h3 id="artQ"></h3><div class="artcmp" id="artCmp"></div><div class="artbtns"><button class="btn" id="artOw"></button><button class="btn" id="artNew">➕ 存成新的一張</button><button class="btn" data-close>取消</button></div></div></div>
 <div class="mod" id="mixer"><div class="card"><h3>混色實驗室</h3><div class="mixpots" id="mixPots"></div><div class="mixres" id="mixRes"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="mod" id="pass"><div class="card"><h3 id="passT"></h3><div class="ptabs" id="passTabs"></div><div class="ppage" id="passPage"></div><button class="btn" data-close>關閉</button></div></div>
@@ -1592,7 +1608,7 @@ const scene=(el,k,sl)=>{const key=[k.pet,stageOf(k),JSON.stringify(wearOf(k)),sl
  const old=el.dataset.key===key&&el.querySelector(':scope>svg.pet');if(old)[...el.children].forEach(c=>c!==old&&c.remove());else{el.innerHTML=petSVG(k,sl);el.dataset.key=key}};
 
 /* ---------- navigation ---------- */
-function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(id!=='town'&&PF.A.length)pfStop();if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);{const on=id!=='home'&&cur&&S.kids[cur];document.body.dataset.th=on?AVS(cur):'';document.body.dataset.pre=on&&PRE()?'1':''}drawTime();if(id==='globe')gStart()}
+function show(id){if(WIND&&cur&&K()&&K().left<=0&&!WACT.includes(id)&&id!=='sleep'&&id!=='home'){WIND=0;return sleep()}$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(id!=='town'&&PF.A.length)pfStop();if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);{const on=id!=='home'&&cur&&S.kids[cur];document.body.dataset.th=on?AVS(cur):'';document.body.dataset.pre=on&&PRE()?'1':''}drawTime();if(id==='globe')gStart()}
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
@@ -2002,11 +2018,16 @@ function makeQ(lv){
   return{zh:'哪一邊比較多？',stage:'',cls:'panels',opts:[{html:items(a,e),val:a},{html:items(b,e),val:b}],ans:Math.max(a,b)}}
  if(t==='plus1'){const n=rnd(1,6),e=pick(THINGS);return{zh:'再多一個，現在有幾個？',stage:items(n,e)+`<span class="plus">+</span><span class="it new">${e}</span>`,opts:numOpts(n+1,1,10).map(numBtn),ans:n+1}}
 }
-function startLevel(i){if(W().lv[i].t==='write')return startWrite(i);R={i,lv:W().lv[i],easy:((K().easy||{})[W().lv[i].id])||0,n:0,score:0,used:new Set(),q:null,lock:false,miss:false};show('quiz');nextQ()}
-function nextQ(){stopRec();if(R.n>=5)return finish();R.q=makeQ(R.lv);if(PRE()&&R.easy)simplify(R.q);R.lock=false;R.miss=false;R.cnt=0;R.n++;renderQ();intro()}
+function startLevel(i){if(W().lv[i].t==='write')return startWrite(i);R={i,lv:W().lv[i],easy:((K().easy||{})[W().lv[i].id])||0,tier:PRE()?0:((K().tier||{})[W().lv[i].id])||0,n:0,score:0,used:new Set(),q:null,lock:false,miss:false};show('quiz');nextQ()}
+const srand=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function seedQ(lv,seed){const mr=Math.random;Math.random=srand(seed);try{return makeQ(lv)}finally{Math.random=mr}}
+function nextQ(){stopRec();const tot=R.rv?R.rv.length:5;if(R.n>=tot)return R.rv?tlEnd():finish();
+ if(R.rv){const it=R.rv[R.n];R.lv=tlLv(it);R.used=new Set(it.u||[]);R.seed=it.s;R.q=seedQ(R.lv,it.s)}
+ else{R.seed=(Math.random()*2147483647)|0;R.u0=[...R.used];R.q=seedQ(R.lv,R.seed)}
+ if(PRE()&&R.easy)simplify(R.q);else if(!PRE()&&!R.rv)adTier(R.q);R.lock=false;R.miss=false;R.cnt=0;R.n++;renderQ();intro();adHint()}
 function intro(){const q=R.q;T(q.zh,q.ze||EN[q.zh]||'');if(q.en)say(q.en,'en-US',true);if(q.zw)say(q.zw,'zh-TW',true);if(q.hi)say(q.hi[0],q.hi[1],true)}
 function renderQ(){const q=R.q;
- $('#dots').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('');
+ $('#dots').innerHTML=Array.from({length:R.rv?R.rv.length:5},(_,j)=>j+1).map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('')+(R.rv?'<span class="qtier rv">🍎 複習</span>':R.tier>0?'<span class="qtier">🔥 挑戰</span>':'');
  $('#qtext').textContent=q.zh;$('#stage').innerHTML=q.stage;
  const o=$('#opts');o.className='opts '+(q.cls||'');
  o.innerHTML=q.opts.map((x,k)=>`<button class="opt${x.txt?' txt':''}${x.zy?' zy':''}" data-k="${k}">${x.html}</button>`).join('');
@@ -2020,12 +2041,12 @@ $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled||R.loc
  if(q.spell){
   if(o.val===q.spell[q.pos]){$$('#sw u')[q.pos].textContent=o.val;b.classList.add('ok');b.disabled=true;q.pos++;tone(520+q.pos*90,.15);
    if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
-  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();if(!R.miss)think();R.miss=true}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();if(!R.miss){think();tlMiss()}R.miss=true}
   return}
  if(o.say)say(o.say,o.sl||'en-US');
  if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();
   praise(!!o.say);if(q.after)say(q.after,q.al||'en-US',true);if(q.after2)say(q.after2,q.al2||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1700)}
- else{b.classList.add('no');b.disabled=true;boop();if(!R.miss)think();R.miss=true;T('再試試看','Try again!',!!o.say)}
+ else{b.classList.add('no');b.disabled=true;boop();if(!R.miss){think();tlMiss()}R.miss=true;T('再試試看','Try again!',!!o.say)}
 };
 
 /* ---------- writing data (0-100 grid, y down) ---------- */
@@ -2965,7 +2986,7 @@ function startQuiz(){const q=ST.q||[];if(ST.qi>=q.length)return endStory();let [
 $('#stBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled)return;const q=ST.q[ST.qi];
  if(+b.dataset.q===0){b.classList.add('ok');ding();if(!ST.miss)ST.qok++;seq([[pick(['答對了！','好棒！']),'zh-TW'],[pick(['Correct!','Great job!']),'en-US']]);setTimeout(()=>{ST.qi++;startQuiz()},1500)}
  else{b.classList.add('no');b.disabled=true;boop();ST.miss=1;seq([['再想想看','zh-TW'],['Try again','en-US']])}});
-function endStory(){const k=K();k.read=k.read||{};k.read[ST.s.id]=1;const got=funReward('story:'+ST.s.id,ST.qok>=2?2:1),dgo=dgEarn('story',true);save();$('#stProg').style.width='100%';
+function endStory(){const k=K();k.read=k.read||{};k.read[ST.s.id]=1;jrDone('story');const got=funReward('story:'+ST.s.id,ST.qok>=2?2:1),dgo=dgEarn('story',true);save();$('#stProg').style.width='100%';
  $('#stBody').innerHTML=`<div class="stq"><div class="sscene"><span class="sem">🎉</span><span class="spet">${petSVG(k,false,2,true)}</span><span class="sem">📖</span></div><p class="zh">故事讀完了！</p><p class="en">The end!</p><p class="qtag">${got?`拿到 ${got} 顆星星 ⭐`:'今天已經拿過這個故事的星星囉'}</p>${dgNote(dgo)}<div class="stopts"><button class="stopt" id="stDone"><span>📚</span><b>回故事書架</b><small>Back to the shelf</small></button></div></div>`;
  ding();heartsFx&&0;seq([['故事讀完了，好棒！','zh-TW'],['The end. Well done!','en-US']]);dgSay(dgo);$('#stDone').onclick=()=>$('#stBack').click();stFit()}
 function endBed(){const k=K();k.bedD=today();save();try{synth.cancel()}catch(e){}$('#stProg').style.width='100%';
@@ -3060,6 +3081,74 @@ function dgEarn(key,good){const k=K();if(!k)return [];const out=[],pre=PRE();
 const dgNote=o=>o.map(([t,x])=>t==='pen'?`<div class="dgnew"><i style="background:${PENN[x][2]}"></i>拿到${PENN[x][0]}了！去遊樂園畫畫試試看</div>`:`<div class="dgnew">🎁 新的著色圖「${PICS.find(p=>p[4]===x)[1]}」打開了！</div>`).join('');
 function dgSay(o){if(!o.length)return;const [t,x]=o[0];setTimeout(()=>T(t==='pen'?`拿到${PENN[x][0]}了！去遊樂園畫畫試試看！`:'新的著色圖打開了！',t==='pen'?`You got the ${PENN[x][1]}!`:'A new coloring page is open!'),2200)}
 function dgFly(i){if(i==null||i<0)return;closeMods();wi[cur]=i;renderGlobe(plOf(cur,i));show('globe');setTimeout(()=>depart(i),700)}
+/* ---------- 難度自動調整（學齡）：連對 3 升一級；連錯 2 給提示；連錯 3 降一級 ---------- */
+const ADX=['cstory','corder','gmem'];
+function adRun(ok){if(ok){R.okRun=(R.okRun||0)+1;R.badRun=0;if(R.okRun>=3){R.okRun=0;if(R.tier<1){R.tier++;tone(880,.12);setTimeout(()=>tone(1175,.18),130)}}}
+ else{R.badRun=(R.badRun||0)+1;R.okRun=0;if(R.badRun>=3){R.badRun=0;if(R.tier>-1)R.tier--}}R.hint=!ok&&R.badRun===2}
+function adTier(q){if(!q||q.spell||q.speak||q.tap||q.wait||!q.opts||ADX.includes(R.lv.t))return;
+ if(R.tier<0)return simplify(q);if(R.tier<1||q.opts.length>=4)return;
+ const u=R.used;R.used=new Set(u);let q2=null;try{q2=seedQ(R.lv,R.seed+7)}catch(e){}R.used=u;if(!q2||!q2.opts)return;
+ const have=new Set(q.opts.map(x=>String(x.val))),hh=new Set(q.opts.map(x=>x.html));
+ const ex=q2.opts.find(x=>!have.has(String(x.val))&&!hh.has(x.html)&&String(x.val)!==String(q.ans)&&!!x.txt===!!q.opts[0].txt&&!!x.zy===!!q.opts[0].zy);
+ if(ex)q.opts=shuffle([...q.opts,ex])}
+function adHint(){if(!R.hint||PRE()||R.rv)return;R.hint=0;const q=R.q;if(!q||q.spell||!q.opts||q.opts.length<3)return;
+ setTimeout(()=>{if(screen!=='quiz'||R.lock||R.q!==q)return;const bs=$$('#opts .opt').filter(b=>!b.disabled&&q.opts[+b.dataset.k].val!==q.ans);if(!bs.length)return;
+  const b=pick(bs);b.disabled=true;b.classList.add('hintoff');tone(660,.1);T('給你一個提示，這個不是喔','Here is a hint. Not this one.')},2600)}
+
+/* ---------- 錯題小樹（學齡）：答錯的題目變青蘋果，1、3、7 天後原題重出；三次都答對變紅蘋果 ---------- */
+const TLGAP=[1,3,7],TLMAX=40;
+const dAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const TL=(k=K())=>{k.tree=k.tree&&Array.isArray(k.tree.i)?k.tree:{i:[],r:0};return k.tree};
+const tlDue=(k=K())=>PRE()?[]:TL(k).i.filter(x=>dnum(x.d)<=dnum(today())).sort((a,b)=>dnum(a.d)-dnum(b.d));
+function tlLv(it){const w=WORLDS.alvin.find(x=>x.k===it.w);return w&&w.lv.find(l=>l.id===it.l)}
+function tlMiss(){if(PRE()||R.rv||!R.lv||!R.q||R.q.speak||R.seed==null)return;const k=K(),t=TL(k),w=W().k;
+ if(t.i.some(x=>x.w===w&&x.l===R.lv.id&&x.s===R.seed))return;
+ t.i.push({w,l:R.lv.id,s:R.seed,u:R.u0||[],a:String(R.q.spell?R.q.spell.join(''):R.q.ans),d:dAdd(TLGAP[0]),st:0,t:Date.now()});
+ while(t.i.length>TLMAX)t.i.shift();save()}
+function tlRes(ok){const it=R.rv&&R.rv[R.n-1];if(!it)return;const t=TL(),x=t.i.find(y=>y.w===it.w&&y.l===it.l&&y.s===it.s);if(!x)return;
+ R.res=R.res||[];if(ok){x.st++;if(x.st>=TLGAP.length){t.i.splice(t.i.indexOf(x),1);t.r=(+t.r||0)+1;R.res.push('red')}else{x.d=dAdd(TLGAP[x.st]);R.res.push('up')}}
+ else{x.st=0;x.d=dAdd(TLGAP[0]);R.res.push('again')}save()}
+function tlStart(){const due=tlDue().slice(0,3).filter(tlLv);closeMods();if(!due.length){tlOpen();return}
+ R={rv:due,i:-1,lv:tlLv(due[0]),tier:0,n:0,score:0,used:new Set(),q:null,lock:false,miss:false,res:[]};show('quiz');nextQ()}
+function tlEnd(){const k=K(),n=R.score,red=(R.res||[]).filter(x=>x==='red').length;k.stars+=n;k.earned+=n;if(n)blog(cur,'🍎','錯題小樹',n,'s');save();
+ scene($('#resScene'),k);resAv($('#resScene'),n?'cheer':'happy');$('#resStars').innerHTML=R.rv.map((_,i)=>star(i<n)).join('');
+ $('#resT').textContent=n?`複習答對 ${n} 題，拿到 ${n} 顆星星！`:'複習完成！';
+ $('#resS').textContent=red?`有 ${red} 顆青蘋果變成紅蘋果了！`:n?'青蘋果快要變紅了，過幾天再來複習一次！':'沒關係，明天再來試一次！';
+ $('#resX').innerHTML='';show('result');ding();T($('#resT').textContent+$('#resS').textContent,n?`You got ${n} right!`:'Review done!');jrNote(jrDone('tree'))}
+function treeSVG(g,r){const P=[[60,52],[96,40],[132,50],[46,84],[82,74],[118,72],[152,86],[64,110],[100,104],[136,112],[84,136],[118,134],[40,120],[160,118]];
+ const a=P.map((p,i)=>i<r?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#e8473f" stroke="#a52a22" stroke-width="2"/><path d="M${p[0]} ${p[1]-9}q3 -6 7 -5" stroke="#3f7d2b" stroke-width="2" fill="none"/>`:i<r+g?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#9bd65a" stroke="#5c9a2b" stroke-width="2"/><path d="M${p[0]} ${p[1]-9}q3 -6 7 -5" stroke="#3f7d2b" stroke-width="2" fill="none"/>`:'').join('');
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="188" rx="70" ry="9" fill="#c9e6a8"/><path d="M88 190L92 128Q100 120 108 128L112 190Z" fill="#9a6b42" stroke="#6b4527" stroke-width="3"/><circle cx="100" cy="88" r="74" fill="#5fb85a" stroke="#3d8a3a" stroke-width="4"/><circle cx="66" cy="70" r="30" fill="#6cc566"/><circle cx="136" cy="96" r="28" fill="#6cc566"/>${a}</svg>`}
+function tlOpen(){const k=K(),t=TL(k),due=tlDue(k).length,g=t.i.length,r=+t.r||0;
+ $('#treeArt').innerHTML=treeSVG(Math.min(g,14),Math.min(r,14-Math.min(g,14)));
+ $('#treeInfo').innerHTML=`🍏 青蘋果 <b>${g}</b> 顆　🍎 紅蘋果 <b>${r}</b> 顆`;
+ $('#treeTxt').textContent=!g&&!r?'答錯的題目會長成青蘋果，過幾天回來答對，就會慢慢變成紅蘋果！':due?`有 ${Math.min(due,3)} 顆青蘋果可以複習了！`:g?'青蘋果還在長大，過幾天再來看看！':'全部都是紅蘋果，好厲害！';
+ const b=$('#treeGo');b.hidden=!due;b.textContent=`🍎 開始複習（${Math.min(due,3)} 題）`;openMod('treeMod');
+ T($('#treeTxt').textContent,due?'Some green apples are ready. Let us review!':'Wrong answers grow into green apples. Answer them later to make them red!')}
+$('#treeGo').onclick=()=>tlStart();
+$('#treeBtn').onclick=()=>tlOpen();
+
+/* ---------- 今日小旅程：每天 3 站（最少去的 2 個島＋小樹或故事），走完有小驚喜，不打卡不懲罰 ---------- */
+function jrToday(k=K()){if(k.jr&&k.jr.d===today()&&Array.isArray(k.jr.s))return k.jr;
+ const ws=WL(cur).filter(w=>w.lv),sec={};for(let n=0;n<7;n++){const L=(k.log||{})[dAdd(-n)]||{};for(const w of ws)sec[w.k]=(sec[w.k]||0)+((L[w.k]||{}).s||0)}
+ const rr=srand(dnum(today())*7+(cur||'').length),two=ws.map(w=>[w.k,sec[w.k]+rr()*30]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
+ k.jr={d:today(),s:[...two,tlDue(k).length?'tree':'story'],ok:[]};save();return k.jr}
+const JRI={en:'🔤',len:'🔤',zy:'ㄅ',lzy:'ㄅ',cn:'📝',amath:'🔢',math:'🔢',geo:'🌍',write:'✏️'};
+const JRN=key=>key==='tree'?['🍎','錯題小樹']:key==='story'?['📖','聽故事']:(w=>[JRI[key]||'🏝️',w?w.n:key])(WL(cur).find(w=>w.k===key));
+function jrDone(key){if(!cur)return null;const k=K(),j=jrToday(k);if(!j.s.includes(key)||j.ok.includes(key))return null;j.ok.push(key);
+ let gift=0;if(j.ok.length>=j.s.length&&!j.g){j.g=1;gift=3;k.stars+=3;k.earned+=3;blog(cur,'🗺️','今日小旅程',3,'s')}save();return{n:j.ok.length,t:j.s.length,gift}}
+function jrNote(o){if(!o)return;$('#resX').insertAdjacentHTML('beforeend',`<div class="jrnote${o.gift?' done':''}">🗺️ 今日小旅程 ${o.n}/${o.t}${o.gift?'　🎉 全部完成！再送你 3 顆星星！':''}</div>`);
+ if(o.gift)setTimeout(()=>{ding();T('今日小旅程全部完成！再送你三顆星星！','You finished today\'s trip! Three more stars!')},2200)}
+function jrChip(){const el=$('#gJr');if(!el||!cur||!K())return;const j=jrToday();
+ el.innerHTML=`<b>🗺️ 今日小旅程</b>`+j.s.map(key=>{const [ic,nm]=JRN(key),ok=j.ok.includes(key);return `<button class="${ok?'ok':''}" data-j="${key}"><span>${ic}</span>${nm}${ok?' ✓':''}</button>`}).join('')+(j.g?'<i>🎉 完成</i>':'')}
+$('#gJr').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const key=b.dataset.j;tone(600,.06);
+ if(key==='tree'){openTown('globe');setTimeout(tlOpen,250);return}
+ if(key==='story'){const i=WL(cur).findIndex(w=>w.k==='fun');if(i>=0)wi[cur]=i;openStory();return}
+ const i=WL(cur).findIndex(w=>w.k===key);if(i>=0)dgFly(i)};
+
+/* ---------- 溫和結束時間：剩 2 分鐘寵物打哈欠；時間到時這一關可以玩完（最多再 3 分鐘） ---------- */
+let WIND=0;const WACT=['quiz','write','pop','music','color','story','result','duel'];
+function yawn(){const k=K();if(!k||!k.pet)return;const d=document.createElement('div');d.className='yawn';d.innerHTML=`<span>🥱</span>${PETN[k.pet]}打哈欠了…再玩 2 分鐘就要睡覺囉`;document.body.appendChild(d);setTimeout(()=>d.remove(),5200);
+ T(`${PETN[k.pet]}打哈欠了，再玩兩分鐘就要睡覺囉`,`Your ${PETE[k.pet]} is yawning. Two more minutes!`)}
 function dgChip(){const b=$('#gDraw');if(b)b.hidden=!dgGoal(K());xmChip()}
 /* ---------- 季節活動：聖誕節（12/20～12/26，網址加 ?season=xmas 可以測試） ---------- */
 const XMAS=()=>{const q=new URLSearchParams(location.search).get('season');if(q)return q==='xmas';const d=new Date();return d.getMonth()===11&&d.getDate()>=20&&d.getDate()<=26};
@@ -3136,6 +3225,7 @@ $('#cSave').onclick=()=>{const k=K(),a=artList(k),old=CB.from&&a.find(x=>x.id===
  if(a.length>=ARTMAX)return artAsk(a[a.length-1],true);
  const id=Date.now();a.unshift({id,u:id,p:PICS[CB.pic][0],f:{...CB.fills}});artDone(id,'存成新的一張了！')};
 $('#artOw').onclick=()=>{const k=K(),a=artList(k),A=CB.ask||{},i=a.findIndex(x=>x.id===A.id);if(i<0)return closeMods();
+ if(A.full&&!A.ok){closeMods();T('畫冊滿了，請爸爸媽媽來確認一下','The art book is full. Ask Mom or Dad.');return openGate(()=>{A.ok=1;CB.ask=A;$('#artOw').onclick()})}
  const now=Date.now();if(A.full){a.splice(i,1);a.unshift({id:now,u:now,p:PICS[CB.pic][0],f:{...CB.fills}});artDone(now,'存好了！')}
  else{a[i]={...a[i],u:now,p:PICS[CB.pic][0],f:{...CB.fills}};artDone(a[i].id,'換好了！')}};
 $('#artNew').onclick=()=>{const k=K(),a=artList(k);if(a.length>=ARTMAX){closeMods();return artAsk(a[a.length-1],true)}
@@ -3319,16 +3409,16 @@ async function recToggle(){const b=$('#sR');
 function stopRec(){try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}}
 
 /* ---------- result ---------- */
-function adapt(ok){if(!PRE())return;if(ok){R.okRun=(R.okRun||0)+1;R.badRun=0;if(R.easy&&R.okRun>=2){R.easy=0;R.okRun=0}}else{R.badRun=(R.badRun||0)+1;R.okRun=0;if(R.badRun>=2){R.easy=1;R.badRun=0}}}
-function finish(){if(PRE()&&R.lv){const kk=K();kk.easy=kk.easy||{};kk.easy[R.lv.id]=R.easy?1:0}const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,id=R.lv.id,s0=islStage(k,W());
+function adapt(ok){if(R.rv)return tlRes(ok);if(!PRE()){adRun(ok);return}if(ok){R.okRun=(R.okRun||0)+1;R.badRun=0;if(R.easy&&R.okRun>=2){R.easy=0;R.okRun=0}}else{R.badRun=(R.badRun||0)+1;R.okRun=0;if(R.badRun>=2){R.easy=1;R.badRun=0}}}
+function finish(){if(PRE()&&R.lv){const kk=K();kk.easy=kk.easy||{};kk.easy[R.lv.id]=R.easy?1:0}if(!PRE()&&R.lv){const kk=K();kk.tier=kk.tier||{};if(R.tier)kk.tier[R.lv.id]=R.tier;else delete kk.tier[R.lv.id]}const k=K(),before=stageOf(k),got=R.score>=5?3:R.score>=3?2:1,id=R.lv.id,s0=islStage(k,W());
  k.best[id]=Math.max(k.best[id]||0,got);k.stars+=got;blog(cur,'🏝️','闖關',got,'s');k.earned+=got;save();const X=islandDone(s0,{c:R.score,q:R.n||5});
  const grew=stageOf(k)>before;scene($('#resScene'),k);resAv($('#resScene'),got>=2?'cheer':'happy');
  $('#resStars').innerHTML=[0,1,2].map(i=>star(i<got)).join('');
  $('#resT').textContent=`拿到 ${got} 顆星星！`;
  $('#resS').textContent=grew?`哇！${PETN[k.pet]}長大了，變成「${STN[k.pet][stageOf(k)]}」！`:`答對 ${R.score} 題，${PETN[k.pet]}好開心！`;
- show('result');ding();T(`拿到${got}顆星星！`+(grew?`${PETN[k.pet]}長大了！`:''),`You got ${got} star${got>1?'s':''}!`+(grew?` Your ${PETE[k.pet]} grew bigger!`:''));resExtra(X);{const o=dgEarn(W().k,got>=2);if(o.length){$('#resX').insertAdjacentHTML('beforeend',dgNote(o));dgSay(o)}}
+ show('result');ding();T(`拿到${got}顆星星！`+(grew?`${PETN[k.pet]}長大了！`:''),`You got ${got} star${got>1?'s':''}!`+(grew?` Your ${PETE[k.pet]} grew bigger!`:''));resExtra(X);{const o=dgEarn(W().k,got>=2);if(o.length){$('#resX').insertAdjacentHTML('beforeend',dgNote(o));dgSay(o)}}jrNote(jrDone(W().k))
 }
-$('#again').onclick=()=>R.pop?startPop():startLevel(R.i);
+$('#again').onclick=()=>R.pop?startPop():R.rv?tlStart():startLevel(R.i);
 
 /* ---------- 點點樂 ---------- */
 const P={run:false,items:[]};
@@ -4074,9 +4164,11 @@ $('#fBack').innerHTML=IC.back;
 function drawTime(){if(!cur)return;const k=K(),tot=S.minutes*60,p=Math.max(0,Math.min(1,k.left/tot));
  $$('.tbar').forEach(t=>{t.querySelector('i').style.transform=`scaleX(${p.toFixed(4)})`;t.querySelector('i').style.setProperty('--g',p>.5?'#4cc27a':p>.2?'#f5b82e':'#ff6f59');
   t.querySelector('b').textContent=k.left>=60?`還剩 ${Math.ceil(k.left/60)} 分鐘`:`還剩 ${k.left} 秒`})}
-function sleep(){stopRec();P.run=false;WR.stop=1;RY.on=false;try{synth.cancel()}catch(e){}const k=K();scene($('#sleepScene'),k,true);resAv($('#sleepScene'),'sleep');$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
+function sleep(){WIND=0;stopRec();P.run=false;WR.stop=1;RY.on=false;try{synth.cancel()}catch(e){}const k=K();scene($('#sleepScene'),k,true);resAv($('#sleepScene'),'sleep');$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
 setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz','result','pop','write','story','color','music'].includes(screen))return;if(screen==='story'&&(ST.bed||ST.pickBed))return;const k=K();
- k.left=Math.max(0,k.left-1);if(screen!=='globe')logEnt(k,W().k).s++;if(screen==='globe'&&k.left===90)setMood(baseMood());if(k.left===60)T('還剩一分鐘喔','One minute left!');if(k.left%5===0)save();drawTime();if(k.left<=0){save();sleep()}},1000);
+ if(k.left<=0&&WIND&&WACT.includes(screen)){if(++WIND>180){WIND=0;sleep()}return}
+ k.left=Math.max(0,k.left-1);if(screen!=='globe')logEnt(k,W().k).s++;if(screen==='globe'&&k.left===90)setMood(baseMood());if(k.left===120&&S.minutes*60>180)yawn();if(k.left===60)T('還剩一分鐘喔','One minute left!');if(k.left%5===0)save();drawTime();
+ if(k.left<=0){save();if(WACT.includes(screen)&&screen!=='result'){WIND=1;T('時間到囉，這一關玩完就去睡覺喔','Time is up. Finish this one, then bedtime!')}else if(screen==='result'){WIND=1}else sleep()}},1000);
 
 /* ---------- modals & parent gate ---------- */
 function openMod(id){$('#'+id).classList.add('on');modal=true}
@@ -4089,7 +4181,7 @@ const unhold=()=>{clearTimeout(holdT);gear.classList.remove('hold')};
 $('#gearBtn').addEventListener('pointerdown',hold);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('#gearBtn').addEventListener(ev,unhold));
 $('#gearBtn').oncontextmenu=e=>e.preventDefault();
 let gA=0,gIn='',gCb=null;
-function openGate(cb){gCb=typeof cb==='function'?cb:null;const a=rnd(6,9),b=rnd(6,9);gA=a*b;gIn='';$('#gateQ').textContent=`${a} × ${b} = ?`;$('#gateA').textContent='';openMod('gate')}
+function openGate(cb){gCb=typeof cb==='function'?cb:null;let a,b,q;if(Math.random()<.5){a=rnd(6,9);b=rnd(6,9);gA=a*b;q=`${a} × ${b} = ?`}else{a=rnd(13,39);b=rnd(13,39);gA=a+b;q=`${a} + ${b} = ?`}gIn='';$('#gateQ').textContent=q;$('#gateA').textContent='';openMod('gate')}
 $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(x=>`<button data-x="${x}">${x}</button>`).join('');
 $('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;
  if(x==='⌫')gIn=gIn.slice(0,-1);else if(x==='OK'){if(+gIn===gA){$('#gate').classList.remove('on');if(gCb){const c=gCb;gCb=null;modal=false;c()}else{renderSet();openMod('set')}}else{gIn='';boop()}}else if(gIn.length<3)gIn+=x;
@@ -4389,7 +4481,7 @@ const gW=()=>WL(cur)[G.list[G.idx]];
 // island longitude: spread round the globe, or side by side on the front when a planet has only a few
 const iA=i=>G.n<=3?(i-(G.n-1)/2)*G.step:i*G.step;
 // pl given: build that planet fresh. No pl and already on the globe: refresh in place (cloud sync, closing a dialog) without moving it.
-function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);dgChip();tintArt('body','fins',THC[AVS(cur)]||THC.boy);
+function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);dgChip();jrChip();tintArt('body','fins',THC[AVS(cur)]||THC.boy);
  const soft=pl===undefined&&screen==='globe'&&G.kid===cur&&G.items.length>0;
  if(pl===undefined)pl=soft?G.pl:plOf(cur,wi[cur]);
  G.kid=cur;G.pl=pl;G.list=plList(cur,pl);const ws=G.list.map(i=>WL(cur)[i]);G.n=ws.length;G.step=G.n<=3?.85:2*Math.PI/G.n;
@@ -4571,6 +4663,10 @@ function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  if(l.farm||r.farm)o.farm=mergeFarm(b.farm,l.farm,r.farm);if(l.ranch||r.ranch)o.ranch=mergeRanch(b.ranch,l.ranch,r.ranch);
  if(l.yard||r.yard)o.yard=set3(b.yard,l.yard,r.yard,x=>x&&x.p);
  if(l.fed||r.fed)o.fed=Math.max(nz(l.fed),nz(r.fed));
+ if(l.tree||r.tree){const lt=l.tree||{},rt=r.tree||{},bt=(b.tree||{}),key=x=>x&&x.w+'|'+x.l+'|'+x.s;
+  const it=set3(bt.i,lt.i,rt.i,key).map(x=>{const a=(lt.i||[]).find(y=>key(y)===key(x)),c=(rt.i||[]).find(y=>key(y)===key(x));return a&&c?(nz(c.st)>nz(a.st)||(nz(c.st)===nz(a.st)&&dnum(c.d)>dnum(a.d))?c:a):x});
+  o.tree={i:it,r:add3(bt.r,lt.r,rt.r)}}
+ if(l.jr||r.jr)o.jr=l.jr&&r.jr&&l.jr.d===r.jr.d?{d:l.jr.d,s:l.jr.s,ok:[...new Set([...(l.jr.ok||[]),...(r.jr.ok||[])])],g:l.jr.g||r.jr.g}:(!l.jr?r.jr:!r.jr?l.jr:dnum(r.jr.d)>dnum(l.jr.d)?r.jr:l.jr);
  if(l.date===r.date){const M=(S.minutes||10)*60,bl=b.date===l.date?nz(b.left):M;o.date=l.date;o.left=Math.max(0,Math.min(M,nz(l.left)+nz(r.left)-bl))}
  else{const w=dnum(r.date)>dnum(l.date)?r:l;o.date=w.date;o.left=w.left}
  o.fun=l.fun&&r.fun&&l.fun.date===r.fun.date?{date:l.fun.date,keys:[...new Set([...(l.fun.keys||[]),...(r.fun.keys||[])])]}:newer(l.fun,r.fun);

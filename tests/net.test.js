@@ -26,8 +26,8 @@ const txt = (q, sel) => q.$eval(sel, e => e.textContent.replace(/\s+/g, ''));
     await q.goto(URL0); await q.evaluate(s => localStorage.setItem('islandGame.v1', s), JSON.stringify({ minutes: 15, kids }));
     await q.reload(); await q.waitForTimeout(400); return q;
   };
-  const gate = async q => { const [x, y] = (await q.$eval('#gateQ', e => e.textContent)).match(/\d+/g).map(Number);
-    for (const d of String(x * y)) await q.click(`#pad [data-x="${d}"]`); await q.click('#pad [data-x="OK"]'); await q.waitForTimeout(150) };
+  const gate = async q => { const t = await q.$eval('#gateQ', e => e.textContent), [x, y] = t.match(/\d+/g).map(Number);
+    for (const d of String(t.includes('+') ? x + y : x * y)) await q.click(`#pad [data-x="${d}"]`); await q.click('#pad [data-x="OK"]'); await q.waitForTimeout(150) };
   const A = await page({ viewport: { width: 1194, height: 834 } }, { alvin: kid('Alvin', 'school', 'boy', 'dog'), lulu: kid('LuLu', 'preschool', 'girl', 'cat') }, 'iPad');
   const B = await page({ ...devices['iPhone 13'] }, { k1: kid('小明', 'school', 'boy', 'rabbit') }, 'iPhone');
 
