@@ -411,6 +411,31 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .gjr i{font-style:normal;font-weight:900;text-align:center;color:#d9480f}
 @media (max-height:520px) and (orientation:landscape){.gjr{top:calc(max(10px,env(safe-area-inset-top)) + 138px);width:auto;gap:5px}.gjr button{font-size:0;padding:4px;justify-content:center;border-radius:50%;width:36px;height:36px}.gjr button span{font-size:22px}.gjr button.ok::after{content:'✓';font-size:11px;position:absolute;margin:22px 0 0 26px;color:#2f7a2a}.gjr b{display:none}.gjr i{font-size:12px}}
 @media (max-width:700px){.gjr{position:static;grid-column:1/-1;grid-row:4;flex-direction:row;width:auto;flex-wrap:wrap;justify-content:center}.gjr b{width:100%}.gjr button{font-size:14px;padding:5px 9px}}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#fff4f4;border:2px dashed #e8573f;border-radius:16px;padding:8px 10px;margin:6px 0;font-weight:800}
+.vbar b{color:#c0392b}.vbar .vrow{display:flex;gap:6px;align-items:center}.vbar button{background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;box-shadow:0 3px 0 #e2b2ab}.vbar .vrec{background:#ffe1dc}.vbar .vrec.live{background:#e8573f;color:#fff;animation:bob 1s ease-in-out infinite}.vbar small{opacity:.6}
+#stRead.vmode{outline:4px solid rgba(232,87,63,.45);outline-offset:-4px;border-radius:18px}
+.cobtn{background:linear-gradient(135deg,#ffd6e7,#d6ecff)}
+.cowrap[hidden],.coend[hidden]{display:none!important}.cobtns .act{width:auto;flex:0 1 auto;white-space:nowrap;padding:8px 14px}
+.cowrap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 0;min-height:0}
+.coA,.coB{border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0}
+.coA{background:#e3f1ff;border:4px solid #7fb4ea}.coB{background:#ffe6f0;border:4px solid #f19bbd}.coA.done{opacity:.75}
+.cohd{display:flex;align-items:center;gap:8px;font-size:18px}.coi{width:54px;height:54px;display:block;flex:none;border-radius:50%;overflow:hidden;background:#fff}.coi>*{width:100%;height:100%}
+.cobig{font-size:clamp(70px,12vw,120px);line-height:1.1}.cobig .dotc{width:1em;height:1em;display:inline-block;border-radius:50%}.cobig .cosh{width:1em;height:1em;fill:#ffb703;stroke:#333;stroke-width:3}
+.coword{font-size:26px;font-weight:900;margin:0}.cosay{font-size:18px;margin:0;opacity:.8}
+.cobtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:auto}
+.coopts{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;flex:1;min-height:0}
+.coopt{background:#fff;border-radius:24px;box-shadow:0 6px 0 #f19bbd;font-size:clamp(60px,11vw,120px);display:flex;align-items:center;justify-content:center;min-height:150px;transition:transform .2s}
+.coopts.lock .coopt{opacity:.35;filter:grayscale(.6)}.coopt.ok{background:#d9f7df;transform:scale(1.05)}.coopt.no{opacity:.3}
+.coopt .dotc.big{width:1.1em;height:1.1em;display:inline-block;border-radius:50%}.coopt .cosh{width:1.1em;height:1.1em;fill:#ffb703;stroke:#333;stroke-width:3}.cog{font-size:.42em;line-height:1.2;max-width:4.2em;display:block;text-align:center}
+.colock{font-weight:900;font-size:18px;margin:0}
+.costars{display:flex;gap:10px}.costars svg{width:72px;height:72px}.coend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.coav{display:flex;gap:16px}.coav .coi{width:90px;height:90px}
+@media (orientation:portrait),(max-width:700px){.cowrap{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}.coopts{flex:none}.cobig{font-size:72px}.coopt{min-height:120px}}
+@media (max-height:520px) and (orientation:landscape){.coA,.coB{padding:8px;gap:4px}.cobig{font-size:48px}.cohd{font-size:15px}.cohd .coi{width:36px;height:36px}.coword{font-size:20px}.cosay{font-size:14px}.coopt{min-height:100px;font-size:64px}.cobtns .act{padding:6px 12px;font-size:15px}}
+.dex .dxtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.dxtabs button{background:#f1f5f9;border-radius:99px;padding:6px 12px;font-weight:800}.dxtabs button.on{background:var(--c);color:#fff}.dxtabs small{opacity:.75}
+.card.dex{max-width:min(720px,94vw);width:100%}.dxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-height:50vh;overflow-y:auto;padding:4px}
+.dxt{background:#eef0f3;border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#9aa3ad}.dxt.on{background:#fff8e1;color:var(--ink);box-shadow:0 3px 0 #f5c451}
+.dxt span{font-size:34px;line-height:1.1}.dxt span img{width:48px;height:48px;object-fit:cover;border-radius:10px}.dxt b{font-size:13px}.dxt small{font-size:11px;opacity:.7}
+.dexpop{position:fixed;right:18px;top:calc(max(14px,env(safe-area-inset-top)) + 70px);z-index:60;background:#fff8e1;border-radius:14px;padding:6px 12px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.15);animation:yawnIn 1.6s ease both;pointer-events:none}
 .qtier{margin-left:8px;font-size:14px;font-weight:900;background:#fff1d6;color:#c2410c;border-radius:99px;padding:3px 10px;white-space:nowrap}.qtier.rv{background:#e7f7df;color:#2f7a2a}
 .opt.hintoff{opacity:.25;transform:scale(.9);transition:opacity .5s,transform .5s}
 .yawn{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%);z-index:60;background:#fff;border-radius:18px;padding:10px 18px;font-weight:900;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;animation:yawnIn 5.2s ease both;pointer-events:none}
@@ -989,6 +1014,57 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .lgi{font-size:24px;width:32px;text-align:center}.lgz{flex:1;min-width:0;font-size:17px;font-weight:900;display:flex;flex-direction:column;line-height:1.15}.lgz small{font-size:12px;font-weight:400;color:#9a8a78}
 .lgr b{display:flex;align-items:center;gap:2px;font-size:18px;white-space:nowrap}.lgr b svg{width:18px}.lgr b.up{color:#2f9e5b}.lgr b.dn{color:#d0453b}
 @media (max-width:700px){.btop{grid-template-columns:1fr}.bw b{font-size:24px}}
+
+/* ===== 美化：兄妹合作、圖鑑、錯題小樹、今日小旅程、爸媽錄音（統一成紙張＋水彩暈染的感覺） ===== */
+#coop{background:radial-gradient(120% 70% at 20% 0%,#dff3ff 0%,transparent 60%),radial-gradient(120% 70% at 85% 10%,#ffe3ef 0%,transparent 55%),linear-gradient(#bfe9f2,#e9f7ef 55%,#fff0c9)}
+.coA,.coB{border:none;position:relative;background-color:var(--paper);box-shadow:0 10px 0 rgba(23,58,94,.10),0 18px 30px rgba(23,58,94,.10),inset 0 0 0 4px rgba(255,255,255,.75)}
+.coA{background-image:radial-gradient(90% 70% at 25% 15%,rgba(127,180,234,.30),transparent 70%),radial-gradient(70% 60% at 85% 90%,rgba(143,220,234,.30),transparent 70%)}
+.coB{background-image:radial-gradient(90% 70% at 75% 15%,rgba(241,155,189,.30),transparent 70%),radial-gradient(70% 60% at 15% 90%,rgba(255,201,60,.22),transparent 70%)}
+.coA::after{content:'';position:absolute;right:-16px;top:46%;border:12px solid transparent;border-left:16px solid var(--paper);filter:drop-shadow(3px 0 0 rgba(23,58,94,.06))}
+@media (orientation:portrait),(max-width:700px){.coA::after{right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%);border:12px solid transparent;border-top:16px solid var(--paper)}}
+.cohd{background:#fff;border-radius:99px;padding:4px 14px 4px 4px;box-shadow:0 3px 0 rgba(23,58,94,.10);font-weight:900}
+.coA .cohd{color:#1f5f99}.coB .cohd{color:#b03a6b}
+.cobig{width:1.55em;height:1.55em;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0%,#fff 55%,#e8f3ff 100%);border-radius:50%;box-shadow:0 8px 0 rgba(31,95,153,.12),inset 0 0 0 5px rgba(127,180,234,.25);animation:coPop .45s ease both}
+.coword{background:#fff;border-radius:16px;padding:4px 16px;box-shadow:0 3px 0 rgba(23,58,94,.08)}
+.coopt{background:linear-gradient(180deg,#fff 0%,#fff9f1 100%);border:3px solid #ffd7e6;box-shadow:0 8px 0 #f2a9c6,0 14px 22px rgba(176,58,107,.12);position:relative;overflow:hidden}
+.coopt::before{content:'';position:absolute;inset:8px;border-radius:18px;border:2px dashed rgba(241,155,189,.35);pointer-events:none}
+.coopts.lock .coopt{opacity:.55;filter:grayscale(.35) blur(.3px)}
+.coopts.lock .coopt::after{content:'🔒';position:absolute;right:10px;top:8px;font-size:22px;filter:none}
+.coopts:not(.lock) .coopt{animation:coWig .5s ease 1}
+.coopt.ok{background:linear-gradient(#f0fff3,#d6f7de);border-color:#8fd6a4;box-shadow:0 8px 0 #6cbf86;animation:coYes .6s ease}
+.coopt.ok::after{content:'✨';position:absolute;right:12px;top:8px;font-size:30px;animation:coPop .5s ease}
+.colock{background:#fff;border-radius:99px;padding:6px 16px;box-shadow:0 3px 0 rgba(176,58,107,.12);color:#b03a6b}
+.coend h2{margin:4px 0;color:var(--deep)}.coend .row2{width:min(640px,100%)}
+.coend::before{content:'🎉 ✨ 🎈 ✨ 🎉';font-size:34px;letter-spacing:8px;animation:coPop .6s ease both}
+.costars{filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.coav .coi{box-shadow:0 0 0 5px #fff,0 8px 0 rgba(23,58,94,.12)}
+@keyframes coPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes coWig{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg)}60%{transform:rotate(2.5deg)}}
+@keyframes coYes{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1.04)}}
+#coop .coopts{align-items:center}#coop .coopt{max-height:340px;height:100%}.cog{font-size:.5em}
+/* 圖鑑：還沒收集＝卡片背面花紋；收集到＝金邊卡片 */
+.card.dex{background:radial-gradient(80% 50% at 15% 0%,#e6f6ff,transparent 70%),radial-gradient(80% 50% at 90% 100%,#fff1d6,transparent 70%),var(--paper)}
+.dex h3{font-size:26px;margin:0}
+.dxtabs button{background:#fff;box-shadow:0 4px 0 rgba(23,58,94,.12);padding:8px 14px;font-size:16px}
+.dxtabs button.on{box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.dxgrid{gap:10px;padding:6px}
+.dxt{aspect-ratio:3/4;justify-content:center;border-radius:16px;color:transparent;background:#7fb4ea;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 18%,transparent 19%),radial-gradient(circle at 0 0,rgba(255,255,255,.25) 0 10%,transparent 11%),radial-gradient(circle at 100% 100%,rgba(255,255,255,.25) 0 10%,transparent 11%),repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 12px);box-shadow:inset 0 0 0 4px rgba(255,255,255,.8),0 4px 0 rgba(31,95,153,.25)}
+.dxt span{font-size:26px;opacity:.55;filter:grayscale(1) brightness(2)}.dxt b,.dxt small{display:none}
+.dxt.on{background:linear-gradient(180deg,#fff 0%,#fff8e6 100%);color:var(--ink);box-shadow:inset 0 0 0 3px #f5c451,0 5px 0 #e0a92e;animation:coPop .35s ease both}
+.dxt.on span{font-size:36px;opacity:1;filter:none}.dxt.on b{display:block;font-size:13px}.dxt.on small{display:block}
+/* 錯題小樹 */
+.card.tree{background:radial-gradient(90% 60% at 50% 0%,#e3f7da,transparent 70%),var(--paper)}
+.treeart{background:radial-gradient(circle at 50% 55%,#fff 0 45%,transparent 70%)}
+.treeinfo{display:inline-flex;gap:10px;justify-content:center;background:#fff;border-radius:99px;padding:6px 16px;box-shadow:0 3px 0 rgba(47,122,42,.15);align-self:center}
+/* 今日小旅程：票根感＋虛線串起來 */
+.gjr b{background:#fff8e6;box-shadow:0 3px 0 rgba(224,169,46,.35);border-radius:99px}
+.gjr button{position:relative;background:linear-gradient(#fff,#fffaf0);border:2px solid #ffe2a8}
+.gjr button+button::before{content:'';position:absolute;left:20px;top:-9px;height:9px;border-left:3px dotted #e0a92e}
+@media (max-width:700px){.gjr button+button::before{display:none}}
+.gjr button.ok{background:linear-gradient(#f0fff3,#dcf6e2);border-color:#9fdcb0}
+/* 爸媽錄音列 */
+.vbar{background:linear-gradient(#fff,#fff4f1);border:2px solid #ffc9bf;box-shadow:0 4px 0 rgba(232,87,63,.18)}
+.vbar b{background:#ffe7e2;border-radius:99px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -1014,7 +1090,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <h1>闖關小島</h1>
   <p class="sub">點自己的寵物，開始冒險！</p>
   <div class="kids" id="kids"></div>
-  <button class="duelbtn" id="duelBtn"></button>
+  <button class="duelbtn" id="duelBtn"></button><button class="duelbtn cobtn" id="coBtn" hidden></button>
   <div class="hfoot"><span class="cloudS" id="cloudS"></span><div class="gear" id="gear"><span>家長：長按 3 秒</span><button class="ib" aria-label="家長設定" id="gearBtn"></button></div></div>
 </section>
 
@@ -1066,8 +1142,14 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <section class="scr" id="story">
   <div class="top"><button class="ib" id="stBack" aria-label="返回"></button><h2 style="flex:1;text-align:start;font-size:28px">故事島　Story Island</h2><button class="ib stcfgb" id="stCfg" aria-label="繪本設定">⚙️</button></div>
   <div class="stlist" id="stList"></div>
-  <div class="stread" id="stRead" style="display:none"><div class="stbar"><i id="stProg"></i></div><p class="sttitle" id="stTitle"></p><div class="stbeats" id="stBeats"></div><div class="stbody" id="stBody"></div>
-   <div class="stctl"><button class="act" id="stPrev">◀ 上一頁</button><button class="act" id="stAgain">🔊 再聽一次</button><span class="stopts2" id="stOpts"><button class="act on" id="stAuto">自動翻頁：開</button><button class="act" id="stLang">中文＋英文</button></span><button class="act main" id="stNext">下一頁 ▶</button></div></div>
+  <div class="stread" id="stRead" style="display:none"><div class="stbar"><i id="stProg"></i></div><p class="sttitle" id="stTitle"></p><div class="stbeats" id="stBeats"></div><div class="stbody" id="stBody"></div><div class="vbar" id="vBar" hidden></div>
+   <div class="stctl"><button class="act" id="stPrev">◀ 上一頁</button><button class="act" id="stAgain">🔊 再聽一次</button><span class="stopts2" id="stOpts"><button class="act on" id="stAuto">自動翻頁：開</button><button class="act" id="stLang">中文＋英文</button><button class="act" id="stVoice">🎙️ 爸媽錄音</button></span><button class="act main" id="stNext">下一頁 ▶</button></div></div>
+</section>
+<input type="file" id="vFile" accept=".json,application/json" hidden>
+<section class="scr" id="coop">
+  <div class="top"><button class="ib" id="coBack" aria-label="回首頁"></button><div class="ftitle">👫 兄妹一起玩</div><div class="dots" id="coDots"></div></div>
+  <div class="cowrap" id="coWrap"><div class="coA" id="coA"></div><div class="coB" id="coB"></div></div>
+  <div class="coend" id="coEnd" hidden></div>
 </section>
 <section class="scr" id="color">
   <div class="top"><button class="ib" id="cBack" aria-label="返回"></button><div class="tabs" id="cPics" style="flex:1;justify-content:flex-start"></div></div>
@@ -1099,7 +1181,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
   <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button><button class="act" id="treeBtn">🌳 錯題小樹</button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button><button class="act" id="treeBtn">🌳 錯題小樹</button><button class="act" id="dexBtn">📚 圖鑑</button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -1155,6 +1237,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="set"><div class="card"><h3>家長設定</h3><div id="setBody"></div><button class="btn" data-close>完成</button></div></div>
 <div class="mod" id="book"><div class="card"><h3>📒 我的畫冊</h3><p class="bkn" id="bookN"></p><div class="bklist" id="bookList"></div><button class="btn" data-close>關閉</button></div></div>
+<div class="mod" id="dexMod"><div class="card dex"><h3>📚 我的圖鑑</h3><div class="dxtabs" id="dxTabs"></div><p class="hint" id="dxSum"></p><div class="dxgrid" id="dxGrid"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="mod" id="treeMod"><div class="card tree"><h3>🌳 錯題小樹</h3><div class="treeart" id="treeArt"></div><p class="treeinfo" id="treeInfo"></p><p class="hint" id="treeTxt"></p><div class="artbtns"><button class="btn main" id="treeGo"></button><button class="btn" data-close>關閉</button></div></div></div>
 <div class="mod" id="artAsk"><div class="card"><h3 id="artQ"></h3><div class="artcmp" id="artCmp"></div><div class="artbtns"><button class="btn" id="artOw"></button><button class="btn" id="artNew">➕ 存成新的一張</button><button class="btn" data-close>取消</button></div></div></div>
 <div class="mod" id="mixer"><div class="card"><h3>混色實驗室</h3><div class="mixpots" id="mixPots"></div><div class="mixres" id="mixRes"></div><button class="btn" data-close>關閉</button></div></div>
@@ -1608,11 +1691,11 @@ const scene=(el,k,sl)=>{const key=[k.pet,stageOf(k),JSON.stringify(wearOf(k)),sl
  const old=el.dataset.key===key&&el.querySelector(':scope>svg.pet');if(old)[...el.children].forEach(c=>c!==old&&c.remove());else{el.innerHTML=petSVG(k,sl);el.dataset.key=key}};
 
 /* ---------- navigation ---------- */
-function show(id){if(WIND&&cur&&K()&&K().left<=0&&!WACT.includes(id)&&id!=='sleep'&&id!=='home'){WIND=0;return sleep()}$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(id!=='town'&&PF.A.length)pfStop();if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);{const on=id!=='home'&&cur&&S.kids[cur];document.body.dataset.th=on?AVS(cur):'';document.body.dataset.pre=on&&PRE()?'1':''}drawTime();if(id==='globe')gStart()}
+function show(id){if(id!=='story'&&VA){vStop();if(VA.on){VA.on=false;$('#stRead').classList.remove('vmode')}if(VA.rec)vRec()}if(WIND&&cur&&K()&&K().left<=0&&!WACT.includes(id)&&id!=='sleep'&&id!=='home'){WIND=0;return sleep()}$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));screen=id;if(id!=='town'&&PF.A.length)pfStop();if(['town','farm','ranch','market','bank'].includes(id))ttabs(id);if(id==='globe')setTimeout(townDot,50);{const on=id!=='home'&&cur&&S.kids[cur];document.body.dataset.th=on?AVS(cur):'';document.body.dataset.pre=on&&PRE()?'1':''}drawTime();if(id==='globe')gStart()}
 $$('[data-go]').forEach(b=>{b.innerHTML=IC.home;b.onclick=()=>goHome()});
 $('#quitQ').innerHTML=IC.back;$('#quitW').innerHTML=IC.back;['#stBack','#cBack','#mBack','#duQuit'].forEach(x=>$(x).innerHTML=IC.back);$('#wsay').innerHTML=IC.spk;$('#replay').innerHTML=IC.spk;$('#gearBtn').innerHTML=IC.gear;
 function goHome(){stopRec();cur=null;renderHome();show('home')}
-function renderHome(){const dl=duelLeft(),ids=KIDS();const db=$('#duelBtn');if(db){db.hidden=!ids.length||ids.length<2&&!netOK();db.innerHTML=`⚔️ 一起對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
+function renderHome(){const dl=duelLeft(),ids=KIDS();coHome();const db=$('#duelBtn');if(db){db.hidden=!ids.length||ids.length<2&&!netOK();db.innerHTML=`⚔️ 一起對戰 <small>今天還可以玩 ${dl} 場（不算遊戲時間）</small>`;db.disabled=!dl}
  $('#kids').classList.toggle('n1',ids.length<=1);$('#kids').classList.toggle('many',ids.length>2);$('#home .sub').hidden=!ids.length;
  if(!ids.length){$('#kids').innerHTML=welcomeHTML();save();return}
  $('#kids').innerHTML=ids.map(id=>{const k=S.kids[id];refreshDay(k);
@@ -1629,6 +1712,42 @@ $('#kPickBody').onclick=e=>{const b=e.target.closest('[data-kp]');if(!b||b.disab
  if(KP.sel.includes(id))KP.sel=KP.sel.filter(x=>x!==id);else KP.sel.push(id);
  if(KP.sel.length>=KP.n){const s=KP.sel.slice(),cb=KP.cb;closeMods();cb(s)}else kpRender()};
 $('#duelBtn').onclick=()=>duChoose();
+/* ---------- 兄妹合作：同一台 iPad，哥哥姊姊看題目、說給弟弟妹妹聽；說好了，弟弟妹妹才能點 2 張大圖卡 ---------- */
+const COW=[['🐱','貓咪','cat'],['🐶','小狗','dog'],['🐷','小豬','pig'],['🐮','乳牛','cow'],['🐻','熊','bear'],['🦁','獅子','lion'],['🐸','青蛙','frog'],['🦆','鴨子','duck'],['🐟','魚','fish'],['🐦','小鳥','bird'],['🐰','兔子','rabbit'],['🐘','大象','elephant'],['🍎','蘋果','apple'],['🍌','香蕉','banana'],['🍓','草莓','strawberry'],['🚗','汽車','car'],['🚌','公車','bus'],['⚽','球','ball'],['☀️','太陽','sun'],['🌙','月亮','moon'],['🎂','蛋糕','cake'],['🌳','樹','tree']];
+const COC={red:'紅色',blue:'藍色',yellow:'黃色',green:'綠色',pink:'粉紅色',orange:'橘色',purple:'紫色'};
+const COS=[['circle','圓形','<circle cx="50" cy="50" r="40"/>'],['triangle','三角形','<path d="M50 10L92 88H8Z"/>'],['square','正方形','<rect x="12" y="12" width="76" height="76"/>'],['star','星星形','<path d="M50 6l12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 38l32-2Z"/>']];
+const CO={};
+const coPair=()=>{const ids=KIDS(),a=ids.find(i=>!PRE(i)),b=ids.find(i=>PRE(i));return a&&b?[a,b]:null};
+function coHome(){const b=$('#coBtn');if(!b)return;const pr=coPair();b.hidden=!pr;if(pr)b.innerHTML=`👫 ${S.kids[pr[0]].name}＋${S.kids[pr[1]].name} 一起玩 <small>${S.kids[pr[0]].name}說題目、${S.kids[pr[1]].name}來點（不算遊戲時間）</small>`}
+function coQ(){const ty=pick(['thing','thing','color','count','shape','size']),two=(arr,f)=>{const a=shuffle(arr).slice(0,2);return a};
+ if(ty==='thing'){const [a,b]=two(COW);return{zh:`請${CO.bn}找出「${a[1]}」`,en:`Find the ${a[2]}`,big:a[0],word:`${a[1]}　${a[2]}`,opts:shuffle([a,b]).map(x=>({html:`<span class="coe">${x[0]}</span>`,val:x[2]})),ans:a[2]}}
+ if(ty==='color'){const [a,b]=two(COL);return{zh:`請${CO.bn}找出「${COC[a[0]]}」`,en:`Find ${a[0]}`,big:`<span class="dotc" style="background:${a[1]}"></span>`,word:`${COC[a[0]]}　${a[0]}`,opts:shuffle([a,b]).map(x=>({html:`<span class="dotc big" style="background:${x[1]}"></span>`,val:x[0]})),ans:a[0]}}
+ if(ty==='count'){const n=rnd(1,5);let m;do{m=rnd(1,5)}while(m===n);const e=pick(THINGS),g=k=>`<span class="cog">${Array(k).fill(e).join('')}</span>`;return{zh:`請${CO.bn}找出「${n} 個」的`,en:`Find ${['','one','two','three','four','five'][n]}`,big:String(n),word:`${n} 個　${['','one','two','three','four','five'][n]}`,opts:shuffle([n,m]).map(k=>({html:g(k),val:k})),ans:n}}
+ if(ty==='shape'){const [a,b]=two(COS),sv=x=>`<svg viewBox="0 0 100 100" class="cosh">${x[2]}</svg>`;return{zh:`請${CO.bn}找出「${a[1]}」`,en:`Find the ${a[0]}`,big:sv(a),word:`${a[1]}　${a[0]}`,opts:shuffle([a,b]).map(x=>({html:sv(x),val:x[0]})),ans:a[0]}}
+ const e=pick(COW)[0],bigq=Math.random()<.5;return{zh:`請${CO.bn}找出「${bigq?'比較大':'比較小'}」的`,en:bigq?'Find the big one':'Find the small one',big:bigq?'⬆️':'⬇️',word:bigq?'比較大　big':'比較小　small',opts:shuffle(['big','small']).map(v=>({html:`<span class="coe" style="font-size:${v==='big'?'1.25em':'.55em'}">${e}</span>`,val:v})),ans:bigq?'big':'small'}}
+function coStart(){const pr=coPair();if(!pr)return;const [a,b]=pr;Object.assign(CO,{a,b,an:S.kids[a].name,bn:S.kids[b].name,n:0,score:0,tot:6,q:null,go:false,miss:false});$('#coEnd').hidden=true;$('#coWrap').hidden=false;show('coop');coNext()}
+function coNext(){if(CO.n>=CO.tot)return coEnd();CO.q=coQ();CO.n++;CO.go=false;CO.miss=false;const q=CO.q;
+ $('#coDots').innerHTML=Array.from({length:CO.tot},(_,i)=>`<i class="${i<CO.n-1?'d':''}"></i>`).join('');
+ $('#coA').innerHTML=`<div class="cohd"><span class="coi">${avatarSVG(CO.a,'smile')}</span><b>${CO.an}：請你說給${CO.bn}聽</b></div><div class="cobig">${q.big}</div><p class="coword">${q.word}</p><p class="cosay">${q.zh}</p><div class="cobtns"><button class="act" id="coSay">🔊 聽一次</button><button class="act main" id="coGo">✅ 說好了，換${CO.bn}！</button></div>`;
+ $('#coB').innerHTML=`<div class="cohd"><span class="coi">${avatarSVG(CO.b,'smile')}</span><b>${CO.bn}</b></div><div class="coopts lock">${q.opts.map((o,i)=>`<button class="coopt" data-i="${i}">${o.html}</button>`).join('')}</div><p class="colock">🔒 等${CO.an}說完…</p>`;
+ say(`${CO.an}，請你告訴${CO.bn}要找什麼`,'zh-TW')}
+function coEnd(){const got=CO.score>=5?3:CO.score>=3?2:1,d=today();S.coop=S.coop&&S.coop.d===d?S.coop:{d,n:0};const pay=S.coop.n<3;S.coop.n++;
+ if(pay)for(const id of [CO.a,CO.b]){const k=S.kids[id];k.stars+=got;k.earned+=got;blog(id,'👫','兄妹合作',got,'s')}save();
+ $('#coWrap').hidden=true;const e=$('#coEnd');e.hidden=false;
+ e.innerHTML=`<div class="coav"><span class="coi">${avatarSVG(CO.a,'smile')}</span><span class="coi">${avatarSVG(CO.b,'smile')}</span></div><h2>合作成功！一起答對 ${CO.score} 題</h2><div class="costars">${[0,1,2].map(i=>star(i<got)).join('')}</div><p class="sub">${pay?`${CO.an}和${CO.bn}各拿到 ${got} 顆星星！`:'今天合作的星星已經拿完囉，還是可以一起玩！'}</p>
+ <div class="row2"><button class="act" data-cg="${CO.a}">🎁 ${CO.an}送禮物給${CO.bn}</button><button class="act" data-cg="${CO.b}">🎁 ${CO.bn}送禮物給${CO.an}</button></div><div class="row2"><button class="act" id="coAgain">再玩一次</button><button class="act main" id="coHomeB">回首頁</button></div>`;
+ ding();T(`合作成功！${pay?`${CO.an}和${CO.bn}各拿到${got}顆星星！`:''}`,`Great teamwork!${pay?` You both got ${got} stars!`:''}`)}
+$('#coBtn').onclick=()=>coStart();
+$('#coBack').innerHTML=IC.back;$('#coBack').onclick=()=>goHome();
+$('#coop').onclick=e=>{const t=e.target;
+ if(t.closest('#coSay')){say(CO.q.zh,'zh-TW');say(CO.q.en,'en-US',true);return}
+ if(t.closest('#coGo')){if(CO.go)return;CO.go=true;$('#coB .coopts').classList.remove('lock');$('#coB .colock').textContent=`👉 ${CO.bn}，換你點！`;$('#coA').classList.add('done');tone(700,.1);say(`${CO.bn}，換你點！`,'zh-TW');return}
+ const o=t.closest('.coopt');if(o){if(!CO.go){boop();say(`等${CO.an}說完喔`,'zh-TW');return}if(o.disabled||CO.lock)return;const x=CO.q.opts[+o.dataset.i];
+  if(x.val===CO.q.ans){CO.lock=true;o.classList.add('ok');ding();if(!CO.miss)CO.score++;say(pick(['答對了！','你們好棒！','合作成功！']),'zh-TW');setTimeout(()=>{CO.lock=false;if(screen==='coop')coNext()},1700)}
+  else{o.classList.add('no');o.disabled=true;boop();CO.miss=true;say('再找找看','zh-TW')}return}
+ if(t.closest('#coAgain'))return coStart();
+ if(t.closest('#coHomeB'))return goHome();
+ const g=t.closest('[data-cg]');if(g){const from=g.dataset.cg,to=from===CO.a?CO.b:CO.a;cur=from;refreshDay(K());TR={mode:'gift',to,give:{},want:{}};openTrade()}};
 function duSame(){const ids=KIDS();if(ids.length<2)return;if(ids.length===2)return startDuel(ids);
  if(duelLeft()<=0){boop();T('今天的對戰次數用完了，明天再來！','No more battles today. See you tomorrow!');return}
  kpick('⚔️ 選兩個人對戰',ids,2,s=>startDuel(s),id=>S.kids[id].pet?true:'還沒選寵物');T('誰要對戰？點兩個人','Who wants to battle? Tap two people.')}
@@ -2040,11 +2159,11 @@ $('#stage').onclick=e=>{const b=e.target.closest('button.it');if(!b||!R.q.tap||b
 $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled||R.lock)return;const q=R.q,o=q.opts[+b.dataset.k];
  if(q.spell){
   if(o.val===q.spell[q.pos]){$$('#sw u')[q.pos].textContent=o.val;b.classList.add('ok');b.disabled=true;q.pos++;tone(520+q.pos*90,.15);
-   if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
+   if(q.pos===q.spell.length){R.lock=true;ding();if(!R.miss)R.score++;dexAdd(q);adapt(!R.miss);q.onok&&q.onok();praise();say(q.after||q.spell,q.al||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1900)}}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');boop();if(!R.miss){think();tlMiss()}R.miss=true}
   return}
  if(o.say)say(o.say,o.sl||'en-US');
- if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;adapt(!R.miss);q.onok&&q.onok();
+ if(o.val===q.ans){R.lock=true;b.classList.add('ok');ding();if(!R.miss)R.score++;dexAdd(q);adapt(!R.miss);q.onok&&q.onok();
   praise(!!o.say);if(q.after)say(q.after,q.al||'en-US',true);if(q.after2)say(q.after2,q.al2||'en-US',true);setTimeout(()=>screen==='quiz'&&nextQ(),1700)}
  else{b.classList.add('no');b.disabled=true;boop();if(!R.miss){think();tlMiss()}R.miss=true;T('再試試看','Try again!',!!o.say)}
 };
@@ -2513,7 +2632,8 @@ const STORIES=[
 /* ---------- fun: rewards ---------- */
 function funReward(key,n,msg){const k=K();if(!k)return 0;if(W().k==='fun'){const s0=islStage(k,W()),X=islandDone(s0,null);if(X.stamp)setTimeout(()=>stampFx(cur,'fun',X),900)}k.fun=k.fun&&k.fun.date===today()?k.fun:{date:today(),keys:[]};if(k.fun.keys.includes(key))return 0;k.fun.keys.push(key);k.stars+=n;blog(cur,'🎡','遊樂園',n,'s');k.earned+=n;save();return n}
 let seqT=0;
-function seq(items,onDone){const t0=performance.now(),tk=++seqT,done=()=>onDone&&onDone(performance.now()-t0);if(!synth){done();return}try{synth.cancel()}catch(e){}let i=0;const go=()=>{if(tk!==seqT)return;if(i>=items.length){done();return}const [txt,lang,el]=items[i++];
+function seq(items,onDone){const t0=performance.now(),tk=++seqT,done=()=>onDone&&onDone(performance.now()-t0);vStop();if(!synth&&!items.some(x=>x[3])){done();return}try{synth&&synth.cancel()}catch(e){}let i=0;const go=()=>{if(tk!==seqT)return;if(i>=items.length){done();return}const [txt,lang,el,au]=items[i++];
+ if(au){const a=VA.cur=new Audio(au);$$('.rd').forEach(x=>x.classList.remove('rd'));el&&el.classList.add('rd');const nx=()=>{if(VA.cur!==a)return;VA.cur=null;el&&el.classList.remove('rd');go()};a.onended=nx;a.onerror=nx;a.play().catch(nx);return}
  try{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=(lang.startsWith('en')?.88:.92)*(ST.bed&&screen==='story'?.85:1);const v=bestVoice(lang);if(v)u.voice=v;u.onstart=()=>{$$('.rd').forEach(x=>x.classList.remove('rd'));el&&el.classList.add('rd')};u.onend=()=>{el&&el.classList.remove('rd');go()};u.onerror=()=>go();synth.speak(u)}catch(e){go()}};go()}
 /* ---------- stories ---------- */
 let STX=[],stLoaded=false;const ST={};
@@ -2913,7 +3033,7 @@ function stPrefetch(s){if(!s.fab)return;const seen=new Set();const add=im=>{if(i
  s.pages.forEach(p=>{add(p.im);if(p.ch)p.ch.o.forEach(o=>o[3]&&add(o[3].im))})}
 function startStory(s){const pre=PRE();stPrefetch(s);Object.assign(ST,{s,p:0,lp:null,pages:[],auto:true,qi:0,qok:0,hd:new Set(),pend:null,tc:0,q:(s.quiz||[]).filter(q=>!(pre&&q[3]))});s.pages.forEach(p=>{if(!(pre&&p.lg))ST.pages.push(p)});$('#stAuto').classList.add('on');$('#stAuto').textContent='自動翻頁：開';$('#stList').style.display='none';$('#stRead').style.display='';$('#story').classList.add('reading');stLangUI();$('#stRead').style.background=s.bg||'#fff';$('#stTitle').textContent=`${tn(s.zh)}　${tn(s.en)}`;renderPage()}
 function stMode(){return S.stMode||'both'}
-function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');ST.dir=ST.lp==null?0:Math.sign(ST.p-ST.lp);ST.lp=ST.p;box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
+function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');if(ST.s&&VA.sid!==ST.s.id)vLoad(ST.s.id).then(()=>{if(ST.pages&&ST.pages[ST.p]===p&&screen==='story')renderPage()});setTimeout(vBar,0);ST.dir=ST.lp==null?0:Math.sign(ST.p-ST.lp);ST.lp=ST.p;box.classList.toggle('sv',!!(p&&p.sv));$('#stProg').style.width=(ST.p/ST.pages.length*100)+'%';ST.pend=null;
  const bt=ST.s.beats,cb=p&&p.b!=null?p.b:(p?-1:99);$('#stBeats').innerHTML=bt?bt.map((b,i)=>`<span class="${i===cb?'on':i<cb?'ok':''}">${i<cb?'✓ ':''}${b[0]}</span>`).join(''):'';
  if(!p){return ST.bed?endBed():startQuiz()}
  if(p.ch){box.innerHTML=`<div class="stq"><p class="zh">${p.ch.zh}</p><p class="en">${p.ch.en}</p><div class="stopts">${p.ch.o.map((o,i)=>`<button class="stopt" data-c="${i}"><span>${o[2]}</span><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div></div>`;
@@ -2923,8 +3043,50 @@ function renderPage(){const p=ST.pages[ST.p],box=$('#stBody');ST.dir=ST.lp==null
   box.innerHTML=(p.sv?tripScene(p):p.im!=null?`<div class="sscene simg k${ST.p%4}${ia?(p.tap?' tapme':' findme')+(dn?' done':''):''}"><span class="fr${ST.dir<0?' turnb':ST.dir>0?' turn':''}"><img src="art/st-${ST.s.id}-${p.im}.webp" alt="" draggable="false" onerror="stImgErr(this)"></span>${dn&&p.tap&&p.tap.end?`<i class="sendx">${p.tap.end}</i>`:''}</div>`:sceneHTML(p.s,ia?(p.tap?'tapme':'findme')+(dn?' done':''):''))+`<div class="sttext"><p class="zh">${sp(zs)}</p><p class="en">${sp(es)}</p>${ia?`<button class="sttap${dn?' done':''}"><span class="tpi">${dn?'✅':'👆'}</span><span class="tpt"><span class="zh"><span class="sn">${tn(ia.zh)}</span></span><span class="en"><span class="sn">${tn(ia.en)}</span></span></span>${p.tap?`<b class="tpc">${ST.tc}／${p.tap.n}</b>`:''}</button>`:''}</div>`;
   if(p.tap&&dn&&p.tap.end){const e=box.querySelector(`.sscene [data-i="${p.tap.t}"]`);if(e)e.textContent=p.tap.end}
   const adv=el=>{if(ST.auto&&screen==='story'&&ST.pages[ST.p]===p)setTimeout(()=>{if(ST.pages[ST.p]===p&&screen==='story'){ST.p++;renderPage()}},Math.max(ST.bed?1600:900,4000-el))};
-  seq(sentItems(box),el=>{if((p.hot||ia)&&!ST.bed&&!ST.hd.has(p)){ST.pend=()=>adv(ia?2400:0);return}adv(el)})}
+  seq(vItems(p,box,sentItems(box)),el=>{if((p.hot||ia)&&!ST.bed&&!ST.hd.has(p)){ST.pend=()=>adv(ia?2400:0);return}adv(el)})}
  $('#stPrev').disabled=ST.p===0;stFit()}
+/* ---------- 爸媽錄音說故事：只存在這台 iPad（IndexedDB），不上雲、不給 AI ---------- */
+var VA={db:null,map:{},sid:null,on:false,rec:null,cur:null};
+function vDB(){return VA.db||(VA.db=new Promise((ok,no)=>{try{const r=indexedDB.open(KEY+'.voice',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
+async function vTx(mode,fn){const db=await vDB();return new Promise((ok,no)=>{const t=db.transaction('v',mode),st=t.objectStore('v');let out;try{out=fn(st)}catch(e){no(e)}t.oncomplete=()=>ok(out&&out.result!==undefined?out.result:out);t.onerror=()=>no(t.error)})}
+const vHash=t=>{let h=5381;for(const c of String(t))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const vKey=(p,lang)=>p&&ST.s?`${ST.s.id}|${vHash([].concat(p.zh).join('')+'#'+[].concat(p.en||'').join(''))}|${lang}`:'';
+function vStop(){if(VA.cur){try{VA.cur.pause()}catch(e){}VA.cur=null}}
+async function vLoad(sid){VA.sid=sid;for(const u of Object.values(VA.map))try{URL.revokeObjectURL(u)}catch(e){}VA.map={};
+ try{const all=await vTx('readonly',st=>st.getAll()),keys=await vTx('readonly',st=>st.getAllKeys());if(VA.sid!==sid)return;keys.forEach((k,i)=>{if(String(k).startsWith(sid+'|')&&all[i]&&all[i].b)VA.map[k]=URL.createObjectURL(all[i].b)})}catch(e){}}
+function vItems(p,box,items){if(!p||ST.bed&&!Object.keys(VA.map).length)return items;const m=stMode(),out=[];let zd=0,ed=0;
+ for(const it of items){const zh=it[1]==='zh-TW',u=VA.map[vKey(p,it[1])];if(!u){out.push(it);continue}
+  if(zh?zd:ed)continue;zh?zd=1:ed=1;out.push([it[0],it[1],box.querySelector(zh?'.sttext .zh':'.sttext .en'),u])}return out}
+function vBar(){const p=ST.pages&&ST.pages[ST.p],b=$('#vBar');if(!b)return;b.hidden=!VA.on||!p||!!p.ch;if(b.hidden)return;const m=stMode(),L=[];if(m!=='en')L.push(['zh-TW','中文']);if(m!=='zh')L.push(['en-US','英文']);
+ b.innerHTML=`<b>🎙️ 爸媽錄音</b>`+L.map(([l,n])=>{const has=!!VA.map[vKey(p,l)],live=VA.rec&&VA.rec.l===l;return `<span class="vrow"><button class="vrec${live?' live':''}" data-vr="${l}">${live?'⏹ 停止':`🔴 錄${n}`}</button>${has?`<button data-vp="${l}">▶ 聽</button><button data-vd="${l}">🗑</button>`:'<small>還沒錄</small>'}</span>`}).join('')+`<button data-vx="1">完成</button>`}
+async function vRec(l){const p=ST.pages[ST.p];if(VA.rec){const r=VA.rec;VA.rec=null;try{r.m.stop()}catch(e){}return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});try{synth&&synth.cancel()}catch(e){}vStop();const ch=[],m=new MediaRecorder(st),key=vKey(p,l);
+  VA.rec={m,l};m.ondataavailable=e=>e.data&&e.data.size&&ch.push(e.data);
+  m.onstop=async()=>{clearTimeout(VA.rt);st.getTracks().forEach(t=>t.stop());VA.rec=null;const b=new Blob(ch,{type:m.mimeType||'audio/mp4'});
+   if(b.size>800){try{await vTx('readwrite',x=>x.put({b,t:Date.now()},key));if(VA.map[key])URL.revokeObjectURL(VA.map[key]);VA.map[key]=URL.createObjectURL(b);ding()}catch(e){T('存不起來，iPad 空間可能不夠','Could not save.')}}vBar()};
+  m.start();VA.rt=setTimeout(()=>{if(VA.rec&&VA.rec.m===m)m.stop()},90000);vBar()}
+ catch(e){VA.rec=null;T('這台裝置不能錄音，請允許麥克風','Microphone is not available.');vBar()}}
+$('#vBar').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const p=ST.pages[ST.p];
+ if(b.dataset.vr)return vRec(b.dataset.vr);
+ if(b.dataset.vp){const u=VA.map[vKey(p,b.dataset.vp)];if(u){vStop();try{synth&&synth.cancel()}catch(e){}VA.cur=new Audio(u);VA.cur.play().catch(()=>{})}return}
+ if(b.dataset.vd){const k=vKey(p,b.dataset.vd);try{await vTx('readwrite',x=>x.delete(k))}catch(e){}if(VA.map[k]){URL.revokeObjectURL(VA.map[k]);delete VA.map[k]}return vBar()}
+ if(b.dataset.vx){if(VA.rec)vRec();VA.on=false;$('#stRead').classList.remove('vmode');vBar()}};
+$('#stVoice').onclick=()=>{if(VA.on){VA.on=false;$('#stRead').classList.remove('vmode');return vBar()}
+ T('請爸爸媽媽來確認一下','Ask Mom or Dad to check.');openGate(()=>{VA.on=true;ST.auto=false;$('#stAuto').classList.remove('on');$('#stAuto').textContent='自動翻頁：關';$('#stRead').classList.add('vmode');vBar();
+  say('按紅色按鈕開始錄這一頁，再按一次停止。錄好的頁面，小朋友聽故事時就會聽到你的聲音。','zh-TW')})};
+/* 備份：全部錄音存成一個檔案，用分享選單存到 NAS 或雲端；換 iPad 時再匯入 */
+const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+async function vCount(){try{return (await vTx('readonly',st=>st.count()))||0}catch(e){return 0}}
+async function vExport(){const keys=await vTx('readonly',st=>st.getAllKeys()),all=await vTx('readonly',st=>st.getAll());if(!keys.length)return alert('還沒有錄音');
+ const out={app:'island-voice',v:1,at:new Date().toISOString(),items:[]};for(let i=0;i<keys.length;i++){const a=all[i];if(!a||!a.b)continue;out.items.push({k:keys[i],t:a.t,m:a.b.type,d:b64(await a.b.arrayBuffer())})}
+ const d=new Date(),name=`闖關小島_爸媽錄音_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,file=new File([JSON.stringify(out)],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function vImport(f){try{const j=JSON.parse(await f.text());if(j.app!=='island-voice'||!Array.isArray(j.items))throw 0;let n=0;
+  for(const it of j.items){const bin=atob(it.d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);await vTx('readwrite',x=>x.put({b:new Blob([u],{type:it.m||'audio/mp4'}),t:it.t||Date.now()},it.k));n++}
+  alert(`匯入了 ${n} 段錄音`);renderSet()}catch(e){alert('這不是闖關小島的錄音備份檔')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-vbak]'))vExport();if(e.target.closest('[data-vimp]'))$('#vFile').click()});
+$('#vFile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)vImport(f)};
 function sentItems(box){const m=stMode(),z=[...box.querySelectorAll('.zh .sn')],e=[...box.querySelectorAll('.en .sn')],a=[];
  for(let i=0;i<Math.max(z.length,e.length);i++){if(m!=='en'&&z[i])a.push([z[i].textContent,'zh-TW',z[i]]);if(m!=='zh'&&e[i])a.push([e[i].textContent,'en-US',e[i]])}return a}
 function lineItems(zh,en,box){const m=stMode(),a=[];if(m!=='en')a.push([zh,'zh-TW',box.querySelector('.zh')]);if(m!=='zh')a.push([en,'en-US',box.querySelector('.en')]);return a}
@@ -3101,6 +3263,11 @@ const dAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear(
 const TL=(k=K())=>{k.tree=k.tree&&Array.isArray(k.tree.i)?k.tree:{i:[],r:0};return k.tree};
 const tlDue=(k=K())=>PRE()?[]:TL(k).i.filter(x=>dnum(x.d)<=dnum(today())).sort((a,b)=>dnum(a.d)-dnum(b.d));
 function tlLv(it){const w=WORLDS.alvin.find(x=>x.k===it.w);return w&&w.lv.find(l=>l.id===it.l)}
+function dexAdd(q){if(!q||!cur)return;const wk=R&&R.rv?(R.rv[R.n-1]||{}).w:W().k,k=K();k.dex=k.dex||{w:[],g:[]};k.dex.w=k.dex.w||[];k.dex.g=k.dex.g||[];
+ const a=String(q.spell?q.spell.join(''):q.ans);let add=0;
+ if(['en','len'].includes(wk)&&WORDS.some(x=>x.w===a)&&!k.dex.w.includes(a)){k.dex.w.push(a);add=1}
+ if(wk==='geo'&&GEO.some(x=>x.id===a)&&!k.dex.g.includes(a)){k.dex.g.push(a);add=1}
+ if(add){save();const d=document.createElement('div');d.className='dexpop';d.textContent='📚 收進圖鑑！';document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}}
 function tlMiss(){if(PRE()||R.rv||!R.lv||!R.q||R.q.speak||R.seed==null)return;const k=K(),t=TL(k),w=W().k;
  if(t.i.some(x=>x.w===w&&x.l===R.lv.id&&x.s===R.seed))return;
  t.i.push({w,l:R.lv.id,s:R.seed,u:R.u0||[],a:String(R.q.spell?R.q.spell.join(''):R.q.ans),d:dAdd(TLGAP[0]),st:0,t:Date.now()});
@@ -3118,6 +3285,18 @@ function tlEnd(){const k=K(),n=R.score,red=(R.res||[]).filter(x=>x==='red').leng
 function treeSVG(g,r){const P=[[60,52],[96,40],[132,50],[46,84],[82,74],[118,72],[152,86],[64,110],[100,104],[136,112],[84,136],[118,134],[40,120],[160,118]];
  const a=P.map((p,i)=>i<r?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#e8473f" stroke="#a52a22" stroke-width="2"/><path d="M${p[0]} ${p[1]-9}q3 -6 7 -5" stroke="#3f7d2b" stroke-width="2" fill="none"/>`:i<r+g?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#9bd65a" stroke="#5c9a2b" stroke-width="2"/><path d="M${p[0]} ${p[1]-9}q3 -6 7 -5" stroke="#3f7d2b" stroke-width="2" fill="none"/>`:'').join('');
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="188" rx="70" ry="9" fill="#c9e6a8"/><path d="M88 190L92 128Q100 120 108 128L112 190Z" fill="#9a6b42" stroke="#6b4527" stroke-width="3"/><circle cx="100" cy="88" r="74" fill="#5fb85a" stroke="#3d8a3a" stroke-width="4"/><circle cx="66" cy="70" r="30" fill="#6cc566"/><circle cx="136" cy="96" r="28" fill="#6cc566"/>${a}</svg>`}
+const DXA=['cat','dog','fish','bee','pig','duck','frog','bear','lion','bird','cow','horse','sheep','monkey','rabbit','tiger','elephant','owl','ant','snake','fox','zebra','whale','mouse','goat','hen','chick','penguin','panda','koala','turtle','crab','shark','dolphin','butterfly','giraffe','camel','bat','deer','wolf','snail','spider','octopus'];
+const DX={tab:'ani'};
+function dexOpen(t){DX.tab=t||DX.tab;const k=K(),d=k.dex||{},w=d.w||[],g=d.g||[],read=k.read||{},all=[...STORIES,...STX];
+ const ani=WORDS.filter(x=>DXA.includes(x.w)),wd=WORDS.filter(x=>!DXA.includes(x.w));
+ const tabs=[['ani','🐾 動物',ani.filter(x=>w.includes(x.w)).length,ani.length],['word','🔤 單字',wd.filter(x=>w.includes(x.w)).length,wd.length],['geo','🌍 國家',GEO.filter(x=>g.includes(x.id)).length,GEO.length],['story','📖 故事',all.filter(x=>read[x.id]).length,all.length]];
+ $('#dxTabs').innerHTML=tabs.map(([id,n,a,b])=>`<button class="${DX.tab===id?'on':''}" data-dx="${id}">${n} <small>${a}/${b}</small></button>`).join('');
+ const tile=(on,ic,nm,sub)=>`<div class="dxt${on?' on':''}"><span>${on?ic:'❔'}</span><b>${on?nm:'？'}</b>${on&&sub?`<small>${sub}</small>`:''}</div>`;
+ const T0=DX.tab;$('#dxGrid').innerHTML=T0==='ani'?ani.map(x=>tile(w.includes(x.w),x.e,x.w)).join(''):T0==='word'?wd.map(x=>tile(w.includes(x.w),x.e,x.w)).join(''):T0==='geo'?GEO.map(x=>tile(g.includes(x.id),x.f,x.zh,x.en)).join(''):all.map(s=>tile(!!read[s.id],s.fab?`<img src="art/st-${s.id}-${s.cv||0}.webp" alt="" loading="lazy">`:(s.cover&&s.cover[0]!=='#'?s.cover:'📖'),tn(s.zh))).join('');
+ const tb=tabs.find(x=>x[0]===T0);$('#dxSum').textContent=`收集了 ${tb[2]} / ${tb[3]}　答對題目、讀完故事，就會收進圖鑑！`;
+ if(!$('#dexMod').classList.contains('on')){openMod('dexMod');T(`圖鑑裡已經收集了 ${w.length+g.length} 個寶物！`,`You have collected ${w.length+g.length} things!`)}}
+$('#dxTabs').onclick=e=>{const b=e.target.closest('[data-dx]');if(b){tone(600,.05);dexOpen(b.dataset.dx)}};
+$('#dexBtn').onclick=()=>dexOpen();
 function tlOpen(){const k=K(),t=TL(k),due=tlDue(k).length,g=t.i.length,r=+t.r||0;
  $('#treeArt').innerHTML=treeSVG(Math.min(g,14),Math.min(r,14-Math.min(g,14)));
  $('#treeInfo').innerHTML=`🍏 青蘋果 <b>${g}</b> 顆　🍎 紅蘋果 <b>${r}</b> 顆`;
@@ -4196,13 +4375,14 @@ function addKid(){if(KIDS().length>=KMAX)return null;const id=newKid(),n=KIDS().
 function setFocus(sel){requestAnimationFrame(()=>{const el=$(sel);if(!el)return;el.scrollIntoView({block:'center'});el.focus();if(el.select)el.select()})}
 $('#kids').addEventListener('click',e=>{const a=e.target.closest('#wAdd'),l=e.target.closest('#wLogin');if(!a&&!l)return;e.stopPropagation();
  openGate(()=>{let id=null;if(a)id=addKid();renderSet();openMod('set');renderHome();setFocus(id?`[data-kn="${id}"]`:'#clEmail')})},true);
-function renderSet(){const ids=KIDS();
+function renderSet(){const ids=KIDS();setTimeout(async()=>{const e=$('#vCnt');if(e)e.textContent=`爸媽錄音說故事：${await vCount()} 段（只存在這台裝置）`},0);
  $('#setBody').innerHTML=`${cloudHTML()}${BETA||CLP?'':bakHTML()}${kmanHTML()}${ids.map(id=>{const v=S.kids[id].voice||S.voice||'en';return `<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 的說明語音</span><div class="stp"><button class="btn${v==='en'?' on':''}" data-v="${id}:en" style="width:auto">English</button><button class="btn${v==='zh'?' on':''}" data-v="${id}:zh" style="width:auto">中文</button></div></div>`}).join('')}
  <p class="hint" style="text-align:start">每個孩子可以選不同語言。注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
  ${ids.map(id=>{const k=S.kids[id];return k.pet?`<div class="srow" style="margin-top:12px"><span>${k.name} 的寵物：${PETN[k.pet]}${k.repick?'（下次進來重選）':''}</span><button class="btn" data-cp="${id}">${k.repick?'取消重選':cpConfirm===id?'確定要換？':'換寵物'}</button></div>`:''}).join('')}
  <p class="hint" style="text-align:start">換寵物會保留星星和成長階段；同類的衣服配件也會保留。</p>
   ${ids.length<2?'':ids.map(id=>`<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 交換／送禮要家長確認</span><button class="btn${tNeedGate(id)?' on':''}" data-tg="${id}" style="width:auto">${tNeedGate(id)?'開啟':'關閉'}</button></div>`).join('')}
   ${ids.length<2?'':`<div class="srow" style="margin-top:12px"><span>對戰每天最多</span><div class="stp"><button data-dm="-1">−</button><b>${S.duelMax||5} 場</b><button data-dm="1">+</button></div></div>`}
+ <div class="srow" style="margin-top:12px"><span id="vCnt">爸媽錄音說故事（只存在這台裝置）</span><div class="stp"><button class="btn" data-vbak="1" style="width:auto">匯出備份檔</button><button class="btn" data-vimp="1" style="width:auto">匯入</button></div></div>
  <div class="srow" style="margin-top:12px"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
  ${ids.map(id=>{const k=S.kids[id];refreshDay(k);return `<div class="srow" style="margin-top:12px"><span>${k.name}：今天剩 ${Math.ceil(k.left/60)} 分</span><button class="btn" data-r="${id}">重設今天時間</button></div>`}).join('')}
  <div class="srow" style="margin-top:12px"><span>星星與寵物進度</span><button class="btn warn" id="wipe">${confirmReset?'確定要全部清除？':'重設全部進度'}</button></div>
@@ -4666,6 +4846,7 @@ function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  if(l.tree||r.tree){const lt=l.tree||{},rt=r.tree||{},bt=(b.tree||{}),key=x=>x&&x.w+'|'+x.l+'|'+x.s;
   const it=set3(bt.i,lt.i,rt.i,key).map(x=>{const a=(lt.i||[]).find(y=>key(y)===key(x)),c=(rt.i||[]).find(y=>key(y)===key(x));return a&&c?(nz(c.st)>nz(a.st)||(nz(c.st)===nz(a.st)&&dnum(c.d)>dnum(a.d))?c:a):x});
   o.tree={i:it,r:add3(bt.r,lt.r,rt.r)}}
+ if(l.dex||r.dex)o.dex={w:[...new Set([...((l.dex||{}).w||[]),...((r.dex||{}).w||[])])],g:[...new Set([...((l.dex||{}).g||[]),...((r.dex||{}).g||[])])]};
  if(l.jr||r.jr)o.jr=l.jr&&r.jr&&l.jr.d===r.jr.d?{d:l.jr.d,s:l.jr.s,ok:[...new Set([...(l.jr.ok||[]),...(r.jr.ok||[])])],g:l.jr.g||r.jr.g}:(!l.jr?r.jr:!r.jr?l.jr:dnum(r.jr.d)>dnum(l.jr.d)?r.jr:l.jr);
  if(l.date===r.date){const M=(S.minutes||10)*60,bl=b.date===l.date?nz(b.left):M;o.date=l.date;o.left=Math.max(0,Math.min(M,nz(l.left)+nz(r.left)-bl))}
  else{const w=dnum(r.date)>dnum(l.date)?r:l;o.date=w.date;o.left=w.left}
