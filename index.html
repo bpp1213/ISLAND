@@ -428,7 +428,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .coopts.lock .coopt{opacity:.35;filter:grayscale(.6)}.coopt.ok{background:#d9f7df;transform:scale(1.05)}.coopt.no{opacity:.3}
 .coopt .dotc.big{width:1.1em;height:1.1em;display:inline-block;border-radius:50%}.coopt .cosh{width:1.1em;height:1.1em;fill:#ffb703;stroke:#333;stroke-width:3}.cog{font-size:.42em;line-height:1.2;max-width:4.2em;display:block;text-align:center}
 .colock{font-weight:900;font-size:18px;margin:0}
-.costars{font-size:56px;letter-spacing:6px}.coend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.coav{display:flex;gap:16px}.coav .coi{width:90px;height:90px}
+.costars{display:flex;gap:10px}.costars svg{width:72px;height:72px}.coend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.coav{display:flex;gap:16px}.coav .coi{width:90px;height:90px}
 @media (orientation:portrait),(max-width:700px){.cowrap{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}.coopts{flex:none}.cobig{font-size:72px}.coopt{min-height:120px}}
 @media (max-height:520px) and (orientation:landscape){.coA,.coB{padding:8px;gap:4px}.cobig{font-size:48px}.cohd{font-size:15px}.cohd .coi{width:36px;height:36px}.coword{font-size:20px}.cosay{font-size:14px}.coopt{min-height:100px;font-size:64px}.cobtns .act{padding:6px 12px;font-size:15px}}
 .dex .dxtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.dxtabs button{background:#f1f5f9;border-radius:99px;padding:6px 12px;font-weight:800}.dxtabs button.on{background:var(--c);color:#fff}.dxtabs small{opacity:.75}
@@ -1014,6 +1014,57 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .lgi{font-size:24px;width:32px;text-align:center}.lgz{flex:1;min-width:0;font-size:17px;font-weight:900;display:flex;flex-direction:column;line-height:1.15}.lgz small{font-size:12px;font-weight:400;color:#9a8a78}
 .lgr b{display:flex;align-items:center;gap:2px;font-size:18px;white-space:nowrap}.lgr b svg{width:18px}.lgr b.up{color:#2f9e5b}.lgr b.dn{color:#d0453b}
 @media (max-width:700px){.btop{grid-template-columns:1fr}.bw b{font-size:24px}}
+
+/* ===== 美化：兄妹合作、圖鑑、錯題小樹、今日小旅程、爸媽錄音（統一成紙張＋水彩暈染的感覺） ===== */
+#coop{background:radial-gradient(120% 70% at 20% 0%,#dff3ff 0%,transparent 60%),radial-gradient(120% 70% at 85% 10%,#ffe3ef 0%,transparent 55%),linear-gradient(#bfe9f2,#e9f7ef 55%,#fff0c9)}
+.coA,.coB{border:none;position:relative;background-color:var(--paper);box-shadow:0 10px 0 rgba(23,58,94,.10),0 18px 30px rgba(23,58,94,.10),inset 0 0 0 4px rgba(255,255,255,.75)}
+.coA{background-image:radial-gradient(90% 70% at 25% 15%,rgba(127,180,234,.30),transparent 70%),radial-gradient(70% 60% at 85% 90%,rgba(143,220,234,.30),transparent 70%)}
+.coB{background-image:radial-gradient(90% 70% at 75% 15%,rgba(241,155,189,.30),transparent 70%),radial-gradient(70% 60% at 15% 90%,rgba(255,201,60,.22),transparent 70%)}
+.coA::after{content:'';position:absolute;right:-16px;top:46%;border:12px solid transparent;border-left:16px solid var(--paper);filter:drop-shadow(3px 0 0 rgba(23,58,94,.06))}
+@media (orientation:portrait),(max-width:700px){.coA::after{right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%);border:12px solid transparent;border-top:16px solid var(--paper)}}
+.cohd{background:#fff;border-radius:99px;padding:4px 14px 4px 4px;box-shadow:0 3px 0 rgba(23,58,94,.10);font-weight:900}
+.coA .cohd{color:#1f5f99}.coB .cohd{color:#b03a6b}
+.cobig{width:1.55em;height:1.55em;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0%,#fff 55%,#e8f3ff 100%);border-radius:50%;box-shadow:0 8px 0 rgba(31,95,153,.12),inset 0 0 0 5px rgba(127,180,234,.25);animation:coPop .45s ease both}
+.coword{background:#fff;border-radius:16px;padding:4px 16px;box-shadow:0 3px 0 rgba(23,58,94,.08)}
+.coopt{background:linear-gradient(180deg,#fff 0%,#fff9f1 100%);border:3px solid #ffd7e6;box-shadow:0 8px 0 #f2a9c6,0 14px 22px rgba(176,58,107,.12);position:relative;overflow:hidden}
+.coopt::before{content:'';position:absolute;inset:8px;border-radius:18px;border:2px dashed rgba(241,155,189,.35);pointer-events:none}
+.coopts.lock .coopt{opacity:.55;filter:grayscale(.35) blur(.3px)}
+.coopts.lock .coopt::after{content:'🔒';position:absolute;right:10px;top:8px;font-size:22px;filter:none}
+.coopts:not(.lock) .coopt{animation:coWig .5s ease 1}
+.coopt.ok{background:linear-gradient(#f0fff3,#d6f7de);border-color:#8fd6a4;box-shadow:0 8px 0 #6cbf86;animation:coYes .6s ease}
+.coopt.ok::after{content:'✨';position:absolute;right:12px;top:8px;font-size:30px;animation:coPop .5s ease}
+.colock{background:#fff;border-radius:99px;padding:6px 16px;box-shadow:0 3px 0 rgba(176,58,107,.12);color:#b03a6b}
+.coend h2{margin:4px 0;color:var(--deep)}.coend .row2{width:min(640px,100%)}
+.coend::before{content:'🎉 ✨ 🎈 ✨ 🎉';font-size:34px;letter-spacing:8px;animation:coPop .6s ease both}
+.costars{filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.coav .coi{box-shadow:0 0 0 5px #fff,0 8px 0 rgba(23,58,94,.12)}
+@keyframes coPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes coWig{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg)}60%{transform:rotate(2.5deg)}}
+@keyframes coYes{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1.04)}}
+#coop .coopts{align-items:center}#coop .coopt{max-height:340px;height:100%}.cog{font-size:.5em}
+/* 圖鑑：還沒收集＝卡片背面花紋；收集到＝金邊卡片 */
+.card.dex{background:radial-gradient(80% 50% at 15% 0%,#e6f6ff,transparent 70%),radial-gradient(80% 50% at 90% 100%,#fff1d6,transparent 70%),var(--paper)}
+.dex h3{font-size:26px;margin:0}
+.dxtabs button{background:#fff;box-shadow:0 4px 0 rgba(23,58,94,.12);padding:8px 14px;font-size:16px}
+.dxtabs button.on{box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.dxgrid{gap:10px;padding:6px}
+.dxt{aspect-ratio:3/4;justify-content:center;border-radius:16px;color:transparent;background:#7fb4ea;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0 18%,transparent 19%),radial-gradient(circle at 0 0,rgba(255,255,255,.25) 0 10%,transparent 11%),radial-gradient(circle at 100% 100%,rgba(255,255,255,.25) 0 10%,transparent 11%),repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 12px);box-shadow:inset 0 0 0 4px rgba(255,255,255,.8),0 4px 0 rgba(31,95,153,.25)}
+.dxt span{font-size:26px;opacity:.55;filter:grayscale(1) brightness(2)}.dxt b,.dxt small{display:none}
+.dxt.on{background:linear-gradient(180deg,#fff 0%,#fff8e6 100%);color:var(--ink);box-shadow:inset 0 0 0 3px #f5c451,0 5px 0 #e0a92e;animation:coPop .35s ease both}
+.dxt.on span{font-size:36px;opacity:1;filter:none}.dxt.on b{display:block;font-size:13px}.dxt.on small{display:block}
+/* 錯題小樹 */
+.card.tree{background:radial-gradient(90% 60% at 50% 0%,#e3f7da,transparent 70%),var(--paper)}
+.treeart{background:radial-gradient(circle at 50% 55%,#fff 0 45%,transparent 70%)}
+.treeinfo{display:inline-flex;gap:10px;justify-content:center;background:#fff;border-radius:99px;padding:6px 16px;box-shadow:0 3px 0 rgba(47,122,42,.15);align-self:center}
+/* 今日小旅程：票根感＋虛線串起來 */
+.gjr b{background:#fff8e6;box-shadow:0 3px 0 rgba(224,169,46,.35);border-radius:99px}
+.gjr button{position:relative;background:linear-gradient(#fff,#fffaf0);border:2px solid #ffe2a8}
+.gjr button+button::before{content:'';position:absolute;left:20px;top:-9px;height:9px;border-left:3px dotted #e0a92e}
+@media (max-width:700px){.gjr button+button::before{display:none}}
+.gjr button.ok{background:linear-gradient(#f0fff3,#dcf6e2);border-color:#9fdcb0}
+/* 爸媽錄音列 */
+.vbar{background:linear-gradient(#fff,#fff4f1);border:2px solid #ffc9bf;box-shadow:0 4px 0 rgba(232,87,63,.18)}
+.vbar b{background:#ffe7e2;border-radius:99px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -1683,7 +1734,7 @@ function coNext(){if(CO.n>=CO.tot)return coEnd();CO.q=coQ();CO.n++;CO.go=false;C
 function coEnd(){const got=CO.score>=5?3:CO.score>=3?2:1,d=today();S.coop=S.coop&&S.coop.d===d?S.coop:{d,n:0};const pay=S.coop.n<3;S.coop.n++;
  if(pay)for(const id of [CO.a,CO.b]){const k=S.kids[id];k.stars+=got;k.earned+=got;blog(id,'👫','兄妹合作',got,'s')}save();
  $('#coWrap').hidden=true;const e=$('#coEnd');e.hidden=false;
- e.innerHTML=`<div class="coav"><span class="coi">${avatarSVG(CO.a,'smile')}</span><span class="coi">${avatarSVG(CO.b,'smile')}</span></div><h2>合作成功！一起答對 ${CO.score} 題</h2><div class="costars">${'⭐'.repeat(got)}</div><p class="sub">${pay?`${CO.an}和${CO.bn}各拿到 ${got} 顆星星！`:'今天合作的星星已經拿完囉，還是可以一起玩！'}</p>
+ e.innerHTML=`<div class="coav"><span class="coi">${avatarSVG(CO.a,'smile')}</span><span class="coi">${avatarSVG(CO.b,'smile')}</span></div><h2>合作成功！一起答對 ${CO.score} 題</h2><div class="costars">${[0,1,2].map(i=>star(i<got)).join('')}</div><p class="sub">${pay?`${CO.an}和${CO.bn}各拿到 ${got} 顆星星！`:'今天合作的星星已經拿完囉，還是可以一起玩！'}</p>
  <div class="row2"><button class="act" data-cg="${CO.a}">🎁 ${CO.an}送禮物給${CO.bn}</button><button class="act" data-cg="${CO.b}">🎁 ${CO.bn}送禮物給${CO.an}</button></div><div class="row2"><button class="act" id="coAgain">再玩一次</button><button class="act main" id="coHomeB">回首頁</button></div>`;
  ding();T(`合作成功！${pay?`${CO.an}和${CO.bn}各拿到${got}顆星星！`:''}`,`Great teamwork!${pay?` You both got ${got} stars!`:''}`)}
 $('#coBtn').onclick=()=>coStart();
