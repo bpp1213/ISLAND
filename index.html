@@ -1065,6 +1065,21 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 /* 爸媽錄音列 */
 .vbar{background:linear-gradient(#fff,#fff4f1);border:2px solid #ffc9bf;box-shadow:0 4px 0 rgba(232,87,63,.18)}
 .vbar b{background:#ffe7e2;border-radius:99px;padding:3px 10px}
+
+/* 第 21 輪水彩素材 */
+.uii{width:1.5em;height:1.5em;object-fit:contain;vertical-align:middle;flex:none;pointer-events:none}
+.act .uii{width:1.7em;height:1.7em}
+.tree2{position:relative;width:min(240px,56vw);margin:0 auto}.tree2 .tr0{width:100%;display:block}
+.tree2 .apl{position:absolute;width:15%;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 1px rgba(0,0,0,.15));animation:coPop .45s ease both}
+.treeart{background:none}
+.dxt{background:url(art/ui-cardback.webp) center/contain no-repeat;box-shadow:none}.dxt span{display:none}
+.dxt.on{background:linear-gradient(180deg,#fff 0%,#fff8e6 100%);box-shadow:inset 0 0 0 3px #f5c451,0 5px 0 #e0a92e}.dxt.on span{display:block}
+.gjr b{display:flex;align-items:center;justify-content:center;gap:4px}.gjr i{display:flex;align-items:center;justify-content:center;gap:4px}
+@media (max-height:520px) and (orientation:landscape){.gjr b{display:none}}
+.cobtn{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.cobtn .cosib{width:64px;height:64px}
+.coend .coendi{width:150px;height:150px;object-fit:contain}.coend .coav{display:none}.coend::before{content:none}
+.ftitle .uii{width:1.6em;height:1.6em}
+.vbar b{display:inline-flex;align-items:center;gap:4px}
 </style>
 </head>
 <body>
@@ -1143,11 +1158,11 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="stBack" aria-label="返回"></button><h2 style="flex:1;text-align:start;font-size:28px">故事島　Story Island</h2><button class="ib stcfgb" id="stCfg" aria-label="繪本設定">⚙️</button></div>
   <div class="stlist" id="stList"></div>
   <div class="stread" id="stRead" style="display:none"><div class="stbar"><i id="stProg"></i></div><p class="sttitle" id="stTitle"></p><div class="stbeats" id="stBeats"></div><div class="stbody" id="stBody"></div><div class="vbar" id="vBar" hidden></div>
-   <div class="stctl"><button class="act" id="stPrev">◀ 上一頁</button><button class="act" id="stAgain">🔊 再聽一次</button><span class="stopts2" id="stOpts"><button class="act on" id="stAuto">自動翻頁：開</button><button class="act" id="stLang">中文＋英文</button><button class="act" id="stVoice">🎙️ 爸媽錄音</button></span><button class="act main" id="stNext">下一頁 ▶</button></div></div>
+   <div class="stctl"><button class="act" id="stPrev">◀ 上一頁</button><button class="act" id="stAgain">🔊 再聽一次</button><span class="stopts2" id="stOpts"><button class="act on" id="stAuto">自動翻頁：開</button><button class="act" id="stLang">中文＋英文</button><button class="act" id="stVoice"><img class="uii" src="art/ui-mic.webp" alt="" draggable="false">爸媽錄音</button></span><button class="act main" id="stNext">下一頁 ▶</button></div></div>
 </section>
 <input type="file" id="vFile" accept=".json,application/json" hidden>
 <section class="scr" id="coop">
-  <div class="top"><button class="ib" id="coBack" aria-label="回首頁"></button><div class="ftitle">👫 兄妹一起玩</div><div class="dots" id="coDots"></div></div>
+  <div class="top"><button class="ib" id="coBack" aria-label="回首頁"></button><div class="ftitle"><img class="uii" src="art/ui-sibs.webp" alt="" draggable="false"> 兄妹一起玩</div><div class="dots" id="coDots"></div></div>
   <div class="cowrap" id="coWrap"><div class="coA" id="coA"></div><div class="coB" id="coB"></div></div>
   <div class="coend" id="coEnd" hidden></div>
 </section>
@@ -1181,7 +1196,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
   <div class="top"><button class="ib" id="twBack" aria-label="回地球"></button><div class="ftitle" id="twTitle"></div><div class="wallet fwal" id="twWal"></div></div>
   <div class="ttabs"></div>
   <div class="twrap"><div id="townPet"><div class="home-pet"><div class="scene" id="hubScene"></div>
-      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button><button class="act" id="treeBtn">🌳 錯題小樹</button><button class="act" id="dexBtn">📚 圖鑑</button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
+      <div class="acts"><div class="tray" id="tray"></div><button class="act" id="farmBtn">🌱 農場</button><button class="act" id="shopBtn"></button><button class="act" id="pfBtn"></button><button class="act" id="treeBtn"><img class="uii" src="art/ui-tree.webp" alt="" draggable="false">錯題小樹</button><button class="act" id="dexBtn"><img class="uii" src="art/ui-dex.webp" alt="" draggable="false">圖鑑</button></div><div class="wishbar" id="wishBar"></div></div></div><div id="townPF" class="tpf" hidden></div><div id="townShop" class="tshop"><h3 id="shopT"></h3><div class="shop" id="shopList"></div></div></div>
 </section>
 <section class="scr" id="farm">
   <div class="top"><button class="ib" id="fBack" aria-label="回去"></button><div class="ftitle" id="fTitle"></div><div class="wallet fwal" id="fWal"></div></div>
@@ -1237,8 +1252,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 <div class="mod" id="gate"><div class="card"><h3>家長確認</h3><p class="hint">請回答下面的題目</p><div class="disp" id="gateQ"></div><div class="disp" id="gateA"></div><div class="pad" id="pad"></div><button class="btn" data-close>取消</button></div></div>
 <div class="mod" id="set"><div class="card"><h3>家長設定</h3><div id="setBody"></div><button class="btn" data-close>完成</button></div></div>
 <div class="mod" id="book"><div class="card"><h3>📒 我的畫冊</h3><p class="bkn" id="bookN"></p><div class="bklist" id="bookList"></div><button class="btn" data-close>關閉</button></div></div>
-<div class="mod" id="dexMod"><div class="card dex"><h3>📚 我的圖鑑</h3><div class="dxtabs" id="dxTabs"></div><p class="hint" id="dxSum"></p><div class="dxgrid" id="dxGrid"></div><button class="btn" data-close>關閉</button></div></div>
-<div class="mod" id="treeMod"><div class="card tree"><h3>🌳 錯題小樹</h3><div class="treeart" id="treeArt"></div><p class="treeinfo" id="treeInfo"></p><p class="hint" id="treeTxt"></p><div class="artbtns"><button class="btn main" id="treeGo"></button><button class="btn" data-close>關閉</button></div></div></div>
+<div class="mod" id="dexMod"><div class="card dex"><h3><img class="uii" src="art/ui-dex.webp" alt="" draggable="false"> 我的圖鑑</h3><div class="dxtabs" id="dxTabs"></div><p class="hint" id="dxSum"></p><div class="dxgrid" id="dxGrid"></div><button class="btn" data-close>關閉</button></div></div>
+<div class="mod" id="treeMod"><div class="card tree"><h3><img class="uii" src="art/ui-tree.webp" alt="" draggable="false"> 錯題小樹</h3><div class="treeart" id="treeArt"></div><p class="treeinfo" id="treeInfo"></p><p class="hint" id="treeTxt"></p><div class="artbtns"><button class="btn main" id="treeGo"></button><button class="btn" data-close>關閉</button></div></div></div>
 <div class="mod" id="artAsk"><div class="card"><h3 id="artQ"></h3><div class="artcmp" id="artCmp"></div><div class="artbtns"><button class="btn" id="artOw"></button><button class="btn" id="artNew">➕ 存成新的一張</button><button class="btn" data-close>取消</button></div></div></div>
 <div class="mod" id="mixer"><div class="card"><h3>混色實驗室</h3><div class="mixpots" id="mixPots"></div><div class="mixres" id="mixRes"></div><button class="btn" data-close>關閉</button></div></div>
 <div class="mod" id="pass"><div class="card"><h3 id="passT"></h3><div class="ptabs" id="passTabs"></div><div class="ppage" id="passPage"></div><button class="btn" data-close>關閉</button></div></div>
@@ -1718,7 +1733,7 @@ const COC={red:'紅色',blue:'藍色',yellow:'黃色',green:'綠色',pink:'粉�
 const COS=[['circle','圓形','<circle cx="50" cy="50" r="40"/>'],['triangle','三角形','<path d="M50 10L92 88H8Z"/>'],['square','正方形','<rect x="12" y="12" width="76" height="76"/>'],['star','星星形','<path d="M50 6l12 30 32 2-25 20 9 32-28-18-28 18 9-32L6 38l32-2Z"/>']];
 const CO={};
 const coPair=()=>{const ids=KIDS(),a=ids.find(i=>!PRE(i)),b=ids.find(i=>PRE(i));return a&&b?[a,b]:null};
-function coHome(){const b=$('#coBtn');if(!b)return;const pr=coPair();b.hidden=!pr;if(pr)b.innerHTML=`👫 ${S.kids[pr[0]].name}＋${S.kids[pr[1]].name} 一起玩 <small>${S.kids[pr[0]].name}說題目、${S.kids[pr[1]].name}來點（不算遊戲時間）</small>`}
+function coHome(){const b=$('#coBtn');if(!b)return;const pr=coPair();b.hidden=!pr;if(pr)b.innerHTML=`<img class="cosib" src="art/ui-sibs.webp" alt="" draggable="false"> ${S.kids[pr[0]].name}＋${S.kids[pr[1]].name} 一起玩 <small>${S.kids[pr[0]].name}說題目、${S.kids[pr[1]].name}來點（不算遊戲時間）</small>`}
 function coQ(){const ty=pick(['thing','thing','color','count','shape','size']),two=(arr,f)=>{const a=shuffle(arr).slice(0,2);return a};
  if(ty==='thing'){const [a,b]=two(COW);return{zh:`請${CO.bn}找出「${a[1]}」`,en:`Find the ${a[2]}`,big:a[0],word:`${a[1]}　${a[2]}`,opts:shuffle([a,b]).map(x=>({html:`<span class="coe">${x[0]}</span>`,val:x[2]})),ans:a[2]}}
  if(ty==='color'){const [a,b]=two(COL);return{zh:`請${CO.bn}找出「${COC[a[0]]}」`,en:`Find ${a[0]}`,big:`<span class="dotc" style="background:${a[1]}"></span>`,word:`${COC[a[0]]}　${a[0]}`,opts:shuffle([a,b]).map(x=>({html:`<span class="dotc big" style="background:${x[1]}"></span>`,val:x[0]})),ans:a[0]}}
@@ -1734,7 +1749,7 @@ function coNext(){if(CO.n>=CO.tot)return coEnd();CO.q=coQ();CO.n++;CO.go=false;C
 function coEnd(){const got=CO.score>=5?3:CO.score>=3?2:1,d=today();S.coop=S.coop&&S.coop.d===d?S.coop:{d,n:0};const pay=S.coop.n<3;S.coop.n++;
  if(pay)for(const id of [CO.a,CO.b]){const k=S.kids[id];k.stars+=got;k.earned+=got;blog(id,'👫','兄妹合作',got,'s')}save();
  $('#coWrap').hidden=true;const e=$('#coEnd');e.hidden=false;
- e.innerHTML=`<div class="coav"><span class="coi">${avatarSVG(CO.a,'smile')}</span><span class="coi">${avatarSVG(CO.b,'smile')}</span></div><h2>合作成功！一起答對 ${CO.score} 題</h2><div class="costars">${[0,1,2].map(i=>star(i<got)).join('')}</div><p class="sub">${pay?`${CO.an}和${CO.bn}各拿到 ${got} 顆星星！`:'今天合作的星星已經拿完囉，還是可以一起玩！'}</p>
+ e.innerHTML=`<img class="coendi" src="art/ui-sibs.webp" alt="" draggable="false"><div class="coav"><span class="coi">${avatarSVG(CO.a,'smile')}</span><span class="coi">${avatarSVG(CO.b,'smile')}</span></div><h2>合作成功！一起答對 ${CO.score} 題</h2><div class="costars">${[0,1,2].map(i=>star(i<got)).join('')}</div><p class="sub">${pay?`${CO.an}和${CO.bn}各拿到 ${got} 顆星星！`:'今天合作的星星已經拿完囉，還是可以一起玩！'}</p>
  <div class="row2"><button class="act" data-cg="${CO.a}">🎁 ${CO.an}送禮物給${CO.bn}</button><button class="act" data-cg="${CO.b}">🎁 ${CO.bn}送禮物給${CO.an}</button></div><div class="row2"><button class="act" id="coAgain">再玩一次</button><button class="act main" id="coHomeB">回首頁</button></div>`;
  ding();T(`合作成功！${pay?`${CO.an}和${CO.bn}各拿到${got}顆星星！`:''}`,`Great teamwork!${pay?` You both got ${got} stars!`:''}`)}
 $('#coBtn').onclick=()=>coStart();
@@ -3058,7 +3073,7 @@ function vItems(p,box,items){if(!p||ST.bed&&!Object.keys(VA.map).length)return i
  for(const it of items){const zh=it[1]==='zh-TW',u=VA.map[vKey(p,it[1])];if(!u){out.push(it);continue}
   if(zh?zd:ed)continue;zh?zd=1:ed=1;out.push([it[0],it[1],box.querySelector(zh?'.sttext .zh':'.sttext .en'),u])}return out}
 function vBar(){const p=ST.pages&&ST.pages[ST.p],b=$('#vBar');if(!b)return;b.hidden=!VA.on||!p||!!p.ch;if(b.hidden)return;const m=stMode(),L=[];if(m!=='en')L.push(['zh-TW','中文']);if(m!=='zh')L.push(['en-US','英文']);
- b.innerHTML=`<b>🎙️ 爸媽錄音</b>`+L.map(([l,n])=>{const has=!!VA.map[vKey(p,l)],live=VA.rec&&VA.rec.l===l;return `<span class="vrow"><button class="vrec${live?' live':''}" data-vr="${l}">${live?'⏹ 停止':`🔴 錄${n}`}</button>${has?`<button data-vp="${l}">▶ 聽</button><button data-vd="${l}">🗑</button>`:'<small>還沒錄</small>'}</span>`}).join('')+`<button data-vx="1">完成</button>`}
+ b.innerHTML=`<b><img class="uii" src="art/ui-mic.webp" alt="" draggable="false"> 爸媽錄音</b>`+L.map(([l,n])=>{const has=!!VA.map[vKey(p,l)],live=VA.rec&&VA.rec.l===l;return `<span class="vrow"><button class="vrec${live?' live':''}" data-vr="${l}">${live?'⏹ 停止':`🔴 錄${n}`}</button>${has?`<button data-vp="${l}">▶ 聽</button><button data-vd="${l}">🗑</button>`:'<small>還沒錄</small>'}</span>`}).join('')+`<button data-vx="1">完成</button>`}
 async function vRec(l){const p=ST.pages[ST.p];if(VA.rec){const r=VA.rec;VA.rec=null;try{r.m.stop()}catch(e){}return}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});try{synth&&synth.cancel()}catch(e){}vStop();const ch=[],m=new MediaRecorder(st),key=vKey(p,l);
   VA.rec={m,l};m.ondataavailable=e=>e.data&&e.data.size&&ch.push(e.data);
@@ -3282,6 +3297,8 @@ function tlEnd(){const k=K(),n=R.score,red=(R.res||[]).filter(x=>x==='red').leng
  $('#resT').textContent=n?`複習答對 ${n} 題，拿到 ${n} 顆星星！`:'複習完成！';
  $('#resS').textContent=red?`有 ${red} 顆青蘋果變成紅蘋果了！`:n?'青蘋果快要變紅了，過幾天再來複習一次！':'沒關係，明天再來試一次！';
  $('#resX').innerHTML='';show('result');ding();T($('#resT').textContent+$('#resS').textContent,n?`You got ${n} right!`:'Review done!');jrNote(jrDone('tree'))}
+function treeArt(g,r){const P=[[34,22],[52,15],[68,24],[26,36],[44,32],[60,36],[76,40],[34,48],[52,46],[68,52],[20,50],[82,30],[44,58],[60,60]];
+ return `<div class="tree2">${'<img class="tr0" src="art/ui-tree.webp" alt="" draggable="false">'}${P.map((p,i)=>i<r+g?`<img class="apl" src="art/ui-${i<r?'apr':'apg'}.webp" alt="" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.05}s">`:'').join('')}</div>`}
 function treeSVG(g,r){const P=[[60,52],[96,40],[132,50],[46,84],[82,74],[118,72],[152,86],[64,110],[100,104],[136,112],[84,136],[118,134],[40,120],[160,118]];
  const a=P.map((p,i)=>i<r?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#e8473f" stroke="#a52a22" stroke-width="2"/><path d="M${p[0]} ${p[1]-9}q3 -6 7 -5" stroke="#3f7d2b" stroke-width="2" fill="none"/>`:i<r+g?`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#9bd65a" stroke="#5c9a2b" stroke-width="2"/><path d="M${p[0]} ${p[1]-9}q3 -6 7 -5" stroke="#3f7d2b" stroke-width="2" fill="none"/>`:'').join('');
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="188" rx="70" ry="9" fill="#c9e6a8"/><path d="M88 190L92 128Q100 120 108 128L112 190Z" fill="#9a6b42" stroke="#6b4527" stroke-width="3"/><circle cx="100" cy="88" r="74" fill="#5fb85a" stroke="#3d8a3a" stroke-width="4"/><circle cx="66" cy="70" r="30" fill="#6cc566"/><circle cx="136" cy="96" r="28" fill="#6cc566"/>${a}</svg>`}
@@ -3293,13 +3310,13 @@ function dexOpen(t){DX.tab=t||DX.tab;const k=K(),d=k.dex||{},w=d.w||[],g=d.g||[]
  $('#dxTabs').innerHTML=tabs.map(([id,n,a,b])=>`<button class="${DX.tab===id?'on':''}" data-dx="${id}">${n} <small>${a}/${b}</small></button>`).join('');
  const tile=(on,ic,nm,sub)=>`<div class="dxt${on?' on':''}"><span>${on?ic:'❔'}</span><b>${on?nm:'？'}</b>${on&&sub?`<small>${sub}</small>`:''}</div>`;
  const T0=DX.tab;$('#dxGrid').innerHTML=T0==='ani'?ani.map(x=>tile(w.includes(x.w),x.e,x.w)).join(''):T0==='word'?wd.map(x=>tile(w.includes(x.w),x.e,x.w)).join(''):T0==='geo'?GEO.map(x=>tile(g.includes(x.id),x.f,x.zh,x.en)).join(''):all.map(s=>tile(!!read[s.id],s.fab?`<img src="art/st-${s.id}-${s.cv||0}.webp" alt="" loading="lazy">`:(s.cover&&s.cover[0]!=='#'?s.cover:'📖'),tn(s.zh))).join('');
- const tb=tabs.find(x=>x[0]===T0);$('#dxSum').textContent=`收集了 ${tb[2]} / ${tb[3]}　答對題目、讀完故事，就會收進圖鑑！`;
+ const tb=tabs.find(x=>x[0]===T0);$('#dxSum').innerHTML=`<img class="uii" src="art/ui-medal.webp" alt="" draggable="false"> 收集了 <b>${tb[2]} / ${tb[3]}</b>　答對題目、讀完故事，就會收進圖鑑！`;
  if(!$('#dexMod').classList.contains('on')){openMod('dexMod');T(`圖鑑裡已經收集了 ${w.length+g.length} 個寶物！`,`You have collected ${w.length+g.length} things!`)}}
 $('#dxTabs').onclick=e=>{const b=e.target.closest('[data-dx]');if(b){tone(600,.05);dexOpen(b.dataset.dx)}};
 $('#dexBtn').onclick=()=>dexOpen();
 function tlOpen(){const k=K(),t=TL(k),due=tlDue(k).length,g=t.i.length,r=+t.r||0;
- $('#treeArt').innerHTML=treeSVG(Math.min(g,14),Math.min(r,14-Math.min(g,14)));
- $('#treeInfo').innerHTML=`🍏 青蘋果 <b>${g}</b> 顆　🍎 紅蘋果 <b>${r}</b> 顆`;
+ $('#treeArt').innerHTML=treeArt(Math.min(g,14),Math.min(r,14-Math.min(g,14)));
+ $('#treeInfo').innerHTML=`<img class="uii" src="art/ui-apg.webp" alt="" draggable="false"> 青蘋果 <b>${g}</b> 顆　<img class="uii" src="art/ui-apr.webp" alt="" draggable="false"> 紅蘋果 <b>${r}</b> 顆${r?'　<img class="uii" src="art/ui-basket.webp" alt="" draggable="false">':''}`;
  $('#treeTxt').textContent=!g&&!r?'答錯的題目會長成青蘋果，過幾天回來答對，就會慢慢變成紅蘋果！':due?`有 ${Math.min(due,3)} 顆青蘋果可以複習了！`:g?'青蘋果還在長大，過幾天再來看看！':'全部都是紅蘋果，好厲害！';
  const b=$('#treeGo');b.hidden=!due;b.textContent=`🍎 開始複習（${Math.min(due,3)} 題）`;openMod('treeMod');
  T($('#treeTxt').textContent,due?'Some green apples are ready. Let us review!':'Wrong answers grow into green apples. Answer them later to make them red!')}
@@ -3315,10 +3332,10 @@ const JRI={en:'🔤',len:'🔤',zy:'ㄅ',lzy:'ㄅ',cn:'📝',amath:'🔢',math:'
 const JRN=key=>key==='tree'?['🍎','錯題小樹']:key==='story'?['📖','聽故事']:(w=>[JRI[key]||'🏝️',w?w.n:key])(WL(cur).find(w=>w.k===key));
 function jrDone(key){if(!cur)return null;const k=K(),j=jrToday(k);if(!j.s.includes(key)||j.ok.includes(key))return null;j.ok.push(key);
  let gift=0;if(j.ok.length>=j.s.length&&!j.g){j.g=1;gift=3;k.stars+=3;k.earned+=3;blog(cur,'🗺️','今日小旅程',3,'s')}save();return{n:j.ok.length,t:j.s.length,gift}}
-function jrNote(o){if(!o)return;$('#resX').insertAdjacentHTML('beforeend',`<div class="jrnote${o.gift?' done':''}">🗺️ 今日小旅程 ${o.n}/${o.t}${o.gift?'　🎉 全部完成！再送你 3 顆星星！':''}</div>`);
+function jrNote(o){if(!o)return;$('#resX').insertAdjacentHTML('beforeend',`<div class="jrnote${o.gift?' done':''}"><img class="uii" src="art/ui-map.webp" alt="" draggable="false"> 今日小旅程 ${o.n}/${o.t}${o.gift?'　🎉 全部完成！再送你 3 顆星星！':''}</div>`);
  if(o.gift)setTimeout(()=>{ding();T('今日小旅程全部完成！再送你三顆星星！','You finished today\'s trip! Three more stars!')},2200)}
 function jrChip(){const el=$('#gJr');if(!el||!cur||!K())return;const j=jrToday();
- el.innerHTML=`<b>🗺️ 今日小旅程</b>`+j.s.map(key=>{const [ic,nm]=JRN(key),ok=j.ok.includes(key);return `<button class="${ok?'ok':''}" data-j="${key}"><span>${ic}</span>${nm}${ok?' ✓':''}</button>`}).join('')+(j.g?'<i>🎉 完成</i>':'')}
+ el.innerHTML=`<b><img class="uii" src="art/ui-map.webp" alt="" draggable="false"> 今日小旅程</b>`+j.s.map(key=>{const [ic,nm]=JRN(key),ok=j.ok.includes(key);return `<button class="${ok?'ok':''}" data-j="${key}"><span>${ic}</span>${nm}${ok?' ✓':''}</button>`}).join('')+(j.g?'<i><img class="uii" src="art/ui-chest.webp" alt="" draggable="false"> 完成</i>':'')}
 $('#gJr').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const key=b.dataset.j;tone(600,.06);
  if(key==='tree'){openTown('globe');setTimeout(tlOpen,250);return}
  if(key==='story'){const i=WL(cur).findIndex(w=>w.k==='fun');if(i>=0)wi[cur]=i;openStory();return}
