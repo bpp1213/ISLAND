@@ -1080,6 +1080,26 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .coend .coendi{width:150px;height:150px;object-fit:contain}.coend .coav{display:none}.coend::before{content:none}
 .ftitle .uii{width:1.6em;height:1.6em}
 .vbar b{display:inline-flex;align-items:center;gap:4px}
+
+/* 第 3 批：心情島、自然島、生活島 */
+.pc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+.pce{font-size:clamp(56px,8.5vw,90px);line-height:1}
+.pcl{font-size:clamp(17px,2.3vw,25px);font-weight:800;color:var(--ink);line-height:1.2;text-align:center;max-width:9em}
+.opts.pcards .opt{min-height:170px}
+.scn{font-size:clamp(84px,14vw,140px);line-height:1;letter-spacing:.06em}
+.seq{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:clamp(50px,8vw,86px);line-height:1}
+.seq i{font-style:normal;font-size:.42em;opacity:.45}
+.seq u{text-decoration:none;display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:4px dashed #ffb703;border-radius:18px;color:#e0a100;font-size:.8em;font-weight:900;background:#fff8e1}
+.tlite{height:clamp(130px,22vh,190px);width:auto;filter:drop-shadow(0 8px 0 rgba(0,0,0,.12))}
+.phn{display:flex;flex-direction:column;align-items:center;font-size:clamp(44px,6vw,60px)}.phn b{font-size:clamp(52px,8vw,84px);letter-spacing:.04em;color:#e85d4a}
+.qtier.xw{background:#fff1d6;color:#9a5b00}
+.fwx{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;justify-content:center;width:max-content;max-width:90%;background:#fff;border-radius:99px;padding:4px 16px;font-size:16px;font-weight:700;color:var(--ink);box-shadow:0 3px 0 rgba(23,58,94,.1)}
+.fwx span{font-size:22px}.fwx[data-wx="rain"]{background:#e4f4ff}
+@media (max-width:700px) and (orientation:portrait){
+ .glist{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 16px)/3);overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 93%,transparent);mask:linear-gradient(90deg,#000 93%,transparent);padding-bottom:4px}
+ .glist::-webkit-scrollbar{display:none}
+ .fwx{font-size:13px;padding:3px 10px}.fwx span{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -1292,6 +1312,9 @@ const WORLDS={
   {k:'amath',n:'數學島',e:'Math Island',lv:[{id:'a1',n:'認識數字',t:'anum'},{id:'a2',n:'前後數字',t:'aseq'},{id:'a3',n:'比大小',t:'acmp'},{id:'a4',n:'十位個位',t:'aplace'},{id:'a5',n:'10以內加法',t:'add10'},{id:'a6',n:'10以內減法',t:'sub10'},{id:'a7',n:'湊十',t:'make10'},{id:'a8',n:'20以內加減',t:'as20'},{id:'a9',n:'二位數加減',t:'a2nc'},{id:'a10',n:'進位退位',t:'a2c'},{id:'a11',n:'看時鐘',t:'aclock'},{id:'a12',n:'認識錢幣',t:'acoin'},{id:'a13',n:'量長度',t:'alen'},{id:'a14',n:'應用題',t:'aword'},{id:'a15',n:'數學大挑戰',t:'amix'}]},
   {k:'geo',n:'地理島',e:'World Island',lv:[{id:'g1',n:'國旗與國名',t:'gname'},{id:'g2',n:'英文國名',t:'gnameEn'},{id:'g3',n:'聽音找國旗',t:'gflag',o:4},{id:'g4',n:'地標在哪國',t:'glm2c'},{id:'g5',n:'地標名字',t:'glmname'},{id:'g6',n:'在哪一洲',t:'gcont'},{id:'g7',n:'打招呼',t:'ghi'},{id:'g8',n:'拼國名',t:'gspell'},{id:'g9',n:'國旗記憶',t:'gmem'},{id:'g10',n:'超級挑戰',t:'gmix'}]},
   {k:'write',n:'寫字島',e:'Writing Island',lv:[{id:'w1',n:'大寫 A–M',t:'write',set:'AM'},{id:'w2',n:'大寫 N–Z',t:'write',set:'NZ'},{id:'w3',n:'小寫 a–m',t:'write',set:'am'},{id:'w4',n:'小寫 n–z',t:'write',set:'nz'},{id:'w5',n:'國字 一',t:'write',set:'c1'},{id:'w6',n:'國字 二',t:'write',set:'c2'},{id:'w7',n:'國字 三',t:'write',set:'c3'},{id:'w8',n:'日文 あ〜こ',t:'write',set:'j1'},{id:'w9',n:'日文 さ〜と',t:'write',set:'j2'},{id:'w10',n:'日文 な〜の',t:'write',set:'j3'}]},
+  {k:'feel',n:'心情島',e:'Feelings Island',lv:[{id:'fe1',n:'看表情',t:'fface'},{id:'fe2',n:'聽心情找臉',t:'fhear'},{id:'fe3',n:'發生什麼事',t:'fsit'},{id:'fe4',n:'什麼事會這樣',t:'fwhy'},{id:'fe5',n:'心情變好的方法',t:'fhelp'},{id:'fe6',n:'心情大挑戰',t:'fmix'}]},
+  {k:'nat',n:'自然島',e:'Nature Island',lv:[{id:'na1',n:'天氣',t:'nwx'},{id:'na2',n:'認天氣',t:'nwxr'},{id:'na3',n:'天氣帶什麼',t:'nwear'},{id:'na4',n:'四季',t:'nseason'},{id:'na5',n:'長大的順序',t:'ngrow'},{id:'na6',n:'需要什麼',t:'nneed'},{id:'na7',n:'動物的家',t:'nhome'},{id:'na8',n:'自然大挑戰',t:'nmix'}]},
+  {k:'life',n:'生活島',e:'Life Island',lv:[{id:'li1',n:'紅綠燈',t:'sroad'},{id:'li2',n:'交通安全',t:'srule'},{id:'li3',n:'地震和火災',t:'squake'},{id:'li4',n:'打電話求救',t:'scall'},{id:'li5',n:'危險不能碰',t:'sdang'},{id:'li6',n:'一天的順序',t:'srout'},{id:'li7',n:'再過多久',t:'sclk'},{id:'li8',n:'好習慣',t:'sgood'},{id:'li9',n:'生活大挑戰',t:'smix'}]},
   {k:'fun',n:'遊樂園',e:'Playground'},
   {k:'pop',n:'點點樂',e:'Tap tap game'}],
  lulu:[{k:'math',n:'數字花園',e:'Number Garden',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'},{id:'m6',n:'形狀',t:'shape',o:3},{id:'m7',n:'大和小',t:'size'},{id:'m8',n:'找規律',t:'pattern'},{id:'m9',n:'一樣的',t:'same'},{id:'m10',n:'加起來',t:'add'},{id:'m11',n:'數到 20',t:'count20'},{id:'m12',n:'找數字 20',t:'find20'},{id:'m13',n:'上和下',t:'pos'},{id:'m14',n:'左和右',t:'pos2'},{id:'m15',n:'哪個不一樣',t:'sort'},{id:'m16',n:'10以內加法',t:'addp'},{id:'m17',n:'還剩幾個',t:'subp'},{id:'m18',n:'數字排隊',t:'order',max:5},{id:'m19',n:'白天晚上',t:'daynight'},{id:'m20',n:'大挑戰',t:'mmix2'}]},
@@ -1299,6 +1322,9 @@ const WORLDS={
   {k:'lzy',n:'注音小島',e:'Zhuyin Island',lv:[{id:'lz1',n:'一樣的注音',t:'lzsame',o:2},{id:'lz2',n:'ㄅㄆㄇㄈ',t:'lzini',g:'ㄅㄆㄇㄈ',o:2},{id:'lz3',n:'ㄉㄊㄋㄌ',t:'lzini',g:'ㄉㄊㄋㄌ',o:2},{id:'lz4',n:'更多注音',t:'lzini',o:2},{id:'lz5',n:'大挑戰',t:'lzmix'}]},
   {k:'geo',n:'地理島',e:'World Island',lv:[{id:'lg1',n:'一樣的國旗',t:'gsame',pool:'L',o:2},{id:'lg2',n:'聽音找國旗',t:'gflag',pool:'L',o:2},{id:'lg3',n:'地標配國旗',t:'glm2c',pool:'L',o:2},{id:'lg4',n:'找地標',t:'gc2lm',pool:'L',o:2},{id:'lg5',n:'大挑戰',t:'gmixL',pool:'L',o:2}]},
   {k:'write',n:'畫畫島',e:'Drawing Island',lv:[{id:'lw1',n:'直直線',t:'write',set:'pl'},{id:'lw2',n:'斜斜線',t:'write',set:'pd'},{id:'lw3',n:'圓圓彎彎',t:'write',set:'po'},{id:'lw4',n:'波浪小山',t:'write',set:'pw'},{id:'lw5',n:'數字 1–5',t:'write',set:'n1'},{id:'lw6',n:'數字 6–10',t:'write',set:'n2'}]},
+  {k:'feel',n:'心情島',e:'Feelings Island',lv:[{id:'lfe1',n:'一樣的表情',t:'fsame',o:2},{id:'lfe2',n:'找找臉',t:'fhear',o:2},{id:'lfe3',n:'發生什麼事',t:'fsit',o:2},{id:'lfe4',n:'大挑戰',t:'fmixL',o:2}]},
+  {k:'nat',n:'自然島',e:'Nature Island',lv:[{id:'lna1',n:'天氣',t:'nwx',o:2},{id:'lna2',n:'要帶什麼',t:'nwear',o:2},{id:'lna3',n:'動物的家',t:'nhome',o:2},{id:'lna4',n:'長大了',t:'ngrow',o:2},{id:'lna5',n:'大挑戰',t:'nmixL',o:2}]},
+  {k:'life',n:'生活島',e:'Life Island',lv:[{id:'lli1',n:'紅燈綠燈',t:'sroad',o:2},{id:'lli2',n:'不能碰',t:'sdang',o:2},{id:'lli3',n:'好習慣',t:'sgood',o:2},{id:'lli4',n:'大挑戰',t:'smixL',o:2}]},
   {k:'fun',n:'遊樂園',e:'Playground'},
   {k:'pop',n:'點點樂',e:'Tap tap game'}]
 };
@@ -1861,7 +1887,7 @@ $('#shopList').onclick=e=>{const k=K(),its=ITEMS[grp(k.pet)],s=e.target.closest(
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function newWord(f){const pool=f?WORDS.filter(f):WORDS;let w,g=0;do{w=pick(pool)}while(R.used.has(w.w)&&g++<40);R.used.add(w.w);return w}
+function newWord(f){const pool=f?WORDS.filter(f):WORDS;let w,g=0;if(R.xwf&&!R.xwd){R.xwd=1;w=pool.find(x=>x.w===R.xwf);if(w&&!R.used.has(w.w)){R.xw=w.w;R.used.add(w.w);return w}}do{w=pick(pool)}while(R.used.has(w.w)&&g++<40);R.used.add(w.w);return w}
 function newZ(f){const pool=f?ZW.filter(f):ZW;let w,g=0;do{w=pick(pool)}while(R.used.has(w.c)&&g++<40);R.used.add(w.c);return w}
 function simSym(s,n){const g=ZG.find(g=>g.includes(s))||'';return [...shuffle([...g].filter(c=>c!==s)),...shuffle([...ZALL].filter(c=>c!==s&&!g.includes(c)))].slice(0,n)}
 const NUMW=['','one','two','three','four','five'];
@@ -2111,10 +2137,95 @@ function makeQ3(t,lv){
  return null;
 }
 /* adaptive difficulty for LuLu */
+/* ---------- 第 3 批：心情島、自然島、生活島（題目都用圖卡＋語音，不靠讀句子） ---------- */
+const FEEL=[['😄','開心','happy'],['😢','難過','sad'],['😠','生氣','angry'],['😨','害怕','scared'],['😲','驚訝','surprised'],['😴','想睡覺','sleepy'],['😳','害羞','shy']];
+const FEELM=Object.fromEntries(FEEL.map(f=>[f[2],f]));
+const FNEAR={happy:['surprised'],sad:['angry','scared','shy'],angry:['sad'],scared:['surprised','sad','shy'],surprised:['scared','happy'],sleepy:[],shy:['scared','sad']};
+const FSIT=[['🎂🎁','今天是我的生日，收到禮物了','It is my birthday and I got a present','happy'],['🐶💕','小狗跑過來跟我玩','A puppy runs over to play with me','happy'],['👟✨','我自己把鞋子穿好了','I put on my shoes all by myself','happy'],['🎡🎠','爸爸媽媽帶我去遊樂園','Mom and Dad take me to the amusement park','happy'],
+ ['🍦💥','冰淇淋掉到地上了','My ice cream fell on the ground','sad'],['🎈💨','我的氣球飛走了','My balloon flew away','sad'],['🧸💔','最喜歡的玩偶破掉了','My favorite teddy got torn','sad'],
+ ['🧱💥','我堆好的積木被推倒了','Someone knocked down my blocks','angry'],['🧸✋','我的玩具被搶走了','Someone grabbed my toy','angry'],['🖍️📄','我的畫被亂畫了','Someone scribbled on my drawing','angry'],
+ ['⛈️🌙','晚上打雷好大聲','The thunder is so loud at night','scared'],['🕷️','突然看到一隻大蜘蛛','A big spider suddenly appears','scared'],['🌑🚪','房間黑漆漆的','My room is very dark','scared'],
+ ['🎉🎈','打開門，大家喊「驚喜！」','I open the door and everyone shouts surprise','surprised'],['🌈','下完雨出現好大的彩虹','A big rainbow appears after the rain','surprised'],['🎩🐰','魔術師變出一隻兔子','The magician pulls out a rabbit','surprised'],
+ ['🌙🛏️','好晚了，眼睛快張不開了','It is late and my eyes are closing','sleepy'],['🚗💤','坐車坐了好久好久','A very long car ride','sleepy'],
+ ['🎤👀','要上台表演，大家都在看我','Everyone is watching me on the stage','shy'],['👋🧑‍🏫','第一次跟新老師說話','Talking to a new teacher for the first time','shy']];
+const FGOOD=[['🌬️','深呼吸','take a deep breath'],['🤗','找大人抱一抱','get a hug'],['🗣️','說出來','tell someone'],['💧','喝口水','drink some water'],['🖐️','慢慢數到五','count to five'],['🧸','抱抱玩偶','hug a teddy']];
+const FBAD=[['👊','打人','hit someone'],['💥','丟東西','throw things'],['🦷','咬人','bite someone'],['🧸💢','摔玩具','smash toys']];
+const WXS=[['☀️','晴天','sunny'],['🌧️','下雨','rainy'],['☁️','陰天','cloudy'],['❄️','下雪','snowy'],['🌬️','颳大風','windy'],['⛈️','打雷','stormy']];
+const NWEAR=[['🌧️','下雨天','a rainy day',['☂️','雨傘','umbrella']],['🌧️','下雨天','a rainy day',['🥾','雨鞋','rain boots']],['☀️','大太陽','a sunny day',['🧢','帽子','hat']],['☀️','大太陽','a sunny day',['🕶️','太陽眼鏡','sunglasses']],['❄️','好冷的天','a cold day',['🧤','手套','gloves']],['❄️','好冷的天','a cold day',['🧣','圍巾','scarf']],['🌬️','颳風天','a windy day',['🪁','風箏','kite']]];
+const SEAS=[['🌸','春天','spring',[['🌷','花開了'],['🦋','蝴蝶飛來飛去'],['🌱','小草發芽']]],['☀️','夏天','summer',[['🏖️','去海邊玩水'],['🍉','吃西瓜'],['🦟','蚊子變多了']]],['🍁','秋天','autumn',[['🍂','葉子變黃掉下來'],['🥮','中秋節吃月餅'],['🌾','稻子收成']]],['❄️','冬天','winter',[['🧣','圍上圍巾'],['🍲','吃熱熱的火鍋'],['🧧','過年拿紅包']]]];
+const CYC=[[['🌰','🌱','🌿','🌻'],'種子發芽，長大，開出花','A seed sprouts, grows, and blooms'],[['🥚','🐣','🐥','🐔'],'蛋孵出小雞，小雞長成大雞','An egg hatches into a chick and grows into a hen'],[['🌱','🌳','🌸','🍎'],'小樹長大，開花，結出蘋果','A little tree grows, flowers, and makes apples'],[['👶','🧒','🧑','👵'],'寶寶慢慢長大，變成大人，再變成老奶奶','A baby grows up, becomes a grown-up, then a grandma']];
+const NNEED={p:['🌱','植物長大需要什麼？','What does a plant need to grow?',[['💧','水'],['☀️','陽光'],['🟫','泥土']]],a:['🐶','小狗每天需要什麼？','What does a puppy need every day?',[['🍖','食物'],['💧','水'],['🏠','溫暖的家']]]};
+const NNO=[['🍭','糖果'],['📺','電視'],['📱','手機'],['👟','球鞋'],['🎮','電動']];
+const NPLACE={sea:['🌊','海裡','the sea'],ice:['🧊','冰天雪地','the ice'],desert:['🏜️','沙漠','the desert'],tree:['🌳','樹上','the trees'],farm:['🏡','農場','the farm'],forest:['🌲','森林','the forest']};
+const NHOME=[['🐟','魚','fish','sea'],['🐙','章魚','octopus','sea'],['🐧','企鵝','penguin','ice'],['🐻‍❄️','北極熊','polar bear','ice'],['🐫','駱駝','camel','desert'],['🐦','小鳥','bird','tree'],['🐒','猴子','monkey','tree'],['🐄','乳牛','cow','farm'],['🐑','綿羊','sheep','farm'],['🐻','熊','bear','forest'],['🦊','狐狸','fox','forest']];
+const SROAD=[['r','紅燈','red light','stop'],['y','黃燈','yellow light','stop'],['g','綠燈','green light','go']];
+const SRULE=[['過馬路要走哪裡？','Where do we cross the road?',['🦓','走斑馬線'],[['🚗','從車子中間鑽過去'],['🏃','直接衝過去']]],['過馬路前要先做什麼？','What do we do before crossing?',['👀','左看右看'],[['📱','邊走邊看手機'],['⚽','追著球跑']]],
+ ['過馬路的時候要？','When we cross the road, we…',['🤝','牽著大人的手'],[['🏃','自己跑在前面'],['🙈','閉著眼睛走']]],['坐車的時候要？','In the car, we…',['💺','坐好、繫安全帶'],[['🙆','站起來玩'],['🪟','把頭伸出窗外']]],['騎腳踏車要戴什麼？','What do we wear on a bike?',['⛑️','安全帽'],[['👑','皇冠'],['🎩','魔術帽']]]];
+const SQUAKE=[['地震了！要怎麼做？','Earthquake! What do we do?',['🙇','趴下、躲到桌子下、抓穩'],[['🛗','去搭電梯'],['🏃','到處亂跑']]],['失火了！要怎麼逃？','Fire! How do we get out?',['🧎','低低的走、摀住口鼻'],[['🛗','去搭電梯'],['🙈','躲進衣櫃']]],
+ ['聽到火災警報要？','The fire alarm rings. What do we do?',['🚪','跟著大人快點離開'],[['📺','繼續看電視'],['🧸','回去拿玩具']]],['衣服著火了要？','Your clothes catch fire. What do you do?',['🔄','停下來、躺下、滾一滾'],[['🏃','用力跑'],['💨','用嘴巴吹']]],
+ ['颱風天要？','On a typhoon day, we…',['🏠','待在家裡'],[['🏖️','去海邊玩'],['🪁','出去放風箏']]],['地震停了以後要？','After the earthquake stops, we…',['👂','聽大人的話，小心走出去'],[['🛗','去搭電梯'],['🪟','靠在窗戶邊看']]]];
+const SCALL=[['🔥','失火了','There is a fire','119'],['🚑','有人受傷了，很嚴重','Someone is badly hurt','119'],['🤒','家人突然昏倒了','A family member fainted','119'],['👮','遇到壞人','A bad person is bothering you','110'],['🚓','看到有人在偷東西','Someone is stealing','110']];
+const SDANG=[['🔥','火'],['🔌','插座'],['🔪','刀子'],['💊','藥（要大人給）'],['♨️','很燙的水'],['🪟','開著的窗戶邊']];
+const SSAFE=[['🧸','玩偶'],['📚','故事書'],['🍎','蘋果'],['⚽','球'],['🖍️','蠟筆'],['🧦','襪子']];
+const SROUT=[[['🛏️','起床'],['🪥','刷牙洗臉'],['🍳','吃早餐'],['🎒','去上學']],[['🍚','吃晚餐'],['🛁','洗澡'],['🪥','刷牙'],['😴','睡覺']],[['🧼','洗手'],['🍽️','吃飯'],['🧽','收碗筷'],['🧸','玩一下']]];
+const SGOOD=[['吃飯前要？','Before eating, we…',['🧼','洗手'],[['🎮','玩電動'],['🐶','摸小狗']]],['玩具玩完要？','After playing, we…',['🧺','收好'],[['💥','丟在地上'],['🙈','不管它']]],['睡覺前要？','Before bed, we…',['🪥','刷牙'],[['🍬','吃糖果'],['📺','看電視']]],
+ ['咳嗽的時候要？','When we cough, we…',['💪','用手肘遮住'],[['😮','對著別人咳'],['🙌','手亂揮']]],['別人幫忙我，要說？','Someone helps me. I say…',['🙏','謝謝'],[['😤','哼'],['🙈','不說話']]],['上完廁所要？','After using the toilet, we…',['🧼','洗手'],[['🏃','馬上跑去玩'],['🍪','吃餅乾']]]];
+const pc=(e,l)=>`<span class="pc"><span class="pce">${e}</span>${l?`<b class="pcl">${l}</b>`:''}</span>`;
+const pk=(a,key)=>{let x,g=0;do{x=pick(a)}while(R.used.has(key(x))&&g++<40);R.used.add(key(x));return x};
+const tlight=c=>`<svg class="tlite" viewBox="0 0 60 150" aria-hidden="true"><rect x="6" y="4" width="48" height="142" rx="16" fill="#2d3545"/>${[['r','#ff4d4d',30],['y','#ffcc33',75],['g','#33d17a',120]].map(([k,col,y])=>`<circle cx="30" cy="${y}" r="17" fill="${col}" opacity="${k===c?1:.18}"/>${k===c?`<circle cx="30" cy="${y}" r="24" fill="${col}" opacity=".25"/>`:''}`).join('')}</svg>`;
+function seqQ(items,lv,zhAfter){const L=items.length,p=PRE()?L-1:(Math.random()<.5?L-1:rnd(1,L-2)),it=items[p],sh=items.slice(0,p===L-1?L-1:L);
+ const o=lv.o||3,others=shuffle(items.filter((_,i)=>i!==p)).slice(0,o-1);
+ return{zh:p===L-1?'接下來會是什麼？':'中間少了哪一個？',ze:p===L-1?'What comes next?':'What is missing in the middle?',stage:`<div class="seq">${sh.map((x,i)=>i===p?'<u>?</u>':`<span>${x[0]}</span>`).join('<i>➜</i>')}${p===L-1?'<i>➜</i><u>?</u>':''}</div>`,
+  opts:shuffle([it,...others]).map(x=>({html:pc(x[0],x[1]),val:x[0]})),ans:it[0],after:zhAfter,al:'zh-TW'}}
+function choiceQ(c,lv){const o=lv.o||3;return{zh:c[0],ze:c[1],stage:'',cls:'pcards',opts:shuffle([c[2],...shuffle(c[3]).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:c[2][1],after:c[2][1],al:'zh-TW'}}
+function makeQ5(t,lv){const o=lv.o||3;
+ const MX={fmix:['fface','fhear','fsit','fwhy','fhelp'],fmixL:['fsame','fhear','fsit'],nmix:['nwx','nwxr','nwear','nseason','ngrow','nneed','nhome'],nmixL:['nwx','nwear','nhome'],smix:['sroad','srule','squake','scall','sdang','srout','sclk','sgood'],smixL:['sroad','sdang','sgood']};
+ if(MX[t])t=pick(MX[t]);
+ const feelOpts=(f,n,lab)=>shuffle([f,...shuffle(FEEL.filter(x=>x!==f&&!(FNEAR[f[2]]||[]).includes(x[2]))).slice(0,n-1)]).map(x=>({html:lab?pc(x[0],x[1]):`<span class="pce">${x[0]}</span>`,val:x[2]}));
+ if(t==='fface'){const f=pk(FEEL,x=>x[2]);return{zh:'這張臉的心情是什麼？',ze:'How does this face feel?',stage:`<span class="big">${f[0]}</span>`,opts:shuffle([f,...shuffle(FEEL.filter(x=>x!==f&&!(FNEAR[f[2]]||[]).includes(x[2]))).slice(0,o-1)]).map(x=>({html:x[1],val:x[2],txt:1,say:x[1],sl:'zh-TW'})),ans:f[2],after:f[2]}}
+ if(t==='fhear'){const f=pk(FEEL,x=>x[2]);return{zh:`哪一個是「${f[1]}」的臉？`,ze:`Which face is ${f[2]}?`,en:f[2],stage:'',opts:feelOpts(f,o),ans:f[2],after:f[2]}}
+ if(t==='fsame'){const f=pk(FEEL,x=>x[2]);return{zh:'找一樣的表情！',ze:'Find the same face!',stage:`<span class="big">${f[0]}</span>`,opts:feelOpts(f,o),ans:f[2],after:f[1],al:'zh-TW'}}
+ if(t==='fsit'){const s=pk(FSIT,x=>x[1]),f=FEELM[s[3]];return{zh:`${s[1]}，心情會怎麼樣？`,ze:`${s[2]}. How would you feel?`,stage:`<span class="scn">${s[0]}</span>`,opts:feelOpts(f,o,1),ans:f[2],after:`${f[1]}，${f[2]}`,al:'zh-TW'}}
+ if(t==='fwhy'){const f=pk(FEEL.filter(x=>FSIT.some(s=>s[3]===x[2])),x=>x[2]),s=pick(FSIT.filter(x=>x[3]===f[2])),ot=shuffle(FSIT.filter(x=>x[3]!==f[2]&&!(FNEAR[f[2]]||[]).includes(x[3]))).slice(0,o-1);
+  return{zh:`哪一件事會讓人覺得「${f[1]}」？點圖卡可以聽聽看`,ze:`What would make you feel ${f[2]}? Tap a card to listen.`,stage:`<span class="big" style="font-size:clamp(80px,12vw,120px)">${f[0]}</span>`,cls:'pcards',opts:shuffle([s,...ot]).map(x=>({html:pc(x[0],''),val:x[1],say:x[1],sl:'zh-TW'})),ans:s[1],after:s[1],al:'zh-TW'}}
+ if(t==='fhelp'){const f=FEELM[pick(['sad','angry','scared'])],g=pk(FGOOD,x=>x[1]);
+  return{zh:`覺得${f[1]}的時候，哪一個方法比較好？`,ze:`When you feel ${f[2]}, what is a good thing to do?`,stage:`<span class="big" style="font-size:clamp(80px,12vw,120px)">${f[0]}</span>`,cls:'pcards',opts:shuffle([g,...shuffle(FBAD).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:g[1],after:`${g[1]}，心情會慢慢變好`,al:'zh-TW'}}
+ if(t==='nwx'){const w=pk(PRE()?WXS.slice(0,4):WXS,x=>x[2]);return{zh:`哪一個是「${w[1]}」？`,ze:`Which one is ${w[2]}?`,en:w[2],stage:'',opts:shuffle([w,...shuffle(WXS.filter(x=>x!==w)).slice(0,o-1)]).map(x=>({html:`<span class="pce">${x[0]}</span>`,val:x[2]})),ans:w[2],after:w[2]}}
+ if(t==='nwxr'){const w=pk(WXS,x=>x[2]);return{zh:'這是什麼天氣？',ze:'What is the weather like?',stage:`<span class="big">${w[0]}</span>`,opts:shuffle([w,...shuffle(WXS.filter(x=>x!==w)).slice(0,o-1)]).map(x=>({html:x[1],val:x[2],txt:1,say:x[1],sl:'zh-TW'})),ans:w[2],after:w[2]}}
+ if(t==='nwear'){const c=pk(NWEAR,x=>x[3][1]),ot=shuffle(NWEAR.filter(x=>x[0]!==c[0])).filter((x,i,a)=>a.findIndex(y=>y[3][1]===x[3][1])===i).slice(0,o-1);
+  return{zh:`${c[1]}，要帶什麼出門？`,ze:`What do you take on ${c[2]}?`,stage:`<span class="big">${c[0]}</span>`,cls:'pcards',opts:shuffle([c,...ot]).map(x=>({html:pc(x[3][0],x[3][1]),val:x[3][1],say:x[3][1],sl:'zh-TW'})),ans:c[3][1],after:c[3][2]}}
+ if(t==='nseason'){const s=pick(SEAS),it=pk(s[3],x=>x[1]);return{zh:`${it[1]}，是哪一個季節？`,ze:`Which season is it?`,stage:`<span class="big">${it[0]}</span>`,cls:'pcards',opts:shuffle([s,...shuffle(SEAS.filter(x=>x!==s)).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[2],say:x[1],sl:'zh-TW'})),ans:s[2],after:s[2]}}
+ if(t==='ngrow'){const c=pk(CYC,x=>x[1]);return seqQ(c[0].map(e=>[e,'']),lv,c[1])}
+ if(t==='nneed'){const n=NNEED[pick(['p','a'])],g=pick(n[3]);return{zh:n[1],ze:n[2],stage:`<span class="big">${n[0]}</span>`,cls:'pcards',opts:shuffle([g,...shuffle(NNO).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:g[1],after:g[1],al:'zh-TW'}}
+ if(t==='nhome'){const a=pk(NHOME,x=>x[2]),pl=NPLACE[a[3]],ot=shuffle(Object.keys(NPLACE).filter(k=>k!==a[3])).slice(0,o-1);
+  return{zh:`${a[1]}住在哪裡？`,ze:`Where does the ${a[2]} live?`,stage:`<span class="big">${a[0]}</span>`,cls:'pcards',opts:shuffle([a[3],...ot]).map(k=>({html:pc(NPLACE[k][0],NPLACE[k][1]),val:k,say:NPLACE[k][1],sl:'zh-TW'})),ans:a[3],after:`${a[1]}住在${pl[1]}`,al:'zh-TW'}}
+ if(t==='sroad'){const L=pk(PRE()?[SROAD[0],SROAD[2]]:SROAD,x=>x[0]),A=[['✋','停下來','stop'],['🚶','走過去','go'],['🏃','用跑的衝過去','run']].slice(0,Math.max(2,o));
+  return{zh:`${L[1]}的時候，要怎麼做？`,ze:`What do we do at a ${L[2]}?`,stage:tlight(L[0]),cls:'pcards',opts:shuffle(A).map(x=>({html:pc(x[0],x[1]),val:x[2],say:x[1],sl:'zh-TW'})),ans:L[3],after:L[3]==='stop'?`${L[1]}，停下來`:'綠燈，左看右看再走',al:'zh-TW'}}
+ if(t==='srule')return choiceQ(pk(SRULE,x=>x[0]),lv);
+ if(t==='squake')return choiceQ(pk(SQUAKE,x=>x[0]),lv);
+ if(t==='sgood')return choiceQ(pk(SGOOD,x=>x[0]),lv);
+ if(t==='scall'){const c=pk(SCALL,x=>x[1]);return{zh:`${c[1]}，要打幾號？`,ze:`${c[2]}. What number do you call?`,stage:`<span class="big">${c[0]}</span>`,cls:'panels',opts:['119','110'].map(n=>({html:`<span class="phn">📞<b>${n}</b></span>`,val:n,say:[...n].join(' '),sl:'zh-TW'})),ans:c[3],after:`打 ${[...c[3]].join(' ')}，說清楚地址`,al:'zh-TW'}}
+ if(t==='sdang'){const d=pk(SDANG,x=>x[1]);return{zh:'哪一個很危險，不可以自己碰？',ze:'Which one is dangerous? Do not touch it!',stage:'',cls:'pcards',opts:shuffle([d,...shuffle(SSAFE).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:d[1],after:`${d[1]}很危險，不可以自己碰`,al:'zh-TW'}}
+ if(t==='srout'){const r=pk(SROUT,x=>x[0][1]);return seqQ(r,lv,r.map(x=>x[1]).join('，'))}
+ if(t==='sclk'){const h=rnd(1,11),half=Math.random()<.5,lab=(H,f)=>`${H} 點${f?'半':''}`,ans=half?lab(h,1):lab(h+1,0),c=[...new Set([ans,lab(h,0),lab(h+1,1),lab(h,1),lab(h+1,0),lab(h+2,0)])].filter(x=>x!==ans);
+  return{zh:`現在是 ${h} 點，再過${half?'半個小時':'一個小時'}是幾點？`,ze:`It is ${h} o'clock. What time will it be in ${half?'half an hour':'one hour'}?`,stage:clockSVG(h,0),cls:'sentences',opts:shuffle([ans,...shuffle(c).slice(0,o-1)]).map(x=>({html:x,val:x,txt:1,say:x,sl:'zh-TW'})),ans,after:ans,al:'zh-TW'}}
+ return null}
+/* 自然島的天氣也會出現在農場：每天的天氣由日期決定（兩台裝置一樣）；下雨天作物等於自動澆水 */
+const WX0=20261223;
+const wxOf=d=>{const h=hsh(d+'|wx')%10;return h<3?'rain':h<5?'cloud':'sun'};
+const frain=t=>{const d=fday(t);return dnum(d)>=WX0&&wxOf(d)==='rain'};
+const WXCHIP={rain:['🌧️','今天下雨，作物自己喝水，長得比較快'],cloud:['☁️','今天陰天'],sun:['☀️','今天晴天，記得澆水']};
+/* 跨島串連：讀完的故事裡出現的英文單字，隔天會先出現在英文島 */
+function xwAdd(s){const k=K(),txt=s.pages.map(p=>p.en||'').join(' ').toLowerCase(),d=today();
+ const ws=WORDS.filter(w=>new RegExp(`\\b${w.w}(s|es)?\\b`).test(txt)).map(w=>w.w);if(!ws.length)return;
+ const m=new Map((k.xw||[]).map(x=>[x.w,x.d]));ws.forEach(w=>{if(!m.has(w))m.set(w,d)});k.xw=[...m].map(([w,d])=>({w,d})).slice(-16)}
+function xwCand(){const k=K(),d=dnum(today());if(!k||!k.xw||!R.lv||!/^(e|l)\d/.test(R.lv.id||'')||Math.random()>.45)return null;
+ const c=k.xw.filter(x=>dnum(x.d)<d&&!R.used.has(x.w));return c.length?pick(c).w:null}
 function simplify(q){if(!q||q.spell||!q.opts||q.opts.length<=2)return;const a=q.opts.find(x=>x.val===q.ans);if(!a)return;q.opts=shuffle([a,pick(q.opts.filter(x=>x!==a))])}
 
 function makeQ(lv){
  let t=lv.t;if(t==='mix')t=pick(['listen','read','first']);if(t==='mix2')t=pick(['miss','hear','spell','qty']);if(t==='zmix')t=pick(['zini','zfin','zread','zhear','ztone','zspell']);if(t==='mix3')t=pick(['opp','colw','sent','qa','hear','spell','miss']);if(t==='zmix2')t=pick(['zmed','zw2read','zw2pic','zw2tone','zw2miss','zhear2','zspell2']);if(t==='gmix')t=pick(['gname','gnameEn','gflag','glm2c','glmname','gcont','ghi','gspell']);if(t==='gmixL')t=pick(['gsame','gflag','glm2c','gc2lm']);if(t==='lmix'){const s2=pick([['lpic',{pool:pick(['all','body','fruit']),o:3}],['lcol',{o:3}],['lshape',{o:3}],['lnum',{o:3}]]);t=s2[0];lv={...lv,...s2[1]}}
+ {const X5=makeQ5(t,lv);if(X5)return X5}
  {const X4=makeQ4(t,lv);if(X4)return X4}
  {const X3=makeQ3(t,lv);if(X3)return X3}
  {const X=makeQ2(t,lv);if(X)return X}
@@ -2156,12 +2267,13 @@ function startLevel(i){if(W().lv[i].t==='write')return startWrite(i);R={i,lv:W()
 const srand=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function seedQ(lv,seed){const mr=Math.random;Math.random=srand(seed);try{return makeQ(lv)}finally{Math.random=mr}}
 function nextQ(){stopRec();const tot=R.rv?R.rv.length:5;if(R.n>=tot)return R.rv?tlEnd():finish();
- if(R.rv){const it=R.rv[R.n];R.lv=tlLv(it);R.used=new Set(it.u||[]);R.seed=it.s;R.q=seedQ(R.lv,it.s)}
- else{R.seed=(Math.random()*2147483647)|0;R.u0=[...R.used];R.q=seedQ(R.lv,R.seed)}
+ R.xw=null;R.xwd=0;
+ if(R.rv){const it=R.rv[R.n];R.lv=tlLv(it);R.used=new Set(it.u||[]);R.seed=it.s;R.xwf=it.x||null;R.q=seedQ(R.lv,it.s)}
+ else{R.seed=(Math.random()*2147483647)|0;R.u0=[...R.used];R.xwf=xwCand();R.q=seedQ(R.lv,R.seed);if(!R.xw)R.xwf=null;else if(R.q)R.q.xw=1}
  if(PRE()&&R.easy)simplify(R.q);else if(!PRE()&&!R.rv)adTier(R.q);R.lock=false;R.miss=false;R.cnt=0;R.n++;renderQ();intro();adHint()}
 function intro(){const q=R.q;T(q.zh,q.ze||EN[q.zh]||'');if(q.en)say(q.en,'en-US',true);if(q.zw)say(q.zw,'zh-TW',true);if(q.hi)say(q.hi[0],q.hi[1],true)}
 function renderQ(){const q=R.q;
- $('#dots').innerHTML=Array.from({length:R.rv?R.rv.length:5},(_,j)=>j+1).map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('')+(R.rv?'<span class="qtier rv">🍎 複習</span>':R.tier>0?'<span class="qtier">🔥 挑戰</span>':'');
+ $('#dots').innerHTML=Array.from({length:R.rv?R.rv.length:5},(_,j)=>j+1).map(i=>`<i class="${i<R.n?'d':''}"></i>`).join('')+(R.rv?'<span class="qtier rv">🍎 複習</span>':R.tier>0?'<span class="qtier">🔥 挑戰</span>':'')+(q.xw?'<span class="qtier xw">📖 故事裡的單字</span>':'');
  $('#qtext').textContent=q.zh;$('#stage').innerHTML=q.stage;
  const o=$('#opts');o.className='opts '+(q.cls||'');
  o.innerHTML=q.opts.map((x,k)=>`<button class="opt${x.txt?' txt':''}${x.zy?' zy':''}" data-k="${k}">${x.html}</button>`).join('');
@@ -2345,16 +2457,18 @@ function wbase(){const x=x1,g=WR.g;x.clearRect(0,0,100,100);x.fillStyle='#fffdf6
  const W=WR.kind==='pat'?6:WR.kind==='cn'||WR.kind==='jp'?8:7;
  g.forEach(s=>wline(x,cr(s),W+3,WCOL.ghost));
  g.forEach((s,i)=>{if(WR.done[i])wline(x,cr(s),W,WCOL.ok)});
+ if(!WR.busy&&WR.strict&&WR.si<g.length)wline(x,cr(g[WR.si]),W+1,'rgba(255,138,60,.38)');
  if(!WR.busy&&WR.strict&&WR.si<g.length){const p=g[WR.si][0];x.fillStyle='#2fb36b';x.beginPath();x.arc(p[0],p[1],4.2,0,7);x.fill();x.fillStyle='#fff';x.font='bold 5px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(WR.si+1,p[0],p[1]+.3)}
 }
 function wanim(idx,col,ms,done){WR.busy=1;wbase();let k=0;const W=WR.kind==='pat'?6:WR.kind==='cn'||WR.kind==='jp'?8:7;
  const next=()=>{if(k>=idx.length||WR.stop){x2.clearRect(0,0,100,100);WR.busy=0;wbase();done&&!WR.stop&&done();return}
   const pts=cr(WR.g[idx[k]]),t0=performance.now();
   const step=now=>{if(WR.stop)return next();const f=Math.min(1,(now-t0)/ms),n=Math.max(1,Math.round(pts.length*f));x2.clearRect(0,0,100,100);
-   for(let j=0;j<k;j++)wline(x2,cr(WR.g[idx[j]]),W,col);wline(x2,pts.slice(0,n),W,col);const h=pts[n-1];x2.fillStyle=col;x2.beginPath();x2.arc(h[0],h[1],3.2,0,7);x2.fill();
+   for(let j=0;j<k;j++)wline(x2,cr(WR.g[idx[j]]),W,col);wline(x2,pts.slice(0,n),W,col);if(idx.length>1)for(let j=0;j<=k;j++)wnum(x2,WR.g[idx[j]][0],idx[j]+1,j===k?'#e85d4a':'#b0703c');const h=pts[n-1];x2.fillStyle=col;x2.beginPath();x2.arc(h[0],h[1],3.2,0,7);x2.fill();
    if(f<1)requestAnimationFrame(step);else{k++;setTimeout(next,ms>300?160:60)}};
   requestAnimationFrame(step)};
  next()}
+function wnum(x,p,n,col){x.save();x.fillStyle='#fff';x.strokeStyle=col;x.lineWidth=.9;x.beginPath();x.arc(p[0],p[1],4.4,0,7);x.fill();x.stroke();x.fillStyle=col;x.font='bold 5.4px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n,p[0],p[1]+.3);x.restore()}
 function wlabel(gl){const k=wkind(gl);return k==='pat'?PATN[gl][0]:gl}
 function wsay(gl,q){const k=wkind(gl);
  if(k==='en')say(gl,'en-US',q);else if(k==='num')T(gl,gl,q);else if(k==='cn')say(`${gl}，${CNW[gl]||''}的${gl}`,'zh-TW',q);else if(k==='jp')say(`${gl}。${JPW[gl][0]}`,'ja-JP',q);else T(`畫${PATN[gl][0]}`,`Draw the ${PATN[gl][1]}`,q)}
@@ -3163,7 +3277,7 @@ function startQuiz(){const q=ST.q||[];if(ST.qi>=q.length)return endStory();let [
 $('#stBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled)return;const q=ST.q[ST.qi];
  if(+b.dataset.q===0){b.classList.add('ok');ding();if(!ST.miss)ST.qok++;seq([[pick(['答對了！','好棒！']),'zh-TW'],[pick(['Correct!','Great job!']),'en-US']]);setTimeout(()=>{ST.qi++;startQuiz()},1500)}
  else{b.classList.add('no');b.disabled=true;boop();ST.miss=1;seq([['再想想看','zh-TW'],['Try again','en-US']])}});
-function endStory(){const k=K();k.read=k.read||{};k.read[ST.s.id]=1;jrDone('story');const got=funReward('story:'+ST.s.id,ST.qok>=2?2:1),dgo=dgEarn('story',true);save();$('#stProg').style.width='100%';
+function endStory(){const k=K();k.read=k.read||{};k.read[ST.s.id]=1;try{xwAdd(ST.s)}catch(e){}jrDone('story');const got=funReward('story:'+ST.s.id,ST.qok>=2?2:1),dgo=dgEarn('story',true);save();$('#stProg').style.width='100%';
  $('#stBody').innerHTML=`<div class="stq"><div class="sscene"><span class="sem">🎉</span><span class="spet">${petSVG(k,false,2,true)}</span><span class="sem">📖</span></div><p class="zh">故事讀完了！</p><p class="en">The end!</p><p class="qtag">${got?`拿到 ${got} 顆星星 ⭐`:'今天已經拿過這個故事的星星囉'}</p>${dgNote(dgo)}<div class="stopts"><button class="stopt" id="stDone"><span>📚</span><b>回故事書架</b><small>Back to the shelf</small></button></div></div>`;
  ding();heartsFx&&0;seq([['故事讀完了，好棒！','zh-TW'],['The end. Well done!','en-US']]);dgSay(dgo);$('#stDone').onclick=()=>$('#stBack').click();stFit()}
 function endBed(){const k=K();k.bedD=today();save();try{synth.cancel()}catch(e){}$('#stProg').style.width='100%';
@@ -3285,7 +3399,7 @@ function dexAdd(q){if(!q||!cur)return;const wk=R&&R.rv?(R.rv[R.n-1]||{}).w:W().k
  if(add){save();const d=document.createElement('div');d.className='dexpop';d.textContent='📚 收進圖鑑！';document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}}
 function tlMiss(){if(PRE()||R.rv||!R.lv||!R.q||R.q.speak||R.seed==null)return;const k=K(),t=TL(k),w=W().k;
  if(t.i.some(x=>x.w===w&&x.l===R.lv.id&&x.s===R.seed))return;
- t.i.push({w,l:R.lv.id,s:R.seed,u:R.u0||[],a:String(R.q.spell?R.q.spell.join(''):R.q.ans),d:dAdd(TLGAP[0]),st:0,t:Date.now()});
+ t.i.push({w,l:R.lv.id,s:R.seed,u:R.u0||[],a:String(R.q.spell?R.q.spell.join(''):R.q.ans),d:dAdd(TLGAP[0]),st:0,t:Date.now(),...(R.xwf?{x:R.xwf}:{})});
  while(t.i.length>TLMAX)t.i.shift();save()}
 function tlRes(ok){const it=R.rv&&R.rv[R.n-1];if(!it)return;const t=TL(),x=t.i.find(y=>y.w===it.w&&y.l===it.l&&y.s===it.s);if(!x)return;
  R.res=R.res||[];if(ok){x.st++;if(x.st>=TLGAP.length){t.i.splice(t.i.indexOf(x),1);t.r=(+t.r||0)+1;R.res.push('red')}else{x.d=dAdd(TLGAP[x.st]);R.res.push('up')}}
@@ -3328,7 +3442,7 @@ function jrToday(k=K()){if(k.jr&&k.jr.d===today()&&Array.isArray(k.jr.s))return 
  const ws=WL(cur).filter(w=>w.lv),sec={};for(let n=0;n<7;n++){const L=(k.log||{})[dAdd(-n)]||{};for(const w of ws)sec[w.k]=(sec[w.k]||0)+((L[w.k]||{}).s||0)}
  const rr=srand(dnum(today())*7+(cur||'').length),two=ws.map(w=>[w.k,sec[w.k]+rr()*30]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
  k.jr={d:today(),s:[...two,tlDue(k).length?'tree':'story'],ok:[]};save();return k.jr}
-const JRI={en:'🔤',len:'🔤',zy:'ㄅ',lzy:'ㄅ',cn:'📝',amath:'🔢',math:'🔢',geo:'🌍',write:'✏️'};
+const JRI={en:'🔤',len:'🔤',zy:'ㄅ',lzy:'ㄅ',cn:'📝',amath:'🔢',math:'🔢',geo:'🌍',write:'✏️',feel:'😊',nat:'🌦️',life:'🚦'};
 const JRN=key=>key==='tree'?['🍎','錯題小樹']:key==='story'?['📖','聽故事']:(w=>[JRI[key]||'🏝️',w?w.n:key])(WL(cur).find(w=>w.k===key));
 function jrDone(key){if(!cur)return null;const k=K(),j=jrToday(k);if(!j.s.includes(key)||j.ok.includes(key))return null;j.ok.push(key);
  let gift=0;if(j.ok.length>=j.s.length&&!j.g){j.g=1;gift=3;k.stars+=3;k.earned+=3;blog(cur,'🗺️','今日小旅程',3,'s')}save();return{n:j.ok.length,t:j.s.length,gift}}
@@ -3763,13 +3877,13 @@ function fgrow(pl,now){const C=CROPS[pl.c],dur=C.h*FH,w=pl.w||[],cl=(pl.cl||[]).
  while(t<now&&p<1&&n++<800){
   const hb=pl.t+(Math.floor((t-pl.t)/FH)+1)*FH;let end=Math.min(now,hb);
   if(pest&&ci<cl.length&&cl[ci]<end)end=Math.max(t,cl[ci]);
-  const m=(w.includes(fday(t))?1.3:1)*(pest?.5:1);p+=(end-t)*m/dur;t=end;
+  const m=(w.includes(fday(t))||frain(t)?1.3:1)*(pest?.5:1);p+=(end-t)*m/dur;t=end;
   if(p>=1){p=1;break}
   if(pest&&ci<cl.length&&cl[ci]<=t){pest=null;ci++}else if(!pest)while(ci<cl.length&&cl[ci]<=t)ci++;
   if(t===hb&&!pest&&p>.08){const r=fhash(pl.s,Math.round((t-pl.t)/FH));pest=r<.03?'weed':r<.05?'bug':null}}
  if(p>=1)pest=null;
- const m=(w.includes(fday(now))?1.3:1)*(pest?.5:1);
- return {p,pest,left:(1-p)*dur/m,wet:w.includes(fday(now))}}
+ const wet=w.includes(fday(now))||frain(now),m=(wet?1.3:1)*(pest?.5:1);
+ return {p,pest,left:(1-p)*dur/m,wet}}
 const fstage=p=>p>=1?5:FSTG.findIndex((v,i)=>p<FSTG[i+1]);
 const FA=()=>FAk(cur);
 const F={tool:null,from:'hub',busy:0,pull:{}};
@@ -3783,8 +3897,9 @@ function plotHTML(pl,i,now){if(!pl)return `<button class="fplot empty" data-i="$
 function renderFarm(){setTimeout(tradeBadge);const k=K(),f=FA(),now=Date.now();
  $('#fTitle').textContent=`${k.name} 的農場`;
  $('#fWal').innerHTML=`<span class="fw">${FM.coin}${f.c}</span><span class="fw">${star(1)}${k.stars}</span>`;
- $('#fGrid').innerHTML=f.p.map((pl,i)=>plotHTML(pl,i,now)).join('')+'<div class="fbfly">'+`<svg viewBox="-16 -16 32 32">${FM.fly}</svg>`+'</div>';
+ $('#fGrid').innerHTML=f.p.map((pl,i)=>plotHTML(pl,i,now)).join('')+'<div id="fWx" class="fwx"></div><div class="fbfly">'+`<svg viewBox="-16 -16 32 32">${FM.fly}</svg>`+'</div>';
  {const sl=mslot(now);let best=null,bd=-1e9;for(const c of CROPK){const d=(mprice(c,sl)-mprice(c,sl-1))/mprice(c,sl-1);if(d>bd){bd=d;best=c}}$('#fMarket').innerHTML=`🏪 菜市場<small>${CROPS[best].n} ${bd>=0?'▲':'▼'}${Math.abs(Math.round(bd*100))}%</small>`}
+ {const wx=wxOf(fday(now)),c=WXCHIP[wx],el=$('#fWx');if(el){el.innerHTML=`<span>${c[0]}</span>${c[1]}`;el.dataset.wx=wx}}
  $('#fTools').innerHTML=[['seed','種子'],['water','澆水'],['weed','拔草'],['net','捕蟲網']].map(([t,n])=>`<button class="ftool${F.tool===t?' on':''}" data-t="${t}">${FM.tools[t]}<b>${n}</b></button>`).join('');
  const inv=CROPK.filter(c=>f.inv[c]>0);
  $('#fInv').innerHTML=inv.length?inv.map(c=>`<span class="fi" data-c="${c}">${FM.icon(c)}×${f.inv[c]}</span>`).join(''):'<span class="hint">還沒有收成，快去種東西吧！</span>'}
@@ -4499,7 +4614,7 @@ function think(){STRK=0;avShow('curious')}
 const resAv=(el,m)=>el.insertAdjacentHTML('beforeend',`<span class="rav">${avatarSVG(cur,m)}</span>`);
 
 /* ---------- islands: look, growth, treasure, passport ---------- */
-const IMETA={en:['🔤','#7fd68f'],zy:['ㄅ','#ffbb73'],cn:['字','#ff9aae'],amath:['🔢','#73c6ff'],geo:['🌏','#a6e07a'],write:['✏️','#c8a2ff'],fun:['🎠','#ffd864'],pop:['🎈','#ffa3e4'],math:['🌼','#ffaecb'],len:['🔤','#7fd68f'],lzy:['ㄅ','#ffbb73']};
+const IMETA={en:['🔤','#7fd68f'],zy:['ㄅ','#ffbb73'],cn:['字','#ff9aae'],amath:['🔢','#73c6ff'],geo:['🌏','#a6e07a'],write:['✏️','#c8a2ff'],fun:['🎠','#ffd864'],pop:['🎈','#ffa3e4'],math:['🌼','#ffaecb'],len:['🔤','#7fd68f'],lzy:['ㄅ','#ffbb73'],feel:['😊','#ffc2a8'],nat:['🌦️','#8fd3f0'],life:['🚦','#b5e08a']};
 const imeta=(id,k)=>PRE(id)&&k==='write'?['🖍️','#c8a2ff']:IMETA[k]||['🏝️','#9be08a'];
 const isTxt=em=>/^[ㄅ字]$/.test(em);
 const ICO={en:'abc',len:'abc',amath:'123',geo:'globe',write:'pencil',fun:'carousel',pop:'balloon',math:'flower',zy:'board',lzy:'board',cn:'scroll'};
@@ -4589,7 +4704,7 @@ function baseMood(){const k=K(),h=hourNow();return (k&&k.left<=90)||h>=20||h<6?'
 const gw=$('#gw'),FL={on:false},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TILT=.22,SR=.47; // front island sits a little below centre; sphere radius = 47% of the globe box
 const G={auto:false,spin:0,ph:0,act:0,swim:0,pl:0,list:[0],kid:'',free:false,sw:0,yaw:0,pitch:TILT,vy:0,vp:0,ty:0,tp:TILT,raf:0,pid:null,items:[],step:1,n:1,idx:0,mood:'',w:0,dpr:1,cloud:0,last:0,still:0,settled:true};
-const ISL_LAT=[0,.24,-.2,.22,-.24,.16,-.12,.2];
+const ISL_LAT=[0,.24,-.2,.22,-.24,.16,-.12,.2,-.18,.14,-.22];
 const DECO=[{t:'whale',a:1.15,lat:.62,e:'🐳',sp:.09},{t:'whale',a:2.75,lat:-.58,e:'🐢',sp:-.05},{t:'whale',a:4.35,lat:.64,e:'🐠',sp:.13},{t:'whale',a:5.85,lat:-.6,e:'🐬',sp:-.11},
  {t:'cloud',a:.8,lat:.55},{t:'cloud',a:2.9,lat:.75},{t:'cloud',a:4.9,lat:.48},
  {t:'star',a:.3,e:'⭐'},{t:'star',a:1.9,e:'✨'},{t:'star',a:3.4,e:'⭐'},{t:'star',a:5.1,e:'✨'}];
@@ -4701,7 +4816,7 @@ const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<bu
 function gPlate(){const w=gW(),[em,c]=imeta(cur,w.k);
  $('#gGo').style.setProperty('--ic',c);
  $('#gGo').innerHTML=`<i>✈️ 出發</i>`;
- $('#gGo').setAttribute('aria-label',`出發去${w.n}`);$$('#gList .gch').forEach((b,i)=>b.classList.toggle('on',i===G.idx))}
+ $('#gGo').setAttribute('aria-label',`出發去${w.n}`);$$('#gList .gch').forEach((b,i)=>{b.classList.toggle('on',i===G.idx);if(i===G.idx){const l=$('#gList');if(l.scrollWidth>l.clientWidth+2){const x=b.offsetLeft-l.offsetLeft;if(x<l.scrollLeft||x+b.offsetWidth>l.scrollLeft+l.clientWidth)l.scrollTo({left:Math.max(0,x-l.clientWidth/2+b.offsetWidth/2),behavior:'smooth'})}}})}
 function gSay(){const w=gW(),ch=trHere(cur,w.k);
  T(w.n+(ch?'！這裡有寶藏喔！':'！'),w.e+(ch?'! There is treasure here!':'!'));
  $('#gBub').textContent=ch?'這裡有寶藏！':`${w.n}！`}
@@ -4864,6 +4979,7 @@ function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
   const it=set3(bt.i,lt.i,rt.i,key).map(x=>{const a=(lt.i||[]).find(y=>key(y)===key(x)),c=(rt.i||[]).find(y=>key(y)===key(x));return a&&c?(nz(c.st)>nz(a.st)||(nz(c.st)===nz(a.st)&&dnum(c.d)>dnum(a.d))?c:a):x});
   o.tree={i:it,r:add3(bt.r,lt.r,rt.r)}}
  if(l.dex||r.dex)o.dex={w:[...new Set([...((l.dex||{}).w||[]),...((r.dex||{}).w||[])])],g:[...new Set([...((l.dex||{}).g||[]),...((r.dex||{}).g||[])])]};
+ if(l.xw||r.xw){const m=new Map();[...(r.xw||[]),...(l.xw||[])].forEach(x=>{if(!m.has(x.w)||dnum(x.d)<dnum(m.get(x.w)))m.set(x.w,x.d)});o.xw=[...m].map(([w,d])=>({w,d})).slice(-16)}
  if(l.jr||r.jr)o.jr=l.jr&&r.jr&&l.jr.d===r.jr.d?{d:l.jr.d,s:l.jr.s,ok:[...new Set([...(l.jr.ok||[]),...(r.jr.ok||[])])],g:l.jr.g||r.jr.g}:(!l.jr?r.jr:!r.jr?l.jr:dnum(r.jr.d)>dnum(l.jr.d)?r.jr:l.jr);
  if(l.date===r.date){const M=(S.minutes||10)*60,bl=b.date===l.date?nz(b.left):M;o.date=l.date;o.left=Math.max(0,Math.min(M,nz(l.left)+nz(r.left)-bl))}
  else{const w=dnum(r.date)>dnum(l.date)?r:l;o.date=w.date;o.left=w.left}
