@@ -5048,7 +5048,7 @@ const resAv=(el,m)=>el.insertAdjacentHTML('beforeend',`<span class="rav">${avata
 const IMETA={en:['🔤','#7fd68f'],zy:['ㄅ','#ffbb73'],cn:['字','#ff9aae'],amath:['🔢','#73c6ff'],geo:['🌏','#a6e07a'],write:['✏️','#c8a2ff'],fun:['🎠','#ffd864'],pop:['🎈','#ffa3e4'],math:['🌼','#ffaecb'],len:['🔤','#7fd68f'],lzy:['ㄅ','#ffbb73'],feel:['😊','#ffc2a8'],nat:['🌦️','#8fd3f0'],life:['🚦','#b5e08a'],tw:['🧳','#f5c08a'],jig:['🧩','#8fd3ff'],mem:['🃏','#ffb3c7'],cook:['🍕','#ffcf7a'],logic:['🧊','#9ad0c2'],llogic:['🧊','#9ad0c2']};
 const imeta=(id,k)=>PRE(id)&&k==='write'?['🖍️','#c8a2ff']:IMETA[k]||['🏝️','#9be08a'];
 const isTxt=em=>/^[ㄅ字]$/.test(em);
-const ICO={en:'abc',len:'abc',amath:'123',geo:'globe',write:'pencil',fun:'carousel',pop:'balloon',math:'flower',zy:'board',lzy:'board',cn:'scroll',feel:'feel',nat:'nat',life:'life',tw:'trip'};
+const ICO={en:'abc',len:'abc',amath:'123',geo:'globe',write:'pencil',fun:'carousel',pop:'balloon',math:'flower',zy:'board',lzy:'board',cn:'scroll',feel:'feel',nat:'nat',life:'life',tw:'trip',jig:'puzzle',mem:'cards',cook:'pizza',logic:'cube',llogic:'shape'};
 const icoN=(id,k)=>PRE(id)&&k==='write'?'crayon':ICO[k];
 const icoH=(id,k)=>{const n=icoN(id,k),em=imeta(id,k)[0];if(!n)return em;return `<i class="ico${isTxt(em)?' ict':''}"><img src="art/ic-${n}.webp" alt="" draggable="false">${isTxt(em)?`<b>${em}</b>`:''}</i>`};
 const icoSVG=(id,k,em)=>{const n=icoN(id,k);if(!n)return `<text x="50" y="50" font-size="30" font-weight="800" fill="#173a5e" text-anchor="middle" dominant-baseline="middle">${em}</text>`;return `<image href="art/ic-${n}.webp" x="27" y="18" width="46" height="46"/>${isTxt(em)?`<text x="50" y="42" font-size="22" font-weight="800" fill="#5a3a1a" text-anchor="middle" dominant-baseline="middle">${em}</text>`:''}`};
