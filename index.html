@@ -1087,6 +1087,8 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .pcl{font-size:clamp(17px,2.3vw,25px);font-weight:800;color:var(--ink);line-height:1.2;text-align:center;max-width:9em}
 .opts.pcards .opt{min-height:170px}
 .scn{font-size:clamp(84px,14vw,140px);line-height:1;letter-spacing:.06em}
+.qi{width:1.35em;height:1.35em;object-fit:contain;display:block;margin:0 auto;-webkit-user-drag:none;pointer-events:none}
+.scn .qi{width:1.6em;height:1.6em}.pce .qi{width:1.6em;height:1.6em;margin:-.1em auto}
 .seq{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:clamp(50px,8vw,86px);line-height:1}
 .seq i{font-style:normal;font-size:.42em;opacity:.45}
 .seq u{text-decoration:none;display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:4px dashed #ffb703;border-radius:18px;color:#e0a100;font-size:.8em;font-weight:900;background:#fff8e1}
@@ -2290,7 +2292,7 @@ const FSIT=[['🎂🎁','今天是我的生日，收到禮物了','It is my birt
  ['🎉🎈','打開門，大家喊「驚喜！」','I open the door and everyone shouts surprise','surprised'],['🌈','下完雨出現好大的彩虹','A big rainbow appears after the rain','surprised'],['🎩🐰','魔術師變出一隻兔子','The magician pulls out a rabbit','surprised'],
  ['🌙🛏️','好晚了，眼睛快張不開了','It is late and my eyes are closing','sleepy'],['🚗💤','坐車坐了好久好久','A very long car ride','sleepy'],
  ['🎤👀','要上台表演，大家都在看我','Everyone is watching me on the stage','shy'],['👋🧑‍🏫','第一次跟新老師說話','Talking to a new teacher for the first time','shy']];
-const FGOOD=[['🌬️','深呼吸','take a deep breath'],['🤗','找大人抱一抱','get a hug'],['🗣️','說出來','tell someone'],['💧','喝口水','drink some water'],['🖐️','慢慢數到五','count to five'],['🧸','抱抱玩偶','hug a teddy']];
+const FGOOD=[['🫁','深呼吸','take a deep breath'],['🤗','找大人抱一抱','get a hug'],['🗣️','說出來','tell someone'],['💧','喝口水','drink some water'],['🖐️','慢慢數到五','count to five'],['🧸','抱抱玩偶','hug a teddy']];
 const FBAD=[['👊','打人','hit someone'],['💥','丟東西','throw things'],['🦷','咬人','bite someone'],['🧸💢','摔玩具','smash toys']];
 const WXS=[['☀️','晴天','sunny'],['🌧️','下雨','rainy'],['☁️','陰天','cloudy'],['❄️','下雪','snowy'],['🌬️','颳大風','windy'],['⛈️','打雷','stormy']];
 const NWEAR=[['🌧️','下雨天','a rainy day',['☂️','雨傘','umbrella']],['🌧️','下雨天','a rainy day',['🥾','雨鞋','rain boots']],['☀️','大太陽','a sunny day',['🧢','帽子','hat']],['☀️','大太陽','a sunny day',['🕶️','太陽眼鏡','sunglasses']],['❄️','好冷的天','a cold day',['🧤','手套','gloves']],['❄️','好冷的天','a cold day',['🧣','圍巾','scarf']],['🌬️','颳風天','a windy day',['🪁','風箏','kite']]];
@@ -2333,9 +2335,19 @@ function seqQ(items,lv,zhAfter){const L=items.length,p=PRE()?L-1:(Math.random()<
  return{zh:p===L-1?'接下來會是什麼？':'中間少了哪一個？',ze:p===L-1?'What comes next?':'What is missing in the middle?',stage:`<div class="seq">${sh.map((x,i)=>i===p?'<u>?</u>':`<span>${x[0]}</span>`).join('<i>➜</i>')}${p===L-1?'<i>➜</i><u>?</u>':''}</div>`,
   opts:shuffle([it,...others]).map(x=>({html:pc(x[0],x[1]),val:x[0]})),ans:it[0],after:zhAfter,al:'zh-TW'}}
 function choiceQ(c,lv){const o=lv.o||3;return{zh:c[0],ze:c[1],stage:'',cls:'pcards',opts:shuffle([c[2],...shuffle(c[3]).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:c[2][1],after:c[2][1],al:'zh-TW'}}
-function makeQ5(t,lv){const o=lv.o||3;
- const MX={fmix:['fface','fhear','fsit','fwhy','fhelp'],fmixL:['fsame','fhear','fsit'],nmix:['nwx','nwxr','nwear','nseason','ngrow','nneed','nhome'],nmixL:['nwx','nwear','nhome'],smix:['sroad','srule','squake','scall','sdang','srout','sclk','sgood'],smixL:['sroad','sdang','sgood']};
- if(MX[t])t=pick(MX[t]);
+const MX5={fmix:['fface','fhear','fsit','fwhy','fhelp'],fmixL:['fsame','fhear','fsit'],nmix:['nwx','nwxr','nwear','nseason','ngrow','nneed','nhome'],nmixL:['nwx','nwear','nhome'],smix:['sroad','srule','squake','scall','sdang','srout','sclk','sgood'],smixL:['sroad','sdang','sgood']};
+/* 題目水彩圖（Gemini 第 27 輪起）：emoji 換成 art/q-*.webp；只換已經整題都有圖的題型，避免同一題混搭 */
+const QIMG={'😄':'happy','😢':'sad','😠':'angry','😨':'scared','😲':'surprised','😴':'sleepy','😳':'shy','🧸':'teddy','💧':'water',
+ '🫁':'breath','🤗':'hug','🗣️':'tell','🖐️':'five','👊':'fist','💥':'throw','🦷':'tooth','🧸💢':'smash','🕷️':'spider',
+ '🎂🎁':'birthday','🐶💕':'puppy','👟✨':'shoes','🎡🎠':'park','🍦💥':'icecream','🎈💨':'balloon','🧸💔':'torn','🧱💥':'blocks','🧸✋':'grab',
+ '🖍️📄':'scribble','⛈️🌙':'thunder','🌑🚪':'dark','🎉🎈':'party','🌈':'rainbow','🎩🐰':'magic','🌙🛏️':'late','🚗💤':'car','🎤👀':'stage','👋🧑‍🏫':'teacher',
+ '☀️':'sun','🌧️':'rain','☁️':'cloud','❄️':'snow','🌬️':'wind','⛈️':'storm','☂️':'umbrella','🥾':'boots'};
+const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length),QI5=new Set(['fface','fhear','fsame','fsit','fwhy','fhelp','nwx','nwxr']);
+const qiH=e=>`<img class="qi" src="art/q-${QIMG[e]}.webp" alt="" draggable="false">`;
+const qiS=h=>{if(typeof h!=='string')return h;QIK.forEach(e=>{if(h.includes('>'+e+'<'))h=h.split('>'+e+'<').join('>'+qiH(e)+'<')});return h};
+function qimg(q){q.stage=qiS(q.stage);(q.opts||[]).forEach(x=>{x.html=qiS(x.html)});return q}
+function makeQ5(t,lv){if(MX5[t])t=pick(MX5[t]);const q=makeQ5b(t,lv);return q&&QI5.has(t)?qimg(q):q}
+function makeQ5b(t,lv){const o=lv.o||3;
  const feelOpts=(f,n,lab)=>shuffle([f,...shuffle(FEEL.filter(x=>x!==f&&!(FNEAR[f[2]]||[]).includes(x[2]))).slice(0,n-1)]).map(x=>({html:lab?pc(x[0],x[1]):`<span class="pce">${x[0]}</span>`,val:x[2]}));
  if(t==='fface'){const f=pk(FEEL,x=>x[2]);return{zh:'這張臉的心情是什麼？',ze:'How does this face feel?',stage:`<span class="big">${f[0]}</span>`,opts:shuffle([f,...shuffle(FEEL.filter(x=>x!==f&&!(FNEAR[f[2]]||[]).includes(x[2]))).slice(0,o-1)]).map(x=>({html:x[1],val:x[2],txt:1,say:x[1],sl:'zh-TW'})),ans:f[2],after:f[2]}}
  if(t==='fhear'){const f=pk(FEEL,x=>x[2]);return{zh:`哪一個是「${f[1]}」的臉？`,ze:`Which face is ${f[2]}?`,en:f[2],stage:'',opts:feelOpts(f,o),ans:f[2],after:f[2]}}
@@ -2509,7 +2521,7 @@ const qsRec=(id,lv)=>qsAll()[id+':'+lv]||[];
 function qsAdd(id,lv,key){const a=qsAll(),k=id+':'+lv,l=(a[k]||[]).filter(x=>x!==key);l.push(key);a[k]=l.slice(-QS_N);try{localStorage.setItem(QS_K,JSON.stringify(a))}catch(e){}}
 /* 題目身分用自己的雜湊：hsh 只讀 emoji 的前半個字，🐘 和 🦒 會算成一樣 */
 const qh=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.codePointAt(0),16777619);return h>>>0};
-const qKey=x=>{if(!x)return'';const raw=String(x.stage||''),t0=raw.replace(/<[^>]+>/g,'').replace(/\s+/g,''),sv=(raw+(raw?'':(x.opts||[]).map(o=>o.html).sort().join())),st=(t0.replace(/[?？]/g,'')?t0:'')||(/<svg/.test(sv)?'g'+qh(sv).toString(36):'');return qh([x.zh,x.en||'',x.zw||'',x.twid||'',JSON.stringify(x.ans===undefined?'':x.ans),st.slice(0,160),JSON.stringify(x.spell||'')].join('|')).toString(36)};
+const qKey=x=>{if(!x)return'';const raw=String(x.stage||''),t0=raw.replace(/<[^>]+>/g,'').replace(/\s+/g,''),sv=(raw+(raw?'':(x.opts||[]).map(o=>o.html).sort().join())),st=(t0.replace(/[?？]/g,'')?t0:'')||(/<svg|<img/.test(sv)?'g'+qh(sv).toString(36):'');return qh([x.zh,x.en||'',x.zw||'',x.twid||'',JSON.stringify(x.ans===undefined?'':x.ans),st.slice(0,160),JSON.stringify(x.spell||'')].join('|')).toString(36)};
 function startLevel(i){if(W().lv[i].t==='write')return startWrite(i);R={i,lv:W().lv[i],easy:((K().easy||{})[W().lv[i].id])||0,tier:PRE()?0:((K().tier||{})[W().lv[i].id])||0,n:0,score:0,used:new Set(),keys:[],q:null,lock:false,miss:false};show('quiz');nextQ()}
 const srand=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function seedQ(lv,seed){const mr=Math.random;Math.random=srand(seed);try{return makeQ(lv)}finally{Math.random=mr}}
