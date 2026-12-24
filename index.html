@@ -1174,7 +1174,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .memgrid{height:100%;display:grid;grid-template-columns:repeat(var(--mc),1fr);grid-template-rows:repeat(var(--mr),1fr);gap:12px;max-width:min(100%,calc((100vh - 140px) * var(--mc) / var(--mr) * .8));margin:0 auto}
 .memc{position:relative;border-radius:20px;perspective:600px;background:none;padding:0}
 .memc .mb,.memc .mf{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;backface-visibility:hidden;transition:transform .35s;box-shadow:0 6px 0 rgba(0,0,0,.12)}
-.memc .mb{background:linear-gradient(135deg,#7fc8ff,#a98bff);color:#fff;font-size:44px;font-weight:900}
+.memc .mb{background:url(art/mem-back.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.15))}
 .memc .mf{background:#fff;font-size:clamp(40px,7vw,76px);transform:rotateY(180deg)}
 .memc.up .mb{transform:rotateY(180deg)}.memc.up .mf{transform:rotateY(0)}
 .memc.got .mf{background:#e9fbe9;box-shadow:0 0 0 5px #4cc36b}
@@ -1193,7 +1193,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .ckord .cksay{width:52px;height:52px;background:var(--c);color:#fff}
 .ckwrap{flex:1;min-height:0;display:flex;gap:16px;align-items:center;justify-content:center}
 .ckplate{position:relative;height:100%;max-height:min(70vh,560px);aspect-ratio:1}
-.ckbase,.ckon{position:absolute;inset:0}.ckbase svg{width:100%;height:100%}
+.ckbase,.ckon{position:absolute;inset:0}.ckbase img{width:100%;height:100%;object-fit:contain;display:block}
 .ckit{position:absolute;font-size:clamp(34px,6vmin,58px);background:none;padding:0;line-height:1;animation:ckdrop .25s ease-out}
 @keyframes ckdrop{from{scale:1.8;opacity:0}}
 .cktray{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(320px,40vw)}
@@ -1202,17 +1202,19 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .ckdone{grid-column:1/-1}
 .ckjuice{display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;justify-content:center}
 .ckjuice .act{flex:none;min-height:72px;padding:0 34px;font-size:24px}
-.ckblend{position:relative;width:min(240px,34vw);aspect-ratio:3/4}.ckblend svg{width:100%;height:100%}
+.ckblend{position:relative;width:min(260px,34vw);aspect-ratio:330/420}
+.ckglass{position:relative;width:100%;height:100%}.ckglass img{width:100%;height:100%;object-fit:contain;display:block}
+.ckliq{position:absolute;inset:0;clip-path:polygon(13% 40%,73% 40%,69% 84%,62% 88%,26% 88%,20% 84%);mix-blend-mode:multiply;opacity:.9;transform:scaleY(0);transform-origin:50% 88%;transition:transform 1s ease-out}.ckliq.on{transform:none}
+.ckcupw{aspect-ratio:330/420;width:100%}
 .ckblend.spin{animation:ckshake .12s linear infinite}
 @keyframes ckshake{50%{transform:translateX(4px) rotate(2deg)}}
-.ckin{position:absolute;left:20%;right:20%;top:18%;display:flex;flex-wrap:wrap;justify-content:center;font-size:40px}
+.ckin{position:absolute;left:18%;right:30%;top:44%;display:flex;flex-wrap:wrap;justify-content:center;font-size:40px}
 .ckserve{position:absolute;inset:0;background:rgba(255,250,240,.92);display:flex;align-items:center;justify-content:center;z-index:40}
 .cksv{position:relative;display:flex;align-items:flex-end;gap:10px}
 .ckpet{width:min(260px,36vw)}.ckpet svg{width:100%;height:auto}
 .ckdish{width:min(180px,26vw)}.ckdish .ckmini{position:relative;width:100%;aspect-ratio:1}.ckdish .ckplate{height:100%;max-height:none;width:100%}
 .ckdish.eat{animation:ckeat 1.2s forwards}
 @keyframes ckeat{60%{transform:scale(.8) translateX(-30px)}to{transform:scale(.3) translateX(-80px);opacity:0}}
-.ckcup{width:100%}
 @media (orientation:portrait){.ckwrap{flex-direction:column}.cktray{grid-template-columns:repeat(3,1fr);width:100%}.ckplate{height:auto;width:min(80vw,46vh)}}
 /* 邏輯島 */
 .lgst{display:flex;flex-direction:column;align-items:center;gap:6px}.lgst .lgsv{height:clamp(150px,30vh,260px);width:auto;max-width:80vw}.lgst.sm .lgsv{height:clamp(110px,22vh,190px)}
@@ -4085,7 +4087,7 @@ function memCard(k){const n=k.memN||6,b=k.memBest||{};
  <button class="act main" data-pl="memgo">開始！</button></div>`}
 function memStart(){const k=K(),pre=PRE(),n=pre?3:(k.memN||6),set=shuffle(MEMP).slice(0,n),cards=shuffle([...set,...set].map((x,i)=>({x,i})));
  plOpen('🃏 翻翻牌');PG.g='mem';const M=PG.mem={n,cards,open:[],got:0,moves:0,lock:false,pre};
- const cols=pre?3:4;$('#plBody').innerHTML=`<div class="memgrid${pre?' easy':''}" style="--mc:${cols};--mr:${Math.ceil(cards.length/cols)}">${cards.map((c,i)=>`<button class="memc${pre?' up':''}" data-m="${i}"><span class="mb">?</span><span class="mf">${c.x[0]}</span></button>`).join('')}</div>`;
+ const cols=pre?3:4;$('#plBody').innerHTML=`<div class="memgrid${pre?' easy':''}" style="--mc:${cols};--mr:${Math.ceil(cards.length/cols)}">${cards.map((c,i)=>`<button class="memc${pre?' up':''}" data-m="${i}"><span class="mb"></span><span class="mf">${c.x[0]}</span></button>`).join('')}</div>`;
  $('#plStat').innerHTML=pre?'':`<span>步數</span><b id="memMv">0</b>`;
  T(pre?'找一樣的圖，點兩下！':'翻開兩張牌，找出一樣的！','Find two cards that match!')}
 function memTap(i){const M=PG.mem;if(!M||M.lock)return;const el=$(`.memc[data-m="${i}"]`),c=M.cards[i];if(!el||el.classList.contains('got')||M.open.includes(i))return;
@@ -4108,22 +4110,23 @@ const CKR={pizza:{n:'披薩',e:'pizza',ic:'🍕',it:[['🍅','番茄','tomato','
  juice:{n:'果汁',e:'juice',ic:'🧃',it:[['🍎','蘋果','apple','#ff6f61'],['🍌','香蕉','banana','#ffe066'],['🍇','葡萄','grapes','#9b59b6'],['🍓','草莓','strawberry','#ff4d6d'],['🍊','橘子','orange','#ffa733'],['🥝','奇異果','kiwi','#8bc34a']]}};
 function cookCard(k){return `<div class="popcard plcard"><h3>🍕 小廚房</h3><p>${PRE()?'做好吃的東西給寵物吃！':'照客人的訂單做料理，做好送給寵物吃！'}</p>
  <div class="ckpick">${Object.entries(CKR).map(([id,r])=>`<button class="ckc" data-ck="${id}"><span>${r.ic}</span><b>${r.n}</b></button>`).join('')}</div></div>`}
-const ckBase=id=>id==='pizza'?`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#f2b766" stroke="#c98a3a" stroke-width="6"/><circle cx="100" cy="100" r="76" fill="#e2553f"/><circle cx="100" cy="100" r="76" fill="none" stroke="#c43f2b" stroke-width="3" stroke-dasharray="6 9"/></svg>`
- :`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="168" rx="92" ry="18" fill="#e7e1f5"/><rect x="22" y="86" width="156" height="80" rx="14" fill="#f7c6a3"/><rect x="22" y="112" width="156" height="12" fill="#ff9fb8"/><ellipse cx="100" cy="88" rx="78" ry="26" fill="#ffd6e4"/><path d="M24 92q10 22 22 4t24 4 24-4 24 4 24-4 24 4 12-6" fill="#ffd6e4" stroke="#ffb3c9" stroke-width="3"/></svg>`;
+const ckBase=id=>`<img src="art/ck-${id}.webp" alt="" draggable="false">`;
+/* 果汁杯：水彩玻璃杯，果汁顏色用 multiply 疊在杯子裡 */
+const glassH=col=>`<div class="ckglass"><img src="art/ck-glass.webp" alt="" draggable="false"><i class="ckliq${col?' on':''}" style="background:${col||'transparent'}"></i></div>`;
 function ckOrder(id){const r=CKR[id],it=shuffle(r.it);if(id==='juice')return {f:it.slice(0,2)};const m=Math.random()<.3?3:2,o=it.slice(0,m).map(x=>[x,m===3?rnd(1,3):rnd(1,5)]);return {o}}
 const ckSay=O=>O.f?`我要${O.f[0][1]}加${O.f[1][1]}的果汁`:'我要'+O.o.map(([x,n])=>`${n} ${x[3]}${x[1]}`).join('、').replace(/、([^、]*)$/,'和$1');
 const ckSayE=O=>O.f?`I want ${O.f[0][2]} and ${O.f[1][2]} juice.`:'I want '+O.o.map(([x,n])=>`${n} ${x[2]}`).join(' and ')+'.';
 function cookStart(id){const r=CKR[id],pre=PRE();plOpen(`${r.ic} 做${r.n}`);PG.g='cook';const C=PG.cook={id,r,pre,items:[],fr:[],O:pre?null:ckOrder(id)};
  $('#plBody').classList.add('ckbox');
  const ord=C.O?`<div class="ckord" id="ckOrd"><span class="cko">📝 訂單</span>${C.O.f?C.O.f.map(x=>`<span class="ckq">${x[0]}</span>`).join('<b>＋</b>'):C.O.o.map(([x,n],i)=>`<span class="ckq" data-q="${i}">${x[0]}×${n}<small>0</small></span>`).join('')}<button class="ib cksay" data-pl="cksay" aria-label="再聽一次">${IC.spk}</button></div>`:'';
- const area=id==='juice'?`<div class="ckjuice"><div class="ckblend" id="ckBl"><svg viewBox="0 0 120 160"><path d="M20 20h80l-10 100H30z" fill="#e9f6ff" stroke="#7aa9c9" stroke-width="5"/><path id="ckLiq" d="M30 120h60l2-20H28z" fill="transparent"/><rect x="25" y="120" width="70" height="30" rx="8" fill="#7aa9c9"/><circle cx="60" cy="135" r="6" fill="#fff"/></svg><div class="ckin" id="ckIn"></div></div><button class="act main" data-pl="ckblend">打成果汁！</button></div>`
+ const area=id==='juice'?`<div class="ckjuice"><div class="ckblend" id="ckBl">${glassH('')}<div class="ckin" id="ckIn"></div></div><button class="act main" data-pl="ckblend">打成果汁！</button></div>`
   :`<div class="ckplate"><div class="ckbase" id="ckBase">${ckBase(id)}</div><div class="ckon" id="ckOn"></div></div>`;
  $('#plBody').innerHTML=`${ord}<div class="ckwrap">${area}<div class="cktray">${r.it.map((x,i)=>`<button class="ckt" data-ci="${i}"><span>${x[0]}</span><b>${x[1]}</b></button>`).join('')}${id==='juice'?'':`<button class="act main ckdone" data-pl="ckdone">做好了！</button>`}</div></div>`;
  if(C.O){T(ckSay(C.O),ckSayE(C.O))}else T(id==='juice'?'選兩三種水果，打成果汁！':`把喜歡的東西放到${r.n}上面！`,id==='juice'?'Pick some fruit and make juice!':`Put the toppings on the ${r.e}!`)}
 function ckAdd(i){const C=PG.cook;if(!C)return;const x=C.r.it[i];
  if(C.id==='juice'){if(C.fr.length>=3){boop();T('果汁機裝滿了！按「打成果汁」','The blender is full!');return}C.fr.push(x);$('#ckIn').insertAdjacentHTML('beforeend',`<span>${x[0]}</span>`);tone(500+C.fr.length*80,.08);say(x[1],'zh-TW');if(C.pre)say(x[2],'en-US',true);return}
  if(C.items.length>=14){boop();return}
- const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*(C.id==='pizza'?34:30),px=50+Math.cos(a)*d,py=(C.id==='pizza'?50:40)+Math.sin(a)*d*(C.id==='pizza'?1:.45);
+ const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*(C.id==='pizza'?33:27),px=50+Math.cos(a)*d,py=(C.id==='pizza'?50:27)+Math.sin(a)*d*(C.id==='pizza'?1:.4);
  const el=document.createElement('button');el.className='ckit';el.dataset.ii=i;el.textContent=x[0];el.style.left=px+'%';el.style.top=py+'%';el.style.transform=`translate(-50%,-50%) rotate(${rnd(-25,25)}deg)`;$('#ckOn').appendChild(el);C.items.push(el);
  tone(560,.06);say(x[1],'zh-TW');if(C.pre)say(x[2],'en-US',true);ckCount()}
 function ckCount(){const C=PG.cook;if(!C||!C.O||!C.O.o)return;C.O.o.forEach(([x,n],q)=>{const c=C.items.filter(e=>C.r.it[+e.dataset.ii]===x).length,el=$(`.ckq[data-q="${q}"]`);if(!el)return;el.querySelector('small').textContent=c;el.classList.toggle('ok',c===n);el.classList.toggle('over',c>n)})}
@@ -4137,10 +4140,10 @@ function ckDone(){const C=PG.cook;if(!C)return;
 function ckBlend(){const C=PG.cook;if(!C)return;if(!C.fr.length){boop();T('先放水果進去喔','Put some fruit in first!');return}
  if(C.O){const want=C.O.f.map(x=>x[1]).sort().join(),have=[...new Set(C.fr.map(x=>x[1]))].sort().join();if(want!==have){boop();T(`客人要的是${C.O.f[0][1]}加${C.O.f[1][1]}喔，再試一次！`,'That is not the order. Try again!');C.fr=[];$('#ckIn').innerHTML='';return}}
  const col=mixHex(C.fr.map(x=>x[3]));$('#ckBl').classList.add('spin');tone(180,.6,'sawtooth');
- setTimeout(()=>{$('#ckBl').classList.remove('spin');$('#ckIn').innerHTML='';const L=$('#ckLiq');L.setAttribute('d','M24 40h72l-6 80H30z');L.setAttribute('fill',col);C.juice=col;
+ setTimeout(()=>{$('#ckBl').classList.remove('spin');$('#ckIn').innerHTML='';const L=$('#ckBl .ckliq');L.style.background=col;L.classList.add('on');C.juice=col;
   const nm=[...new Set(C.fr.map(x=>x[1]))].join('')+'汁';say(`${nm}做好了！`,'zh-TW');setTimeout(ckServe,1300)},1100)}
 function mixHex(a){const c=a.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))),m=[0,1,2].map(j=>Math.round(c.reduce((s,x)=>s+x[j],0)/c.length));return '#'+m.map(v=>v.toString(16).padStart(2,'0')).join('')}
-function ckServe(){const C=PG.cook,k=K();if(!C)return;const dish=C.id==='juice'?`<svg viewBox="0 0 80 110" class="ckcup"><path d="M12 14h56l-7 88H19z" fill="${C.juice}" stroke="#7aa9c9" stroke-width="4"/><path d="M50 4l-6 40" stroke="#ff7eb6" stroke-width="5" stroke-linecap="round"/></svg>`:`<div class="ckmini">${$('.ckplate').outerHTML.replace(/ id="[^"]*"/g,'')}</div>`;
+function ckServe(){const C=PG.cook,k=K();if(!C)return;const dish=C.id==='juice'?`<div class="ckcupw">${glassH(C.juice)}</div>`:`<div class="ckmini">${$('.ckplate').outerHTML.replace(/ id="[^"]*"/g,'')}</div>`;
  $('#plBody').insertAdjacentHTML('beforeend',`<div class="ckserve"><div class="cksv"><div class="ckpet">${petSVG(k,false,1,true)}</div><div class="ckdish">${dish}</div><div class="hearts" id="ckH"></div></div></div>`);
  setTimeout(()=>{chomp();const d=$('.ckdish');d&&d.classList.add('eat');heartsCk(6)},700);
  const got=funReward('cook:'+C.id,1);k.love=(k.love||0)+1;save();
