@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜市合成屋</title>
+<meta name="theme-color" content="#1f2747">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button type="button" id="book">圖鑑</button>
+  <button type="button" id="help">玩法</button>
+  <span id="purse"><img src="img/coin.webp" alt="金幣"><b id="coins">0</b></span>
+  <button type="button" id="sound">聲音開</button>
+</header>
+<main>
+  <section id="shop" aria-label="攤位">
+    <div id="orders" aria-label="客人的訂單"></div>
+    <div id="tray"><div id="board"></div></div>
+    <div id="info"><img id="infoPic" alt="" hidden><p id="infoText" aria-live="polite"></p><button type="button" id="infoAct" hidden></button></div>
+    <button type="button" id="goal"><img alt=""><span><b></b><i><u></u></i></span><em></em></button>
+  </section>
+  <section id="street" aria-label="夜市街道">
+    <div id="scene"></div>
+    <div id="works">
+      <div id="plan"></div>
+      <div id="carts" aria-label="攤車等級"></div>
+      <button type="button" id="toShop">回攤位</button>
+    </div>
+  </section>
+</main>
+
+<div id="cover">
+  <div class="poster"><img src="img/cover.webp" alt="夜市合成屋" width="1120" height="1400"></div>
+  <div class="enter"><button type="button" id="play" class="main">開始營業</button><a id="allGames" href="../index.html" hidden>所有遊戲</a></div>
+</div>
+<div id="fx" aria-hidden="true"></div>
+
+<dialog id="bookBox"><h2 tabindex="-1" autofocus>小吃圖鑑 <small id="bookCount"></small></h2><div id="pages"></div><button type="button" class="main" data-close>關閉</button></dialog>
+
+<dialog id="helpBox"><h2 tabindex="-1" autofocus>怎麼玩</h2>
+  <ol>
+    <li>點攤車，端出最基本的食材。</li>
+    <li>兩個一樣的拖在一起，合成更高級的小吃。也可以點一下選取，再點一次自動合成。</li>
+    <li>湊齊客人要的小吃，點客人送餐，賺金幣。</li>
+    <li>用金幣蓋夜市，每蓋一樣就多一個好處。</li>
+  </ol>
+  <ul>
+    <li>在紙箱旁邊合成，就能打開紙箱，多出空位。</li>
+    <li>格子滿了，選取小吃可以賣掉。賣錯了可以馬上復原。</li>
+    <li>萬能醬拖到任何小吃上，直接升一級。</li>
+    <li>沒有體力限制，不用等待，進度自動存在這台裝置。</li>
+  </ul>
+  <button type="button" class="main" data-close>知道了</button>
+  <button type="button" id="reset" class="plain">全部重新開始</button>
+</dialog>
+
+<dialog id="endBox"><img src="img/st-cat.webp" alt="" width="130" height="133"><h2 tabindex="-1" autofocus>夜市盛大開幕！</h2><p id="endText"></p><button type="button" class="main" data-close>去街上看看</button></dialog>
+
+<script src="js/core.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

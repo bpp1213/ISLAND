@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<title>台灣麻將</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2745">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="game" hidden>
+    <header id="top"><b id="when"></b><span id="note"></span><button id="menu" aria-label="選單"><i></i><i></i><i></i></button></header>
+    <section id="foes" aria-label="對手"></section>
+    <section id="table" aria-label="牌桌"></section>
+    <section id="bar" aria-live="polite"></section>
+    <section id="me"></section>
+    <section id="hand" aria-label="你的手牌"></section>
+    <div id="bubbles" aria-hidden="true"></div>
+  </main>
+  <section id="title" hidden>
+    <div id="art"></div>
+    <h1>台灣麻將</h1>
+    <div id="start"></div>
+    <a id="allGames" href="../index.html" hidden>所有遊戲</a>
+  </section>
+  <div id="sheet" hidden><div id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+</div>
+<script src="js/rules.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

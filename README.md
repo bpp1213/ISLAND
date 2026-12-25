@@ -115,6 +115,7 @@ node tests/merge.test.js   # 雲端同步三方合併（不需安裝任何套件
 node tests/pics.test.js    # 每張著色圖的每一塊都點得到、塗得上（需要 Playwright）
 node tests/gift.test.js    # 送禮物的收支紀錄（需要 Playwright）
 node tests/kids.test.js    # 1～4 位孩子、模式／頭像、遷移、測試版隔離（需要 Playwright）
+node tests/adults.test.js  # 大人世界：誰看得到小門、密碼、上鎖、每款遊戲、離線（需要 Playwright）
 node tests/net.test.js     # 兩台對戰：iPad＋iPhone 開房間、同步分數、斷線（需要 Playwright＋網路）
 ```
 
@@ -157,3 +158,13 @@ node tests/net.test.js     # 兩台對戰：iPad＋iPhone 開房間、同步分�
   - 漸層 id 用「場景名-用途」命名，避免不同場景撞名。
 - 互動線索（`.hot`）是半透明發光的星芒氣泡，中間有一個輕輕跳動的 ✨，不會蓋住底下的圖；找到之後會變淡。點了線索跳出的說明框，唸完 2.5 秒會自動收起（最多停 15 秒），點一下說明框也會馬上收起。
 - 同一位孩子可以在一頁裡出現兩次（例如遊樂園：自由落體上和小火車上）；只有一位孩子時，另一位的位置自動不畫。
+
+## 大人世界（adults/）
+
+- 首頁左下角的小門，輸入 4 位數密碼進去。只有 `invite_admins` 名單上的家庭帳號看得到（用 `is_invite_admin()` 問伺服器）；其他家庭和沒登入的裝置不會出現小門。
+- 小門擋的是畫面，不是檔案：這個 repo 和網頁是公開的，不要在 `adults/` 放任何私人資料。
+- 第一次點小門要先過家長數學題，再設定密碼。密碼每台裝置各設各的；忘記時用家庭帳號的密碼重設。錯 5 次要等 1 分鐘。
+- 回到小島就上鎖。離開畫面超過 30 秒要再輸入密碼，超過 10 分鐘直接回小島（時間在 `adults/lock.js` 最上面）。
+- 遊戲進度和代幣存在這台裝置，鍵名都是 `adults.` 開頭，不會同步，也和星星無關。
+- 遊戲在 Game repo 修改，改完用 `node tools/import-adults.mjs <Game 資料夾>` 搬過來。`adults/` 最外層的檔案（`index.html`、`pin.js`、`lock.js`、`door.js`）在這裡改。
+- 小門打開前，孩子那邊只多載入 `door.js`，遊戲點了才下載。

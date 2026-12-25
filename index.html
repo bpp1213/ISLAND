@@ -5698,7 +5698,10 @@ window.subReady=async()=>{const sw=navigator.serviceWorker;if(!sw||!sw.controlle
  if(await ask())return true;try{const r=await sw.getRegistration();r&&r.update().catch(()=>{})}catch(e){}
  for(let i=0;i<8;i++)if(await ask())return true;return false};
 setTimeout(stWarm,15000);
+/* 給 adults/door.js 用：登入狀態、伺服器詢問、家長數學題 */
+window.islandHost={uid:()=>cloudOn()?CL.uid:'',synced:()=>CS==='ok'&&Date.now()<CL.exp-60e3,rpc:ivRpc,gate:openGate,password:pw=>sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:CL.email,password:pw},auth:false})};
 }
 </script>
+<script src="adults/door.js"></script>
 </body>
 </html>

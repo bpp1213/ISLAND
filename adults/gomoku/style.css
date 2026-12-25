@@ -1,0 +1,10 @@
+:root { --deep: #35694f; --deep2: #4a8465; --go: #f3bf4f; --goText: #33304a; --sheetGo: #35694f; --rim: #8e6248; --ratio: 1; }
+#board { background: url(art/board.webp) center / 100% 100%; touch-action: none; cursor: pointer; }
+.stone { position: absolute; width: 6.2%; aspect-ratio: 1; margin: -3.1% 0 0 -3.1%; border-radius: 50%; background: center / 100%; box-shadow: 1px 2px 3px #1d143099; pointer-events: none; }
+.stone.b { background-image: url(art/black.webp); } .stone.w { background-image: url(art/white.webp); }
+.stone.new { animation: drop .18s ease-out; } @keyframes drop { from { transform: scale(1.5); opacity: 0; } }
+.stone.last::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: #ee8a45; }
+.stone.five { box-shadow: 0 0 0 3px #f3bf4f, 0 0 10px 4px #f3bf4f; animation: throb .6s 3; } @keyframes throb { 50% { transform: scale(1.22); } }
+.stone.ghost { opacity: .72; box-shadow: 0 0 0 3px #fffaf0, 0 0 0 5px #33304a; z-index: 3; }
+.stone.tip { background: none; border: 3px dashed #1f2747; box-shadow: 0 0 0 2px #fffaf0; }
+.guide { position: absolute; background: #ae3a38; pointer-events: none; z-index: 2; } .guide.h { left: 3.3%; right: 3.3%; height: 2px; margin-top: -1px; } .guide.v { top: 3.3%; bottom: 3.3%; width: 2px; margin-left: -1px; }

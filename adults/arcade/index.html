@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜市遊樂場</title>
+<meta name="theme-color" content="#351630">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button type="button" id="back" hidden>回大廳</button>
+  <a id="allGames" href="../index.html" hidden>所有遊戲</a>
+  <span id="purse"><img src="img/coin.webp" alt="代幣"><b id="coins">0</b></span>
+  <button type="button" id="sound" aria-pressed="true">聲音開</button>
+</header>
+<main>
+  <section id="hall">
+    <h1><img src="img/hall.webp" alt="夜市遊樂場" width="1350" height="1140"></h1>
+    <div class="doors">
+      <a href="#slots"><img src="img/mini-slot.webp" alt=""><b>招財拉霸</b><span>拉一把，湊三個</span></a>
+      <a href="#pachinko"><img src="img/mini-ball.webp" alt=""><b>月光小鋼珠</b><span>看準力道，打中洞</span></a>
+    </div>
+    <a href="#prizes" class="counter"><span id="shelf"></span><b>兌獎處</b><span id="have"></span></a>
+    <p class="note">代幣免費送，不能儲值，也不能換錢。</p>
+  </section>
+
+  <section id="slots" hidden>
+    <div class="cab" id="slotCab">
+      <p id="pool">大獎池 <b></b></p>
+      <canvas id="reels" aria-label="滾輪"></canvas>
+      <button type="button" id="lever" aria-label="拉桿"><img class="stick" src="img/stick.webp" alt="" draggable="false"><img class="knob" src="img/knob.webp" alt="" draggable="false"></button>
+      <p id="slotSay" aria-live="polite"></p>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="bets" role="group" aria-label="押注"></div>
+      <div class="row"><button type="button" id="auto">連轉 10</button><button type="button" id="spin" class="main">拉！</button><button type="button" id="slotHelp">賠率</button></div>
+    </div>
+  </section>
+
+  <section id="pachinko" hidden>
+    <div class="cab" id="ballCab"><canvas id="board" aria-label="小鋼珠檯面"></canvas><p id="ballSay" aria-live="polite"></p></div>
+    <div class="ctl">
+      <div class="force">
+        <button type="button" id="less" aria-label="小力一點">−</button>
+        <div class="gauge"><label for="power" id="aim">力道</label><input type="range" id="power" min="0" max="100" value="30"><div class="zones"><span></span><button type="button" data-power="30">打左邊</button><button type="button" data-power="55">打中間</button><button type="button" data-power="85">打右邊</button></div></div>
+        <button type="button" id="more" aria-label="大力一點">＋</button>
+      </div>
+      <div class="row"><button type="button" id="price"></button><button type="button" id="fire" class="main">開始發射</button><button type="button" id="ballHelp">玩法</button></div>
+    </div>
+  </section>
+
+  <section id="prizes" hidden>
+    <h2>兌獎處</h2><p>用代幣把喜歡的帶回家，全部收集就是夜市之王。</p>
+    <div id="goods"></div>
+  </section>
+</main>
+
+<div id="cheer" hidden><div><b></b><span></span></div></div>
+
+<dialog id="broke"><img src="img/cat.webp" alt="" width="130" height="130"><h2>代幣用完了</h2><p>沒關係，櫃台的貓再送你 500 枚。</p><button type="button" id="refill" class="main">收下，再玩</button></dialog>
+
+<dialog id="odds"><h2 tabindex="-1" autofocus>招財拉霸</h2>
+  <p>五條線：三橫、兩斜。三個一樣就中，賠率是總押注的幾倍。</p>
+  <div id="pays"></div>
+  <ul>
+    <li>招財貓可以代替任何圖案，天燈除外。</li>
+    <li>三個滾輪都出現天燈，送 6 次免費轉，獎金兩倍。</li>
+    <li>中間線三個真的 7，再加大獎池。押 100 拿全部，押少按比例。</li>
+    <li>沒中時偶爾可以保留：點一下想留的滾輪（最多兩個），再轉一次。</li>
+  </ul>
+  <h3>機率公開</h3>
+  <p id="slotOdds"></p>
+  <button type="button" class="main" data-close>知道了</button>
+</dialog>
+
+<dialog id="rules"><h2 tabindex="-1" autofocus>月光小鋼珠</h2>
+  <ol>
+    <li>調力道，或直接按「打左邊」，讓球落進螢幕下方的紅色中洞。</li>
+    <li>進中洞就抽一次獎，最多排隊 4 次。三個圖案一樣就是大獎。</li>
+    <li>大獎時右下角的大獎口會打開，按「打右邊」把力道調到 85，每顆賠很多。</li>
+    <li>中 7、招財貓或天燈，結束後進入連莊模式，中獎率大幅提高。</li>
+  </ol>
+  <div id="ballPays"></div>
+  <h3>機率公開</h3>
+  <p id="ballOdds"></p>
+  <button type="button" class="main" data-close>知道了</button>
+</dialog>
+
+<script src="js/slots.js"></script>
+<script src="js/pachinko.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/slots-view.js"></script>
+<script src="js/pachinko-view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

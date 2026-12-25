@@ -1,0 +1,2 @@
+// 由 tools/build-art.mjs 產生：圖示在 icons.webp 裡的順序
+self.FabIcons = {"cols":9,"rows":7,"names":["p","d","k","wipe","align","repair","shield","deep","shower","ffu","recycle","chain","fine","line","feed","crew","spare","pm","reboot","sop","snack","predict","coffee","brief","ot","rework","express","meeting","hepa","air","auto","machine","shift","buffer","ion","volt","damp","board","report","suit","robot","drawer","quake","power","dust","audit","normal","calm","rush","holiday","dry","clip","heal","train","drop","trophy"]};
