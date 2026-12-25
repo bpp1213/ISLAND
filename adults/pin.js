@@ -19,7 +19,7 @@ window.AdultPin = (() => {
 
   const css = document.createElement('style');
   css.textContent = `
-.apin { visibility: visible; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 16px; box-sizing: border-box; background: #17454d; color: #fffaf0; font: 18px/1.5 Huninn, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; text-align: center; overflow-y: auto; }
+.apin { visibility: visible; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); box-sizing: border-box; background: #17454d; color: #fffaf0; font: 18px/1.5 Huninn, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; text-align: center; overflow-y: auto; }
 .apin[open] { display: grid; place-items: center; }
 .apin * { box-sizing: border-box; }
 .apin form { display: grid; gap: 14px; width: min(320px, 100%); }
