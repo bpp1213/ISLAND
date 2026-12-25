@@ -2309,7 +2309,7 @@ const SRULE=[['過馬路要走哪裡？','Where do we cross the road?',['🦓','
  ['晚上出門可以穿什麼，讓車子看得到？','At night, what helps cars see us?',['🦺','亮亮的反光衣'],[['🖤','全身黑衣服'],['🙈','把臉遮起來']]],['下公車以後要？','After getting off the bus, we…',['⏳','等車子開走再過馬路'],[['🏃','從車子前面衝過去'],['🙆','站在車子後面玩']]],
  ['坐機車要戴什麼？','What do we wear on a scooter?',['⛑️','安全帽'],[['🧢','棒球帽'],['🎀','蝴蝶結']]],['停車場裡要？','In a parking lot, we…',['🤝','牽好大人的手'],[['🏃','到處跑'],['🙈','躲在車子後面']]],
  ['看到救護車開過來要？','An ambulance is coming. What do we do?',['🛑','站到旁邊讓路'],[['🏃','跟著它跑'],['🙉','站在路中間']]]];
-const SQUAKE=[['地震了！要怎麼做？','Earthquake! What do we do?',['🙇','趴下、躲到桌子下、抓穩'],[['🛗','去搭電梯'],['🏃','到處亂跑']]],['失火了！要怎麼逃？','Fire! How do we get out?',['🧎','低低的走、摀住口鼻'],[['🛗','去搭電梯'],['🙈','躲進衣櫃']]],
+const SQUAKE=[['地震了！要怎麼做？','Earthquake! What do we do?',['🪑','趴下、躲到桌子下、抓穩'],[['🛗','去搭電梯'],['🏃','到處亂跑']]],['失火了！要怎麼逃？','Fire! How do we get out?',['🧎','低低的走、摀住口鼻'],[['🛗','去搭電梯'],['🙈','躲進衣櫃']]],
  ['聽到火災警報要？','The fire alarm rings. What do we do?',['🚪','跟著大人快點離開'],[['📺','繼續看電視'],['🧸','回去拿玩具']]],['衣服著火了要？','Your clothes catch fire. What do you do?',['🔄','停下來、躺下、滾一滾'],[['🏃','用力跑'],['💨','用嘴巴吹']]],
  ['颱風天要？','On a typhoon day, we…',['🏠','待在家裡'],[['🏖️','去海邊玩'],['🪁','出去放風箏']]],['地震停了以後要？','After the earthquake stops, we…',['👂','聽大人的話，小心走出去'],[['🛗','去搭電梯'],['🪟','靠在窗戶邊看']]],
  ['地震的時候在床上，要？','Earthquake while in bed! What do we do?',['🛏️','用枕頭保護頭'],[['🏃','跑到窗戶邊'],['🛗','去搭電梯']]],['看到煙很多的時候要？','Lots of smoke! What do we do?',['🧎','彎下腰、低低的走'],[['🧍','站得高高的'],['🙈','躲進床底下']]],
@@ -2336,7 +2336,7 @@ function seqQ(items,lv,zhAfter){const L=items.length,p=PRE()?L-1:(Math.random()<
   opts:shuffle([it,...others]).map(x=>({html:pc(x[0],x[1]),val:x[0]})),ans:it[0],after:zhAfter,al:'zh-TW'}}
 function choiceQ(c,lv){const o=lv.o||3;return{zh:c[0],ze:c[1],stage:'',cls:'pcards',opts:shuffle([c[2],...shuffle(c[3]).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:c[2][1],after:c[2][1],al:'zh-TW'}}
 const MX5={fmix:['fface','fhear','fsit','fwhy','fhelp'],fmixL:['fsame','fhear','fsit'],nmix:['nwx','nwxr','nwear','nseason','ngrow','nneed','nhome'],nmixL:['nwx','nwear','nhome'],smix:['sroad','srule','squake','scall','sdang','srout','sclk','sgood'],smixL:['sroad','sdang','sgood']};
-/* 題目水彩圖（Gemini 第 27、28 輪）：emoji 換成 art/q-*.webp；只換已經整題都有圖的題型，避免同一題混搭 */
+/* 題目水彩圖（Gemini 第 27～29 輪）：emoji 換成 art/q-*.webp；只換已經整題都有圖的題型，避免同一題混搭 */
 const QIMG={'😄':'happy','😢':'sad','😠':'angry','😨':'scared','😲':'surprised','😴':'sleepy','😳':'shy','🧸':'teddy','💧':'water',
  '🫁':'breath','🤗':'hug','🗣️':'tell','🖐️':'five','👊':'fist','💥':'throw','🦷':'tooth','🧸💢':'smash','🕷️':'spider',
  '🎂🎁':'birthday','🐶💕':'puppy','👟✨':'shoes','🎡🎠':'park','🍦💥':'icecream','🎈💨':'balloon','🧸💔':'torn','🧱💥':'blocks','🧸✋':'grab',
@@ -2348,8 +2348,16 @@ const QIMG={'😄':'happy','😢':'sad','😠':'angry','😨':'scared','😲':'s
  '👶':'baby','🧒':'kid','🧑':'adult','👵':'grandma','🟫':'soil','🐶':'dog','🍖':'dogbowl','🏠':'house','🍭':'lollipop',
  '📺':'tv','📱':'phone','👟':'sneaker','🎮':'gamepad','🌊':'sea','🧊':'ice','🏜️':'desert','🏡':'farm','🌲':'forest',
  '🐟':'fish','🐙':'octopus','🐧':'penguin','🐻‍❄️':'polarbear','🐫':'camel','🐦':'bird','🐒':'monkey','🐄':'cow','🐑':'sheep','🐻':'bear','🦊':'fox',
- '🔥':'fire','🔌':'socket','🔪':'knife','💊':'medicine','♨️':'kettle','🔋':'battery','✂️':'scissors'};
-const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length),QI5=new Set(['fface','fhear','fsame','fsit','fwhy','fhelp','nwx','nwxr','nwear','nseason','ngrow','nneed','nhome']);
+ '🔥':'fire','🔌':'socket','🔪':'knife','💊':'medicine','♨️':'kettle','🔋':'battery','✂️':'scissors',
+ '🦓':'zebra','🚗':'carred','🏃':'run','👀':'look','⚽':'ball','🤝':'handhold','🙈':'covereyes','💺':'carseat','🙆':'cheer',
+ '🪟':'window','⛑️':'helmet','👑':'crown','🎩':'tophat','🚸':'sidewalk','🛣️':'road','🙋':'raisehand','🦺':'vest','🖤':'blackclothes',
+ '⏳':'hourglass','🎀':'bow','🛑':'stopsign','🙉':'coverears','🪑':'undertable','🛗':'elevator','🧎':'crouch','🚪':'door','🔄':'roll',
+ '💨':'blow','👂':'listen','🧍':'standstill','✋':'stophand','🔦':'flashlight','🕯️':'candle','🚶':'walk','🚑':'ambulance','🤒':'sick',
+ '👮':'police','🚓':'policecar','🏚️':'smokehouse','🧴':'cleaner','⚡':'wire','🪜':'ladder','📚':'books','🖍️':'crayons','🧦':'socks',
+ '🎈':'balloon1','🥛':'milk','🎨':'paint','🪥':'toothbrush','🎒':'schoolbag','🍚':'ricebowl','🛁':'bath','🧼':'soap','🍽️':'dishes',
+ '🧽':'sponge','🧺':'basket','🍬':'candy','💪':'elbow','😮':'cough','🙌':'wave','🙏':'thanks','🙇':'sorry','😤':'hmph',
+ '🍪':'cookie','🤧':'tissue','✊':'snatch','😭':'cry','😂':'laugh','🧑‍🤝‍🧑':'queue','🧗':'slide','🛏️':'bed','🍳':'pan','🧩':'puzzle'};
+const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length),QI5=new Set(['fface','fhear','fsame','fsit','fwhy','fhelp','nwx','nwxr','nwear','nseason','ngrow','nneed','nhome','sroad','srule','squake','scall','sdang','srout','sgood']);
 const qiH=e=>`<img class="qi" src="art/q-${QIMG[e]}.webp" alt="" draggable="false">`;
 const qiS=h=>{if(typeof h!=='string')return h;QIK.forEach(e=>{if(h.includes('>'+e+'<'))h=h.split('>'+e+'<').join('>'+qiH(e)+'<')});return h};
 function qimg(q){q.stage=qiS(q.stage);(q.opts||[]).forEach(x=>{x.html=qiS(x.html)});return q}
