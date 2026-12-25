@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小火車救援隊</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+
+<svg width="0" height="0" aria-hidden="true">
+  <symbol id="i-whistle" viewBox="0 0 48 48"><path d="M6 20h12l16-10v28L18 28H6z" fill="currentColor"/><path d="M39 17c3 4 3 10 0 14M43 12c5 7 5 17 0 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-light" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="currentColor"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 48 48" fill="currentColor"><ellipse cx="24" cy="32" rx="11" ry="9"/><ellipse cx="9" cy="22" rx="4.5" ry="6"/><ellipse cx="39" cy="22" rx="4.5" ry="6"/><ellipse cx="18" cy="12" rx="4.5" ry="6.5"/><ellipse cx="30" cy="12" rx="4.5" ry="6.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 48 48"><path d="M18 10L8 20l10 10M9 20h19a10 10 0 010 20H16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-again" viewBox="0 0 48 48"><path d="M38 26a14 14 0 11-4-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M38 5v13H25z" fill="currentColor"/></symbol>
+  <symbol id="i-map" viewBox="0 0 48 48"><path d="M24 6L5 23h6v18h10V30h6v11h10V23h6z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path d="M6 18h9l12-9v30l-12-9H6z" fill="currentColor"/><path class="on" d="M34 16c4 5 4 11 0 16M39 11c7 8 7 18 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M34 18l10 12M44 18L34 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<section id="title">
+  <canvas id="titleArt" aria-hidden="true"></canvas>
+  <h1>小火車救援隊</h1>
+  <button id="start" class="big">出發</button>
+</section>
+
+<section id="map">
+  <h2>今天要去救誰？</h2>
+  <div id="levels"></div>
+  <div id="friends" aria-label="已經救到的動物"></div>
+</section>
+
+<section id="game">
+  <div id="stage">
+    <canvas id="board" aria-label="鐵軌地圖"></canvas>
+    <button id="toMap" class="corner" aria-label="長按回地圖"><svg><use href="#i-map"/></svg><small>長按</small></button>
+    <p id="prompt" role="status"></p>
+    <div id="finish" hidden>
+      <button id="again" class="big quiet">再玩一次</button>
+      <button id="next" class="big">下一關</button>
+    </div>
+  </div>
+  <div id="deck">
+    <div id="builder">
+      <h3>鐵軌隊</h3>
+      <div id="tools">
+        <button id="undo"><svg><use href="#i-undo"/></svg>退一步</button>
+        <button id="clear"><svg><use href="#i-again"/></svg>重畫</button>
+      </div>
+      <div id="pieces" hidden></div>
+      <p id="ride" hidden>戳破氣球！<b id="score">0</b></p>
+    </div>
+    <div id="helper">
+      <h3>小幫手</h3>
+      <div id="buttons">
+        <button id="whistle"><svg><use href="#i-whistle"/></svg>鳴笛</button>
+        <button id="light"><svg><use href="#i-light"/></svg>開燈</button>
+        <button id="pickup"><svg><use href="#i-paw"/></svg>上車</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button id="sound" class="corner" aria-label="聲音開關"><svg><use href="#i-sound"/></svg></button>
+
+<script src="../bridge.js"></script>
+<script src="logic.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

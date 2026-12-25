@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>畫畫怪獸活過來</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#33304a">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<svg hidden>
+  <symbol id="i-pencil" viewBox="0 0 48 48"><path d="M8 40l3-12L31 8l9 9-20 20z" fill="#f3bf4f"/><path d="M31 8l4-4a4 4 0 0 1 6 0l3 3a4 4 0 0 1 0 6l-4 4z" fill="#e98a8f"/><path d="M8 40l3-12 9 9z" fill="#f8e6c8"/><path d="M8 40l1.3-5 3.7 3.7z" fill="#33304a"/></symbol>
+  <symbol id="i-island" viewBox="0 0 48 48"><path d="M4 40c6-12 34-12 40 0z" fill="#d9bf98"/><path d="M22 32c0-8 1-13 4-18" stroke="#8e6248" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 14C18 8 11 10 8 17c6-3 12-3 18-3zM26 14c-2-8 4-11 11-9-5 2-8 5-11 9zM26 14c8-3 15 0 16 8-5-5-10-7-16-8z" fill="#6b9e63"/></symbol>
+  <symbol id="i-home" viewBox="0 0 48 48"><path d="M5 25L24 7l19 18h-6v16H11V25z" fill="currentColor"/><path d="M20 41V30h8v11z" fill="#ee8a45"/></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><path d="M7 9h15c2 0 2 2 2 2s0-2 2-2h15v29H26c-2 0-2 2-2 2s0-2-2-2H7z" fill="currentColor"/><circle cx="15" cy="21" r="4" fill="#d9503f"/><circle cx="33" cy="21" r="4" fill="#4a7fa8"/><path d="M11 31h9M28 31h9" stroke="#33304a" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 48 48"><path d="M18 35V11l21-4v24" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="13" cy="36" r="7" fill="currentColor"/><circle cx="34" cy="32" r="7" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 48 48"><path d="M31 6a19 19 0 1 0 11 27A17 17 0 0 1 31 6z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path d="M6 18h8L26 8v32L14 30H6z" fill="currentColor"/><path class="on" d="M32 17c4 4 4 10 0 14M37 11c8 7 8 19 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M32 18l12 12M44 18L32 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 48 48"><path d="M10 19h20a10 10 0 0 1 0 20H18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M19 7L6 19l13 12z" fill="currentColor"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 48 48"><path d="M11 17h26l-3 25H14z" fill="currentColor"/><path d="M8 12h32M19 12V7h10v5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 48 48"><path d="M19 10v28L4 38z" fill="currentColor"/><path d="M29 10v28l15 0z" fill="#e98a8f"/><path d="M24 5v38" stroke="currentColor" stroke-width="3" stroke-dasharray="5 5"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 48 48"><path d="M7 41L26 22" stroke="#33304a" stroke-width="7" stroke-linecap="round"/><path d="M31 3l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fffaf0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eyes" viewBox="0 0 48 48"><circle cx="14" cy="24" r="12" fill="#fffaf0" stroke="#33304a" stroke-width="3"/><circle cx="35" cy="24" r="11" fill="#fffaf0" stroke="#33304a" stroke-width="3"/><circle cx="17" cy="25" r="5" fill="#33304a"/><circle cx="33" cy="25" r="5" fill="#33304a"/></symbol>
+  <symbol id="i-legs" viewBox="0 0 48 48"><path d="M16 6v28M32 6v28" stroke="#7d64a8" stroke-width="8" stroke-linecap="round"/><ellipse cx="14" cy="39" rx="11" ry="6" fill="#7d64a8"/><ellipse cx="36" cy="39" rx="11" ry="6" fill="#7d64a8"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 48 48"><path d="M6 39L4 13l12 10 8-16 8 16 12-10-2 26z" fill="#f3bf4f" /><circle cx="24" cy="31" r="4" fill="#d9503f"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42C-6 22 12-1 24 14 36-1 54 22 24 42z" fill="#d9503f"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 48 48"><rect x="6" y="6" width="15" height="15" rx="4" fill="currentColor"/><rect x="27" y="6" width="15" height="15" rx="4" fill="currentColor"/><rect x="6" y="27" width="15" height="15" rx="4" fill="currentColor"/><rect x="27" y="27" width="15" height="15" rx="4" fill="currentColor"/></symbol>
+</svg>
+
+<canvas id="stage" aria-label="怪獸島"></canvas>
+
+<section id="title">
+  <h1>畫畫怪獸<br>活過來</h1>
+  <div class="starts">
+    <button id="startDraw" class="big"><svg><use href="#i-pencil"/></svg>畫怪獸</button>
+    <button id="startIsland" class="big alt"><svg><use href="#i-island"/></svg>怪獸島</button>
+  </div>
+</section>
+
+<section id="draw">
+  <div class="side">
+    <button id="drawBack" class="round"><svg><use href="#i-back"/></svg><span>回島上</span></button>
+    <button id="undo" class="round"><svg><use href="#i-undo"/></svg><span>上一步</span></button>
+    <button id="mirror" class="round" aria-pressed="false"><svg><use href="#i-mirror"/></svg><span>鏡子</span></button>
+    <button id="clear" class="round"><svg><use href="#i-trash"/></svg><span>換新紙</span></button>
+  </div>
+  <div id="paperWrap">
+    <div class="peek" aria-hidden="true"><b><i></i></b><b><i></i></b></div>
+    <canvas id="paper" aria-label="畫紙"></canvas>
+  </div>
+  <div class="tools">
+    <div id="crayons"></div>
+    <div id="brushes"><button aria-label="細" aria-pressed="false"><i style="--d:12px"></i></button><button aria-label="中" aria-pressed="true"><i style="--d:22px"></i></button><button aria-label="粗" aria-pressed="false"><i style="--d:34px"></i></button></div>
+    <button id="magic" class="big"><svg><use href="#i-wand"/></svg>活過來</button>
+  </div>
+</section>
+
+<section id="birth">
+  <h2 id="birthName"></h2>
+  <div class="parts">
+    <button id="partEyes" class="round"><svg><use href="#i-eyes"/></svg><span>眼睛</span></button>
+    <button id="partLegs" class="round"><svg><use href="#i-legs"/></svg><span>腳</span></button>
+    <button id="partHat" class="round"><svg><use href="#i-hat"/></svg><span>帽子</span></button>
+    <button id="birthGo" class="big"><svg><use href="#i-island"/></svg>去怪獸島</button>
+  </div>
+</section>
+
+<section id="island">
+  <header>
+    <button id="home" class="round"><svg><use href="#i-home"/></svg><span>首頁</span></button>
+    <button id="album" class="round"><svg><use href="#i-book"/></svg><span>圖鑑</span></button>
+    <div class="hearts" title="愛心越多，島上會出現越多東西"><svg><use href="#i-heart"/></svg><b id="heartCount">0</b><div><i id="heartBar"></i></div></div>
+    <button id="dance" class="round" aria-pressed="false"><svg><use href="#i-note"/></svg><span>跳舞</span></button>
+    <button id="night" class="round" aria-pressed="false"><svg><use href="#i-moon"/></svg><span>晚安</span></button>
+    <button id="mute" class="round" aria-pressed="false"><svg><use href="#i-sound"/></svg><span>聲音</span></button>
+  </header>
+  <footer>
+    <div id="foods"></div>
+    <button id="toDraw" class="big"><svg><use href="#i-pencil"/></svg>畫怪獸</button>
+  </footer>
+</section>
+
+<section id="albumPage">
+  <header>
+    <button id="albumBack" class="round"><svg><use href="#i-back"/></svg><span>回島上</span></button>
+    <h2>怪獸圖鑑</h2>
+    <button id="manage">家長整理<small>長按 2 秒</small></button>
+  </header>
+  <p>點一下，叫牠去島上或回來休息。島上最多住 8 隻。</p>
+  <div id="cards"></div>
+</section>
+
+<div id="word" class="pop" aria-live="polite"></div>
+<div id="toast" class="pop" aria-live="polite"></div>
+
+<script src="../bridge.js"></script>
+<script src="js/util.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/monster.js"></script>
+<script src="js/art.js"></script>
+<script src="js/island.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
