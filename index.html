@@ -5692,6 +5692,11 @@ window.addEventListener('online',()=>syncNow());
 if(!BETA&&!CL.uid&&!CL.prevUid&&!CL.rt&&!CL.moved&&oldDefault(S)){S.kids={};cur=null;try{localStorage.setItem(KEY,jstr(S))}catch(e){}}
 renderHome();setCS(CS);if(cloudOn())setTimeout(syncNow,800);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* 開子頁面（paper/、adults/）之前先問：舊版的 sw.js 會把子頁面存成首頁，要等新版接手才能開。回傳 false＝還沒準備好 */
+window.subReady=async()=>{const sw=navigator.serviceWorker;if(!sw||!sw.controller)return true;
+ const ask=()=>new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=()=>ok(true);setTimeout(()=>ok(false),800);sw.controller.postMessage('sub',[c.port2])});
+ if(await ask())return true;try{const r=await sw.getRegistration();r&&r.update().catch(()=>{})}catch(e){}
+ for(let i=0;i<8;i++)if(await ask())return true;return false};
 setTimeout(stWarm,15000);
 }
 </script>
