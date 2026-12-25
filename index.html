@@ -1235,6 +1235,31 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .lgseq .lgshp{width:clamp(44px,7vw,64px);height:auto}.lgseq.em span{font-size:clamp(44px,7vw,66px);line-height:1}
 .lgq{display:grid;place-items:center;width:clamp(48px,7vw,66px);height:clamp(48px,7vw,66px);border:4px dashed #c9a676;border-radius:14px;font-size:34px!important;font-weight:900;color:#c9a676}
 .lgsh{filter:brightness(0);opacity:.8}
+
+/* 第 32 輪：水彩天空背景 */
+#globe{background:#cfe9f7 url(art/sky-day.webp) center/cover no-repeat}
+#globe.dusk{background:#f6c6b0 url(art/sky-dusk.webp) center/cover no-repeat}
+#globe.night{background:#1d2556 url(art/sky-night.webp) center/cover no-repeat}
+.gjr b em{font-style:normal;color:#d9480f}
+/* 百寶袋：大螢幕直接攤開，手機收起來 */
+.gbag{display:none}.gbagp{display:contents}
+@media (max-width:700px){
+ .ghead{grid-template-rows:auto auto;row-gap:10px;padding-bottom:10px;position:relative}
+ .gav{grid-row:1}
+ .gjr{grid-row:2}
+ .gbag{display:flex;grid-column:2;grid-row:1;position:relative;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:99px;padding:4px 12px 4px 8px;box-shadow:0 4px 0 var(--c);font-weight:900}
+ .gbag span{font-size:24px;line-height:1.2}.gbag small{font-size:15px;white-space:nowrap}
+ .gbag.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ff4d4f;border:2px solid #fff}
+ .gbagp{display:none}
+ .ghead.bag .gbagp{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:absolute;right:max(12px,env(safe-area-inset-right));top:58px;z-index:800;background:rgba(255,255,255,.97);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(300px,86vw);animation:pin .18s ease-out}
+ .ghead.bag .gbagp .gpass{position:relative;top:auto;right:auto;grid-row:auto;grid-column:auto;justify-self:stretch;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--c),0 0 0 2px #eef2f6}
+ .ghead.bag .gbagp .gpass span{font-size:34px}.ghead.bag .gbagp .gpass small{font-size:15px}
+ .gjr{gap:6px}
+ .gjr b{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+ .gjr b::after{content:'▾';color:var(--c);font-size:14px}.gjr.open b::after{content:'▴'}
+ .gjr:not(.open) button,.gjr:not(.open) i{display:none}
+}
+@keyframes pin{from{opacity:0;transform:translateY(-6px) scale(.96)}}
 </style>
 </head>
 <body>
@@ -1272,7 +1297,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 
 <section class="scr" id="globe"><div class="snowfx" aria-hidden="true"></div><div class="cnyfx" aria-hidden="true"><i class="lan l1"><svg viewBox="0 0 60 110"><path d="M30 0V14" stroke="#c9302c" stroke-width="2"/><rect x="18" y="12" width="24" height="8" rx="2" fill="#f2b33d"/><ellipse cx="30" cy="46" rx="26" ry="27" fill="#e2382f"/><path d="M30 19Q14 46 30 73M30 19Q46 46 30 73" fill="none" stroke="#b81f1b" stroke-width="2"/><ellipse cx="22" cy="38" rx="6" ry="10" fill="#ff8a6e" opacity=".55"/><rect x="18" y="71" width="24" height="7" rx="2" fill="#f2b33d"/><path d="M26 78H34L35 100H25Z" fill="#f2b33d"/></svg></i><i class="lan l2"><svg viewBox="0 0 60 110"><path d="M30 0V14" stroke="#c9302c" stroke-width="2"/><rect x="18" y="12" width="24" height="8" rx="2" fill="#f2b33d"/><ellipse cx="30" cy="46" rx="26" ry="27" fill="#e2382f"/><path d="M30 19Q14 46 30 73M30 19Q46 46 30 73" fill="none" stroke="#b81f1b" stroke-width="2"/><ellipse cx="22" cy="38" rx="6" ry="10" fill="#ff8a6e" opacity=".55"/><rect x="18" y="71" width="24" height="7" rx="2" fill="#f2b33d"/><path d="M26 78H34L35 100H25Z" fill="#f2b33d"/></svg></i><i class="fw f1"></i><i class="fw f2"></i><i class="fw f3"></i></div>
   <div class="top"><button class="ib" data-go="home" aria-label="回首頁"></button><div class="tbar"><i></i><b></b></div><div class="wallet" id="gWal"></div></div>
-  <div class="ghead"><div class="gav"><button class="avc" id="gAv" aria-label="我的頭像"></button><span class="bub" id="gBub"></span></div><button class="gpass" id="gPass" aria-label="飛行護照"><span>📘</span><small id="gPassN">護照</small></button><button class="gpass gtown" id="gTown" aria-label="我的小鎮"><span>🏡</span><small>我的小鎮</small></button><button class="gpass gdraw" id="gDraw" aria-label="今天的畫畫驚喜" hidden><span>🎨</span><small>畫畫驚喜</small></button><button class="gpass gxmas" id="gXmas" aria-label="聖誕禮物" hidden><span>🎁</span><small>聖誕禮物</small></button><div class="gjr" id="gJr"></div></div>
+  <div class="ghead"><div class="gav"><button class="avc" id="gAv" aria-label="我的頭像"></button><span class="bub" id="gBub"></span></div><button class="gbag" id="gBag" aria-label="百寶袋" aria-expanded="false"><span>🎒</span><small>百寶袋</small></button><div class="gbagp" id="gBagP"><button class="gpass" id="gPass" aria-label="飛行護照"><span>📘</span><small id="gPassN">護照</small></button><button class="gpass gtown" id="gTown" aria-label="我的小鎮"><span>🏡</span><small>我的小鎮</small></button><button class="gpass gdraw" id="gDraw" aria-label="今天的畫畫驚喜" hidden><span>🎨</span><small>畫畫驚喜</small></button><button class="gpass gxmas" id="gXmas" aria-label="聖誕禮物" hidden><span>🎁</span><small>聖誕禮物</small></button></div><div class="gjr" id="gJr"></div></div>
   <div class="gmain"><div class="gw" id="gw"></div><div class="glist" id="gList"></div><div class="gctl">
   <button class="garr l" id="gL" aria-label="往左轉"><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M41 12Q31 21 19 32Q30 42 41 52" stroke="var(--c)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
   <button class="ggo" id="gGo"></button>
@@ -3725,8 +3750,8 @@ function jrDone(key){if(!cur)return null;const k=K(),j=jrToday(k);if(!j.s.includ
 function jrNote(o){if(!o)return;$('#resX').insertAdjacentHTML('beforeend',`<div class="jrnote${o.gift?' done':''}"><img class="uii" src="art/ui-map.webp" alt="" draggable="false"> 今日小旅程 ${o.n}/${o.t}${o.gift?'　🎉 全部完成！再送你 3 顆星星！':''}</div>`);
  if(o.gift)setTimeout(()=>{ding();T('今日小旅程全部完成！再送你三顆星星！','You finished today\'s trip! Three more stars!')},2200)}
 function jrChip(){const el=$('#gJr');if(!el||!cur||!K())return;const j=jrToday();
- el.innerHTML=`<b><img class="uii" src="art/ui-map.webp" alt="" draggable="false"> 今日小旅程</b>`+j.s.map(key=>{const [ic,nm]=JRN(key),ok=j.ok.includes(key);return `<button class="${ok?'ok':''}" data-j="${key}"><span>${ic}</span>${nm}${ok?' ✓':''}</button>`}).join('')+(j.g?'<i><img class="uii" src="art/ui-chest.webp" alt="" draggable="false"> 完成</i>':'')}
-$('#gJr').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const key=b.dataset.j;tone(600,.06);
+ el.innerHTML=`<b role="button" aria-label="今日小旅程，點一下打開或收起來"><img class="uii" src="art/ui-map.webp" alt="" draggable="false"> 今日小旅程 <em>${j.ok.length}/${j.s.length}</em></b>`+j.s.map(key=>{const [ic,nm]=JRN(key),ok=j.ok.includes(key);return `<button class="${ok?'ok':''}" data-j="${key}"><span>${ic}</span>${nm}${ok?' ✓':''}</button>`}).join('')+(j.g?'<i><img class="uii" src="art/ui-chest.webp" alt="" draggable="false"> 完成</i>':'')}
+$('#gJr').onclick=e=>{if(e.target.closest('b')){$('#gJr').classList.toggle('open');tone(600,.06);return}const b=e.target.closest('[data-j]');if(!b)return;const key=b.dataset.j;tone(600,.06);
  if(key==='tree'){openTown('globe');setTimeout(tlOpen,250);return}
  if(key==='story'){const i=WL(cur).findIndex(w=>w.k==='fun');if(i>=0)wi[cur]=i;openStory();return}
  const i=WL(cur).findIndex(w=>w.k===key);if(i>=0)dgFly(i)};
@@ -3735,7 +3760,7 @@ $('#gJr').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const ke
 let WIND=0;const WACT=['quiz','write','pop','music','color','story','result','duel','play'];
 function yawn(){const k=K();if(!k||!k.pet)return;const d=document.createElement('div');d.className='yawn';d.innerHTML=`<span>🥱</span>${PETN[k.pet]}打哈欠了…再玩 2 分鐘就要睡覺囉`;document.body.appendChild(d);setTimeout(()=>d.remove(),5200);
  T(`${PETN[k.pet]}打哈欠了，再玩兩分鐘就要睡覺囉`,`Your ${PETE[k.pet]} is yawning. Two more minutes, then bedtime!`)}
-function dgChip(){const b=$('#gDraw');if(b)b.hidden=!dgGoal(K());xmChip()}
+function dgChip(){const b=$('#gDraw');if(b)b.hidden=!dgGoal(K());xmChip();bagDot()}
 /* ---------- 季節活動：聖誕節（12/20～12/26，網址加 ?season=xmas 可以測試） ---------- */
 const XMAS=()=>{const q=new URLSearchParams(location.search).get('season');if(q)return q==='xmas';const d=new Date();return d.getMonth()===11&&d.getDate()>=20&&d.getDate()<=26};
 /* ---------- 季節活動：農曆新年（初一前 7 天到元宵，網址加 ?season=cny 可以測試） ---------- */
@@ -4898,7 +4923,13 @@ function townTodo(){if(!cur||!S.kids[cur])return 0;const k=K(),f=FA(),now=Date.n
  if(f.p.some(pl=>pl&&fgrow(pl,now).p>=1))n++;
  if(((k.ranch||{}).a||[]).some(a=>a&&rstate(a,now).ready))n++;
  return n}
-function townDot(){const n=townTodo();for(const b of $$('#gTown,.htown')){let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent='!';else d.remove()}}}
+/* 手機：護照、小鎮、畫畫驚喜、聖誕禮物收進百寶袋；有東西可以看時袋子亮紅點 */
+function bagDot(){const b=$('#gBag');if(b)b.classList.toggle('dot',!!(townTodo()||!$('#gDraw').hidden||!$('#gXmas').hidden))}
+const bagSet=on=>{$('.ghead').classList.toggle('bag',on);$('#gBag').setAttribute('aria-expanded',on)};
+$('#gBag').onclick=()=>{bagSet(!$('.ghead').classList.contains('bag'));tone(620,.06)};
+$('#gBagP').addEventListener('click',()=>bagSet(false));
+document.addEventListener('pointerdown',e=>{if($('.ghead').classList.contains('bag')&&!e.target.closest('#gBag,#gBagP'))bagSet(false)},true);
+function townDot(){const n=townTodo();for(const b of $$('#gTown,.htown')){let d=b.querySelector('.tdot');if(n&&!d){d=document.createElement('i');d.className='tdot';b.appendChild(d)}if(d){if(n)d.textContent='!';else d.remove()}}bagDot()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-town]'))openTown('hub')});
 $('#gTown').onclick=()=>openTown('globe');
 $('#toTown').onclick=()=>openTown('result');
@@ -5081,7 +5112,19 @@ function tintArt(g,k,c){const key=g+c;if(TINT[key]!=null)return TINT[key];const 
  x.drawImage(a,0,0);x.globalCompositeOperation='multiply';x.fillStyle=c;x.fillRect(0,0,v.width,v.height);x.globalCompositeOperation='destination-in';x.drawImage(a,0,0);x.globalCompositeOperation='source-over';x.drawImage(b,0,0,v.width,v.height);
  if(v.toBlob)v.toBlob(bl=>{if(!bl)return;TINT[key]=URL.createObjectURL(bl);artReady()});else{TINT[key]=v.toDataURL();}return TINT[key]}
 const GIM=n=>`art/${n}.webp`;
-function islandSVG(c,st,o){const hill=tintArt('rock','sand',c);if(!hill)return islandSVG0(c,st,o);const nt=o.night,im=(n,x,y,w,h)=>`<image href="${GIM(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+/* 主題島（Gemini 第 32 輪）：每座島自己的水彩圖；[寬, 高, 左半邊山頂離圖上緣的比例]。小草、小樹、房子、燈塔疊在左半邊的空地上 */
+const ISA={"amath":[287,188,0.356],"cn":[287,185,0.346],"cook":[282,253,0.435],"crayon":[400,253,0.348],"en":[287,176,0.312],"feel":[277,255,0.455],"fun":[282,238,0.397],"geo":[287,227,0.467],"jig":[282,209,0.311],"life":[282,205,0.302],"llogic":[287,182,0.264],"logic":[287,169,0.284],"math":[286,148,0.182],"mem":[282,206,0.301],"nat":[282,251,0.43],"pop":[282,251,0.43],"tw":[282,186,0.226],"write":[287,193,0.373],"zy":[287,179,0.324]};
+const isK=(id,k)=>PRE(id)&&k==='write'?'crayon':({len:'en',lzy:'zy'}[k]||k);
+function islandArt(k,st,o){const [iw,ih,tf]=ISA[k],H=112*ih/iw,y0=94-H,t=y0+tf*H,nt=o.night,im=(n,x,y,w,h)=>`<image href="${GIM(n)}" x="${x}" y="${y.toFixed(1)}" width="${w}" height="${h}"/>`;
+ let s=`<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="90" rx="54" ry="9" fill="#fff" opacity=".3"/>${im('is-'+k,4,y0,112,+H.toFixed(1))}`;
+ if(st>=4)s+=(nt?`<circle cx="11.5" cy="${(t-13).toFixed(1)}" r="7" fill="#fff3a0" opacity=".5"/>`:'')+im('gi-light',6,t-17,11,30);
+ if(st>=2)s+=im('gi-tree',15,t-23,22,25.4);
+ if(st>=3)s+=(nt?`<circle cx="46" cy="${(t-6).toFixed(1)}" r="13" fill="#ffe066" opacity=".35"/>`:'')+im('gi-house',33,t-18,24,22.7);
+ if(st>=1)s+=im('gi-grass',9,t-3,13,12.6);
+ if(o.gold)s+=im('gi-flag',54,t-20,15,21);
+ if(o.chest)s+=`<g class="chest">${im('gi-chest',46,66,24,21.6)}<text x="71" y="69" font-size="11">✨</text></g>`;
+ return s+'</svg>'}
+function islandSVG(c,st,o){if(o.k&&ISA[o.k])return islandArt(o.k,st,o);const hill=tintArt('rock','sand',c);if(!hill)return islandSVG0(c,st,o);const nt=o.night,im=(n,x,y,w,h)=>`<image href="${GIM(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
  let s=`<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="84" rx="56" ry="12" fill="#fff" opacity=".35"/><image href="${hill}" x="6" y="38" width="108" height="49.5"/>`;
  if(st>=1)s+=im('gi-grass',20,52,16,15.5);
  if(st>=2)s+=im('gi-tree',27,19,26,30);
@@ -5223,21 +5266,29 @@ function gColors(){const n=$('#globe').classList.contains('night');
  return n?{hi:'#7d9de0',mid:'#2f55a3',lo:'#0e1f4c',land:'rgba(150,175,235,.32)',edge:'rgba(185,205,255,.42)',grat:'rgba(210,220,255,.13)',rim:'rgba(190,170,255,.55)'}:{hi:'#c4f3ff',mid:'#3fb4e4',lo:'#0f5f94',land:'rgba(176,238,166,.5)',edge:'rgba(105,175,100,.5)',grat:'rgba(255,255,255,.2)',rim:'rgba(255,255,255,.7)'}}
 /* 降溫：球的底色、陰影、外框不會變，只畫一次存起來；角度沒變就不重畫 */
 const gBase=document.createElement('canvas'),gTop=document.createElement('canvas');
+/* 大星球表面（Gemini 第 32 輪）：四個星球各一張水彩球面；載好之前先用程式畫的漸層 */
+const GBI=[0,1,2,3].map(j=>{const i=new Image();i.onload=()=>{i.ok=1;G.sk='';if(screen==='globe'&&G.w)gDraw(performance.now(),true)};i.src=`art/gb-${j}.webp`;return i});
+const gTex=()=>{const i=GBI[G.pl];return i&&i.ok?i:null};
 function gCache(){const d=G.dpr,w=cv.width,c=w/2,R=G.w*d*SR,col=G.col;gBase.width=gBase.height=gTop.width=gTop.height=w;
  let x=gBase.getContext('2d');const g=x.createRadialGradient(c-R*.35,c-R*.42,R*.05,c,c,R);g.addColorStop(0,col.hi);g.addColorStop(.45,col.mid);g.addColorStop(1,col.lo);
- x.fillStyle=g;x.beginPath();x.arc(c,c,R,0,2*Math.PI);x.fill();
+ x.fillStyle=g;x.beginPath();x.arc(c,c,R,0,2*Math.PI);x.fill();const tx=gTex();
+ if(tx){x.save();x.beginPath();x.arc(c,c,R,0,2*Math.PI);x.clip();x.drawImage(tx,c-R,c-R,2*R,2*R);const sc=$('#globe').classList;
+  if(sc.contains('night')){x.globalCompositeOperation='multiply';x.fillStyle='#a0aee6';x.fillRect(0,0,w,w);x.globalCompositeOperation='source-over'}
+  else if(sc.contains('dusk')){x.fillStyle='rgba(255,150,100,.16)';x.fillRect(0,0,w,w)}x.restore()}
+ else{
  x.save();x.beginPath();x.arc(c,c,R,0,2*Math.PI);x.clip();/* 水彩暈染：幾塊淡淡的深淺色斑 */
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;/* 固定種子：每次打開都一樣 */
  const spots=[[-.45,.25,.5,.07,0],[.4,.5,.45,.06,0],[.4,-.3,.42,.08,1],[-.2,-.55,.35,.1,1]];for(let i=0;i<46;i++){const r=.08+rnd()*.2,t=rnd()*6.283,d=Math.sqrt(rnd())*.95;spots.push([Math.cos(t)*d,Math.sin(t)*d,r,.025+rnd()*.035,rnd()<.55?1:0])}
  for(const [bx,by,br,a,wt] of spots){const gg=x.createRadialGradient(c+bx*R,c+by*R,0,c+bx*R,c+by*R,br*R);gg.addColorStop(0,wt?`rgba(255,255,255,${a})`:`rgba(0,30,80,${a})`);gg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gg;x.fillRect(0,0,w,w)}
- x.restore();
+ x.restore()}
  x=gTop.getContext('2d');x.save();x.beginPath();x.arc(c,c,R-.5,0,2*Math.PI);x.clip();
  const sh=x.createRadialGradient(c-R*.2,c-R*.25,R*.6,c,c,R*1.02);sh.addColorStop(0,'rgba(0,20,60,0)');sh.addColorStop(1,'rgba(0,20,60,.35)');x.fillStyle=sh;x.fillRect(0,0,w,w);x.restore();
  x.strokeStyle=col.rim;x.lineWidth=2.5*d;x.beginPath();x.arc(c,c,R-1*d,0,2*Math.PI);x.stroke()}
-function sphere(yaw,pitch,force){const d=G.dpr,w=G.w*d,c=w/2,R=w*SR,x=cx2,col=G.col,ck=col.hi+col.mid+col.land+cv.width;
+function sphere(yaw,pitch,force){const d=G.dpr,w=G.w*d,c=w/2,R=w*SR,x=cx2,col=G.col,ck=col.hi+col.mid+col.land+cv.width+(gTex()?'t':'');
  if(ck!==G.sk){G.sk=ck;gCache();force=true}
  if(!force&&yaw===G.dy&&pitch===G.dp)return;G.dy=yaw;G.dp=pitch;
  x.clearRect(0,0,w,w);x.drawImage(gBase,0,0);
+ if(gTex()){x.drawImage(gTop,0,0);return}
  x.save();x.beginPath();x.arc(c,c,R-.5,0,2*Math.PI);x.clip();
  x.fillStyle=col.land;x.strokeStyle=col.edge;x.lineWidth=2.2*d;x.lineJoin='round';for(const L of LANDS){if(rot(L.c,yaw,pitch)[2]<-.35)continue;x.beginPath();
   L.pts.forEach((p,j)=>{let q=rot(p,yaw,pitch);if(q[2]<0){const h=Math.hypot(q[0],q[1])||1;q=[q[0]/h,q[1]/h,0]}const X=c+q[0]*R,Y=c-q[1]*R;j?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill();x.stroke()}
@@ -5299,7 +5350,7 @@ function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);dgCh
  const ops=PL.map((_,j)=>j).filter(j=>j!==pl);
  let h='<div class="ocean"></div>';
  DECO.forEach(d=>{h+=d.t==='cloud'?`<button class="gi deco cloud" data-deco="cloud" aria-label="雲朵"><img src="${GIM('gs-cloud')}" alt=""></button>`:`<button class="gi deco ${d.t}" data-deco="${d.t}" aria-label="${d.t==='star'?'星星':'海洋動物'}">${d.t==='whale'?`<span class="sw"><img src="${GIM('gs-'+({'🐳':'whale','🐢':'turtle','🐠':'fish','🐬':'dolphin'})[d.e])}" alt=""></span>`:d.e==='⭐'?`<img class="gst" src="${GIM('gi-star')}" alt="">`:d.e}</button>`});
- ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}${ch?'，有寶藏':''}"><span class="ibadge">${icoH(cur,w.k)}</span>${islandSVG(c,islStage(k,w),{night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:ch})}${ch?'<span class="tglow"></span><span class="tspark">✨</span>':''}</button>`});
+ ws.forEach((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;h+=`<button class="gi isl" data-i="${i}" aria-label="${w.n}${ch?'，有寶藏':''}"><span class="ibadge">${icoH(cur,w.k)}</span>${islandSVG(c,islStage(k,w),{k:isK(cur,w.k),night:dp==='night',gold:stampsOf(k,w.k).length>=7,chest:ch})}${ch?'<span class="tglow"></span><span class="tspark">✨</span>':''}</button>`});
  ops.forEach((op,j)=>{const trO=plList(cur,op).some(i=>trHere(cur,WL(cur)[i].k));h+=`<button class="gpl p${op} s${j}" data-p="${op}" aria-label="飛去${PL[op].n}"><span class="gpo art"><img src="${GIM(PL[op].img)}" alt="">${trO?'<i class="gplt">✨</i>':''}</span><small>${PL[op].n}</small></button>`});
  // only rebuild when something changed: rebuilding restarts the CSS animations and redraws the emoji, which shows as a flash
  if(!(soft&&h===G.h)){G.h=h;gw.innerHTML=h;gw.insertBefore(cv,gw.children[1]);const els=[...gw.querySelectorAll('.gi')];
