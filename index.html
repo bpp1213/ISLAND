@@ -4953,7 +4953,7 @@ function setFocus(sel){requestAnimationFrame(()=>{const el=$(sel);if(!el)return;
 $('#kids').addEventListener('click',e=>{const a=e.target.closest('#wAdd'),l=e.target.closest('#wLogin');if(!a&&!l)return;e.stopPropagation();
  openGate(()=>{let id=null;if(a)id=addKid();renderSet();openMod('set');renderHome();setFocus(id?`[data-kn="${id}"]`:'#clEmail')})},true);
 function renderSet(){const ids=KIDS();setTimeout(()=>{offUI();offCheck()},0);setTimeout(async()=>{const e=$('#vCnt');if(e)e.textContent=`爸媽錄音說故事：${await vCount()} 段（只存在這台裝置）`},0);
- $('#setBody').innerHTML=`${cloudHTML()}${BETA||CLP?'':bakHTML()}${kmanHTML()}${ids.map(id=>{const v=S.kids[id].voice||S.voice||'en';return `<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 的說明語音</span><div class="stp"><button class="btn${v==='en'?' on':''}" data-v="${id}:en" style="width:auto">English</button><button class="btn${v==='zh'?' on':''}" data-v="${id}:zh" style="width:auto">中文</button></div></div>`}).join('')}
+ $('#setBody').innerHTML=`${cloudHTML()}${BETA||CLP?'':bakHTML()}${kmanHTML()}${oimHTML()}${ids.map(id=>{const v=S.kids[id].voice||S.voice||'en';return `<div class="srow" style="margin-top:12px"><span>${S.kids[id].name} 的說明語音</span><div class="stp"><button class="btn${v==='en'?' on':''}" data-v="${id}:en" style="width:auto">English</button><button class="btn${v==='zh'?' on':''}" data-v="${id}:zh" style="width:auto">中文</button></div></div>`}).join('')}
  <p class="hint" style="text-align:start">每個孩子可以選不同語言。注音島的國字仍會用中文唸，其他說明照這裡的設定。</p>
  ${ids.map(id=>{const k=S.kids[id];return k.pet?`<div class="srow" style="margin-top:12px"><span>${k.name} 的寵物：${PETN[k.pet]}${k.repick?'（下次進來重選）':''}</span><button class="btn" data-cp="${id}">${k.repick?'取消重選':cpConfirm===id?'確定要換？':'換寵物'}</button></div>`:''}).join('')}
  <p class="hint" style="text-align:start">換寵物會保留星星和成長階段；同類的衣服配件也會保留。</p>
@@ -4978,6 +4978,61 @@ function renderSet(){const ids=KIDS();setTimeout(()=>{offUI();offCheck()},0);set
  <div class="srow" style="margin-top:14px"><span>本週學習報告</span><button class="btn" id="repExp" style="width:auto">📤 存成圖片／分享</button></div>${ids.map(reportHTML).join('')}
  <p class="hint" style="text-align:start">「一次答對」是第一次就選對的題目比例。星星的賺／花從開始記錄的那天算起。紀錄在 App 裡保留 14 天，有登入雲端時會跟其他裝置同步。</p>`;
 }
+/* ---------- 從舊版搬進度 ----------
+ 舊版（claude.ai 上的那一頁）和這裡是不同網站，瀏覽器不會共用存檔，所以由舊版產生「搬家碼」、家長貼過來。
+ 碼的格式：ISLAND1.<存檔 JSON 的 base64url>.<檢查碼>，JSON＝{v:1,x:舊裝置編號,kids:{alvin,lulu}}。
+ 只收認得的欄位（碼是外面貼進來的文字）；k.oi 記住每台舊裝置已經搬過多少，同一組碼貼兩次不會重複加星星 */
+const OI={open:false,txt:'',data:null,map:{},msg:'',busy:false};
+const oiSum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;return h.toString(36)};
+const oiObj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const oiNum=v=>Math.min(99999,Math.max(0,Math.floor(nz(v))));
+function oiKid(id,k){k=oiObj(k);const pet=k.pet==='cat'||k.pet==='eel'?k.pet:null,its=pet?ITEMS[pet]:[],lv=new Set(Object.values(WORLDS).flat().flatMap(w=>(w.lv||[]).map(l=>l.id)));
+ const o={id,name:KDEF[id][1]==='girl'?'LuLu':'Alvin',pet,stars:oiNum(k.stars),earned:oiNum(k.earned),love:oiNum(k.love),popBest:oiNum(k.popBest),best:{},owned:[],wear:{},read:{},art:[]};
+ for(const [i,v] of Object.entries(oiObj(k.best)))if(lv.has(i)&&oiNum(v))o.best[i]=Math.min(3,oiNum(v));
+ o.owned=[...new Set(Array.isArray(k.owned)?k.owned:[])].filter(i=>its.some(t=>t.id===i));
+ for(const [s,i] of Object.entries(oiObj(k.wear)))if(o.owned.includes(i)&&its.some(t=>t.id===i&&t.s===s))o.wear[s]=i;
+ for(const i in oiObj(k.read))if(STORIES.some(s=>s.id===i))o.read[i]=1;
+ for(const a of (Array.isArray(k.art)?k.art:[]).slice(0,12)){const w=oiObj(a);if(!PICS.some(p=>p[0]===w.p))continue;const f={};
+  for(const [j,c] of Object.entries(oiObj(w.f)))if(/^\d{1,3}$/.test(j)&&/^#[0-9a-f]{6}$/i.test(c))f[j]=c;o.art.push({p:w.p,f})}
+ return o}
+function oiParse(t){const m=/ISLAND1\.([\w-]+)\.([0-9a-z]+)/.exec(String(t).replace(/\s+/g,''));if(!m)throw new Error('這不是搬家碼，請回舊版重新複製一次。');
+ if(oiSum(m[1])!==m[2])throw new Error('搬家碼不完整，請回舊版重新複製一次。');
+ let j;try{j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){throw new Error('搬家碼讀不出來，請回舊版重新複製一次。')}
+ if(!j||j.v!==1||!/^[a-z0-9]{6,20}$/.test(j.x||''))throw new Error('搬家碼讀不出來，請回舊版重新複製一次。');
+ const kids=['alvin','lulu'].filter(id=>oiObj(j.kids)[id]).map(id=>oiKid(id,j.kids[id])).filter(k=>!untouched(k));
+ if(!kids.length)throw new Error('舊版裡沒有進度，不用搬。');return {x:j.x,kids}}
+const oiKey=(x,id)=>x+'-'+id;
+/* 預設放給誰：搬過的那位 → 同一個編號 → 同名 → 新增 */
+function oiTarget(x,o){const ids=KIDS(),key=oiKey(x,o.id);return ids.find(id=>oiObj(S.kids[id].oi)[key])||(ids.includes(o.id)?o.id:ids.find(id=>S.kids[id].name.trim().toLowerCase()===o.name.toLowerCase()))||(ids.length<KMAX?'new':'skip')}
+function oiApply(k,x,o){const key=oiKey(x,o.id),was=oiObj(k.oi)[key],b=was||[0,0,0],ds=o.stars-b[0],de=Math.max(0,o.earned-b[1]);
+ k.stars=Math.max(0,nz(k.stars)+ds);k.earned=nz(k.earned)+de;k.love=Math.max(0,nz(k.love)+o.love-b[2]);
+ for(const d in oiObj(k.snap)){k.snap[d].e=nz(k.snap[d].e)+de;k.snap[d].s=nz(k.snap[d].s)+ds}/* 週報不把搬過來的星星算成這週賺的 */
+ k.popBest=Math.max(nz(k.popBest),o.popBest);k.best=k.best||{};for(const i in o.best)k.best[i]=Math.max(nz(k.best[i]),o.best[i]);
+ k.owned=[...new Set([...(k.owned||[]),...o.owned])];if(!k.pet&&o.pet){k.pet=o.pet;k.wear={...o.wear};k.fed=Date.now()}
+ k.read={...o.read,...(k.read||{})};
+ if(!was&&o.art.length)k.art=[...artList(k),...o.art].slice(0,ARTMAX);
+ k.oi={...oiObj(k.oi),[key]:[o.stars,o.earned,o.love]};return ds}
+function oimHTML(){const D=OI.data,n=o=>Object.keys(o.best).length;
+ return `<details class="artd oim" id="oim"${OI.open?' open':''}><summary>📦 從舊版搬進度</summary>
+ <p class="hint" style="text-align:start">在舊版首頁按「搬到新版」複製搬家碼，貼到下面。這裡原本的進度不會不見，兩邊會合在一起。</p>
+ <textarea class="tin" id="oiTxt" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="貼上搬家碼（ISLAND1. 開頭）">${hx(OI.txt)}</textarea>
+ ${D?D.kids.map(o=>`<div class="srow" style="margin-top:10px"><span><b>${o.name}</b>：⭐ ${o.stars}、過關 ${n(o)} 關${o.pet?`、${PETN[o.pet]}`:''}${o.art.length?`、畫 ${o.art.length} 張`:''}</span><select class="sel" data-oi="${o.id}" aria-label="${o.name} 的進度要放給誰">${KIDS().map(id=>`<option value="${id}"${OI.map[o.id]===id?' selected':''}>放給 ${hx(S.kids[id].name)}</option>`).join('')}${KIDS().length<KMAX?`<option value="new"${OI.map[o.id]==='new'?' selected':''}>新增孩子</option>`:''}<option value="skip"${OI.map[o.id]==='skip'?' selected':''}>不搬</option></select></div>`).join('')+'<button class="btn on" id="oiGo" style="width:100%;margin-top:10px">確認搬進來</button>':'<button class="btn" id="oiRead" style="width:100%;margin-top:10px">看看裡面有什麼</button>'}
+ <p class="hint" id="oiMsg" role="status" style="text-align:start">${hx(OI.msg)}</p></details>`}
+function oiRead(){OI.data=null;try{OI.data=oiParse(OI.txt);OI.map={};OI.data.kids.forEach(o=>OI.map[o.id]=oiTarget(OI.data.x,o));OI.msg='請確認要放給哪個孩子，再按「確認搬進來」。'}catch(e){OI.msg=e.message}renderSet()}
+async function oiGo(){const D=OI.data;if(!D||OI.busy)return;const todo=D.kids.filter(o=>OI.map[o.id]!=='skip');
+ if(!todo.length){OI.msg='沒有選要搬的孩子。';return renderSet()}
+ const old=todo.filter(o=>OI.map[o.id]!=='new').map(o=>OI.map[o.id]);if(new Set(old).size<old.length){OI.msg='兩份進度不能放給同一個孩子。';return renderSet()}
+ if(KIDS().length+todo.length-old.length>KMAX){OI.msg=`最多 ${KMAX} 位孩子，放不下了。`;return renderSet()}
+ const moved=todo.find(o=>KIDS().some(id=>id!==OI.map[o.id]&&oiObj(S.kids[id].oi)[oiKey(D.x,o.id)]));if(moved){OI.msg=`${moved.name} 的進度已經搬給別的孩子了，請選原本那一位。`;return renderSet()}
+ OI.busy=true;try{await syncNow()}catch(e){}OI.busy=false;/* 先拿雲端最新的，別台搬過的就不會再加一次 */
+ const done=[];for(const o of todo){let id=OI.map[o.id];if(id==='new'||!S.kids[id]){const r=oiTarget(D.x,o);if(r!=='new'&&r!=='skip'&&oiObj(S.kids[r].oi)[oiKey(D.x,o.id)])id=r;else{if(KIDS().length>=KMAX)continue;id=S.kids[o.id]||(S.gone||{})[o.id]?newKid():o.id;S.kids[id]={...blank(o.name,...KDEF[o.id]),voice:S.voice||'en',at:Date.now()}}}
+  const ds=oiApply(S.kids[id],D.x,o);done.push(`${S.kids[id].name}（星星 ${ds<0?'−':'+'}${Math.abs(ds)}）`)}
+ save();OI.data=null;OI.txt='';OI.msg=done.length?`搬好了：${done.join('、')}。之後請都玩這個新版。`:'沒有搬成功，請再試一次。';renderSet();renderHome();ding()}
+$('#setBody').addEventListener('input',e=>{if(e.target.id==='oiTxt'){OI.txt=e.target.value;if(OI.data){OI.data=null;OI.msg='';const p=e.target.selectionStart;renderSet();const t=$('#oiTxt');t.focus();t.setSelectionRange(p,p)}}});
+$('#setBody').addEventListener('change',e=>{const s=e.target.closest('[data-oi]');if(s){OI.map[s.dataset.oi]=s.value;e.stopPropagation()}else if(e.target.id==='oiTxt')e.stopPropagation()},true);
+$('#setBody').addEventListener('click',e=>{if(e.target.closest('#oiRead')){oiRead();e.stopPropagation()}else if(e.target.closest('#oiGo')){oiGo();e.stopPropagation()}},true);
+$('#setBody').addEventListener('toggle',e=>{if(e.target.id==='oim')OI.open=e.target.open},true);
+
 /* 孩子管理：新增（最多 4 位）、改名字、幼兒／學齡模式、頭像、刪除（至少留 1 位，要按兩次） */
 const AVN={boy:'👦 男孩',girl:'👧 女孩',pet:'🐾 寵物'};
 function kmanHTML(){const ids=KIDS();

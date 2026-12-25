@@ -94,6 +94,11 @@ insert into public.invite_codes (note, max_uses) values ('王家', 1) returning 
 - 兩台裝置同時玩不會蓋掉對方：星星照實際增減加總、關卡取最高分、護照印章合併、今天剩下的遊戲時間兩台一起扣。
 - 點點樂的爸媽照片**不會上傳**，只存在各自的裝置上。
 
+## 從舊版（claude.ai 頁面）搬進度
+- 舊版首頁「搬到新版」產生搬家碼 → 新版家長設定「📦 從舊版搬進度」貼上 → 確認放給哪個孩子。
+- 星星、累積星星、愛心相加；關卡、點點樂取最高；配件、畫作合併。新版已有的寵物不會被換掉。
+- 每台裝置的舊進度是分開的，各搬一次。同一台重複搬只補差額，不會重複加（紀錄在 `k.oi`）。
+
 ## 用 SQL 看學習紀錄
 App 裡只保留最近 14 天，雲端的 `play_history` 會永久累積（一列 = 孩子 × 日期 × 島）：
 
@@ -116,6 +121,7 @@ node tests/pics.test.js    # 每張著色圖的每一塊都點得到、塗得上
 node tests/gift.test.js    # 送禮物的收支紀錄（需要 Playwright）
 node tests/kids.test.js    # 1～4 位孩子、模式／頭像、遷移、測試版隔離（需要 Playwright）
 node tests/net.test.js     # 兩台對戰：iPad＋iPhone 開房間、同步分數、斷線（需要 Playwright＋網路）
+node tests/oldmove.test.js  # 從舊版搬進度：合併、重複貼、壞掉的碼（需要 Playwright）
 ```
 
 ## 兩台對戰（手機、iPad、別的家庭）
