@@ -1088,7 +1088,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .opts.pcards .opt{min-height:170px}
 .scn{font-size:clamp(84px,14vw,140px);line-height:1;letter-spacing:.06em}
 .qi{width:1.35em;height:1.35em;object-fit:contain;display:block;margin:0 auto;-webkit-user-drag:none;pointer-events:none}
-.scn .qi{width:1.6em;height:1.6em}.pce .qi{width:1.6em;height:1.6em;margin:-.1em auto}
+.scn .qi{width:1.6em;height:1.6em}.seq .qi{width:1.3em;height:1.3em}.pce .qi{width:1.6em;height:1.6em;margin:-.1em auto}
 .seq{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:clamp(50px,8vw,86px);line-height:1}
 .seq i{font-style:normal;font-size:.42em;opacity:.45}
 .seq u{text-decoration:none;display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:4px dashed #ffb703;border-radius:18px;color:#e0a100;font-size:.8em;font-weight:900;background:#fff8e1}
@@ -2336,13 +2336,20 @@ function seqQ(items,lv,zhAfter){const L=items.length,p=PRE()?L-1:(Math.random()<
   opts:shuffle([it,...others]).map(x=>({html:pc(x[0],x[1]),val:x[0]})),ans:it[0],after:zhAfter,al:'zh-TW'}}
 function choiceQ(c,lv){const o=lv.o||3;return{zh:c[0],ze:c[1],stage:'',cls:'pcards',opts:shuffle([c[2],...shuffle(c[3]).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:c[2][1],after:c[2][1],al:'zh-TW'}}
 const MX5={fmix:['fface','fhear','fsit','fwhy','fhelp'],fmixL:['fsame','fhear','fsit'],nmix:['nwx','nwxr','nwear','nseason','ngrow','nneed','nhome'],nmixL:['nwx','nwear','nhome'],smix:['sroad','srule','squake','scall','sdang','srout','sclk','sgood'],smixL:['sroad','sdang','sgood']};
-/* 題目水彩圖（Gemini 第 27 輪起）：emoji 換成 art/q-*.webp；只換已經整題都有圖的題型，避免同一題混搭 */
+/* 題目水彩圖（Gemini 第 27、28 輪）：emoji 換成 art/q-*.webp；只換已經整題都有圖的題型，避免同一題混搭 */
 const QIMG={'😄':'happy','😢':'sad','😠':'angry','😨':'scared','😲':'surprised','😴':'sleepy','😳':'shy','🧸':'teddy','💧':'water',
  '🫁':'breath','🤗':'hug','🗣️':'tell','🖐️':'five','👊':'fist','💥':'throw','🦷':'tooth','🧸💢':'smash','🕷️':'spider',
  '🎂🎁':'birthday','🐶💕':'puppy','👟✨':'shoes','🎡🎠':'park','🍦💥':'icecream','🎈💨':'balloon','🧸💔':'torn','🧱💥':'blocks','🧸✋':'grab',
  '🖍️📄':'scribble','⛈️🌙':'thunder','🌑🚪':'dark','🎉🎈':'party','🌈':'rainbow','🎩🐰':'magic','🌙🛏️':'late','🚗💤':'car','🎤👀':'stage','👋🧑‍🏫':'teacher',
- '☀️':'sun','🌧️':'rain','☁️':'cloud','❄️':'snow','🌬️':'wind','⛈️':'storm','☂️':'umbrella','🥾':'boots'};
-const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length),QI5=new Set(['fface','fhear','fsame','fsit','fwhy','fhelp','nwx','nwxr']);
+ '☀️':'sun','🌧️':'rain','☁️':'cloud','❄️':'snow','🌬️':'wind','⛈️':'storm','☂️':'umbrella','🥾':'boots',
+ '🧢':'cap','🕶️':'sunglasses','🧤':'gloves','🧣':'scarf','🪁':'kite','🌸':'spring','🍁':'autumn','🌷':'tulip','🦋':'butterfly',
+ '🌱':'sprout','🏖️':'beach','🍉':'watermelon','🦟':'mosquito','🍂':'leaves','🥮':'mooncake','🌾':'rice','🍲':'hotpot','🧧':'redenv',
+ '🌰':'seed','🌿':'seedling','🌻':'sunflower','🥚':'egg','🐣':'hatch','🐥':'chick','🐔':'hen','🌳':'tree','🍎':'apple',
+ '👶':'baby','🧒':'kid','🧑':'adult','👵':'grandma','🟫':'soil','🐶':'dog','🍖':'dogbowl','🏠':'house','🍭':'lollipop',
+ '📺':'tv','📱':'phone','👟':'sneaker','🎮':'gamepad','🌊':'sea','🧊':'ice','🏜️':'desert','🏡':'farm','🌲':'forest',
+ '🐟':'fish','🐙':'octopus','🐧':'penguin','🐻‍❄️':'polarbear','🐫':'camel','🐦':'bird','🐒':'monkey','🐄':'cow','🐑':'sheep','🐻':'bear','🦊':'fox',
+ '🔥':'fire','🔌':'socket','🔪':'knife','💊':'medicine','♨️':'kettle','🔋':'battery','✂️':'scissors'};
+const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length),QI5=new Set(['fface','fhear','fsame','fsit','fwhy','fhelp','nwx','nwxr','nwear','nseason','ngrow','nneed','nhome']);
 const qiH=e=>`<img class="qi" src="art/q-${QIMG[e]}.webp" alt="" draggable="false">`;
 const qiS=h=>{if(typeof h!=='string')return h;QIK.forEach(e=>{if(h.includes('>'+e+'<'))h=h.split('>'+e+'<').join('>'+qiH(e)+'<')});return h};
 function qimg(q){q.stage=qiS(q.stage);(q.opts||[]).forEach(x=>{x.html=qiS(x.html)});return q}
