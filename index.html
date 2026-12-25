@@ -256,7 +256,7 @@ body[data-pre="1"] .opts:not(.panels) .opt{min-height:clamp(170px,30vh,280px);fo
 .eggbox .got{font-size:110px;animation:pop .6s}.eggbox b{font-size:30px}.eggbox p{margin:0;font-size:18px}
 @keyframes shakeEgg{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .flag{font-size:clamp(70px,11vw,110px);line-height:1}.flag.big{font-size:clamp(110px,18vw,170px)}
-.lm{width:100%;height:100%;border-radius:18px;display:block}
+.lm{width:100%;height:100%;border-radius:18px;display:block;margin:0 auto}
 .lmbig{width:clamp(170px,28vw,250px);aspect-ratio:1}
 .opt .lm{width:78%;height:auto}
 .opt .shp{width:62%;height:auto}
@@ -1088,7 +1088,7 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .opts.pcards .opt{min-height:170px}
 .scn{font-size:clamp(84px,14vw,140px);line-height:1;letter-spacing:.06em}
 .qi{width:1.35em;height:1.35em;object-fit:contain;display:block;margin:0 auto;-webkit-user-drag:none;pointer-events:none}
-.scn .qi{width:1.6em;height:1.6em}.seq .qi{width:1.3em;height:1.3em}.pce .qi{width:1.6em;height:1.6em;margin:-.1em auto}
+.scn .qi{width:1.6em;height:1.6em}.seq .qi{width:1.3em;height:1.3em}.pce .qi{width:1.6em;height:1.6em;margin:-.1em auto}.big .qi{width:1em;height:1em}.it .qi{width:1.25em;height:1.25em}.wqp .it .qi{width:1.6em;height:1.6em}.lgseq.em .qi{width:1.1em;height:1.1em}.lmbig .lm{object-fit:cover}
 .seq{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:clamp(50px,8vw,86px);line-height:1}
 .seq i{font-style:normal;font-size:.42em;opacity:.45}
 .seq u{text-decoration:none;display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:4px dashed #ffb703;border-radius:18px;color:#e0a100;font-size:.8em;font-weight:900;background:#fff8e1}
@@ -2078,30 +2078,7 @@ const GEO=[
  ['cn','🇨🇳','中國','China','asia','萬里長城','Great Wall','你好','zh-CN']
 ].map(([id,f,zh,en,c,lm,lme,hi,hl])=>({id,f,zh,en,c,lm,lme,hi,hl}));
 const GL=['tw','jp','kr','au','co','us','fr','eg'];
-const LMD={
- tw:'<rect x="50" y="84" width="20" height="12" fill="#5e9e8c"/>'+[0,1,2,3,4,5,6].map(i=>{const y=84-i*9;return `<path d="M53 ${y}H67L70 ${y-9}H50Z" fill="#7cc0aa" stroke="#4f8c7b" stroke-width="1.2"/>`}).join('')+'<rect x="55" y="12" width="10" height="9" fill="#7cc0aa" stroke="#4f8c7b" stroke-width="1.2"/><path d="M60 12V2" stroke="#4f8c7b" stroke-width="2"/>',
- jp:'<circle cx="94" cy="26" r="9" fill="#ff6b6b"/><path d="M8 96L60 26 112 96z" fill="#5a7fc0"/><path d="M60 26L45 46 52 43 57 50 62 43 68 48 75 46z" fill="#fff"/>',
- kr:'<rect x="18" y="84" width="84" height="12" fill="#a8a29a"/><rect x="30" y="66" width="60" height="18" fill="#c0392b"/><rect x="54" y="72" width="12" height="12" fill="#7a2418"/><path d="M14 66Q60 54 106 66L96 58H24z" fill="#2f5d50"/><rect x="40" y="48" width="40" height="10" fill="#c0392b"/><path d="M28 48Q60 38 92 48L84 40H36z" fill="#2f5d50"/>',
- au:'<rect y="90" width="120" height="30" fill="#4aa3df"/><rect x="18" y="84" width="88" height="8" fill="#e8d9b5"/><path d="M24 84Q30 50 54 46Q44 66 46 84z" fill="#fff" stroke="#cfd8dc"/><path d="M44 84Q54 42 80 40Q66 62 68 84z" fill="#fff" stroke="#cfd8dc"/><path d="M66 84Q78 56 98 56Q88 70 90 84z" fill="#fff" stroke="#cfd8dc"/>',
- co:'<rect y="92" width="120" height="28" fill="#4aa3df"/><path d="M34 96Q32 40 60 30Q88 40 86 96z" fill="#8d939c"/><path d="M76 92L82 84 74 76 82 68 74 60 80 52 74 44" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="54" y="23" width="12" height="7" fill="#e9ecef"/>',
- us:'<rect x="46" y="76" width="28" height="20" fill="#a3b1b8"/><path d="M50 76L55 42H65L70 76z" fill="#6cc3a8"/><circle cx="60" cy="35" r="7" fill="#6cc3a8"/><path d="M53 30l-4-6M57 28l-1-7M63 28l1-7M67 30l4-6" stroke="#6cc3a8" stroke-width="2.5"/><path d="M65 44L72 16" stroke="#6cc3a8" stroke-width="5" stroke-linecap="round"/><ellipse cx="73" cy="11" rx="4" ry="6" fill="#ffb74d"/><rect x="48" y="50" width="7" height="10" fill="#5aa98f"/>',
- ca:'<rect x="57" y="34" width="6" height="62" fill="#b0b8c4"/><ellipse cx="60" cy="50" rx="11" ry="5" fill="#8e99a8"/><ellipse cx="60" cy="34" rx="4" ry="2" fill="#8e99a8"/><path d="M60 34V6" stroke="#8e99a8" stroke-width="2"/><path d="M96 70l3-7 3 4 3-9 2 6 4-2-2 8h-13z" fill="#e53935"/>',
- br:'<path d="M0 104Q40 62 60 58Q80 62 120 104z" fill="#4caf6e"/><rect x="57" y="28" width="6" height="31" fill="#f1f1f1"/><rect x="38" y="31" width="44" height="5" rx="2" fill="#f1f1f1"/><circle cx="60" cy="24" r="4.5" fill="#f1f1f1"/>',
- mx:[0,1,2,3,4].map(i=>`<rect x="${18+i*8}" y="${86-i*10}" width="${84-i*16}" height="10" fill="#d9b36c" stroke="#b8924a"/>`).join('')+'<rect x="54" y="30" width="12" height="16" fill="#c9a35c" stroke="#b8924a"/><rect x="56" y="46" width="8" height="50" fill="#c49a50"/>',
- fr:'<path d="M38 96L54 52 57 24 60 6 63 24 66 52 82 96H72Q60 74 48 96z" fill="#8b6b4a"/><rect x="48" y="50" width="24" height="4" fill="#6d5236"/><rect x="53" y="26" width="14" height="3" fill="#6d5236"/>',
- gb:'<rect x="50" y="34" width="20" height="62" fill="#c9a46a"/><path d="M48 34L60 8 72 34z" fill="#6b5a3a"/><circle cx="60" cy="46" r="7.5" fill="#fff" stroke="#6b5a3a" stroke-width="2"/><path d="M60 46v-5M60 46h4" stroke="#173a5e" stroke-width="1.6"/><path d="M55 60v30M60 60v30M65 60v30" stroke="#a98650" stroke-width="1.5"/>',
- it:'<g transform="rotate(8 60 96)"><rect x="48" y="26" width="24" height="70" fill="#f6f2e7" stroke="#cfc6b0" stroke-width="1.5"/>'+[36,46,56,66,76,86].map(y=>`<path d="M48 ${y}H72" stroke="#cfc6b0" stroke-width="1.5"/>`).join('')+'<rect x="52" y="17" width="16" height="9" fill="#f6f2e7" stroke="#cfc6b0" stroke-width="1.5"/></g>',
- de:'<path d="M0 100Q60 78 120 100z" fill="#5aae64"/><rect x="34" y="54" width="52" height="34" fill="#f4f4f4"/><rect x="36" y="38" width="12" height="50" fill="#f4f4f4"/><path d="M34 38L42 18 50 38z" fill="#3f6fb5"/><rect x="74" y="30" width="12" height="58" fill="#f4f4f4"/><path d="M72 30L80 8 88 30z" fill="#3f6fb5"/><path d="M52 54L62 40 72 54z" fill="#3f6fb5"/>'+[44,56,66,80].map(x=>`<rect x="${x-2}" y="62" width="4" height="7" rx="2" fill="#8aa"/>`).join(''),
- es:[[38,40],[50,22],[62,14],[74,24],[86,42]].map(([x,t])=>`<path d="M${x-6} 96L${x-4} 56L${x} ${t}L${x+4} 56L${x+6} 96z" fill="#c8a678" stroke="#a88758"/><circle cx="${x}" cy="${t-2}" r="2.5" fill="#e57373"/>`).join(''),
- nl:'<circle cx="24" cy="96" r="3" fill="#e53935"/><circle cx="32" cy="98" r="3" fill="#fdd835"/><circle cx="92" cy="97" r="3" fill="#e53935"/><path d="M50 96L54 52H66L70 96z" fill="#8b5a3c"/><path d="M52 52L60 42 68 52z" fill="#5d3a26"/><g transform="rotate(20 60 50)" fill="#f5f0e6" stroke="#8b5a3c" stroke-width="1.4"><rect x="57" y="10" width="6" height="38"/><rect x="57" y="52" width="6" height="38"/><rect x="20" y="47" width="38" height="6"/><rect x="62" y="47" width="38" height="6"/></g><circle cx="60" cy="50" r="3" fill="#5d3a26"/>',
- eg:'<circle cx="94" cy="24" r="9" fill="#ffd54f"/><path d="M18 96L54 42 90 96z" fill="#e3b768"/><path d="M54 42L90 96H66z" fill="#c99a4c"/><path d="M72 96L94 64 116 96z" fill="#d9a955"/>',
- in:'<rect x="30" y="74" width="60" height="22" fill="#fbfbfb" stroke="#d8d8d8"/><path d="M42 74Q42 46 60 40Q78 46 78 74z" fill="#fbfbfb" stroke="#d8d8d8"/><path d="M60 40V30" stroke="#d4a017" stroke-width="2"/><path d="M54 96V84Q60 76 66 84V96z" fill="#cfd8dc"/><rect x="20" y="46" width="5" height="50" fill="#fbfbfb" stroke="#d8d8d8"/><rect x="95" y="46" width="5" height="50" fill="#fbfbfb" stroke="#d8d8d8"/><circle cx="22.5" cy="44" r="3.5" fill="#fbfbfb" stroke="#d8d8d8"/><circle cx="97.5" cy="44" r="3.5" fill="#fbfbfb" stroke="#d8d8d8"/>',
- th:'<path d="M20 96V80H100V96z" fill="#f0e0c0"/><path d="M14 82L34 66H86L106 82z" fill="#d64545"/><path d="M28 66L44 54H76L92 66z" fill="#2e8b57"/><path d="M52 54L56 40Q60 30 60 8Q60 30 64 40L68 54z" fill="#f2c14e"/>',
- gr:'<path d="M0 100Q60 80 120 100z" fill="#b5a27a"/><rect x="22" y="78" width="76" height="8" fill="#ece3cc"/>'+[28,37,46,55,64,73,82,91].map(x=>`<rect x="${x-2.5}" y="52" width="5" height="26" fill="#f4ecd8"/>`).join('')+'<rect x="22" y="46" width="76" height="6" fill="#ece3cc"/><path d="M20 46L60 32 100 46z" fill="#ece3cc"/>',
- cn:'<path d="M0 90Q30 60 60 72T120 62V120H0z" fill="#6dbb6d"/><path d="M0 82Q20 70 40 76T80 64T120 70" stroke="#c9b08a" stroke-width="8" fill="none" stroke-linejoin="round"/><rect x="34" y="62" width="12" height="14" fill="#b59a72"/><rect x="74" y="52" width="12" height="14" fill="#b59a72"/>'
-};
-const GROUND={au:'#4aa3df',eg:'#f1d491',co:'#7cc67c',cn:'#6dbb6d'};
-const lmSVG=id=>`<svg viewBox="0 0 120 120" class="lm" aria-hidden="true"><rect width="120" height="120" rx="18" fill="#d4effa"/><rect y="94" width="120" height="26" fill="${GROUND[id]||'#a9d98b'}"/>${LMD[id]}</svg>`;
+const lmSVG=id=>`<img class="lm" src="art/${id==='tw'?'tw-101':'lm-'+id}.webp" alt="" draggable="false">`;
 
 /* ---------- extra question types ---------- */
 function newW2(){let w,g=0;do{w=pick(ZW2)}while(R.used.has(w.c)&&g++<40);R.used.add(w.c);return w}
@@ -2336,7 +2313,7 @@ function seqQ(items,lv,zhAfter){const L=items.length,p=PRE()?L-1:(Math.random()<
   opts:shuffle([it,...others]).map(x=>({html:pc(x[0],x[1]),val:x[0]})),ans:it[0],after:zhAfter,al:'zh-TW'}}
 function choiceQ(c,lv){const o=lv.o||3;return{zh:c[0],ze:c[1],stage:'',cls:'pcards',opts:shuffle([c[2],...shuffle(c[3]).slice(0,o-1)]).map(x=>({html:pc(x[0],x[1]),val:x[1],say:x[1],sl:'zh-TW'})),ans:c[2][1],after:c[2][1],al:'zh-TW'}}
 const MX5={fmix:['fface','fhear','fsit','fwhy','fhelp'],fmixL:['fsame','fhear','fsit'],nmix:['nwx','nwxr','nwear','nseason','ngrow','nneed','nhome'],nmixL:['nwx','nwear','nhome'],smix:['sroad','srule','squake','scall','sdang','srout','sclk','sgood'],smixL:['sroad','sdang','sgood']};
-/* 題目水彩圖（Gemini 第 27～29 輪）：emoji 換成 art/q-*.webp；只換已經整題都有圖的題型，避免同一題混搭 */
+/* 題目水彩圖（Gemini 第 27～31 輪）：所有題目的 emoji 換成 art/q-*.webp；國旗、❓、電話按鈕保留 emoji */
 const QIMG={'😄':'happy','😢':'sad','😠':'angry','😨':'scared','😲':'surprised','😴':'sleepy','😳':'shy','🧸':'teddy','💧':'water',
  '🫁':'breath','🤗':'hug','🗣️':'tell','🖐️':'five','👊':'fist','💥':'throw','🦷':'tooth','🧸💢':'smash','🕷️':'spider',
  '🎂🎁':'birthday','🐶💕':'puppy','👟✨':'shoes','🎡🎠':'park','🍦💥':'icecream','🎈💨':'balloon','🧸💔':'torn','🧱💥':'blocks','🧸✋':'grab',
@@ -2356,12 +2333,13 @@ const QIMG={'😄':'happy','😢':'sad','😠':'angry','😨':'scared','😲':'s
  '👮':'police','🚓':'policecar','🏚️':'smokehouse','🧴':'cleaner','⚡':'wire','🪜':'ladder','📚':'books','🖍️':'crayons','🧦':'socks',
  '🎈':'balloon1','🥛':'milk','🎨':'paint','🪥':'toothbrush','🎒':'schoolbag','🍚':'ricebowl','🛁':'bath','🧼':'soap','🍽️':'dishes',
  '🧽':'sponge','🧺':'basket','🍬':'candy','💪':'elbow','😮':'cough','🙌':'wave','🙏':'thanks','🙇':'sorry','😤':'hmph',
- '🍪':'cookie','🤧':'tissue','✊':'snatch','😭':'cry','😂':'laugh','🧑‍🤝‍🧑':'queue','🧗':'slide','🛏️':'bed','🍳':'pan','🧩':'puzzle'};
-const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length),QI5=new Set(['fface','fhear','fsame','fsit','fwhy','fhelp','nwx','nwxr','nwear','nseason','ngrow','nneed','nhome','sroad','srule','squake','scall','sdang','srout','sgood']);
+ '🍪':'cookie','🤧':'tissue','✊':'snatch','😭':'cry','😂':'laugh','🧑‍🤝‍🧑':'queue','🧗':'slide','🛏️':'bed','🍳':'pan','🧩':'puzzle',
+ '🐱':'cat','🐷':'pig','🦆':'duck','🐰':'rabbit','🐇':'rabbit','🐸':'frog','🐝':'bee','🐢':'turtle','🐘':'elephant','🐴':'horse','🦁':'lion','🐍':'snake','🦀':'crab','🐬':'dolphin','🦌':'deer','🦉':'owl','🐿️':'squirrel','🐌':'snail','🦒':'giraffe','🦕':'sauropod','🦖':'trex','🐼':'panda','🐯':'tiger','🐜':'ant','🐛':'caterpillar','🐭':'mouse','🐞':'ladybug','🦐':'shrimp','🍓':'strawberry','🍌':'banana','🍇':'grapes','🍊':'orange','🍋':'lemon','🍑':'peach','🍐':'pear','🍕':'pizza','🍰':'cake','🎂':'cake','🍵':'tea','🥤':'cup','🦶':'foot','👄':'mouth','👁️':'eye','👃':'nose','🦵':'leg','⭐':'star','🌼':'daisy','🚌':'bus','🚀':'rocket','✈️':'plane','⛵':'sailboat','🚆':'train','🚂':'train','🚲':'bicycle','🌙':'moon','⛰️':'mountain','🍃':'leaf','✏️':'pencil','🖊️':'pen','📦':'box','🔑':'key','🥁':'drum','💰':'moneybag','🤖':'robot','⏰':'clock','📖':'book','🗺️':'map','🥅':'goal','📄':'paper','🌉':'bridge','🏫':'school','👕':'tshirt','👖':'jeans','👗':'dress','🔟':'ten','👴':'grandpa','🛌':'sleep','😎':'sunbathe','⬆️':'up','⬇️':'down','🐮':'cow','🐵':'monkey','😀':'happy','🐠':'fish2','🐓':'hen','👦':'kid','🐱💤':'s-catsleep','🐶🏃':'s-dogrun','🐟🌊':'s-fishswim','🐦🎵':'s-birdsing','👦⚽':'s-boyball','👧📖':'s-girlread','🐸⬆️':'s-frogjump','👶🍼':'s-babymilk','🐵🍌':'s-monkeybanana','☀️😎':'s-sunny','🌧️☂️':'s-rain','🍉😋':'s-watermelon','☀️🌄':'s-sunrise','🐦🌳':'s-birdtree','🌕✨':'s-fullmoon','👦📖':'s-brotherread'};
+const QIK=Object.keys(QIMG).sort((a,b)=>b.length-a.length);
 const qiH=e=>`<img class="qi" src="art/q-${QIMG[e]}.webp" alt="" draggable="false">`;
-const qiS=h=>{if(typeof h!=='string')return h;QIK.forEach(e=>{if(h.includes('>'+e+'<'))h=h.split('>'+e+'<').join('>'+qiH(e)+'<')});return h};
+const qiS=h=>{if(typeof h!=='string')return h;if(QIMG[h.trim()])return qiH(h.trim());QIK.forEach(e=>{if(h.includes('>'+e+'<'))h=h.split('>'+e+'<').join('>'+qiH(e)+'<')});return h};
 function qimg(q){q.stage=qiS(q.stage);(q.opts||[]).forEach(x=>{x.html=qiS(x.html)});return q}
-function makeQ5(t,lv){if(MX5[t])t=pick(MX5[t]);const q=makeQ5b(t,lv);return q&&QI5.has(t)?qimg(q):q}
+function makeQ5(t,lv){if(MX5[t])t=pick(MX5[t]);return makeQ5b(t,lv)}
 function makeQ5b(t,lv){const o=lv.o||3;
  const feelOpts=(f,n,lab)=>shuffle([f,...shuffle(FEEL.filter(x=>x!==f&&!(FNEAR[f[2]]||[]).includes(x[2]))).slice(0,n-1)]).map(x=>({html:lab?pc(x[0],x[1]):`<span class="pce">${x[0]}</span>`,val:x[2]}));
  if(t==='fface'){const f=pk(FEEL,x=>x[2]);return{zh:'這張臉的心情是什麼？',ze:'How does this face feel?',stage:`<span class="big">${f[0]}</span>`,opts:shuffle([f,...shuffle(FEEL.filter(x=>x!==f&&!(FNEAR[f[2]]||[]).includes(x[2]))).slice(0,o-1)]).map(x=>({html:x[1],val:x[2],txt:1,say:x[1],sl:'zh-TW'})),ans:f[2],after:f[2]}}
@@ -2488,7 +2466,8 @@ function makeQ6(t,lv){const o=lv.o||3;
  return null}
 function simplify(q){if(!q||q.spell||!q.opts||q.opts.length<=2)return;const a=q.opts.find(x=>x.val===q.ans);if(!a)return;q.opts=shuffle([a,pick(q.opts.filter(x=>x!==a))])}
 
-function makeQ(lv){
+function makeQ(lv){const q=makeQb(lv);return q?qimg(q):q}
+function makeQb(lv){
  let t=lv.t;if(t==='mix')t=pick(['listen','read','first']);if(t==='mix2')t=pick(['miss','hear','spell','qty']);if(t==='zmix')t=pick(['zini','zfin','zread','zhear','ztone','zspell']);if(t==='mix3')t=pick(['opp','colw','sent','qa','hear','spell','miss']);if(t==='zmix2')t=pick(['zmed','zw2read','zw2pic','zw2tone','zw2miss','zhear2','zspell2']);if(t==='gmix')t=pick(['gname','gnameEn','gflag','glm2c','glmname','gcont','ghi','gspell']);if(t==='gmixL')t=pick(['gsame','gflag','glm2c','gc2lm']);if(t==='lmix'){const s2=pick([['lpic',{pool:pick(['all','body','fruit']),o:3}],['lcol',{o:3}],['lshape',{o:3}],['lnum',{o:3}]]);t=s2[0];lv={...lv,...s2[1]}}
  {const X7=makeQ7(t,lv);if(X7)return X7}
  {const X6=makeQ6(t,lv);if(X6)return X6}
