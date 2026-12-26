@@ -6,9 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="闖關小島">
 <link rel="stylesheet" href="fonts/huninn.css">
+<link rel="stylesheet" href="paper/paper.css">
 <title>闖關小島</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1b9aaa">
 <style>
 /* VOICE: warm, playful picture-book for a 5- and 2-year-old; big, calm, never punishing
@@ -1111,6 +1112,10 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .twi{width:100%;height:auto;display:block;border-radius:18px;pointer-events:none}
 .opts.twcards{grid-template-columns:repeat(auto-fit,minmax(130px,min(250px,32vh)));justify-content:center}.opts.twcards .opt{padding:8px;min-height:0}.opts.twcards .twi{width:100%;max-height:min(32vh,250px);object-fit:contain}
 .gch{min-width:0}.gch b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 小螢幕放不下四、五個字的島名：排成兩行，不要變成「…」 */
+@media (max-width:700px){#gList:not(.few) .gch.long b{white-space:normal;max-width:var(--nw);font-size:14px;line-height:1.1}}
+@media (max-width:360px),(max-width:700px) and (max-height:520px) and (orientation:landscape){.gch{font-size:14px;gap:4px;padding:4px 4px 4px 3px}.gch .cb{width:28px;height:28px}#gList .gch.long b{white-space:normal;max-width:var(--nw);font-size:13px;line-height:1.05}}
+@media (max-width:700px) and (max-height:520px) and (orientation:landscape){.gmain{padding-left:16px;padding-right:16px}}
 .twbig{width:clamp(180px,30vh,300px);border-radius:24px;background:#fff;padding:8px;box-shadow:0 8px 0 rgba(0,0,0,.1)}
 .dxt.on span img{width:100%;border-radius:10px}
 
@@ -1485,7 +1490,7 @@ const WORLDS={
   {k:'logic',n:'邏輯島',e:'Logic Island',lv:[{id:'lo1',n:'數積木',t:'lgc1'},{id:'lo2',n:'找規律',t:'lgpat'},{id:'lo3',n:'哪堆最多',t:'lgcmp'},{id:'lo4',n:'從上面看',t:'lgtop'},{id:'lo5',n:'藏起來的積木',t:'lgc2'},{id:'lo6',n:'轉一轉',t:'lgrot'},{id:'lo7',n:'邏輯大挑戰',t:'lgmix'}]},
   {k:'tw',n:'台灣小旅行',e:'Taiwan Trip',lv:[{id:'tw1',n:'找地標',t:'twpic'},{id:'tw2',n:'這是哪裡',t:'twname'},{id:'tw3',n:'台南特搜',t:'twtn'},{id:'tw4',n:'在哪個城市',t:'twcity'},{id:'tw5',n:'地標小知識',t:'twfact'},{id:'tw6',n:'台灣大挑戰',t:'twmix'}]},
   {k:'fun',n:'遊樂園',e:'Playground'},
-  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'}],
+  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'},{k:'paper',n:'剪紙島',e:'Paper Island'}],
  lulu:[{k:'math',n:'數字花園',e:'Number Garden',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'},{id:'m6',n:'形狀',t:'shape',o:3},{id:'m7',n:'大和小',t:'size'},{id:'m8',n:'找規律',t:'pattern'},{id:'m9',n:'一樣的',t:'same'},{id:'m10',n:'加起來',t:'add'},{id:'m11',n:'數到 20',t:'count20'},{id:'m12',n:'找數字 20',t:'find20'},{id:'m13',n:'上和下',t:'pos'},{id:'m14',n:'左和右',t:'pos2'},{id:'m15',n:'哪個不一樣',t:'sort'},{id:'m16',n:'10以內加法',t:'addp'},{id:'m17',n:'還剩幾個',t:'subp'},{id:'m18',n:'數字排隊',t:'order',max:5},{id:'m19',n:'白天晚上',t:'daynight'},{id:'m20',n:'大挑戰',t:'mmix2'}]},
   {k:'len',n:'英文小島',e:'English Island',lv:[{id:'l1',n:'動物',t:'lpic',pool:'ani',o:2},{id:'l2',n:'東西',t:'lpic',pool:'thing',o:2},{id:'l3',n:'顏色',t:'lcol',o:2},{id:'l4',n:'三選一',t:'lpic',pool:'all',o:3},{id:'l5',n:'顏色三選一',t:'lcol',o:3},{id:'l6',n:'數字',t:'lnum',o:2},{id:'l7',n:'身體',t:'lpic',pool:'body',o:2},{id:'l8',n:'形狀',t:'lshape',o:2},{id:'l9',n:'水果',t:'lpic',pool:'fruit',o:3},{id:'l10',n:'大挑戰',t:'lmix'},{id:'l11',n:'字母 A–M',t:'lletter',rng:'AM',o:2},{id:'l12',n:'字母 N–Z',t:'lletter',rng:'NZ',o:2},{id:'l13',n:'大小寫',t:'lcase',o:2},{id:'l14',n:'動物叫聲',t:'lsound',o:3},{id:'l15',n:'英文大挑戰',t:'lmix2',pool:'all',o:3}]},
   {k:'lzy',n:'注音小島',e:'Zhuyin Island',lv:[{id:'lz1',n:'一樣的注音',t:'lzsame',o:2},{id:'lz2',n:'ㄅㄆㄇㄈ',t:'lzini',g:'ㄅㄆㄇㄈ',o:2},{id:'lz3',n:'ㄉㄊㄋㄌ',t:'lzini',g:'ㄉㄊㄋㄌ',o:2},{id:'lz4',n:'更多注音',t:'lzini',o:2},{id:'lz5',n:'大挑戰',t:'lzmix'}]},
@@ -1497,9 +1502,9 @@ const WORLDS={
   {k:'llogic',n:'思考小島',e:'Thinking Island',lv:[{id:'llo1',n:'一樣的積木',t:'lgsame',o:2},{id:'llo2',n:'哪個比較高',t:'lgtall',o:2},{id:'llo3',n:'接下來是什麼',t:'lgpatL',o:2},{id:'llo4',n:'配影子',t:'lgshadow',o:2},{id:'llo5',n:'大挑戰',t:'lgmixL',o:2}]},
   {k:'tw',n:'台灣小旅行',e:'Taiwan Trip',lv:[{id:'ltw1',n:'一樣的地方',t:'twsame',o:2},{id:'ltw2',n:'找找看',t:'twpic',o:2},{id:'ltw3',n:'大挑戰',t:'twmixL',o:2}]},
   {k:'fun',n:'遊樂園',e:'Playground'},
-  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'}]
+  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'},{k:'paper',n:'剪紙島',e:'Paper Island'}]
 };
-const PLX=['jig','mem','cook'];
+const PLX=['jig','mem','cook','paper'];
 const wi={};
 const WL=id=>WORLDS[MK(id)];
 const W=()=>{const l=WL(cur);return l[wi[cur]]||l[0]};
@@ -4197,7 +4202,9 @@ $('#plBody').addEventListener('click',e=>{const t=e.target;const b=t.closest('[d
  if(PG.g==='mem'){const m=t.closest('.memc');if(m)return memTap(+m.dataset.m)}
  if(PG.g==='cook'){const ci=t.closest('.ckt');if(ci)return ckAdd(+ci.dataset.ci);const it=t.closest('.ckit');if(it&&!PG.cook.pre)return ckDel(it)}});
 $('#quitPl').innerHTML=IC.back;$('#quitPl').onclick=plBack;
-function plHub(w,k){if(w.k==='jig')return jgCard(k);if(w.k==='mem')return memCard(k);if(w.k==='cook')return cookCard(k)}
+function plHub(w,k){if(w.k==='jig')return jgCard(k);if(w.k==='mem')return memCard(k);if(w.k==='cook')return cookCard(k);if(w.k==='paper')return paperCard()}
+/* 剪紙島在 paper/paper.js；那個檔案沒載到時（離線第一次）留在這裡說明 */
+function paperCard(){return `<div class="popcard plcard"><h3>🗝️ 剪紙島</h3><p>第一次來要先連上網路，再打開一次小島喔！</p></div>`}
 function plMap(e){const k=K();const js=e.target.closest('[data-js]');if(js){jgStart(js.dataset.js);return true}
  const jn=e.target.closest('[data-jn]');if(jn){k.jigN=+jn.dataset.jn;save();renderHub();return true}
  const mn=e.target.closest('[data-mn]');if(mn){k.memN=+mn.dataset.mn;save();renderHub();return true}
@@ -4949,7 +4956,7 @@ $('#fBack').innerHTML=IC.back;
 function drawTime(){if(!cur)return;const k=K(),tot=S.minutes*60,p=Math.max(0,Math.min(1,k.left/tot));
  $$('.tbar').forEach(t=>{t.querySelector('i').style.transform=`scaleX(${p.toFixed(4)})`;t.querySelector('i').style.setProperty('--g',p>.5?'#4cc27a':p>.2?'#f5b82e':'#ff6f59');
   t.querySelector('b').textContent=k.left>=60?`還剩 ${Math.ceil(k.left/60)} 分鐘`:`還剩 ${k.left} 秒`})}
-function sleep(){WIND=0;stopRec();P.run=false;WR.stop=1;RY.on=false;try{synth.cancel()}catch(e){}const k=K();scene($('#sleepScene'),k,true);resAv($('#sleepScene'),'sleep');$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
+function sleep(){WIND=0;stopRec();P.run=false;WR.stop=1;RY.on=false;try{synth.cancel()}catch(e){}const k=K();scene($('#sleepScene'),k,true);resAv($('#sleepScene'),'sleep');$('#sleepS').textContent=`${PETN[k.pet]}要去睡覺了，明天再一起玩！`;show('sleep');if(window.PW)PW.sleepBtn();T(`今天的時間到囉，${PETN[k.pet]}要去睡覺了，明天再一起玩！`,`Time is up for today. Your ${PETE[k.pet]} is going to sleep. See you tomorrow!`)}
 setInterval(()=>{if(!cur||modal||FL.on||document.hidden||!['globe','hub','quiz','result','pop','write','story','color','music','play'].includes(screen))return;if(screen==='story'&&(ST.bed||ST.pickBed))return;const k=K();
  if(k.left<=0&&WIND&&WACT.includes(screen)){if(++WIND>180){WIND=0;sleep()}return}
  k.left=Math.max(0,k.left-1);if(screen!=='globe')logEnt(k,W().k).s++;if(screen==='globe'&&k.left===90)setMood(baseMood());if(k.left===120&&S.minutes*60>180)yawn();if(k.left===60)T('還剩一分鐘喔','One minute left!');if(k.left%5===0)save();drawTime();
@@ -4994,6 +5001,7 @@ function renderSet(){const ids=KIDS();setTimeout(()=>{offUI();offCheck()},0);set
  <div class="srow" style="margin-top:12px"><span>每人每天可以玩</span><div class="stp"><button data-m="-5">−</button><b>${S.minutes} 分</b><button data-m="5">+</button></div></div>
  ${ids.map(id=>{const k=S.kids[id];refreshDay(k);return `<div class="srow" style="margin-top:12px"><span>${k.name}：今天剩 ${Math.ceil(k.left/60)} 分</span><button class="btn" data-r="${id}">重設今天時間</button></div>`}).join('')}
  <div class="srow" style="margin-top:12px"><span>星星與寵物進度</span><button class="btn warn" id="wipe">${confirmReset?'確定要全部清除？':'重設全部進度'}</button></div>
+ ${window.PW?PW.setHTML():''}
  <p class="hint" style="margin-top:12px">每個孩子的時間分開計算，每天自動重新開始。點點樂也算在遊戲時間裡。</p>
  <div class="srow" style="margin-top:14px"><span>點點樂的爸媽照片</span>${S.faces.dad||S.faces.mom?'<button class="btn" id="fclr">清除照片</button>':''}</div>
  <div class="faces" style="margin-top:8px">${['dad','mom'].map(w=>`<label class="fpick"><span class="fimg">${S.faces[w]?`<img src="${S.faces[w]}" alt="">`:(w==='dad'?'爸':'媽')}</span>${w==='dad'?'選爸爸照片':'選媽媽照片'}<input type="file" accept="image/*" data-f="${w}"></label>`).join('')}</div>
@@ -5092,10 +5100,10 @@ function think(){STRK=0;avShow('curious')}
 const resAv=(el,m)=>el.insertAdjacentHTML('beforeend',`<span class="rav">${avatarSVG(cur,m)}</span>`);
 
 /* ---------- islands: look, growth, treasure, passport ---------- */
-const IMETA={en:['🔤','#7fd68f'],zy:['ㄅ','#ffbb73'],cn:['字','#ff9aae'],amath:['🔢','#73c6ff'],geo:['🌏','#a6e07a'],write:['✏️','#c8a2ff'],fun:['🎠','#ffd864'],pop:['🎈','#ffa3e4'],math:['🌼','#ffaecb'],len:['🔤','#7fd68f'],lzy:['ㄅ','#ffbb73'],feel:['😊','#ffc2a8'],nat:['🌦️','#8fd3f0'],life:['🚦','#b5e08a'],tw:['🧳','#f5c08a'],jig:['🧩','#8fd3ff'],mem:['🃏','#ffb3c7'],cook:['🍕','#ffcf7a'],logic:['🧊','#9ad0c2'],llogic:['🧊','#9ad0c2']};
+const IMETA={en:['🔤','#7fd68f'],zy:['ㄅ','#ffbb73'],cn:['字','#ff9aae'],amath:['🔢','#73c6ff'],geo:['🌏','#a6e07a'],write:['✏️','#c8a2ff'],fun:['🎠','#ffd864'],pop:['🎈','#ffa3e4'],math:['🌼','#ffaecb'],len:['🔤','#7fd68f'],lzy:['ㄅ','#ffbb73'],feel:['😊','#ffc2a8'],nat:['🌦️','#8fd3f0'],life:['🚦','#b5e08a'],tw:['🧳','#f5c08a'],jig:['🧩','#8fd3ff'],mem:['🃏','#ffb3c7'],cook:['🍕','#ffcf7a'],paper:['🗝️','#b7a0d8'],logic:['🧊','#9ad0c2'],llogic:['🧊','#9ad0c2']};
 const imeta=(id,k)=>PRE(id)&&k==='write'?['🖍️','#c8a2ff']:IMETA[k]||['🏝️','#9be08a'];
 const isTxt=em=>/^[ㄅ字]$/.test(em);
-const ICO={en:'abc',len:'abc',amath:'123',geo:'globe',write:'pencil',fun:'carousel',pop:'balloon',math:'flower',zy:'board',lzy:'board',cn:'scroll',feel:'feel',nat:'nat',life:'life',tw:'trip',jig:'puzzle',mem:'cards',cook:'pizza',logic:'cube',llogic:'shape'};
+const ICO={en:'abc',len:'abc',amath:'123',geo:'globe',write:'pencil',fun:'carousel',pop:'balloon',math:'flower',zy:'board',lzy:'board',cn:'scroll',feel:'feel',nat:'nat',life:'life',tw:'trip',jig:'puzzle',mem:'cards',cook:'pizza',paper:'paper',logic:'cube',llogic:'shape'};
 const icoN=(id,k)=>PRE(id)&&k==='write'?'crayon':ICO[k];
 const icoH=(id,k)=>{const n=icoN(id,k),em=imeta(id,k)[0];if(!n)return em;return `<i class="ico${isTxt(em)?' ict':''}"><img src="art/ic-${n}.webp" alt="" draggable="false">${isTxt(em)?`<b>${em}</b>`:''}</i>`};
 const icoSVG=(id,k,em)=>{const n=icoN(id,k);if(!n)return `<text x="50" y="50" font-size="30" font-weight="800" fill="#173a5e" text-anchor="middle" dominant-baseline="middle">${em}</text>`;return `<image href="art/ic-${n}.webp" x="27" y="18" width="46" height="46"/>${isTxt(em)?`<text x="50" y="42" font-size="22" font-weight="800" fill="#5a3a1a" text-anchor="middle" dominant-baseline="middle">${em}</text>`:''}`};
@@ -5113,9 +5121,9 @@ function tintArt(g,k,c){const key=g+c;if(TINT[key]!=null)return TINT[key];const 
  if(v.toBlob)v.toBlob(bl=>{if(!bl)return;TINT[key]=URL.createObjectURL(bl);artReady()});else{TINT[key]=v.toDataURL();}return TINT[key]}
 const GIM=n=>`art/${n}.webp`;
 /* 主題島（Gemini 第 32 輪）：每座島自己的水彩圖；[寬, 高, 左半邊山頂離圖上緣的比例]。小草、小樹、房子、燈塔疊在左半邊的空地上 */
-const ISA={"amath":[287,188,0.356],"cn":[287,185,0.346],"cook":[282,253,0.435],"crayon":[400,253,0.348],"en":[287,176,0.312],"feel":[277,255,0.455],"fun":[282,238,0.397],"geo":[287,227,0.467],"jig":[282,209,0.311],"life":[282,205,0.302],"llogic":[287,182,0.264],"logic":[287,169,0.284],"math":[286,148,0.182],"mem":[282,206,0.301],"nat":[282,251,0.43],"pop":[282,251,0.43],"tw":[282,186,0.226],"write":[287,193,0.373],"zy":[287,179,0.324]};
+const ISA={"amath":[287,188,0.356],"cn":[287,185,0.346],"cook":[282,253,0.435],"crayon":[400,253,0.348],"en":[287,176,0.312],"feel":[277,255,0.455],"fun":[282,238,0.397],"geo":[287,227,0.467],"jig":[282,209,0.311],"life":[282,205,0.302],"llogic":[287,182,0.264],"logic":[287,169,0.284],"math":[286,148,0.182],"mem":[282,206,0.301],"nat":[282,251,0.43],"pop":[282,251,0.43],"tw":[282,186,0.226],"write":[287,193,0.373],"zy":[287,179,0.324],"paper":[380,270,0.1]};
 const isK=(id,k)=>PRE(id)&&k==='write'?'crayon':({len:'en',lzy:'zy'}[k]||k);
-function islandArt(k,st,o){const [iw,ih,tf]=ISA[k],H=112*ih/iw,y0=94-H,t=y0+tf*H,nt=o.night,im=(n,x,y,w,h)=>`<image href="${GIM(n)}" x="${x}" y="${y.toFixed(1)}" width="${w}" height="${h}"/>`;
+function islandArt(k,st,o){if(k==='paper'){st=0;o={night:o.night}}/* 大門佔滿整座島，不疊小草房子 */const [iw,ih,tf]=ISA[k],H=112*ih/iw,y0=94-H,t=y0+tf*H,nt=o.night,im=(n,x,y,w,h)=>`<image href="${GIM(n)}" x="${x}" y="${y.toFixed(1)}" width="${w}" height="${h}"/>`;
  let s=`<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="90" rx="54" ry="9" fill="#fff" opacity=".3"/>${im('is-'+k,4,y0,112,+H.toFixed(1))}`;
  if(st>=4)s+=(nt?`<circle cx="11.5" cy="${(t-13).toFixed(1)}" r="7" fill="#fff3a0" opacity=".5"/>`:'')+im('gi-light',6,t-17,11,30);
  if(st>=2)s+=im('gi-tree',15,t-23,22,25.4);
@@ -5335,7 +5343,7 @@ function gStart(){if(!G.raf){G.last=0;G.raf=requestAnimationFrame(gLoop)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&screen==='globe')gStart()});
 /* two planets: learning islands, and the play planet with 遊樂園 + 點點樂 */
 /* 四個星球：語文、探索、生活、歡樂；島照 WORLDS 的順序排在自己的星球上 */
-const PL=[{n:'語文星球',e:'Words Planet',ic:'📖',img:'gp-know',k:['en','zy','cn','write','len','lzy']},{n:'探索星球',e:'Discovery Planet',ic:'🔭',img:'gp-expl',k:['amath','math','geo','logic','llogic','tw']},{n:'生活星球',e:'Life Planet',ic:'🏡',img:'gp-life',k:['feel','nat','life']},{n:'歡樂星球',e:'Fun Planet',ic:'🎡',img:'gp-fun',k:['fun','pop','jig','mem','cook']}];
+const PL=[{n:'語文星球',e:'Words Planet',ic:'📖',img:'gp-know',k:['en','zy','cn','write','len','lzy']},{n:'探索星球',e:'Discovery Planet',ic:'🔭',img:'gp-expl',k:['amath','math','geo','logic','llogic','tw']},{n:'生活星球',e:'Life Planet',ic:'🏡',img:'gp-life',k:['feel','nat','life']},{n:'歡樂星球',e:'Fun Planet',ic:'🎡',img:'gp-fun',k:['fun','pop','jig','mem','cook','paper']}];
 const plOf=(id,i)=>{const k=(WL(id)[i]||{}).k,p=PL.findIndex(p=>p.k.includes(k));return p<0?0:p};
 const plList=(id,p)=>WL(id).map((w,i)=>i).filter(i=>plOf(id,i)===p);
 const gW=()=>WL(cur)[G.list[G.idx]];
@@ -5357,7 +5365,7 @@ function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);dgCh
  G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:iA(i),lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))]}
  if(soft){G.idx=Math.min(G.idx,G.n-1)}
  else{const i0=Math.max(0,G.list.indexOf(wi[cur]));G.yaw=G.ty=iA(i0);G.pitch=G.tp=ISL_LAT[i0%ISL_LAT.length]+TILT;G.vy=G.vp=0;G.idx=i0;G.free=true;G.auto=!RM;G.spin=0;G.mood='';G.settled=true;G.still=G.act=performance.now();gWake()}
-const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch" data-c="${i}" style="--ic:${c}" aria-label="${w.n}"><span class="cb">${icoH(cur,w.k)}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');$('#gList').classList.toggle('few',ws.length<=4);if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
+const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch${w.n.length>3?' long':''}" data-c="${i}" style="--ic:${c};--nw:${Math.ceil(w.n.length/2)+.1}em" aria-label="${w.n}"><span class="cb">${icoH(cur,w.k)}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');$('#gList').classList.toggle('few',ws.length<=4);if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
  gResize();gPlate();$('#gWal').innerHTML=star(1)+k.stars;
  const pn=WL(cur).reduce((a,w)=>a+Math.min(7,stampsOf(k,w.k).length),0);$('#gPassN').textContent=`護照 ${pn}`;
  if(!soft){setMood(baseMood());$('#gBub').textContent=dp==='night'?'天黑了，星星出來囉！':`${k.name}，要去哪個島？`}
@@ -5444,7 +5452,7 @@ function depart(i){if(FL.on||screen!=='globe')return;FL.on=true;FL.skip=false;FL
   const z=gw.animate([{transform:'scale(1)',opacity:1},{transform:'scale(3.2)',opacity:1,offset:.7},{transform:'scale(4.4)',opacity:0}],{duration:720,easing:'cubic-bezier(.55,0,.85,.45)',fill:'forwards'});
   FL.anims=[z];z.onfinish=()=>land()};
  if(it&&rot(vec(it.lat,it.a),G.yaw,G.pitch)[2]<.9){gToIsland(li,true);setTimeout(zoom,620)}else zoom()}
-function land(){if(FL.done)return;FL.done=true;FL.anims.forEach(a=>{try{a.cancel()}catch(_){}});FL.anims=[];gw.style.transformOrigin='';ding();renderHub();show('hub');const w=W(),tr=trHere(cur,w.k);
+function land(){if(FL.done)return;FL.done=true;FL.anims.forEach(a=>{try{a.cancel()}catch(_){}});FL.anims=[];gw.style.transformOrigin='';ding();const w=W();if(w.k==='paper'&&window.PW)PW.open();else{renderHub();show('hub')}const tr=trHere(cur,w.k);
  T(`歡迎來到${w.n}！`+(tr?'這裡有寶藏，過一關就能打開喔！':''),`Welcome to ${w.e}!`+(tr?' There is treasure here. Finish a level to open it!':''));
  setTimeout(()=>{if(FL.ov)FL.ov.remove();FL.ov=null;FL.on=false},300)}
 $('#hubBack').innerHTML=ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>');
@@ -5511,6 +5519,9 @@ function mergeFarm(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  return o}
 function mergeObj(b,l,r){b=b||{};const o={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){o[k]=pick3(b[k],l[k],r[k]);if(o[k]===undefined)delete o[k]}return o}
 function mergeRanch(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o=mergeObj(b,l,r);o.a=arr3(b.a,l.a,r.a,0,animal3);return o}
+/* 剪紙島：同一天的鑰匙數和剩下秒數照實際增減合併，貼紙張數加總 */
+function paper3(b,l,r){if(!l||!r)return l||r;b=b||{};const st=num3(b.st,l.st,r.st),dl=dnum(l.d),dr=dnum(r.d);if(dl!==dr)return {...(dl>dr?l:r),st};
+ const x=b.d===l.d?b:{};return {d:l.d,n:add3(x.n,l.n,r.n),s:add3(x.s,l.s,r.s),st}}
 function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  for(const k of new Set([...Object.keys(l),...Object.keys(r)]))o[k]=pick3(b[k],l[k],r[k]);
  if(l.bedD||r.bedD)o.bedD=dnum(r.bedD)>dnum(l.bedD)?r.bedD:l.bedD;o.stars=add3(b.stars,l.stars,r.stars);o.earned=add3(b.earned,l.earned,r.earned);o.love=add3(b.love,l.love,r.love);
@@ -5523,6 +5534,7 @@ function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  o.pet=l.pet||r.pet;if(l.pet&&r.pet&&l.pet!==r.pet)o.pet=same(l.pet,b.pet)?r.pet:l.pet;
  if(l.farm||r.farm)o.farm=mergeFarm(b.farm,l.farm,r.farm);if(l.ranch||r.ranch)o.ranch=mergeRanch(b.ranch,l.ranch,r.ranch);
  if(l.yard||r.yard)o.yard=set3(b.yard,l.yard,r.yard,x=>x&&x.p);
+ if(l.pw||r.pw)o.pw=paper3(b.pw,l.pw,r.pw);
  if(l.fed||r.fed)o.fed=Math.max(nz(l.fed),nz(r.fed));
  if(l.tree||r.tree){const lt=l.tree||{},rt=r.tree||{},bt=(b.tree||{}),key=x=>x&&x.w+'|'+x.l+'|'+x.s;
   const it=set3(bt.i,lt.i,rt.i,key).map(x=>{const a=(lt.i||[]).find(y=>key(y)===key(x)),c=(rt.i||[]).find(y=>key(y)===key(x));return a&&c?(nz(c.st)>nz(a.st)||(nz(c.st)===nz(a.st)&&dnum(c.d)>dnum(a.d))?c:a):x});
@@ -5693,15 +5705,18 @@ if(!BETA&&!CL.uid&&!CL.prevUid&&!CL.rt&&!CL.moved&&oldDefault(S)){S.kids={};cur=
 renderHome();setCS(CS);if(cloudOn())setTimeout(syncNow,800);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* 開子頁面（paper/、adults/）之前先問：舊版的 sw.js 會把子頁面存成首頁，要等新版接手才能開。回傳 false＝還沒準備好 */
-window.subReady=async()=>{const sw=navigator.serviceWorker;if(!sw||!sw.controller)return true;
+window.subReady=async()=>{let sw;try{sw=navigator.serviceWorker}catch(e){}if(!sw||!sw.controller)return true;
  const ask=()=>new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=()=>ok(true);setTimeout(()=>ok(false),800);sw.controller.postMessage('sub',[c.port2])});
  if(await ask())return true;try{const r=await sw.getRegistration();r&&r.update().catch(()=>{})}catch(e){}
  for(let i=0;i<8;i++)if(await ask())return true;return false};
+/* 給 paper/paper.js 用的：這個檔案的變數都包在大括號裡，外面的檔案只拿得到這些 */
+window.ISLE={get S(){return S},get cur(){return cur},get screen(){return screen},$,K,PRE,W,WL,KIDS,IC,wi,synth,hx,today,save,pick};
 setTimeout(stWarm,15000);
 /* 給 adults/door.js 用：登入狀態、伺服器詢問、家長數學題 */
 window.islandHost={uid:()=>cloudOn()?CL.uid:'',synced:()=>CS==='ok'&&Date.now()<CL.exp-60e3,rpc:ivRpc,gate:openGate,password:pw=>sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:CL.email,password:pw},auth:false})};
 }
 </script>
 <script src="adults/door.js"></script>
+<script src="paper/paper.js"></script>
 </body>
 </html>

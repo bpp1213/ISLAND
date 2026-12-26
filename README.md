@@ -116,6 +116,7 @@ node tests/pics.test.js    # 每張著色圖的每一塊都點得到、塗得上
 node tests/gift.test.js    # 送禮物的收支紀錄（需要 Playwright）
 node tests/kids.test.js    # 1～4 位孩子、模式／頭像、遷移、測試版隔離（需要 Playwright）
 node tests/adults.test.js  # 大人世界：誰看得到小門、密碼、上鎖、每款遊戲、離線（需要 Playwright）
+node tests/paper.test.js   # 剪紙島：鑰匙、倒數、貼紙、家長設定、離線（需要 Playwright）
 node tests/net.test.js     # 兩台對戰：iPad＋iPhone 開房間、同步分數、斷線（需要 Playwright＋網路）
 ```
 
@@ -128,6 +129,15 @@ node tests/net.test.js     # 兩台對戰：iPad＋iPhone 開房間、同步分�
 - 對方離開或斷線 7 秒以上，畫面顯示「斷線了」，結果算這台贏。每台只加自己孩子的星星、各扣自己的對戰次數。
 - `?beta=1` 的測試版用不同的頻道，不會跟正式版的人配對。
 - 測試：`node tests/net.test.js`（需要能連到 Supabase）。
+
+## 剪紙島（歡樂星球上的島）
+
+- 用星星換鑰匙，打開大門後可以玩小熊早餐店、小火車救援隊、畫畫怪獸。預設規則在 `paper/paper.js` 最上面的 `RULE`，每一家可以在「家長設定 → 剪紙島的鑰匙」調整。
+- 鑰匙當天有效，只有在玩的時候才倒數，不算每天的遊戲時間；每天的時間用完後，「時間到」畫面也能用鑰匙。時間到時，這一局可以玩完（最多再 3 分鐘）。
+- 玩完一局拿一張貼紙（共 24 張），不給星星。鑰匙和貼紙會雲端同步；小火車的關卡、畫的怪獸只存在各自的裝置，每個孩子分開。
+- 遊戲在 `paper/<名字>/`，用 iframe 開，透過 `paper/bridge.js` 告訴小島「一局開始、玩完、可以關門」。要加遊戲：放資料夾、接這三個訊號、在 `GAMES` 加一行。
+- 大門、背景、貼紙圖由 `node paper/art/build.mjs` 產生（需要 Playwright 和 ffmpeg）。
+- `sw.js`：`paper/` 和 `adults/` 走自己的快取 `island-sub-N`，圖改畫但檔名不變時把數字加 1。
 
 ## 孩子人數與測試版
 
