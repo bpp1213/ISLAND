@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小熊早餐店</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#d9503f">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+
+<svg width="0" height="0" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 48 48"><path d="M24 6L5 23h6v18h10V30h6v11h10V23h6z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path d="M6 18h9l12-9v30l-12-9H6z" fill="currentColor"/><path class="on" d="M34 16c4 5 4 11 0 16M39 11c7 8 7 18 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M34 18l10 12M44 18L34 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="stage">
+  <img id="window" class="at" src="img/window.webp" alt="">
+  <img id="bird" class="at" src="img/bird.webp" alt="" hidden>
+  <div id="bear" class="at"><img src="img/bear-ok.webp" alt="小熊老闆"></div>
+  <button id="guest" class="at" aria-label="再聽一次客人要什麼"><img alt=""></button>
+  <div id="party" class="at"></div>
+  <img id="counter" src="img/counter.webp" alt="">
+
+  <div id="plate" class="at"><img src="img/plate.webp" alt="餐盤"></div>
+  <button id="bell" class="at" aria-label="送餐鈴"><img src="img/bell.webp" alt=""></button>
+  <button id="bubble" class="at" aria-label="再聽一次訂單"><span id="order"></span><small id="caption"></small></button>
+  <div id="tray" class="at"></div>
+
+  <h1 class="at">小熊早餐店</h1>
+  <div id="levels" class="at">
+    <button data-level="small"><span><img src="img/strawberry.webp" alt=""></span><b>小小店員</b><small>3 歲，一次一種</small></button>
+    <button data-level="big"><span><img src="img/donut.webp" alt=""><img src="img/toast.webp" alt=""><img src="img/juiceRed.webp" alt=""></span><b>大店員</b><small>5 歲，好幾種一起點</small></button>
+  </div>
+
+  <p id="message" class="at" role="status"></p>
+  <div id="finish" class="at" hidden>
+    <button id="again">再開一次店</button>
+    <button id="change">換人當店員</button>
+  </div>
+</div>
+
+<img id="awning" src="img/awning.webp" alt="">
+<ol id="served" aria-label="已經招待的客人"></ol>
+<button id="home" class="corner" aria-label="長按回到封面"><svg><use href="#i-home"/></svg><small>長按</small></button>
+<button id="sound" class="corner" aria-label="聲音開關" aria-pressed="false"><svg><use href="#i-sound"/></svg></button>
+<img id="hand" src="img/hand.webp" alt="" hidden>
+<div id="drag" aria-hidden="true"></div>
+
+<script src="../bridge.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
