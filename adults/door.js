@@ -1,4 +1,4 @@
-// 首頁角落的小門。只有「邀請管理員」名單上的家庭帳號看得到，由伺服器的 is_invite_admin() 決定，網頁裡不寫任何帳號。
+// 首頁左下角的小門。只有「邀請管理員」名單上的家庭帳號看得到，由伺服器的 is_invite_admin() 決定，網頁裡不寫任何帳號。
 // index.html 用 window.islandHost 提供登入狀態；其他家庭的畫面上不會多出任何東西。
 (() => {
   const H = window.islandHost, foot = document.querySelector('#home .hfoot'), cloud = document.getElementById('cloudS');
@@ -8,11 +8,11 @@
   lock(); addEventListener('pageshow', lock); // 回到小島就上鎖
 
   const css = document.createElement('style');
-  css.textContent = `#adultDoor{width:44px;height:44px;margin-inline-end:auto;display:grid;place-items:center;opacity:.5}#adultDoor[hidden]{display:none}#adultDoor svg{width:26px;height:32px}`;
+  css.textContent = `#adultDoor{flex:none;min-height:58px;margin-inline-end:auto;padding:0 18px 0 14px;display:flex;align-items:center;gap:10px;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);font-size:18px;font-weight:700}#adultDoor[hidden]{display:none}#adultDoor:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.12)}#adultDoor svg{width:28px;height:35px}@media(max-width:480px){#home .hfoot:has(#adultDoor:not([hidden])){flex-wrap:wrap}#home .hfoot:has(#adultDoor:not([hidden])) .cloudS{flex:0 0 100%;text-align:center}}`;
   document.head.append(css);
   const door = document.createElement('button');
-  door.id = 'adultDoor'; door.type = 'button'; door.hidden = true; door.setAttribute('aria-label', '家長專用');
-  door.innerHTML = '<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 31V11a11 10 0 0 1 22 0v20z" fill="#c98f5a" stroke="#7a5230" stroke-width="2"/><circle cx="18" cy="19" r="2" fill="#7a5230"/></svg>';
+  door.id = 'adultDoor'; door.type = 'button'; door.hidden = true;
+  door.innerHTML = '<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 31V11a11 10 0 0 1 22 0v20z" fill="#c98f5a" stroke="#7a5230" stroke-width="2"/><circle cx="18" cy="19" r="2" fill="#7a5230"/></svg><span>大人世界</span>';
   cloud.after(door);
 
   let asked = '';
