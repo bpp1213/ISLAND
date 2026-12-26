@@ -6,10 +6,30 @@ const RULE={a:10,p:5,m:10,x:2};// 預設規則：學齡 10 顆星、幼兒 5 顆
 const RANGE={a:[1,50,1],p:[1,50,1],m:[5,30,5],x:[0,5,1]};
 const GRACE=180;// 時間到之後，這一局最多再玩幾秒
 const IMG='paper/img/';
+/* 每款 8 張貼紙；src 沒寫就是 paper/img/<遊戲>-<貼紙>.webp。加遊戲：放資料夾、接 bridge.js 的訊號、在這裡加一行、在 TABS 選一頁 */
+const own=(g,end='')=>x=>`paper/${g}/img/${x}${end}.webp`;
 const GAMES=[
- {k:'breakfast',n:'小熊早餐店',e:'Bear Breakfast',st:['rabbit','elephant','giraffe','cat','pig','frog','penguin','lion'],src:x=>`paper/breakfast/img/${x}-happy.webp`},
- {k:'train',n:'小火車救援隊',e:'Rescue Train',st:['dog','panda','bear','chick','fox','koala','monkey','tiger'],src:x=>`${IMG}train-${x}.webp`},
- {k:'monster',n:'畫畫怪獸',e:'Monster Island',st:[1,2,3,4,5,6,7,8],src:x=>`${IMG}monster-${x}.webp`}];
+ {k:'breakfast',n:'小熊早餐店',st:['rabbit','elephant','giraffe','cat','pig','frog','penguin','lion'],src:own('breakfast','-happy')},
+ {k:'teeth',n:'刷牙小勇士',st:['croc','hippo','lion','bug1','bug2','bug3','tube','cup']},
+ {k:'band',n:'動物樂團',st:['bear','rabbit','elephant','cat','frog','fox','star','bee'],src:x=>x==='star'||x==='bee'?`paper/band/img/song-${x}.webp`:`${IMG}band-${x}.webp`},
+ {k:'feelings',n:'情緒小怪獸',st:['maomao-happy','bobo-happy','doudou-happy','huhu-happy','maomao-shy','bobo-shy','doudou-shy','huhu-shy']},
+ {k:'monster',n:'畫畫怪獸',st:[1,2,3,4,5,6,7,8]},
+ {k:'puzzle',n:'影子拼拼樂',st:['firetruck','elephant','rabbit','giraffe','whale','turtle','plane','bus']},
+ {k:'blocks',n:'方塊爆爆樂',st:[12,13,14,15,16,17,18,8]},
+ {k:'fruit',n:'水果消消樂',st:['orange','melon','guava','grape','pine','pitaya','chick','bee'],src:own('fruit')},
+ {k:'train',n:'小火車救援隊',st:['dog','panda','bear','chick','fox','koala','monkey','tiger']},
+ {k:'runner',n:'台南巷弄快跑',st:['beef','shrimp','toast','mango','tofu','ricecake','noodle','tea'],src:own('runner')},
+ {k:'shadow',n:'光影魔法',st:['rabbit','duck','cat','turtle','elephant','giraffe','octopus','crab']},
+ {k:'party',n:'全家派對',tag:'2～4 人',st:['bear-win','bunny-win','chick-win','mon-win','ele-ok','boat-0','pillow-1','star'],src:own('party')}];
+const pic=(g,x)=>g.src?g.src(x):`${IMG}${g.k}-${x}.webp`;
+/* 一頁四款，一次不用選太多。幼兒先看第一頁、學齡先看最後一頁，之後記住上次看的（只記在這台） */
+const TABS=[{n:'動物朋友',ic:'paper/breakfast/img/bear-happy.webp',g:['breakfast','teeth','band','feelings']},
+ {n:'動動腦',ic:`${IMG}blocks-13.webp`,g:['monster','puzzle','blocks','fruit']},
+ {n:'大冒險',ic:`${IMG}train-dog.webp`,g:['train','runner','shadow','party']}];
+const tabNow=()=>{let t=null;try{t=localStorage.getItem('paper.tab.'+I.cur)}catch(e){}return TABS[t]?+t:PRE()?0:2};
+const setTab=i=>{try{localStorage.setItem('paper.tab.'+I.cur,i)}catch(e){}};
+const inTab=i=>TABS[i].g.map(k=>GAMES.find(g=>g.k===k));
+const tabsHTML=(at,a)=>`<div class="pwtabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" aria-selected="${i===at}" data-${a}="${i}"><img src="${t.ic}" alt="">${t.n}</button>`).join('')}</div>`;
 const TOTAL=GAMES.reduce((a,g)=>a+g.st.length,0);
 const rule=()=>({...RULE,...(I.S.pw||{})}),price=()=>PRE()?rule().p:rule().a;
 /* 每次都從 K() 拿最新的：雲端同步會換掉裡面的物件 */
@@ -30,9 +50,9 @@ let P=null,from='globe',busyDoor=false;// P：正在玩的這一次
 function top(){$('#pwStar').innerHTML=`<img src="${IMG}star.webp" alt="星星"><b>${K().stars}</b>`;
  $('#pwBook').innerHTML=`貼紙簿 <b>${have()}/${TOTAL}</b>`}
 function render(){top();if(busyDoor)return;const k=K(),p=pw(),c=price();
- if(p.s>0){main.className='open';
+ if(p.s>0){const tab=tabNow();main.className='open';
   main.innerHTML=`<p class="pwsay"><img src="${IMG}key.webp" alt="">鑰匙還能玩 <b>${mins(p.s)}</b></p>
-  <div class="pwgames">${GAMES.map(g=>`<button class="pwgame" data-g="${g.k}"><img src="${IMG}cover-${g.k}.webp" alt=""><b>${g.n}</b><small>貼紙 ${g.st.filter(x=>p.st[g.k+'-'+x]>0).length}/${g.st.length}</small></button>`).join('')}</div>`;return}
+  ${tabsHTML(tab,'tab')}<div class="pwgames">${inTab(tab).map(g=>`<button class="pwgame" data-g="${g.k}"><img src="${IMG}cover-${g.k}.webp" alt=""><b>${g.n}</b>${g.tag?`<i>${g.tag}</i>`:''}<small>貼紙 ${g.st.filter(x=>p.st[g.k+'-'+x]>0).length}/${g.st.length}</small></button>`).join('')}</div>`;return}
  const none=left()<1,poor=!none&&k.stars<c;main.className='shut';
  main.innerHTML=`<div class="pwgate"><img src="${IMG}gate-closed.webp" alt="關著的大門"></div><div class="pwbuy">${none
   ?`<p>${rule().x?'今天的門關起來了，明天再來玩！':'剪紙島今天休息！'}</p>`
@@ -50,7 +70,7 @@ function leave(){closeAsk();if(from==='sleep'||K().left<=0)return sleep();render
 let onYes=null;
 function ask(html,yes,no,fn){onYes=fn;askBox.firstElementChild.innerHTML=`${html}<div><button class="pwgo" data-y="1">${yes}</button><button class="pwgo quiet" data-y="0">${no}</button></div>`;askBox.hidden=false}
 function closeAsk(){askBox.hidden=true;onYes=null}
-askBox.onclick=e=>{const b=e.target.closest('[data-y]');if(b){const f=b.dataset.y==='1'&&onYes;closeAsk();tone(600,.06);if(f)f()}else if(e.target===askBox)closeAsk()};
+askBox.onclick=e=>{const b=e.target.closest('[data-y]'),t=e.target.closest('[data-page]');if(t){tone(600,.06);return page(+t.dataset.page)}if(b){const f=b.dataset.y==='1'&&onYes;closeAsk();tone(600,.06);if(f)f()}else if(e.target===askBox)closeAsk()};
 
 /* ---- 換鑰匙 ---- */
 function askBuy(){const c=price();T(`要用${c}顆星星換一把鑰匙嗎？`,`Trade ${c} stars for a key?`);
@@ -64,9 +84,10 @@ function buy(){const k=K(),c=price(),p=pw();if(busyDoor||p.s>0||left()<1||k.star
  setTimeout(()=>{if(!still())return;busyDoor=false;render()},2700)}
 
 /* ---- 貼紙簿 ---- */
-function book(){const st=pw().st;
- ask(`<h2>貼紙簿</h2>${GAMES.map(g=>`<h3>${g.n}</h3><div class="pwst">${g.st.map(x=>{const n=st[g.k+'-'+x]||0;return `<span class="${n?'':'no'}"><img src="${g.src(x)}" alt="${n?'拿到的貼紙':'還沒拿到'}">${n>1?`<b>×${n}</b>`:''}</span>`}).join('')}</div>`).join('')}<small>玩完一局，就會拿到一張貼紙</small>`,'關起來','',null);
+function book(){const at=tabNow();
+ ask(`<h2>貼紙簿</h2><div id="pwPage"></div><small>玩完一局，就會拿到一張貼紙</small>`,'關起來','',null);page(at);
  askBox.querySelector('.quiet').remove();T('這是你的貼紙簿！','This is your sticker book!')}
+function page(at){const st=pw().st;$('#pwPage').innerHTML=tabsHTML(at,'page')+inTab(at).map(g=>`<h3>${g.n}</h3><div class="pwst">${g.st.map(x=>{const n=st[g.k+'-'+x]||0;return `<span class="${n?'':'no'}"><img src="${pic(g,x)}" alt="${n?'拿到的貼紙':'還沒拿到'}">${n>1?`<b>×${n}</b>`:''}</span>`}).join('')}</div>`).join('')}
 
 /* ---- 玩遊戲 ---- */
 async function start(id){const g=GAMES.find(x=>x.k===id);if(!g||P||pw().s<=0)return render();
@@ -97,10 +118,11 @@ addEventListener('message',e=>{if(!P||!P.f||e.source!==P.f.contentWindow||!e.dat
 /* 完成一局：給還沒有的貼紙，都有了就給張數最少的；不給星星 */
 function reward(){const g=P.g,k=K(),p=pw(),n=x=>p.st[g.k+'-'+x]||0,low=Math.min(...g.st.map(n)),x=pick(g.st.filter(y=>n(y)===low));
  p.st[g.k+'-'+x]=low+1;const X=islandDone(islStage(k,W()),null);save();
- const b=$('#pwGot');b.innerHTML=`<img src="${g.src(x)}" alt=""><b>${low?'再一張貼紙！':'新貼紙！'}</b>`;b.hidden=true;void b.offsetWidth;b.hidden=false;setTimeout(()=>{b.hidden=true},3200);
+ const b=$('#pwGot');b.innerHTML=`<img src="${pic(g,x)}" alt=""><b>${low?'再一張貼紙！':'新貼紙！'}</b>`;b.hidden=true;void b.offsetWidth;b.hidden=false;setTimeout(()=>{b.hidden=true},3200);
  if(X.stamp)setTimeout(()=>{if(P)stampFx(I.cur,'paper',X)},3300)}
 
-main.onclick=e=>{const g=e.target.closest('[data-g]'),a=e.target.closest('[data-a]');if(busyDoor)return;
+main.onclick=e=>{const g=e.target.closest('[data-g]'),a=e.target.closest('[data-a]'),t=e.target.closest('[data-tab]');if(busyDoor)return;
+ if(t){tone(600,.06);setTab(+t.dataset.tab);return render()}
  if(g){tone(600,.08);start(g.dataset.g)}else if(a&&a.dataset.a==='buy'){tone(600,.08);askBuy()}else if(a){renderGlobe(0);show('globe');T('去闖關賺星星吧！','Let us play some levels and earn stars!')}};
 $('#pwBack').onclick=leave;$('#pwBook').onclick=()=>{tone(600,.08);book()};
 $('#pwQuit').onclick=()=>{if(!P)return;if(!P.ready||P.end)return quit();ask('<p>要離開這個遊戲嗎？</p><small>鑰匙剩下的時間會留著，今天還能用</small>','繼續玩','離開',null);askBox.querySelector('.quiet').onclick=quit};

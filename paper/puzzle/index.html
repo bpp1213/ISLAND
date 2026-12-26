@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>影子拼拼樂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#6d9f71">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="拼圖畫面"></canvas>
+
+<nav id="bar">
+  <button id="back" class="round" type="button" aria-label="回首頁"><svg viewBox="0 0 48 48"><path d="M24 7L5 24h6v16h10V29h6v11h10V24h6z"/></svg></button>
+  <div id="dots" aria-hidden="true"></div>
+  <button id="mute" class="round" type="button" aria-label="聲音" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M6 18v12h8l12 9V9L14 18z"/><path class="on" d="M32 16q6 8 0 16M37 10q11 14 0 28"/><path class="off" d="M32 18l11 12M43 18L32 30"/></svg></button>
+</nav>
+
+<div id="name" role="status"></div>
+
+<main id="home">
+  <h1>影子拼拼樂</h1>
+  <div id="modes">
+    <button id="match" type="button"><canvas width="720" height="480"></canvas><b>找影子</b><span>3 歲起</span></button>
+    <button id="build" type="button"><canvas width="720" height="480"></canvas><b>拼一拼</b><span>5 歲起</span></button>
+  </div>
+</main>
+
+<section id="rest" hidden>
+  <h2>休息一下</h2>
+  <p>看看窗外遠遠的地方，喝一口水。</p>
+  <div><button id="again" type="button">再玩一次</button><button id="end" type="button">回首頁</button></div>
+</section>
+
+<p id="wait">準備中…</p>
+
+<script src="../bridge.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水果消消樂</title>
+<meta name="theme-color" content="#f6d27a">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="../fonts/noto.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button type="button" id="back" hidden>選關</button>
+  <b id="where"></b>
+  <button type="button" id="sound" aria-pressed="true">聲音開</button>
+</header>
+<main>
+  <section id="home">
+    <div id="shop" role="img" aria-label="黑熊的冰果室"></div>
+    <div class="side">
+      <h1 class="hide">水果消消樂</h1>
+      <div class="next"><img id="nextImg" src="img/star.webp" alt=""><p><b id="total"></b><span id="nextText"></span></p></div>
+      <button type="button" id="play" class="main"></button>
+      <div class="seg" id="mode" role="group" aria-label="難度">
+        <button type="button" data-easy="0">挑戰<span>步數有限</span></button>
+        <button type="button" data-easy="1">輕鬆<span>不限步數</span></button>
+      </div>
+      <button type="button" id="toLevels">選關</button>
+    </div>
+  </section>
+
+  <section id="levels" hidden><h2>選關</h2><ol id="list"></ol><button type="button" id="toHome">回冰果室</button></section>
+
+  <section id="game" hidden>
+    <div id="hud"><ul id="goals" aria-label="目標"></ul><p id="moves"><span></span><b></b></p></div>
+    <div id="field"><canvas id="board" tabindex="0" aria-label="水果盤面。方向鍵移動，空白鍵選取，再按方向鍵交換。"></canvas><p id="say" aria-live="polite"></p></div>
+    <div id="items" role="group" aria-label="道具">
+      <button type="button" data-item="fork"><img src="img/fork.webp" alt=""><span>叉走一格</span><b></b></button>
+      <button type="button" data-item="bomb"><img src="img/bomb.webp" alt=""><span>放顆榴槤</span><b></b></button>
+      <button type="button" data-item="mix"><img src="img/mix.webp" alt=""><span>重新攪拌</span><b></b></button>
+    </div>
+  </section>
+</main>
+
+<dialog id="tip"><div class="show"></div><h2 tabindex="-1" autofocus></h2><p></p><button type="button" class="main">知道了</button></dialog>
+
+<dialog id="win"><div class="stars"></div><h2 tabindex="-1" autofocus></h2><p id="winText"></p><div id="gift"></div>
+  <button type="button" class="main" id="onward">下一關</button><div class="pair"><button type="button" id="again">再玩一次</button><button type="button" id="visit">看冰果室</button></div></dialog>
+
+<dialog id="lose"><img src="img/chick.webp" alt="" width="110" height="110"><h2 tabindex="-1" autofocus>步數用完了</h2><p></p>
+  <button type="button" class="main" id="five">再給 5 步</button><div class="pair"><button type="button" id="retry">重來一次</button><button type="button" id="quit">選關</button></div></dialog>
+
+<script src="../bridge.js"></script>
+<script src="js/core.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+body { background: #6d9f71; color: #33304a; font: 20px/1.4 Huninn, ui-rounded, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:active { transform: translateY(4px); }
+button:focus-visible { outline: 6px solid #f3bf4f; outline-offset: 4px; }
+
+#bar { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; pointer-events: none; }
+.round { width: 60px; height: 60px; padding: 12px; border-radius: 50%; background: #fffaf0; box-shadow: 3px 5px 6px rgba(29, 20, 48, .4); pointer-events: auto; }
+.round svg { display: block; width: 100%; height: 100%; fill: #33304a; }
+.round .on, .round .off { fill: none; stroke: #33304a; stroke-width: 4; stroke-linecap: round; }
+#mute[aria-pressed=false] .off, #mute[aria-pressed=true] .on { display: none; }
+#dots { display: flex; gap: 12px; }
+#dots i { width: 26px; height: 26px; border-radius: 50%; background: rgba(51, 48, 74, .45); border: 4px solid #fffaf0; }
+#dots i.done { background: #f3bf4f; }
+.at-home #back, .at-home #dots { visibility: hidden; }
+
+#name { position: fixed; left: 50%; top: 12px; transform: translate(-50%, -130px); padding: 6px 34px 10px; border-radius: 26px; background: #fffaf0; box-shadow: 4px 7px 8px rgba(29, 20, 48, .4); font-size: clamp(28px, 5.4vmin, 50px); line-height: 1.2; white-space: nowrap; transition: transform .35s; pointer-events: none; }
+#name.show { transform: translate(-50%, 0); }
+#name small { margin-left: .5em; font-size: .62em; color: #1f6a74; }
+
+#home { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4vh; padding: 3vh 4vw; }
+h1 { margin: 0; padding: .12em .7em .18em; border-radius: .5em; background: #fffaf0; box-shadow: 5px 9px 10px rgba(29, 20, 48, .42); font-weight: 400; font-size: clamp(36px, 9vmin, 84px); line-height: 1.2; }
+#modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; width: min(100%, 1040px, 118vh); }
+#modes button { padding: 0 0 16px; overflow: hidden; border-radius: 34px; background: #fffaf0; box-shadow: 5px 9px 10px rgba(29, 20, 48, .42); }
+#modes canvas { display: block; width: 100%; height: auto; }
+#modes b { display: block; padding-top: 10px; font-weight: 400; font-size: clamp(28px, 6vmin, 54px); line-height: 1.2; }
+#modes span { font-size: clamp(16px, 2.8vmin, 24px); color: #1f6a74; }
+
+#rest { position: fixed; left: 50%; top: 13vh; transform: translateX(-50%); width: min(620px, 90vw); padding: 24px 28px 30px; border-radius: 34px; text-align: center; background: #fffaf0; box-shadow: 5px 9px 10px rgba(29, 20, 48, .42); }
+#rest h2 { margin: 0; font-weight: 400; font-size: clamp(32px, 6vmin, 52px); line-height: 1.2; }
+#rest p { margin: 10px 0 20px; }
+#rest div { display: flex; justify-content: center; gap: 18px; }
+#rest button { min-height: 60px; padding: 8px 30px; border-radius: 30px; background: #f3bf4f; box-shadow: 2px 4px 5px rgba(29, 20, 48, .35); }
+#rest #end { background: #a9d8dc; }
+#rest #again:disabled { display: none; }
+#wait { position: fixed; inset: auto 0 6vh; margin: 0; text-align: center; color: #fff; font-size: 26px; }
+
+@media (orientation: portrait) {
+  #home { gap: 3vh; }
+  #modes { grid-template-columns: 1fr; width: min(82vw, 34vh); gap: 3vh; }
+}
+@media (max-height: 480px) {
+  #home { gap: 10px; } #modes { width: 92vh; }
+  .round { width: 48px; height: 48px; padding: 9px; } #rest { top: 6px; padding: 10px 20px 14px; } #rest p { margin: 2px 0 8px; }
+}
+#allGames { padding: 10px 26px; border-radius: 26px; background: #35694f; color: #fff; text-decoration: none; }

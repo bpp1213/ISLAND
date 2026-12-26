@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情緒小怪獸</title>
+<meta name="theme-color" content="#a9d8dc">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world" aria-hidden="true">
+  <img class="sun" src="img/sun.webp" alt=""><img class="cloud a" src="img/cloud.webp" alt=""><img class="cloud b" src="img/cloud.webp" alt="">
+  <img class="hills" src="img/hills.webp" alt="">
+</div>
+
+<section id="home">
+  <h1><img src="img/title.webp" alt="情緒小怪獸" width="1500" height="345"></h1>
+  <div id="crowd"></div>
+  <nav>
+    <button type="button" id="small"><b>小小孩</b><span>3 歲起，大人陪</span></button>
+    <button type="button" id="big"><b>大小孩</b><span>5 歲起</span></button>
+    <button type="button" id="mine"><b>我的心情</b><span>我現在覺得……</span></button>
+  </nav>
+  <p class="links"><button type="button" id="tips">給大人的話</button></p>
+</section>
+
+<section id="game">
+  <header>
+    <button type="button" class="pill tohome">回首頁</button>
+    <p id="caption" aria-live="polite"></p>
+    <div class="right"><button type="button" class="pill" id="repeat">再聽一次</button><button type="button" class="pill" id="mute" aria-pressed="false">聲音開</button></div>
+  </header>
+  <div id="dots" aria-hidden="true"></div>
+  <div id="thought"><img src="img/thought.webp" alt=""><img id="event" alt=""></div>
+  <div id="actor"></div>
+  <div id="play" tabindex="0" aria-label="遊玩區"></div>
+  <div id="goal" aria-hidden="true"><i></i></div>
+  <div id="tray"></div>
+</section>
+
+<section id="end">
+  <h2>休息一下吧</h2>
+  <div id="friends"></div>
+  <div class="note"><b>跟孩子聊一聊</b><p id="chat"></p></div>
+  <nav><button type="button" class="tohome"><b>回首頁</b></button><button type="button" id="again" hidden><b>再玩一次</b></button></nav>
+</section>
+
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">給大人的話</h2>
+  <ul>
+    <li><b>沒有答錯。</b>選到別的臉，會提示再看一次表情；每種安撫方法都有用。</li>
+    <li><b>3 歲請陪著玩。</b>可以一起學怪獸的表情，再問：「你也有這樣過嗎？」</li>
+    <li><b>先說心情，再想辦法。</b>平常也能這樣說：「你的積木倒了，你很生氣。」</li>
+    <li><b>不保存任何資料。</b>「我的心情」選了什麼，關掉就不見了。</li>
+    <li><b>一局約兩到三分鐘。</b>玩完會提醒休息。</li>
+  </ul>
+  <p>這是陪伴用的小遊戲，不是心理評估或治療工具。</p>
+  <button type="button" class="pill">知道了</button>
+</dialog>
+
+<script src="../bridge.js"></script>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/monster.js"></script>
+<script src="js/acts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
