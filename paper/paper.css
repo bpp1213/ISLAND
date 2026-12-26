@@ -1,4 +1,4 @@
-/* 剪紙世界：色紙的顏色、紙紋和影子都集中在這裡 */
+/* 剪紙島：色紙的顏色、紙紋和影子都集中在這裡 */
 #paper{--ink:#33304a;--cream:#fffaf0;--yellow:#f3bf4f;--red:#d9503f;--grain:url(breakfast/img/grain.webp);
  --lift:inset 1.5px 1.5px 0 rgba(255,255,255,.5),inset -1.5px -1.5px 0 rgba(0,0,0,.13),3px 5px 7px rgba(29,20,48,.38);
  background:url(img/scene.webp) 50% 100%/cover #a9d8dc;color:var(--ink);z-index:3;overflow:hidden}

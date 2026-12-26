@@ -1490,7 +1490,7 @@ const WORLDS={
   {k:'logic',n:'邏輯島',e:'Logic Island',lv:[{id:'lo1',n:'數積木',t:'lgc1'},{id:'lo2',n:'找規律',t:'lgpat'},{id:'lo3',n:'哪堆最多',t:'lgcmp'},{id:'lo4',n:'從上面看',t:'lgtop'},{id:'lo5',n:'藏起來的積木',t:'lgc2'},{id:'lo6',n:'轉一轉',t:'lgrot'},{id:'lo7',n:'邏輯大挑戰',t:'lgmix'}]},
   {k:'tw',n:'台灣小旅行',e:'Taiwan Trip',lv:[{id:'tw1',n:'找地標',t:'twpic'},{id:'tw2',n:'這是哪裡',t:'twname'},{id:'tw3',n:'台南特搜',t:'twtn'},{id:'tw4',n:'在哪個城市',t:'twcity'},{id:'tw5',n:'地標小知識',t:'twfact'},{id:'tw6',n:'台灣大挑戰',t:'twmix'}]},
   {k:'fun',n:'遊樂園',e:'Playground'},
-  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'},{k:'paper',n:'剪紙世界',e:'Paper World'}],
+  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'},{k:'paper',n:'剪紙島',e:'Paper Island'}],
  lulu:[{k:'math',n:'數字花園',e:'Number Garden',lv:[{id:'m1',n:'數到 5',t:'count',max:5},{id:'m2',n:'數到 10',t:'count',max:10},{id:'m3',n:'找數字',t:'find'},{id:'m4',n:'哪邊多',t:'more'},{id:'m5',n:'多一個',t:'plus1'},{id:'m6',n:'形狀',t:'shape',o:3},{id:'m7',n:'大和小',t:'size'},{id:'m8',n:'找規律',t:'pattern'},{id:'m9',n:'一樣的',t:'same'},{id:'m10',n:'加起來',t:'add'},{id:'m11',n:'數到 20',t:'count20'},{id:'m12',n:'找數字 20',t:'find20'},{id:'m13',n:'上和下',t:'pos'},{id:'m14',n:'左和右',t:'pos2'},{id:'m15',n:'哪個不一樣',t:'sort'},{id:'m16',n:'10以內加法',t:'addp'},{id:'m17',n:'還剩幾個',t:'subp'},{id:'m18',n:'數字排隊',t:'order',max:5},{id:'m19',n:'白天晚上',t:'daynight'},{id:'m20',n:'大挑戰',t:'mmix2'}]},
   {k:'len',n:'英文小島',e:'English Island',lv:[{id:'l1',n:'動物',t:'lpic',pool:'ani',o:2},{id:'l2',n:'東西',t:'lpic',pool:'thing',o:2},{id:'l3',n:'顏色',t:'lcol',o:2},{id:'l4',n:'三選一',t:'lpic',pool:'all',o:3},{id:'l5',n:'顏色三選一',t:'lcol',o:3},{id:'l6',n:'數字',t:'lnum',o:2},{id:'l7',n:'身體',t:'lpic',pool:'body',o:2},{id:'l8',n:'形狀',t:'lshape',o:2},{id:'l9',n:'水果',t:'lpic',pool:'fruit',o:3},{id:'l10',n:'大挑戰',t:'lmix'},{id:'l11',n:'字母 A–M',t:'lletter',rng:'AM',o:2},{id:'l12',n:'字母 N–Z',t:'lletter',rng:'NZ',o:2},{id:'l13',n:'大小寫',t:'lcase',o:2},{id:'l14',n:'動物叫聲',t:'lsound',o:3},{id:'l15',n:'英文大挑戰',t:'lmix2',pool:'all',o:3}]},
   {k:'lzy',n:'注音小島',e:'Zhuyin Island',lv:[{id:'lz1',n:'一樣的注音',t:'lzsame',o:2},{id:'lz2',n:'ㄅㄆㄇㄈ',t:'lzini',g:'ㄅㄆㄇㄈ',o:2},{id:'lz3',n:'ㄉㄊㄋㄌ',t:'lzini',g:'ㄉㄊㄋㄌ',o:2},{id:'lz4',n:'更多注音',t:'lzini',o:2},{id:'lz5',n:'大挑戰',t:'lzmix'}]},
@@ -1502,7 +1502,7 @@ const WORLDS={
   {k:'llogic',n:'思考小島',e:'Thinking Island',lv:[{id:'llo1',n:'一樣的積木',t:'lgsame',o:2},{id:'llo2',n:'哪個比較高',t:'lgtall',o:2},{id:'llo3',n:'接下來是什麼',t:'lgpatL',o:2},{id:'llo4',n:'配影子',t:'lgshadow',o:2},{id:'llo5',n:'大挑戰',t:'lgmixL',o:2}]},
   {k:'tw',n:'台灣小旅行',e:'Taiwan Trip',lv:[{id:'ltw1',n:'一樣的地方',t:'twsame',o:2},{id:'ltw2',n:'找找看',t:'twpic',o:2},{id:'ltw3',n:'大挑戰',t:'twmixL',o:2}]},
   {k:'fun',n:'遊樂園',e:'Playground'},
-  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'},{k:'paper',n:'剪紙世界',e:'Paper World'}]
+  {k:'pop',n:'點點樂',e:'Tap tap game'},{k:'jig',n:'拼圖島',e:'Puzzle Island'},{k:'mem',n:'翻翻牌',e:'Memory Cards'},{k:'cook',n:'小廚房',e:'Little Kitchen'},{k:'paper',n:'剪紙島',e:'Paper Island'}]
 };
 const PLX=['jig','mem','cook','paper'];
 const wi={};
@@ -4203,8 +4203,8 @@ $('#plBody').addEventListener('click',e=>{const t=e.target;const b=t.closest('[d
  if(PG.g==='cook'){const ci=t.closest('.ckt');if(ci)return ckAdd(+ci.dataset.ci);const it=t.closest('.ckit');if(it&&!PG.cook.pre)return ckDel(it)}});
 $('#quitPl').innerHTML=IC.back;$('#quitPl').onclick=plBack;
 function plHub(w,k){if(w.k==='jig')return jgCard(k);if(w.k==='mem')return memCard(k);if(w.k==='cook')return cookCard(k);if(w.k==='paper')return paperCard()}
-/* 剪紙世界在 paper/paper.js；那個檔案沒載到時（離線第一次）留在這裡說明 */
-function paperCard(){return `<div class="popcard plcard"><h3>🗝️ 剪紙世界</h3><p>第一次來要先連上網路，再打開一次小島喔！</p></div>`}
+/* 剪紙島在 paper/paper.js；那個檔案沒載到時（離線第一次）留在這裡說明 */
+function paperCard(){return `<div class="popcard plcard"><h3>🗝️ 剪紙島</h3><p>第一次來要先連上網路，再打開一次小島喔！</p></div>`}
 function plMap(e){const k=K();const js=e.target.closest('[data-js]');if(js){jgStart(js.dataset.js);return true}
  const jn=e.target.closest('[data-jn]');if(jn){k.jigN=+jn.dataset.jn;save();renderHub();return true}
  const mn=e.target.closest('[data-mn]');if(mn){k.memN=+mn.dataset.mn;save();renderHub();return true}
@@ -5519,7 +5519,7 @@ function mergeFarm(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};
  return o}
 function mergeObj(b,l,r){b=b||{};const o={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){o[k]=pick3(b[k],l[k],r[k]);if(o[k]===undefined)delete o[k]}return o}
 function mergeRanch(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o=mergeObj(b,l,r);o.a=arr3(b.a,l.a,r.a,0,animal3);return o}
-/* 剪紙世界：同一天的鑰匙數和剩下秒數照實際增減合併，貼紙張數加總 */
+/* 剪紙島：同一天的鑰匙數和剩下秒數照實際增減合併，貼紙張數加總 */
 function paper3(b,l,r){if(!l||!r)return l||r;b=b||{};const st=num3(b.st,l.st,r.st),dl=dnum(l.d),dr=dnum(r.d);if(dl!==dr)return {...(dl>dr?l:r),st};
  const x=b.d===l.d?b:{};return {d:l.d,n:add3(x.n,l.n,r.n),s:add3(x.s,l.s,r.s),st}}
 function mergeKid(b,l,r){if(!l)return r;if(!r)return l;b=b||{};const o={};

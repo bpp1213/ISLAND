@@ -1,4 +1,4 @@
-// 剪紙世界檢查：node tests/paper.test.js（需要 Playwright）。加 --shots 資料夾 會存截圖
+// 剪紙島檢查：node tests/paper.test.js（需要 Playwright）。加 --shots 資料夾 會存截圖
 // 換鑰匙、扣星星、倒數、時間到玩完這一局、貼紙、每天上限、家長設定、進度分開、離線快取。
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -33,7 +33,7 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   console.log('1. 從歡樂星球飛進去');
   let p = await open();
   await p.evaluate(() => { enterKid('a'); renderGlobe(3) }); await p.waitForTimeout(500);
-  check('星球上有剪紙世界', await p.$$eval('#gList .gch', l => l.some(x => x.textContent.includes('剪紙世界'))));
+  check('星球上有剪紙島', await p.$$eval('#gList .gch', l => l.some(x => x.textContent.includes('剪紙島'))));
   for (const [w, h] of [[320, 568], [375, 734], [667, 375], [1180, 820]]) {
     await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250);
     check(`${w}×${h} 島名沒有被切掉`, await p.$$eval('#gList .gch b', l => l.every(x => x.scrollWidth <= x.clientWidth && x.scrollHeight <= x.clientHeight + 3)));

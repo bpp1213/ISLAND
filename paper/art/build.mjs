@@ -1,4 +1,4 @@
-// 重新產生剪紙世界的圖：node paper/art/build.mjs [圖名…]（需要 Playwright 和 ffmpeg）
+// 重新產生剪紙島的圖：node paper/art/build.mjs [圖名…]（需要 Playwright 和 ffmpeg）
 // 輸出到 paper/img/；is-paper（星球上的島）和 ic-paper（圖示）輸出到 art/
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';

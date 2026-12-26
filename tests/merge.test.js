@@ -225,7 +225,7 @@ run('19. 睡前故事日期：兩台都讀過，留較新的日期', () => {
   check('只有一台讀過也保留', merge3(B, L2, R2).kids.lulu.bedD === '2026-12-13');
 });
 
-run('剪紙世界：鑰匙和貼紙', () => {
+run('剪紙島：鑰匙和貼紙', () => {
   const D = '2026-12-13', B = base(); B.kids.alvin.pw = { d: D, n: 1, s: 600, st: { 'train-dog': 1 } };
   const L = clone(B), R = clone(B);
   L.kids.alvin.pw.s = 500; L.kids.alvin.pw.st['train-dog'] = 2; R.kids.alvin.pw.s = 540; R.kids.alvin.pw.st['monster-1'] = 1;
@@ -237,7 +237,7 @@ run('剪紙世界：鑰匙和貼紙', () => {
   check('隔天換的鑰匙不會被昨天蓋掉，貼紙還在', P.d === '2026-12-14' && P.s === 600 && P.st['train-dog'] === 2, JSON.stringify(P));
   const O = clone(B); delete O.kids.alvin.pw;
   P = merge3(O, O, L).kids.alvin.pw;
-  check('另一台還沒有剪紙世界也不會弄丟', P && P.s === 500, JSON.stringify(P));
+  check('另一台還沒有剪紙島也不會弄丟', P && P.s === 500, JSON.stringify(P));
 });
 
 console.log(`\n${pass} 通過，${fail} 失敗`);

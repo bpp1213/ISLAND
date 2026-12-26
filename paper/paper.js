@@ -1,4 +1,4 @@
-/* 剪紙世界：大門、鑰匙、選遊戲、貼紙簿。遊戲在 paper/<名字>/，用 iframe 開，透過 paper/bridge.js 傳話。
+/* 剪紙島：大門、鑰匙、選遊戲、貼紙簿。遊戲在 paper/<名字>/，用 iframe 開，透過 paper/bridge.js 傳話。
    孩子的資料 k.pw = { d: 日期, n: 今天換了幾把, s: 鑰匙剩幾秒, st: { 貼紙: 張數 } }；家長設定 I.S.pw = { a, p, m, x } */
 window.PW=(()=>{
 const I=window.ISLE,{$,K,PRE,W,WL,KIDS,IC,wi,synth,hx,today,save,pick}=I;// 其他用到的（T、tone、show…）是 index.html 的函式
@@ -17,8 +17,8 @@ function pw(k=K()){const p=k.pw=k.pw&&typeof k.pw==='object'?k.pw:{d:'',n:0,s:0}
 const left=()=>Math.max(0,rule().x-pw().n),mins=s=>s>=60?`${Math.ceil(s/60)} 分鐘`:`${s} 秒`;
 const have=()=>GAMES.reduce((a,g)=>a+g.st.filter(x=>pw().st[g.k+'-'+x]>0).length,0);
 
-document.body.insertAdjacentHTML('beforeend',`<section class="scr" id="paper" aria-label="剪紙世界">
- <header class="pwtop"><button class="pwb pwround" id="pwBack" aria-label="回到星球">${IC.back}</button><h1>剪紙世界</h1><button class="pwb" id="pwBook"></button><div class="pwb pwstar" id="pwStar"></div></header>
+document.body.insertAdjacentHTML('beforeend',`<section class="scr" id="paper" aria-label="剪紙島">
+ <header class="pwtop"><button class="pwb pwround" id="pwBack" aria-label="回到星球">${IC.back}</button><h1>剪紙島</h1><button class="pwb" id="pwBook"></button><div class="pwb pwstar" id="pwStar"></div></header>
  <div id="pwMain"></div>
  <div id="pwPlay" hidden><header class="pwbar"><button class="pwb pwround" id="pwQuit" aria-label="離開遊戲">${IC.back}</button><b id="pwName"></b><span class="pwtime"><img src="${IMG}key.webp" alt=""><i><u id="pwFill"></u></i><b id="pwLeft"></b></span></header>
   <div id="pwFrame"></div><p id="pwNote" role="status" hidden></p><div id="pwGot" hidden></div></div>
@@ -35,11 +35,11 @@ function render(){top();if(busyDoor)return;const k=K(),p=pw(),c=price();
   <div class="pwgames">${GAMES.map(g=>`<button class="pwgame" data-g="${g.k}"><img src="${IMG}cover-${g.k}.webp" alt=""><b>${g.n}</b><small>貼紙 ${g.st.filter(x=>p.st[g.k+'-'+x]>0).length}/${g.st.length}</small></button>`).join('')}</div>`;return}
  const none=left()<1,poor=!none&&k.stars<c;main.className='shut';
  main.innerHTML=`<div class="pwgate"><img src="${IMG}gate-closed.webp" alt="關著的大門"></div><div class="pwbuy">${none
-  ?`<p>${rule().x?'今天的門關起來了，明天再來玩！':'剪紙世界今天休息！'}</p>`
+  ?`<p>${rule().x?'今天的門關起來了，明天再來玩！':'剪紙島今天休息！'}</p>`
   :poor?`<p>再 <b>${c-k.stars}</b> 顆星星，就能換一把鑰匙！</p>${from==='sleep'?'':'<button class="pwgo" data-a="earn">去闖關賺星星</button>'}`
   :`<button class="pwgo red" data-a="buy"><img src="${IMG}key.webp" alt="">換鑰匙<span><img src="${IMG}star.webp" alt="星星">${c}</span></button><p>一把玩 ${rule().m} 分鐘，今天還能換 ${left()} 把</p>`}</div>`}
 function hello(){const k=K(),c=price();
- if(pw().s>0)T('歡迎來到剪紙世界！選一個遊戲吧！','Welcome to Paper World! Pick a game!');
+ if(pw().s>0)T('歡迎來到剪紙島！選一個遊戲吧！','Welcome to Paper Island! Pick a game!');
  else if(left()<1)T('今天的門關起來了，明天再來玩！','The gate is closed for today. Come back tomorrow!');
  else if(k.stars<c)T(`再${c-k.stars}顆星星，就能換一把鑰匙！`,`You need ${c-k.stars} more stars for a key!`);
  else T(`用${c}顆星星換一把鑰匙，就能打開大門！`,`Trade ${c} stars for a key to open the gate!`)}
@@ -56,7 +56,7 @@ askBox.onclick=e=>{const b=e.target.closest('[data-y]');if(b){const f=b.dataset.
 function askBuy(){const c=price();T(`要用${c}顆星星換一把鑰匙嗎？`,`Trade ${c} stars for a key?`);
  ask(`<img class="big" src="${IMG}key.webp" alt=""><p>要用 <b>${c}</b> 顆星星換一把鑰匙嗎？</p><small>你有 ${K().stars} 顆，換完剩 ${K().stars-c} 顆</small>`,'換鑰匙','先不要',buy)}
 function buy(){const k=K(),c=price(),p=pw();if(busyDoor||p.s>0||left()<1||k.stars<c){render();return}
- k.stars-=c;blog(I.cur,'🗝️','剪紙世界的鑰匙',-c,'s');p.n++;p.s=rule().m*60;save();top();
+ k.stars-=c;blog(I.cur,'🗝️','剪紙島的鑰匙',-c,'s');p.n++;p.s=rule().m*60;save();top();
  busyDoor=true;const g=$('.pwgate');$('.pwbuy').innerHTML='<p>大門打開了！</p>';
  g.insertAdjacentHTML('beforeend',`<img class="pwkey" src="${IMG}key.webp" alt="">`);tone(520,.1);
  const who=I.cur,still=()=>I.screen==='paper'&&I.cur===who&&busyDoor;
@@ -107,13 +107,13 @@ $('#pwQuit').onclick=()=>{if(!P)return;if(!P.ready||P.end)return quit();ask('<p>
 addEventListener('pagehide',()=>{if(P)save()});
 
 /* ---- 「今天的遊戲時間到囉」畫面：鑰匙時間另外算，所以這裡也能進大門 ---- */
-$('#sleepBed').insertAdjacentHTML('beforebegin','<button class="act" id="sleepPaper" hidden>🗝️ 剪紙世界</button>');
+$('#sleepBed').insertAdjacentHTML('beforebegin','<button class="act" id="sleepPaper" hidden>🗝️ 剪紙島</button>');
 $('#sleepPaper').onclick=()=>{const i=WL(I.cur).findIndex(w=>w.k==='paper');if(i<0)return;wi[I.cur]=i;open('sleep')};
 function sleepBtn(){$('#sleepPaper').hidden=!(pw().s>0||(left()>0&&K().stars>=price()))}
 
 /* ---- 家長設定 ---- */
 function setHTML(){const r=rule(),row=(t,k,u)=>`<div class="srow" style="margin-top:12px"><span>${t}</span><div class="stp"><button data-pw="${k}:-1">−</button><b>${r[k]}${u}</b><button data-pw="${k}:1">+</button></div></div>`;
- return `<div class="kman"><b>🗝️ 剪紙世界的鑰匙</b>${row('學齡模式的價格','a',' 顆')}${row('幼兒模式的價格','p',' 顆')}${row('一把可以玩','m',' 分')}${row('每人每天最多','x',' 把')}
+ return `<div class="kman"><b>🗝️ 剪紙島的鑰匙</b>${row('學齡模式的價格','a',' 顆')}${row('幼兒模式的價格','p',' 顆')}${row('一把可以玩','m',' 分')}${row('每人每天最多','x',' 把')}
  ${KIDS().map(id=>{const p=pw(I.S.kids[id]);return `<div class="srow" style="margin-top:12px"><span>${hx(I.S.kids[id].name)}：今天換了 ${p.n} 把${p.s>0?`，還剩 ${mins(p.s)}`:''}</span><button class="btn" data-pwg="${id}" style="width:auto">送一把</button></div>`}).join('')}
  <p class="hint" style="text-align:start">鑰匙當天有效，不算在每天的遊戲時間裡；時間到時，這一局可以玩完（最多再 3 分鐘）。每天 0 把就是關閉。送的鑰匙不扣星星，也不算把數。</p></div>`}
 $('#setBody').addEventListener('click',e=>{const b=e.target.closest('[data-pw]'),g=e.target.closest('[data-pwg]');if(!b&&!g)return;e.stopPropagation();
