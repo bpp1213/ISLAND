@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="lock.js"></script>
+<meta name="robots" content="noindex">
+<title>大人世界</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17454d">
+<link rel="stylesheet" href="../fonts/huninn.css">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100vh; padding: max(4vh, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right)) max(4vh, env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left)); display: flex; flex-direction: column; justify-content: center; gap: 3.5vh; background: #17454d; color: #fffaf0; font: 17px/1.45 Huninn, ui-rounded, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+h1 { margin: 0; text-align: center; font-weight: 400; font-size: clamp(32px, 7vmin, 60px); }
+section { width: 100%; max-width: 1240px; margin: 0 auto; }
+h2 { margin: 0 0 12px; font-weight: 400; font-size: 24px; }
+nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+a { color: inherit; }
+nav a { display: block; overflow: hidden; border-radius: 18px; background: #f6ecd9; color: #2b2a3d; text-decoration: none; box-shadow: 4px 7px 10px rgba(29, 20, 48, .5); }
+nav a:active { transform: translateY(4px); box-shadow: 1px 2px 3px rgba(29, 20, 48, .5); }
+a:focus-visible, button:focus-visible { outline: 4px solid #f3bf4f; outline-offset: 4px; }
+img { display: block; width: 100%; height: auto; }
+b { display: block; padding: 12px 14px 0; font-weight: 400; font-size: 21px; line-height: 1.3; }
+span { display: block; padding: 3px 14px 14px; color: #5d5a6e; font-size: 15px; }
+header { width: 100%; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+header a, header button { justify-self: start; min-height: 48px; padding: 10px 18px; border: 0; border-radius: 16px; background: #f6ecd9; color: #2b2a3d; font: inherit; font-size: 18px; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 0 rgba(10, 28, 32, .5); cursor: pointer; }
+header button { justify-self: end; }
+.note { margin: 0; text-align: center; color: #c9dadb; font-size: 15px; }
+@media (max-width: 820px) {
+  nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  section { max-width: 640px; }
+}
+@media (max-width: 480px) {
+  header { gap: 8px; }
+  header a, header button { padding: 10px 12px; font-size: 16px; }
+  h1 { font-size: 26px; }
+  b { padding: 10px 10px 0; font-size: 19px; }
+  span { padding: 2px 10px 11px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header><a href="../">回小島</a><h1>大人世界</h1><button type="button" id="pin">改密碼</button></header>
+<section>
+<h2>輕鬆玩</h2>
+<nav>
+  <a href="merge/index.html">
+    <img src="images/menu-merge.jpg" alt="" width="900" height="600">
+    <b>夜市合成屋</b><span>合成小吃，蓋一座夜市</span>
+  </a>
+  <a href="pairs/index.html">
+    <img src="images/menu-pairs.jpg" alt="" width="900" height="600">
+    <b>麻將對對碰</b><span>兩張一對，收光牌</span>
+  </a>
+  <a href="fruit/index.html">
+    <img src="images/menu-fruit.jpg" alt="" width="900" height="600">
+    <b>水果消消樂</b><span>三個連線，30 關</span>
+  </a>
+  <a href="blocks/index.html">
+    <img src="blocks/img/menu.jpg" alt="" width="900" height="600">
+    <b>方塊爆爆樂</b><span>排滿一排就消除</span>
+  </a>
+</nav>
+</section>
+<section>
+<h2>牌桌和棋盤</h2>
+<nav>
+  <a href="cards/index.html">
+    <img src="images/menu-cards.jpg" alt="" width="900" height="600">
+    <b>深夜牌桌</b><span>21 點和德州撲克</span>
+  </a>
+  <a href="mahjong/index.html">
+    <img src="images/menu-mahjong.jpg" alt="" width="900" height="600">
+    <b>台灣麻將</b><span>16 張，對上三位電腦</span>
+  </a>
+  <a href="xiangqi/index.html">
+    <img src="images/menu-xiangqi.jpg" alt="" width="900" height="600">
+    <b>象棋</b><span>對電腦或兩人對下</span>
+  </a>
+  <a href="gomoku/index.html">
+    <img src="images/menu-gomoku.jpg" alt="" width="900" height="600">
+    <b>五子棋</b><span>對電腦或兩人對下</span>
+  </a>
+</nav>
+</section>
+<section>
+<h2>對戰和挑戰</h2>
+<nav>
+  <a href="dishes/index.html">
+    <img src="images/menu-dishes.jpg" alt="" width="900" height="600">
+    <b>今晚誰洗碗</b><span>輸的人做家事</span>
+  </a>
+  <a href="leader/index.html">
+    <img src="images/menu-leader.jpg" alt="" width="900" height="600">
+    <b>新手組長的一週</b><span>對話劇情，練習帶人</span>
+  </a>
+  <a href="fab/index.html">
+    <img src="images/menu-fab.jpg" alt="" width="900" height="600">
+    <b>良率保衛戰</b><span>出牌策略，撐過 12 週</span>
+  </a>
+  <a href="arcade/index.html">
+    <img src="images/menu-arcade.jpg" alt="" width="900" height="600">
+    <b>夜市遊樂場</b><span>拉霸機和小鋼珠</span>
+  </a>
+</nav>
+</section>
+<section>
+<h2>和孩子一起玩</h2>
+<nav>
+  <a href="party/index.html">
+    <img src="images/menu-party.jpg" alt="" width="900" height="600">
+    <b>全家派對大亂鬥</b><span>2 到 4 人，一人一顆鈕</span>
+  </a>
+  <a href="runner/index.html">
+    <img src="images/menu-runner.jpg" alt="" width="900" height="600">
+    <b>台南巷弄快跑</b><span>閃、跳、蹲，收集小吃</span>
+  </a>
+  <a href="train/index.html">
+    <img src="images/menu-train.jpg" alt="" width="900" height="600">
+    <b>小火車救援隊</b><span>兩人合作鋪鐵軌</span>
+  </a>
+  <a href="shadow/index.html">
+    <img src="images/menu-shadow.jpg" alt="" width="900" height="600">
+    <b>爸爸的光影魔法</b><span>用影子和光解謎</span>
+  </a>
+</nav>
+</section>
+<p class="note">忘記密碼時，到小島點小門，再按「忘記密碼」。<br>回到小島就會上鎖。離開畫面超過 30 秒，回來要再輸入密碼。<br>遊戲進度和代幣存在這台裝置，和孩子的星星分開。</p>
+<script src="pin.js"></script>
+<script>
+const pin = document.getElementById('pin');
+pin.onclick = async () => {
+  if (await AdultPin.ask({ title: '輸入現在的密碼' }) && await AdultPin.ask({ mode: 'set', title: '設定新的 4 位數密碼' })) { pin.textContent = '改好了'; setTimeout(() => { pin.textContent = '改密碼'; }, 3000); }
+};
+</script>
+</body>
+</html>

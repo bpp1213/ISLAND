@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今晚誰洗碗</title>
+<meta name="theme-color" content="#174f58">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="home">
+    <div class="scene">
+      <h1><img src="img/title.webp" alt="今晚誰洗碗？"></h1>
+      <img class="hero a" src="img/sponge-ok.webp" alt="">
+      <img class="hero b" src="img/soap-ok.webp" alt="">
+    </div>
+    <div class="panel">
+      <div class="versus">
+        <label class="p0"><span>坐下面</span><input id="name0" maxlength="6" autocomplete="off" enterkeyhint="done"></label>
+        <b>對</b>
+        <label class="p1"><span>坐對面</span><input id="name1" maxlength="6" autocomplete="off" enterkeyhint="done"></label>
+      </div>
+      <h2>輸的人要</h2>
+      <div id="chores" class="chips"></div>
+      <button type="button" id="start" class="main">開戰，三戰兩勝</button>
+      <nav><button type="button" id="pick">單玩一種</button><button type="button" id="record">洗碗紀錄</button><button type="button" id="sound">聲音開</button><a id="allGames" href="../index.html" hidden>所有遊戲</a></nav>
+    </div>
+  </section>
+
+  <section id="arena" hidden>
+    <div id="side1" class="side p1"><header><span class="say" aria-live="polite"></span><b class="pts"></b></header><div class="play"></div></div>
+    <div id="mid"><span id="pips0" class="pips p0"></span><span id="stage"></span><b id="clock"></b><button type="button" id="quit">離開</button><span id="pips1" class="pips p1"></span></div>
+    <div id="side0" class="side p0"><header><span class="say" aria-live="polite"></span><b class="pts"></b></header><div class="play"></div></div>
+    <div id="full"></div>
+  </section>
+
+  <section id="verdict" hidden>
+    <article>
+      <header><p id="caseNo"></p><h1 id="court"></h1></header>
+      <h2>主文</h2><p id="order"></p>
+      <h2>理由</h2><ol id="reasons"></ol>
+      <div class="sign"><img id="loserPic" alt=""><img id="winnerPic" alt=""><img class="stamp" src="img/stamp.webp" alt="今晚洗碗"></div>
+    </article>
+    <p id="final"></p>
+    <div class="acts"><button type="button" id="appeal">不服，我要上訴</button><button type="button" id="accept" class="main">認了，去做</button></div>
+  </section>
+</main>
+<p id="turn">請把手機直著拿</p>
+
+<dialog id="pickBox" aria-labelledby="t1"><h2 id="t1">單玩一種</h2><p>練習不算輸贏，也不會記錄。</p><div id="games"></div><button type="button" data-close>關閉</button></dialog>
+<dialog id="recordBox" aria-labelledby="t2"><h2 id="t2">洗碗紀錄</h2><div id="tally"></div><ul id="log"></ul><p>只存在這支手機的瀏覽器裡。</p><button type="button" id="wipe">清除紀錄</button><button type="button" data-close>關閉</button></dialog>
+<dialog id="customBox" aria-labelledby="t3"><h2 id="t3">輸的人要做什麼？</h2><input id="custom" maxlength="10" placeholder="例如：洗奶瓶" autocomplete="off"><button type="button" id="useCustom" class="main">就這個</button><button type="button" data-close>取消</button></dialog>
+<dialog id="appealBox" aria-labelledby="t4"><h2 id="t4">上訴要加碼一件</h2><p>再打三戰兩勝，輸的人全部都要做。</p><div id="raise" class="chips"></div><button type="button" data-close>算了，不上訴</button></dialog>
+<dialog id="quitBox" aria-labelledby="t5"><h2 id="t5">不打了嗎？</h2><p>這一場不會留下紀錄。</p><button type="button" id="leave" class="main">離開比賽</button><button type="button" data-close>繼續打</button></dialog>
+
+<script src="js/logic.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/games.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

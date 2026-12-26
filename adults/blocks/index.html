@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方塊爆爆樂</title>
+<meta name="theme-color" content="#a9d8dc">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home">
+  <h1><img src="img/title.webp" alt="方塊爆爆樂" width="1290" height="315"></h1>
+  <img id="tower" src="img/tower.webp" alt="" width="910" height="1014">
+  <nav>
+    <a href="#classic" class="main"><b>經典</b><span id="bestText"></span></a>
+    <a href="#levels"><b>闖關</b><span id="levelText"></span></a>
+    <a href="#little"><b>小小孩</b><span>不會輸</span></a>
+  </nav>
+  <a id="allGames" href="../index.html" hidden>所有遊戲</a>
+</section>
+
+<section id="levels" hidden>
+  <header class="bar"><a href="#home" class="btn">返回</a><h2>救小雞</h2><span id="starText"></span></header>
+  <div id="levelList"></div>
+</section>
+
+<section id="game" hidden>
+  <header class="bar">
+    <a href="#home" class="btn" id="back">返回</a>
+    <div id="hud"></div>
+    <div class="right"><button type="button" id="undo">復原</button><button type="button" id="menu">選單</button></div>
+  </header>
+  <div id="stage">
+    <canvas id="board" tabindex="0" role="application" aria-label="遊戲盤。按 1、2、3 拿方塊，方向鍵移動，Enter 放下，Esc 放回。"></canvas>
+    <p id="pop" aria-hidden="true"></p>
+  </div>
+  <p id="say" class="sr" aria-live="polite"></p>
+</section>
+
+<dialog id="box"></dialog>
+
+<script src="js/rules.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/board.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深夜牌桌</title>
+<meta name="theme-color" content="#5f2638">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s0" viewBox="-42 -42 84 84"><path d="M0 -38C10 -16 40 -2 38 14C36 30 14 30 6 18Q8 32 16 36H-16Q-8 32 -6 18C-14 30 -36 30 -38 14C-40 -2 -10 -16 0 -38Z"/></symbol>
+  <symbol id="s1" viewBox="-42 -42 84 84"><path d="M0 36C-50 2 -44 -36 -18 -36C-7 -36 0 -28 0 -21C0 -28 7 -36 18 -36C44 -36 50 2 0 36Z"/></symbol>
+  <symbol id="s2" viewBox="-42 -42 84 84"><path d="M0 -40Q12 -16 30 0Q12 16 0 40Q-12 16 -30 0Q-12 -16 0 -40Z"/></symbol>
+  <symbol id="s3" viewBox="-42 -42 84 84"><path d="M-16 36Q-6 30 -5 14A18 18 0 1 1 -14 -8A18 18 0 1 1 14 -8A18 18 0 1 1 5 14Q6 30 16 36Z"/></symbol>
+</svg>
+<main>
+  <section id="home">
+    <div class="scene"><h1><img src="img/title.webp" alt="深夜牌桌" width="912" height="264"></h1></div>
+    <div class="panel">
+      <p class="wallet">你有 <b data-money></b> 枚代幣</p>
+      <div class="games">
+        <button type="button" class="main" id="goBj"><b>21 點</b><span>和貓莊家單挑</span></button>
+        <button type="button" class="main" id="goHe"><b>德州撲克</b><span>四人同桌鬥智</span></button>
+      </div>
+      <nav><button type="button" id="openRecord">紀錄</button><button type="button" data-sound></button><a id="allGames" href="../index.html">所有遊戲</a></nav>
+      <p class="note">只用虛擬代幣，不能儲值也不能換錢</p>
+    </div>
+  </section>
+
+  <section id="bj" class="table" hidden>
+    <header><button type="button" data-leave>離開</button><p>代幣 <b data-money></b></p><button type="button" data-open="bjRules">規則</button></header>
+    <div class="room"><div class="seat dealer"><p class="say" id="catSay"></p><img id="cat" src="img/cat-ok.webp" alt="貓莊家"></div></div>
+    <div class="felt">
+      <div class="hand"><div class="cards" id="dealerCards"></div><b class="sum" id="dealerSum"></b></div>
+      <p class="print">21 點賠 3 比 2<br>莊家 17 點停牌</p>
+      <p class="msg" id="bjMsg" aria-live="polite"></p>
+      <div id="hands"></div>
+    </div>
+    <div class="controls" id="bjCtl"></div>
+  </section>
+
+  <section id="he" class="table" hidden>
+    <header><button type="button" data-leave>離開</button><p>代幣 <b data-money></b></p><button type="button" data-open="heRules">牌型</button></header>
+    <div class="room" id="seats"></div>
+    <div class="felt">
+      <div id="bets"></div>
+      <p class="pot">底池 <b id="pot"></b></p>
+      <div class="cards" id="board"></div>
+      <p class="msg" id="heMsg" aria-live="polite"></p>
+      <div id="me">
+        <p><span id="myChips"></span><span id="myBet"></span></p>
+        <div class="cards" id="myCards"></div>
+        <p><b id="myHand"></b><button type="button" id="heHint">提示</button></p>
+      </div>
+    </div>
+    <div class="controls" id="heCtl"></div>
+  </section>
+</main>
+<p id="turn">請把手機直著拿</p>
+
+<dialog id="bjRules" aria-labelledby="t1"><h2 id="t1">21 點怎麼玩</h2>
+  <p>點數比莊家接近 21 就贏，超過 21 就爆牌。J、Q、K 算 10 點，A 算 1 或 11 點。</p>
+  <table><tbody>
+    <tr><th>要牌</th><td>再拿一張</td></tr>
+    <tr><th>停牌</th><td>不拿了，換莊家補牌</td></tr>
+    <tr><th>加倍</th><td>賭注變兩倍，只再拿一張</td></tr>
+    <tr><th>分牌</th><td>兩張同點數時拆成兩手，各下一份賭注；分 A 只各補一張</td></tr>
+    <tr><th>保險</th><td>莊家明牌是 A 時可買，莊家剛好 21 點就賠 2 比 1</td></tr>
+    <tr><th>21 點</th><td>頭兩張就是 21，賠 3 比 2</td></tr>
+  </tbody></table>
+  <p>使用六副牌。莊家滿 17 點就停牌，同點數退回賭注。</p>
+  <button type="button" class="main" data-close>知道了</button></dialog>
+
+<dialog id="heRules" aria-labelledby="t2"><h2 id="t2">牌型，由大到小</h2>
+  <div id="ranks"></div>
+  <h2>一局的流程</h2>
+  <p>每人兩張手牌，桌上陸續翻出三張、一張、一張公牌，每次翻牌前後都輪流下注。從七張裡挑最好的五張比大小。盲注是 10 和 20，每次上桌最多帶 1,000 枚。</p>
+  <p>按「提示」會估算勝率。勝率高過跟注需要的數字，長期跟注才划算。</p>
+  <h2>三位對手</h2>
+  <table><tbody><tr><th>阿狐</th><td>愛加注，常常虛張聲勢</td></tr><tr><th>夜老師</th><td>很謹慎，加注時要小心</td></tr><tr><th>大熊</th><td>什麼都想跟，很難嚇走</td></tr></tbody></table>
+  <button type="button" class="main" data-close>知道了</button></dialog>
+
+<dialog id="record" aria-labelledby="t3"><h2 id="t3">紀錄</h2><div id="stats"></div><p>只存在這個瀏覽器裡。</p>
+  <button type="button" id="reset">清除紀錄，代幣重設為 3,000</button><button type="button" class="main" data-close>關閉</button></dialog>
+<dialog id="leave" aria-labelledby="t4"><h2 id="t4">這局還沒結束</h2><p id="leaveText"></p><button type="button" class="main" data-close>繼續玩</button><button type="button" id="leaveYes">還是要離開</button></dialog>
+<dialog id="refill" aria-labelledby="t5"><h2 id="t5">代幣用完了</h2><p>大熊請客，再給你 3,000 枚。</p><button type="button" class="main" data-close>謝謝大熊</button></dialog>
+
+<script src="js/cards.js"></script>
+<script src="js/blackjack.js"></script>
+<script src="js/holdem.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ui-blackjack.js"></script>
+<script src="js/ui-holdem.js"></script>
+</body>
+</html>

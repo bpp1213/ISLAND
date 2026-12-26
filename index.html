@@ -5712,8 +5712,11 @@ window.subReady=async()=>{let sw;try{sw=navigator.serviceWorker}catch(e){}if(!sw
 /* 給 paper/paper.js 用的：這個檔案的變數都包在大括號裡，外面的檔案只拿得到這些 */
 window.ISLE={get S(){return S},get cur(){return cur},get screen(){return screen},$,K,PRE,W,WL,KIDS,IC,wi,synth,hx,today,save,pick};
 setTimeout(stWarm,15000);
+/* 給 adults/door.js 用：登入狀態、伺服器詢問、家長數學題 */
+window.islandHost={uid:()=>cloudOn()?CL.uid:'',synced:()=>CS==='ok'&&Date.now()<CL.exp-60e3,rpc:ivRpc,gate:openGate,password:pw=>sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:CL.email,password:pw},auth:false})};
 }
 </script>
+<script src="adults/door.js"></script>
 <script src="paper/paper.js"></script>
 </body>
 </html>

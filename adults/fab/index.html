@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<title>良率保衛戰</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17454d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="game" hidden>
+    <header id="top">
+      <div class="row">
+        <div id="when"></div>
+        <div id="ship"></div>
+        <button id="menu" aria-label="選單"><i></i><i></i><i></i></button>
+      </div>
+      <div id="meter" role="img"><div id="ghost"></div><div id="fill"></div><b id="pct"></b><span>低於 50% 停線</span></div>
+      <div id="strip"><button id="week"></button><div id="gear"></div></div>
+    </header>
+    <section id="board" aria-label="機台"><div id="rail"></div></section>
+    <section id="info" aria-live="polite"></section>
+    <section id="hand" aria-label="手牌"></section>
+    <footer id="foot">
+      <div id="energy"></div>
+      <button id="deck" class="plain"></button>
+      <button id="undo" class="plain">復原</button>
+      <button id="end">下一班</button>
+    </footer>
+  </main>
+  <section id="title" hidden>
+    <h1>良率保衛戰</h1>
+    <p>守住一座小小晶圓廠，撐過 12 週</p>
+    <div id="start"></div>
+    <a id="allGames" href="../index.html" hidden>所有遊戲</a>
+  </section>
+  <div id="sheet" hidden><div id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+  <div id="fx" aria-hidden="true"></div>
+</div>
+<script src="art/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

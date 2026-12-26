@@ -1,0 +1,15 @@
+:root { --deep: #7d3247; --deep2: #9a4558; --go: #f3bf4f; --goText: #33304a; --sheetGo: #ae3a38; --rim: #8e6248; --ratio: .9; }
+#board { background: url(art/board.webp) center / 100% 100%; }
+.piece { position: absolute; width: 10.4%; aspect-ratio: 1; margin: -5.2% 0 0 -5.2%; border-radius: 50%; box-shadow: 1px 3px 4px #1d143099; transition: left .22s ease-out, top .22s ease-out, transform .15s, box-shadow .15s; pointer-events: none; }
+.piece img { display: block; width: 100%; } .piece.turned img { transform: rotate(180deg); }
+.piece.up { transform: scale(1.14) translateY(-5%); box-shadow: 0 0 0 3px #f3bf4f, 3px 9px 9px #1d143099; z-index: 3; } .piece.go { z-index: 4; }
+.piece.danger { box-shadow: 0 0 0 4px #ee8a45, 0 0 14px 6px #d9503f; animation: throb .7s 3; } @keyframes throb { 50% { transform: scale(1.1); } }
+#spots { position: absolute; inset: 0; display: grid; grid-template: repeat(10, 1fr) / repeat(9, 1fr); z-index: 5; }
+#spots button { min-height: 0; padding: 0; border-radius: 50%; background: none; box-shadow: none; position: relative; transform: none; }
+#spots .dot::after { content: ""; position: absolute; inset: 35%; border-radius: 50%; background: #2f8f95; box-shadow: 0 0 0 3px #fffaf0cc; }
+#spots .hit::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px solid #2f8f95; box-shadow: 0 0 0 2px #fffaf0, inset 0 0 0 2px #fffaf0; }
+#spots .last::before { content: ""; position: absolute; inset: 3%; border-radius: 9px; border: 3px solid #ee8a45; opacity: .85; }
+#spots .tip::before { content: ""; position: absolute; inset: 0; border-radius: 9px; border: 4px dashed #345f86; }
+#stamp { position: absolute; left: 50%; top: 50%; width: 62%; margin: -17% 0 0 -31%; z-index: 9; pointer-events: none; opacity: 0; }
+#stamp.show { animation: stamp 1.1s; } @keyframes stamp { 0% { opacity: 0; transform: scale(1.7) rotate(-9deg); } 18%, 72% { opacity: 1; transform: scale(1) rotate(-4deg); } 100% { opacity: 0; transform: scale(1) rotate(-4deg); } }
+#moves { display: grid; grid-template-columns: 2.6em 1fr 1fr; gap: 4px 8px; font-size: 17px; font-variant-numeric: tabular-nums; } #moves i { font-style: normal; opacity: .6; } #moves b { font-weight: 400; } #moves b:nth-child(3n + 2) { color: #ae3a38; }
