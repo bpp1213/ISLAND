@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>動物樂團</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#cf4a3e">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<main id="view">
+  <div id="world"></div>
+  <div id="bulbs" aria-hidden="true"></div>
+  <div id="fans" aria-hidden="true"></div>
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div id="valance"></div>
+</main>
+
+<section id="title">
+  <h1>動物樂團</h1>
+  <div class="starts">
+    <button id="free"><img src="img/note-red.webp" alt=""><b>自由合奏</b><small>隨便點都好聽</small></button>
+    <button id="follow"><img src="img/star.webp" alt=""><b>跟著星星</b><small>星星跳到誰，就點誰</small></button>
+  </div>
+</section>
+
+<header id="bar">
+  <button id="home" aria-label="長按回到開頭"><svg viewBox="0 0 48 48"><path d="M5 25L24 7l19 18h-6v16H11V25z" fill="currentColor"/></svg><small>長按</small></button>
+  <div id="songs"></div>
+  <button id="mute" aria-label="聲音" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M6 18h8L26 8v32L14 30H6z" fill="currentColor"/><path class="on" d="M32 17c4 4 4 10 0 14M37 11c8 7 8 19 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M32 18l12 12M44 18L32 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+</header>
+<p id="prompt" role="status"></p>
+
+<section id="rest">
+  <h2>音樂會結束了</h2>
+  <p>站起來伸伸懶腰，看看遠遠的地方，讓眼睛休息一下。</p>
+  <button id="again" disabled><i></i><b>再開一場</b></button>
+</section>
+
+<script src="../bridge.js"></script>
+<script src="js/art.js"></script>
+<script src="js/songs.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

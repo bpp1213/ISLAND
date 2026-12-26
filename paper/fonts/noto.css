@@ -1,0 +1,2 @@
+/* Noto Sans TC 900（SIL Open Font License 1.1），只留台南快跑、方塊、水果、派對用到的字；遊戲加了新字要重新產生，沒收到的字會用平板內建的字型 */
+@font-face{font-family:"Noto Sans TC";font-weight:900;font-display:swap;src:url(noto900.woff2) format("woff2")}

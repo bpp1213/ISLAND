@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台南巷弄快跑</title>
+<meta name="theme-color" content="#1f6a74">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="../fonts/noto.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="台南巷弄，左右滑換道，往上滑跳，往下滑蹲"></canvas>
+
+<section id="load"><p id="loadText">正在剪紙</p><div class="track"><i id="bar"></i></div></section>
+
+<div id="hud" hidden>
+  <button type="button" id="pauseBtn" aria-label="暫停"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg></button>
+  <div class="tag" id="run"><span id="hearts" role="img"></span><b id="dist"></b></div>
+  <div class="tag" id="purse"><b id="count">0</b><span>份</span></div>
+  <div class="tag" id="order"><img id="orderImg" alt=""><span><small>今天想吃</small><b id="orderNum"></b></span></div>
+  <div id="way"><i id="walker"></i></div>
+  <div id="powers"><i id="shield" hidden><img src="img/shield.webp" alt="劍獅盾"></i><i id="magnet" hidden><img src="img/magnet.webp" alt="香味蒸籠"></i><i id="double" hidden><img src="img/double.webp" alt="福氣加倍"></i></div>
+</div>
+<p id="say" aria-live="polite"></p>
+<div id="hint" hidden><svg id="arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 34H52V10L94 50L52 90V66H8z" fill="#f3bf4f"/></svg><span id="hintText"></span></div>
+
+<section id="home" hidden>
+  <header><button type="button" class="mute plain">聲音開</button></header>
+  <h1><span>台南巷弄</span><span>快跑</span></h1>
+  <div class="panel">
+    <div id="who" role="group" aria-label="選主角">
+      <button type="button" value="girl"><img src="img/girl-front.webp" alt="">小辮子</button>
+      <button type="button" value="boy"><img src="img/boy-front.webp" alt="">紅帽子</button>
+      <button type="button" value="cat"><img src="img/cat-front.webp" alt="">橘貓</button>
+    </div>
+    <div class="modes">
+      <button type="button" id="stroll"><b>散步</b><span>慢慢跑，不會輸</span></button>
+      <button type="button" id="sprint"><b>快跑</b><span id="best">跑越遠越快</span></button>
+    </div>
+    <div class="links"><button type="button" id="book" class="plain">美食護照 <span id="stampCount"></span></button><button type="button" id="help" class="plain">怎麼玩</button></div>
+  </div>
+</section>
+
+<section id="pause" class="sheet" hidden><div class="panel"><h2>休息一下</h2><button type="button" id="resume" class="main">繼續跑</button><button type="button" id="restart">重新開始</button><button type="button" id="quit">回首頁</button><button type="button" class="mute">聲音開</button></div></section>
+
+<section id="end" class="sheet" hidden><div class="panel"><img id="endHero" alt=""><h2 id="endTitle"></h2><ul id="endFacts"></ul><p id="endNote"></p><button type="button" id="again" class="main">再跑一次</button><button type="button" id="toHome">回首頁</button></div></section>
+
+<dialog id="passport"><h2 tabindex="-1" autofocus>美食護照</h2><p>同一種小吃累積吃到 30 份，就蓋一個章。</p><ul id="stamps"></ul><button type="button" class="main" data-close>關起來</button></dialog>
+
+<dialog id="rules"><h2 tabindex="-1" autofocus>怎麼玩</h2>
+  <ul class="how">
+    <li><img src="img/truck.webp" alt=""><span><b>高的東西要閃</b>往左滑或往右滑</span></li>
+    <li><img src="img/crates.webp" alt=""><span><b>矮的東西要跳</b>往上滑</span></li>
+    <li><img src="img/lowsign.webp" alt=""><span><b>掛著的東西要蹲</b>往下滑</span></li>
+    <li><img src="img/shrimp.webp" alt=""><span><b>吃到「今天想吃」的小吃</b>集滿會加分，快跑模式還會補愛心</span></li>
+    <li><img src="img/shield.webp" alt=""><span><b>劍獅盾</b>可以擋一次，只在快跑模式出現</span></li>
+    <li><img src="img/magnet.webp" alt=""><span><b>香味蒸籠</b>小吃自己飛過來，8 秒</span></li>
+    <li><img src="img/double.webp" alt=""><span><b>福氣加倍</b>吃一份算兩份，10 秒</span></li>
+  </ul>
+  <p>不想滑也可以用點的：點左邊、右邊換道，點中間跳。電腦用方向鍵。</p>
+  <button type="button" class="main" data-close>知道了</button>
+</dialog>
+
+<script src="../bridge.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

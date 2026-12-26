@@ -94,4 +94,46 @@ if (want('stickers')) {
     });
   })) save('monster-' + i, u);
 }
+// 後來加的遊戲（node paper/art/build.mjs stickers2）：能直接用遊戲圖的就直接用（見 paper.js 的 src），要組合的在這裡拼好
+const add = want('stickers2'), at260 = 'const c=document.createElement("canvas");c.width=c.height=260;const g=c.getContext("2d");const im=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(u);i.src=u});';
+if (add) {
+  // 圖檔要從同一個網址讀，canvas 才能存檔
+  const { createServer } = await import('node:http'), { readFileSync, existsSync } = await import('node:fs');
+  const srv = createServer((q, r) => {
+    const f = join(root, decodeURIComponent(q.url.split('?')[0]));
+    if (!existsSync(f)) { r.writeHead(404); return r.end(); }
+    let b = readFileSync(f);
+    if (f.endsWith('shadow/index.html')) b = b.toString().replace('window.shadowGame = {', 'window.shadowGame = { animal, A,');
+    r.writeHead(200, { 'Content-Type': { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp' }[f.split('.').pop()] || 'application/octet-stream' }); r.end(b);
+  });
+  await new Promise(r => srv.listen(0, r));
+  const visit = g => page.goto(`http://localhost:${srv.address().port}/${g}/index.html`, { waitUntil: 'networkidle' });
+  const all = async (g, list) => { for (const [k, u] of list) save(`${g}-${k}`, u); };
+  await visit('blocks');
+  await all('blocks', await page.evaluate(`(async()=>{${at260}const t=await im('img/tiles.webp'),w=t.width/6,out=[];for(const i of [12,13,14,15,16,17,18,8]){g.clearRect(0,0,260,260);g.drawImage(t,i%6*w,Math.floor(i/6)*w,w,w,20,20,220,220);out.push([i,c.toDataURL()])}return out})()`));
+  await visit('teeth');
+  await all('teeth', await page.evaluate(`(async()=>{${at260}const out=[],K=.25,put=async(n,x,y,s=1)=>{const i=await im('img/'+n+'.webp'),w=i.width/1.6*s*K,h=i.height/1.6*s*K;g.drawImage(i,130+(x-480)*K-w/2,130+(y-430)*K-h/2,w,h)};
+    for(const f of ['croc','hippo','lion']){g.clearRect(0,0,260,260);await put(f+'-head',480,430);const [x,y]=FRIENDS[f].eyes;await put('eyes-happy',x,y,FRIENDS[f].eyes[2]);await put('smile',480,600);out.push([f,c.toDataURL()])}
+    for(const n of ['bug1-happy','bug2-happy','bug3-happy','tube','cup']){const i=await im('img/'+n+'.webp'),k=220/Math.max(i.width,i.height);g.clearRect(0,0,260,260);g.drawImage(i,130-i.width*k/2,130-i.height*k/2,i.width*k,i.height*k);out.push([n.split('-')[0],c.toDataURL()])}return out})()`));
+  await visit('band');
+  await all('band', await page.evaluate(`(async()=>{${at260}const out=[],L={elephant:['ears','body','sing','trunk'],bear:['body','sing','drum','armL','armR'],frog:['body','bass','sing','arm'],rabbit:['body','sing','armL','armR'],cat:['tail','body','sing','xylo','armL','armR'],fox:['tail','body','uke','sing','arm']};
+    for(const w in L){const b=L[w].map(p=>ART[w][p]),x0=Math.min(...b.map(q=>q[0])),y0=Math.min(...b.map(q=>q[1])),x1=Math.max(...b.map(q=>q[0]+q[2])),y1=Math.max(...b.map(q=>q[1]+q[3])),k=240/Math.max(x1-x0,y1-y0);g.clearRect(0,0,260,260);
+     for(const [i,p] of L[w].entries())g.drawImage(await im('img/'+w+'-'+p+'.webp'),130+(b[i][0]-(x0+x1)/2)*k,130+(b[i][1]-(y0+y1)/2)*k,b[i][2]*k,b[i][3]*k);out.push([w,c.toDataURL()])}
+    return out})()`));
+  await visit('puzzle');
+  await all('puzzle', await page.evaluate(`(async()=>{${at260}const out=[];for(const n of ['firetruck','elephant','rabbit','giraffe','whale','turtle','plane','bus']){const o=await Art.prepare(n,1);g.clearRect(0,0,260,260);Art.at(g,130,130,235/Math.max(o.w,o.h),o.cx,o.cy,()=>Art.whole(g,o));out.push([n,c.toDataURL()])}return out})()`));
+  await visit('shadow');
+  await all('shadow', await page.evaluate(`(async()=>{${at260}const {animal,A}=shadowGame,out=[];for(const k of ['rabbit','duck','cat','turtle','elephant','giraffe','octopus','crab']){const t=document.createElement('canvas');t.width=t.height=700;const h=t.getContext('2d');h.translate(350,350);animal(h,A[k],false,.5);
+    const d=h.getImageData(0,0,700,700).data;let a=700,b=700,e=0,f=0;for(let y=0;y<700;y++)for(let x=0;x<700;x++)if(d[(y*700+x)*4+3]>40){a=Math.min(a,x);e=Math.max(e,x);b=Math.min(b,y);f=Math.max(f,y)}
+    const z=235/Math.max(e-a,f-b);g.clearRect(0,0,260,260);g.drawImage(t,a,b,e-a,f-b,130-(e-a)*z/2,130-(f-b)*z/2,(e-a)*z,(f-b)*z);out.push([k,c.toDataURL()])}return out})()`));
+  // 情緒小怪獸是用網頁疊圖的，直接拍照
+  await visit('feelings');
+  for (const who of ['maomao', 'bobo', 'doudou', 'huhu']) for (const m of ['happy', 'shy']) {
+    await page.evaluate(([who, m]) => { document.body.innerHTML = '<div id="pic" style="position:fixed;left:200px;top:200px;width:400px;height:400px"></div>'; document.body.style.background = document.documentElement.style.background = 'none'; const e = new Monster(who).mood(m).el; document.getElementById('pic').append(e); }, [who, m]);
+    await page.waitForTimeout(250); const f = join(tmp, 'm.png');
+    await page.screenshot({ path: f, omitBackground: true, animations: 'disabled', clip: { x: 0, y: 0, width: 800, height: 800 } });
+    save(`feelings-${who}-${m}`, await page.evaluate(async u => { const i = new Image(); i.src = u; await i.decode(); const t = document.createElement('canvas'); t.width = i.width; t.height = i.height; const h = t.getContext('2d'); h.drawImage(i, 0, 0); const d = h.getImageData(0, 0, t.width, t.height).data; let a = 1e4, b = 1e4, e = 0, f = 0; for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (d[(y * t.width + x) * 4 + 3] > 40) { a = Math.min(a, x); e = Math.max(e, x); b = Math.min(b, y); f = Math.max(f, y); } const c = document.createElement('canvas'); c.width = c.height = 260; const z = 235 / Math.max(e - a, f - b); c.getContext('2d').drawImage(t, a, b, e - a, f - b, 130 - (e - a) * z / 2, 130 - (f - b) * z / 2, (e - a) * z, (f - b) * z); return c.toDataURL(); }, 'data:image/png;base64,' + readFileSync(f).toString('base64')));
+  }
+  srv.close();
+}
 await browser.close();

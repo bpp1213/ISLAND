@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>全家派對大亂鬥</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ae3a38">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="../fonts/noto.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="遊戲畫面"></canvas>
+
+<section id="home">
+  <h1><img src="img/title.webp" alt="全家派對大亂鬥" width="900" height="320"></h1>
+  <div class="cast"><img src="img/bear-win.webp" alt=""><img src="img/bunny-win.webp" alt=""><img src="img/chick-win.webp" alt=""><img src="img/mon-win.webp" alt=""></div>
+  <button type="button" id="toSeats" class="main">開始玩</button>
+  <nav><button type="button" class="sound">聲音開</button><button type="button" id="toHelp">怎麼玩</button></nav>
+</section>
+
+<section id="seats" hidden>
+  <div id="cards"></div>
+  <div class="center">
+    <h2>誰要玩？</h2>
+    <p id="seatNote" aria-live="polite"></p>
+    <div id="lengths" role="group" aria-label="玩幾關"></div>
+    <button type="button" id="go" class="main">出發</button>
+    <nav><button type="button" id="toPick">只玩一款</button><button type="button" class="home">回首頁</button></nav>
+  </div>
+</section>
+
+<section id="intro" hidden>
+  <article>
+    <p id="roundNo"></p>
+    <h2 id="gameName"></h2>
+    <div id="demo"><i></i><img src="img/hand.webp" alt=""></div>
+    <p id="how"></p>
+    <p class="ready">按一下自己的角落，準備好了！</p>
+    <button type="button" id="skip">直接開始</button>
+  </article>
+</section>
+
+<button type="button" id="pause" hidden aria-label="暫停"><i></i><i></i></button>
+<p id="big" aria-live="assertive"></p>
+
+<section id="result" hidden>
+  <article>
+    <h2 id="resultName"></h2>
+    <ol id="rows"></ol>
+    <div class="acts"><button type="button" id="other" hidden>換一款</button><button type="button" id="next" class="main">下一關</button></div>
+  </article>
+</section>
+
+<section id="final" hidden>
+  <h2 id="champion"></h2>
+  <ol id="podium"></ol>
+  <div class="acts"><button type="button" class="home">回首頁</button><button type="button" id="change">換人或換關數</button><button type="button" id="again" class="main">再玩一次</button></div>
+</section>
+
+<div id="turn"><p>請把平板橫著放</p></div>
+
+<dialog id="pauseBox" aria-labelledby="t1"><h2 id="t1">休息一下</h2><button type="button" id="resume" class="main">繼續玩</button><button type="button" id="restart">這關重來</button><button type="button" class="sound">聲音開</button><button type="button" id="leave">不玩了</button></dialog>
+<dialog id="pickBox" aria-labelledby="t2"><h2 id="t2">想玩哪一款？</h2><div id="games"></div><button type="button" data-close>關閉</button></dialog>
+<dialog id="helpBox" aria-labelledby="t3"><h2 id="t3">怎麼玩</h2>
+  <ul>
+    <li>把平板橫放在桌子中間，每個人坐一個角落。</li>
+    <li>每個人只有一顆按鈕，就是自己的角落。點在附近也算。</li>
+    <li>每關第一名拿 3 顆星，第二名 2 顆，其他人 1 顆。</li>
+    <li>選「小朋友」或「小寶貝」會有幫忙，例如籃子比較大、會自動瞄準。</li>
+    <li>用 iPad 時，多隻手指可能會切換到別的 App。先到「設定」的「多工處理與手勢」把手勢關掉，會比較順。</li>
+  </ul>
+  <button type="button" data-close class="main">知道了</button></dialog>
+
+<script src="../bridge.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

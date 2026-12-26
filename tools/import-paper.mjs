@@ -1,0 +1,151 @@
+// 把 Game repo 裡的小朋友遊戲搬進 paper/：node tools/import-paper.mjs <Game 資料夾> [遊戲…]
+// 遊戲本身在 Game repo 修改，改完再執行一次。這裡只接上跟剪紙島說話的訊號（paper/bridge.js）、把進度改成每個孩子分開存、拿掉通往其他選單的連結。
+// 每一條替換都要剛好找到一處，Game 那邊改了寫法就會停下來，不會默默漏接。
+// 早餐店、小火車、畫畫怪獸是最早手動接的，不從這裡搬。
+import fs from 'node:fs';
+import path from 'node:path';
+
+const from = process.argv[2], only = process.argv.slice(3);
+if (!from || !fs.existsSync(path.join(from, 'breakfast/index.html'))) { console.error('用法：node tools/import-paper.mjs <Game 資料夾> [遊戲…]'); process.exit(1); }
+const to = path.join(import.meta.dirname, '../paper');
+
+const mute = name => [[`localStorage.getItem('${name}.mute')`, `localStorage.getItem(Isle.key('${name}.mute'))`], [`localStorage.setItem('${name}.mute'`, `localStorage.setItem(Isle.key('${name}.mute')`]];
+const back = "  if (/\\/adults\\//.test(document.referrer)) $('allGames').href = '../adults/index.html'; // 從大人選單來的，就回大人選單\n";
+const HOOKS = {
+  runner: {
+    'js/sound.js': mute('runner'),
+    'js/main.js': [
+      ["KEY = 'runner.v1'", "KEY = Isle.key('runner')"],
+      ['    attract(); show(\'home\');', '    Isle.rest(); attract(); show(\'home\');'],
+      ['const start = mode => { s =', 'const start = mode => { Isle.start(); s ='],
+      ["    save(); Sound.music(false); Sound.play(won", "    if (won || far >= 400) Isle.done(); // 快跑要跑一段才有貼紙，不會一直撞一直拿\n    save(); Sound.music(false); Sound.play(won"],
+      ["if (state === 'ending') { show('end');", "if (state === 'ending') { Isle.rest(); show('end');"],
+      ["  $('allGames').hidden = !/\\/runner(\\/|$)/.test(location.pathname); // 單獨發布時沒有選單，連結就不顯示\n" + back, ''],
+    ],
+  },
+  blocks: {
+    'js/sound.js': mute('blocks'),
+    'js/main.js': [
+      ["KEY = 'blocks.v1'", "KEY = Isle.key('blocks')"],
+      ["  const drop = (i, x, y) => {\n", "  const drop = (i, x, y) => {\n    Isle.start();\n"],
+      ["Sound.play('win'); Board.party();\n", "Sound.play('win'); Board.party(); Isle.done(); Isle.rest();\n"],
+      ["    hud(); save();\n    const game = g;\n", "    if ((win || !g.level && g.pieces >= 12) && !g.paid) { g.paid = true; Isle.done(); } // 復原後再結束，不會重複拿貼紙\n    hud(); save(); Isle.rest();\n    const game = g;\n"],
+      ["    if (playing) start(at", "    if (!playing) Isle.rest();\n    if (playing) start(at"],
+      ["  if (/\\/blocks(\\/|$)/.test(location.pathname)) { // 單獨發布時沒有選單，連結就不顯示\n    $('allGames').hidden = false;\n    if (/\\/adults\\//.test(document.referrer)) $('allGames').href = '../adults/index.html';\n  }\n", ''],
+    ],
+  },
+  fruit: {
+    'js/sound.js': mute('fruit'),
+    'js/main.js': [
+      ["KEY = 'fruit.save'", "KEY = Isle.key('fruit')"],
+      ['easy: false, seen', 'easy: true, seen'], // 孩子預設不限步數，要挑戰可以自己切換
+      ["  const hasMenu = /\\/fruit(\\/|$)/.test(location.pathname); // 單獨發布時沒有大人選單，連結就不顯示\n" + back, ''],
+      [" $('allGames').hidden = !(hasMenu && p === 'home');", ''],
+      ["    if (p !== 'game') { live++;", "    if (p !== 'game') { Isle.rest(); live++;"],
+      ["level = n; show('game');", "level = n; Isle.start(); show('game');"],
+      ['    store(); setArm(null); // 先存檔', '    Isle.done(); store(); setArm(null); // 先存檔'],
+      ["'回冰果室'; $('win').showModal();", "'回冰果室'; Isle.rest(); $('win').showModal();"],
+      ["    $('lose').showModal();", "    Isle.rest(); $('lose').showModal();"],
+      ["$('lose').close(); gave = true;", "$('lose').close(); Isle.start(); gave = true;"],
+    ],
+  },
+  party: {
+    'js/sound.js': mute('party'),
+    'js/main.js': [
+      ["localStorage.setItem('party.' + k,", "localStorage.setItem(Isle.key('party') + '.' + k,"],
+      ["localStorage.getItem('party.' + k)", "localStorage.getItem(Isle.key('party') + '.' + k)"],
+      ["['kid', 'baby', 'adult', 'adult']);", "['kid', 'baby', 'bot', 'bot']);"], // 孩子的平板上，沒人坐的位子先給電腦
+      ["function goHome() { phase", "function goHome() { Isle.rest(); phase"],
+      ["function goSeats() { phase", "function goSeats() { Isle.rest(); phase"],
+      ["  function prepare() {\n", "  function prepare() {\n    Isle.start();\n"],
+      ["    show('result'); Sound.play('big');", "    if (single) { Isle.done(); Isle.rest(); }\n    show('result'); Sound.play('big');"],
+      ["    show('final'); Sound.play('big');", "    Isle.done(); Isle.rest();\n    show('final'); Sound.play('big');"],
+      ["  $('allGames').hidden = !/\\/party(\\/|$)/.test(location.pathname); // 單獨發布時沒有選單\n" + back + "  $('turnBack').hidden = $('allGames').hidden; $('turnBack').href = $('allGames').href;\n", ''],
+    ],
+    'index.html': [['<a id="turnBack" href="../index.html" hidden>所有遊戲</a>', '']],
+  },
+  band: {
+    'js/main.js': [
+      ["  mode = which;\n", "  mode = which; Isle.start();\n"],
+      ["  show = null; go('rest');\n", "  show = null; go('rest'); Isle.done(); Isle.rest();\n"],
+      ["Sound.fade(); show = null; go('title');", "Isle.rest(); Sound.fade(); show = null; go('title');"],
+      ["$('allGames').hidden = !location.pathname.includes('/band/');\n", ''],
+    ],
+  },
+  teeth: {
+    'js/main.js': [
+      ["KEY = 'teeth-v1'", "KEY = Isle.key('teeth')"],
+      ["function cover() {\n", "function cover() {\n  Isle.rest();\n"],
+      ["function begin(who) {\n", "function begin(who) {\n  Isle.start();\n"],
+      ["function finishGame() {\n", "function finishGame() {\n  Isle.done(); Isle.rest();\n"],
+      ["function finishTogether() {\n", "function finishTogether() {\n  Isle.done(); Isle.rest();\n"],
+      ["if (/\\/teeth(\\/|$)/.test(location.pathname)) $('allGames').hidden = false; // 單獨發布時沒有選單\n", ''],
+    ],
+  },
+  puzzle: {
+    'js/game.js': [
+      ["localStorage.getItem('puzzle-' + k)", "localStorage.getItem(Isle.key('puzzle') + '.' + k)"],
+      ["localStorage.setItem('puzzle-' + k,", "localStorage.setItem(Isle.key('puzzle') + '.' + k,"],
+      ["async function start(which) {\n", "async function start(which) {\n  Isle.start();\n"],
+      ["async function rest() {\n", "async function rest() {\n  Isle.done(); Isle.rest();\n"],
+      ["function home() {\n", "function home() {\n  Isle.rest();\n"],
+      ["$('allGames').hidden = !/\\/puzzle(\\/|$)/.test(location.pathname);   // 單獨發布時沒有選單\n", ''],
+    ],
+  },
+  feelings: {
+    'js/main.js': [
+      ["    reset(); level = lv;", "    reset(); Isle.start(); level = lv;"],
+      ["    reset(); show('game'); $('dots')", "    reset(); Isle.start(); show('game'); $('dots')"],
+      ["    reset(); show('end');", "    reset(); Isle.done(); Isle.rest(); show('end');"],
+      ["function home() { reset();", "function home() { Isle.rest(); reset();"],
+      ["  $('allGames').hidden = !/\\/feelings(\\/|$)/.test(location.pathname); // 單獨發布時沒有選單\n", ''],
+    ],
+  },
+  shadow: {
+    'index.html': [
+      [/  <a id="menu".*\n/, ''],
+      ["localStorage.getItem('shadow.' + k)", "localStorage.getItem(Isle.key('shadow') + '.' + k)"],
+      ["localStorage.setItem('shadow.' + k,", "localStorage.setItem(Isle.key('shadow') + '.' + k,"],
+      ["function showNext(label, fn) { ", "function showNext(label, fn) { Isle.rest(); "],
+      ["function go(name, level = 0) {\n", "function go(name, level = 0) {\n  name === 'home' ? Isle.rest() : Isle.start();\n"],
+      [" $('menu').hidden = name !== 'home' || !/\\/shadow(\\/|$)/.test(location.pathname);", ''],
+      ["if (/\\/adults\\//.test(document.referrer)) $('menu').href = '../adults/index.html'; // 從大人選單來的，就回大人選單\n", ''],
+      ["if (scene === this) { fanfare(); say('全部找到了", "if (scene === this) { Isle.done(); fanfare(); say('全部找到了"],
+      // 一扇門很快就開了，開兩扇給一張貼紙；水裡的光三關給一張；工坊每次進去第一張給
+      ["if (scene === at0) { fanfare(); level <", "if (scene === at0) { if (level % 2) Isle.done(); fanfare(); level <"],
+      ["if (scene !== this) return; fanfare();", "if (scene !== this) return; if (level === 2) Isle.done(); fanfare();"],
+      ["demo = true, finished = false; const strokes", "demo = true, finished = false, paid = false; const strokes"],
+      ["finished = true; fanfare(); burst(wx,", "finished = true; if (!paid) { paid = true; Isle.done(); } Isle.rest(); fanfare(); burst(wx,"],
+      ["if (finished) { finished = false; $('next').hidden = true } demo", "if (finished) { finished = false; Isle.start(); $('next').hidden = true } demo"],
+    ],
+  },
+};
+
+function text(s, game, file) {
+  for (const [a, b] of HOOKS[game][file] || []) {
+    const n = a instanceof RegExp ? (s.match(new RegExp(a, 'g')) || []).length : s.split(a).length - 1;
+    if (n !== 1) throw new Error(`${game}/${file} 找到 ${n} 處：${a}`);
+    s = s.replace(a, () => b);
+  }
+  if (!file.endsWith('.html')) return s;
+  s = s.replace(/<meta name="claude:search"[^>]*>\n?/, '').replace(/<link rel="preconnect"[^>]*>\n?/g, '').replace(/ *<a id="allGames"[^>]*>[^<]*<\/a>(?=\n)\n|<a id="allGames"[^>]*>[^<]*<\/a>/, '')
+    .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Huninn([^"]*)">/, (_, rest) => '<link rel="stylesheet" href="../../fonts/huninn.css">' + (rest.includes('Noto') ? '\n<link rel="stylesheet" href="../fonts/noto.css">' : ''))
+    .replace(/<script/, '<script src="../bridge.js"></script>\n<script');
+  if (/href="\.\.\/(adults\/)?index|googleapis/.test(s)) throw new Error(`${game}/${file} 還有對外的連結`);
+  return s;
+}
+// 只搬上線要用的：測試、說明、畫圖的原始檔都留在 Game repo
+const skip = f => /(\.test\.js|\.md|\.mjs|\.jpg)$/.test(f) || /(^|\/)tools$/.test(f);
+function copy(game, rel = '') {
+  const a = path.join(from, game, rel), b = path.join(to, game, rel);
+  if (skip(a)) return;
+  if (fs.statSync(a).isDirectory()) { for (const f of fs.readdirSync(a)) copy(game, path.join(rel, f)); return; }
+  fs.mkdirSync(path.dirname(b), { recursive: true });
+  if (!/\.(html|js|css)$/.test(a)) return fs.copyFileSync(a, b);
+  const s = text(fs.readFileSync(a, 'utf8'), game, rel);
+  if (rel.endsWith('.js') && /document\.referrer|allGames/.test(s)) throw new Error(`${game}/${rel} 還有選單的程式`);
+  fs.writeFileSync(b, s);
+}
+const list = Object.keys(HOOKS).filter(g => !only.length || only.includes(g));
+for (const g of list) { fs.rmSync(path.join(to, g), { recursive: true, force: true }); copy(g); }
+console.log(`搬好 ${list.length} 款：${list.join('、')}`);

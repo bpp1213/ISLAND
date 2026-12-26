@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>刷牙小勇士</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#b4dde0">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="cover">
+<canvas id="stage" tabindex="0" aria-label="動物的嘴巴，用手指刷牙"></canvas>
+
+<header>
+  <button type="button" class="round" id="home" aria-label="回到封面"><svg viewBox="0 0 48 48"><path d="M5 25L24 7l19 18h-6v16H11V25z" fill="currentColor"/><path d="M20 41V30h8v11z" fill="#ee8a45"/></svg></button>
+  <button type="button" class="round" id="pause" aria-label="暫停"><svg viewBox="0 0 48 48"><path class="go" d="M14 9h8v30h-8zM27 9h8v30h-8z" fill="currentColor"/><path class="stop" d="M15 8l24 16-24 16z" fill="currentColor"/></svg></button>
+  <button type="button" class="round" id="sound" aria-label="聲音" aria-pressed="true"><svg viewBox="0 0 48 48"><path d="M6 18h8L26 8v32L14 30H6z" fill="currentColor"/><path class="on" d="M32 17c4 4 4 10 0 14M37 11c8 7 8 19 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M32 18l12 12M44 18L32 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+</header>
+
+<main id="cover">
+  <h1>刷牙小勇士</h1>
+  <button type="button" class="big" id="play"><img src="img/bug1.webp" alt="">幫動物刷牙</button>
+  <button type="button" class="big alt" id="together"><img src="img/star.webp" alt="">跟我一起刷牙</button>
+  <p id="today" aria-label="今天刷牙的紀錄"><span id="sun"><img src="img/sun.webp" alt="">早上</span><span id="moon"><img src="img/moon.webp" alt="">晚上</span></p>
+</main>
+
+<section id="choose">
+  <h2>今天幫誰刷牙？</h2>
+  <div id="friends">
+    <button type="button" data-friend="croc"><span><img src="img/croc-head.webp" alt=""><i></i></span>鱷魚</button>
+    <button type="button" data-friend="hippo"><span><img src="img/hippo-head.webp" alt=""><i></i></span>河馬</button>
+    <button type="button" data-friend="lion"><span><img src="img/lion-head.webp" alt=""><i></i></span>獅子</button>
+  </div>
+  <div id="levels" role="group" aria-label="難度">
+    <button type="button" data-level="little"><img src="img/bug2.webp" alt="">小小勇士</button>
+    <button type="button" data-level="big"><img src="img/bug1.webp" alt=""><img src="img/bug2.webp" alt=""><img src="img/bug3.webp" alt="">大勇士</button>
+  </div>
+</section>
+
+<section id="end">
+  <h2 id="endTitle">牙齒亮晶晶！</h2>
+  <button type="button" class="big alt" id="myTurn"><img src="img/star.webp" alt="">換我刷牙</button>
+  <button type="button" class="big" id="again"><img src="img/bug3.webp" alt="">再幫一位</button>
+  <button type="button" class="big calm" id="rest"><img src="img/moon.webp" alt="">休息一下</button>
+</section>
+
+<footer id="caption"><p id="line" aria-live="polite"></p><div id="stars"></div></footer>
+
+<script src="../bridge.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -28,12 +28,20 @@
 /* 選遊戲 */
 #pwMain.open{justify-content:center;gap:clamp(14px,3vmin,30px)}
 .pwsay{display:flex;align-items:center;gap:8px}.pwsay img{height:36px}.pwsay b{font-weight:400;color:var(--red)}
-.pwgames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);width:min(1120px,100%)}
-.pwgame{display:grid;gap:4px;padding:12px 12px 14px;border-radius:26px 22px 27px 23px;background:var(--grain) var(--cream);box-shadow:var(--lift);text-align:center}
+.pwtabs{display:flex;justify-content:center;gap:clamp(8px,1.6vw,18px);max-width:100%}
+.pwtabs button{display:flex;align-items:center;gap:8px;min-height:60px;padding:4px 20px 4px 10px;border-radius:20px 17px 21px 18px;background:var(--grain) var(--cream);background-size:200px;background-blend-mode:multiply;box-shadow:var(--lift);font-size:clamp(18px,2.8vmin,24px);white-space:nowrap}
+.pwtabs button[aria-selected=true]{background-color:var(--yellow)}
+.pwtabs img{width:48px;height:48px;object-fit:contain}
+/* 兩排兩款；寬度跟著高度縮，平板橫放時不用捲動 */
+.pwgames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);width:min(900px,100%,calc((100vh - 430px)*1.5 + 20px))}
+.pwgame{display:grid;gap:4px;padding:12px 12px 14px;position:relative;border-radius:26px 22px 27px 23px;background:var(--grain) var(--cream);box-shadow:var(--lift);text-align:center}
 .pwgame img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:17px 15px 18px 16px;display:block}
 .pwgame b{font-weight:400;font-size:clamp(20px,3.4vmin,30px)}.pwgame small{font-size:16px}
-@media(orientation:portrait) and (max-width:700px){#pwMain.open{justify-content:flex-start;padding-top:14px;overflow-y:auto}.pwgames{grid-template-columns:minmax(0,1fr);gap:12px}
- .pwgame{grid-template-columns:42% minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:12px;align-items:center;padding:10px}.pwgame img{grid-row:1/3}.pwgame b{align-self:end}.pwgame small{align-self:start}}
+.pwgame i{position:absolute;right:20px;top:20px;padding:3px 12px;border-radius:14px 12px 15px 13px;background:var(--red);box-shadow:var(--lift);color:#fff;font-style:normal;font-size:18px}
+@media(max-width:700px){.pwgames,.pwtabs{width:100%}.pwgame{padding:8px 8px 10px;border-radius:20px 17px 21px 18px}.pwgame i{right:14px;top:14px;font-size:15px;padding:2px 9px}.pwgame small{font-size:14px}
+ .pwtabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:0;padding:6px 4px;font-size:17px}.pwtabs img{width:42px;height:42px}}
+@media(max-height:520px) and (orientation:landscape){#pwMain.open{gap:8px;justify-content:flex-start}.pwgames{grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,calc((100vh - 210px)*5))}.pwsay{padding:3px 14px;font-size:17px}.pwsay img{height:26px}
+ .pwtabs button{flex-direction:row;min-height:44px;padding:2px 14px 2px 6px;font-size:17px;gap:6px}.pwtabs img{width:36px;height:36px}.pwgame{padding:8px}.pwgame b{font-size:18px}.pwgame small{font-size:14px}}
 /* 玩的時候：上面一條紙，下面是遊戲 */
 #pwPlay{position:absolute;inset:0;display:flex;flex-direction:column;background:#33304a}
 .pwbar{padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));background:var(--grain) #2f8f95;color:#fff;font-size:20px;box-shadow:0 3px 7px rgba(29,20,48,.4);z-index:1}
@@ -50,6 +58,7 @@
 .pwcard{width:min(620px,100%);max-height:100%;overflow-y:auto;display:grid;justify-items:center;gap:12px;padding:24px;border-radius:32px 28px 33px 29px;background:var(--grain) var(--cream);box-shadow:var(--lift);text-align:center;font-size:24px}
 .pwcard p,.pwcard h2,.pwcard h3{margin:0;font-weight:400}.pwcard p b{font-weight:400;font-size:1.3em;color:var(--red)}.pwcard h2{font-size:32px}.pwcard h3{font-size:20px}.pwcard small{font-size:17px}
 .pwcard .big{height:min(150px,24vh)}.pwcard>div:last-child{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
+#pwPage{display:grid;justify-items:center;gap:10px;width:100%}#pwPage .pwtabs button{min-height:52px}#pwPage .pwtabs img{width:40px;height:40px}
 .pwst{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:100%}
 .pwst span{position:relative;aspect-ratio:1;border-radius:16px 14px 17px 15px;background:#f3e2c0;overflow:hidden}
 .pwst img{width:100%;height:100%;object-fit:contain;padding:4px;display:block}.pwst .no img{filter:brightness(0);opacity:.13}
