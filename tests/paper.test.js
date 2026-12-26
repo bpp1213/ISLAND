@@ -34,6 +34,10 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   let p = await open();
   await p.evaluate(() => { enterKid('a'); renderGlobe(3) }); await p.waitForTimeout(500);
   check('星球上有剪紙世界', await p.$$eval('#gList .gch', l => l.some(x => x.textContent.includes('剪紙世界'))));
+  for (const [w, h] of [[320, 568], [375, 734], [667, 375], [1180, 820]]) {
+    await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250);
+    check(`${w}×${h} 島名沒有被切掉`, await p.$$eval('#gList .gch b', l => l.every(x => x.scrollWidth <= x.clientWidth && x.scrollHeight <= x.clientHeight + 3)));
+  }
   await p.evaluate(() => { const i = G.list.indexOf(WL(cur).findIndex(w => w.k === 'paper')); gToIsland(i) }); await p.waitForTimeout(1500); await shot(p, '1-星球');
   await p.click('#gGo'); await p.waitForTimeout(2200);
   let s = await st(p); check('降落後看到大門', s.scr === 'paper' && !!(await p.$('.pwgate')), s); await shot(p, '2-大門');

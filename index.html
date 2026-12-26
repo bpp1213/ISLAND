@@ -1112,6 +1112,10 @@ button b,button strong,.ftool b,.fi,.fw,.wallet{white-space:nowrap}
 .twi{width:100%;height:auto;display:block;border-radius:18px;pointer-events:none}
 .opts.twcards{grid-template-columns:repeat(auto-fit,minmax(130px,min(250px,32vh)));justify-content:center}.opts.twcards .opt{padding:8px;min-height:0}.opts.twcards .twi{width:100%;max-height:min(32vh,250px);object-fit:contain}
 .gch{min-width:0}.gch b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 小螢幕放不下四、五個字的島名：排成兩行，不要變成「…」 */
+@media (max-width:700px){#gList:not(.few) .gch.long b{white-space:normal;max-width:var(--nw);font-size:14px;line-height:1.1}}
+@media (max-width:360px),(max-width:700px) and (max-height:520px) and (orientation:landscape){.gch{font-size:14px;gap:4px;padding:4px 4px 4px 3px}.gch .cb{width:28px;height:28px}#gList .gch.long b{white-space:normal;max-width:var(--nw);font-size:13px;line-height:1.05}}
+@media (max-width:700px) and (max-height:520px) and (orientation:landscape){.gmain{padding-left:16px;padding-right:16px}}
 .twbig{width:clamp(180px,30vh,300px);border-radius:24px;background:#fff;padding:8px;box-shadow:0 8px 0 rgba(0,0,0,.1)}
 .dxt.on span img{width:100%;border-radius:10px}
 
@@ -5361,7 +5365,7 @@ function renderGlobe(pl){const k=K(),dp=dayPart(),tk=trKey(cur),tg=trGot(k);dgCh
  G.items=[...DECO.map((d,j)=>({...d,el:els[j]})),...ws.map((w,i)=>({t:'isl',i,a:iA(i),lat:ISL_LAT[i%ISL_LAT.length],el:els[DECO.length+i]}))]}
  if(soft){G.idx=Math.min(G.idx,G.n-1)}
  else{const i0=Math.max(0,G.list.indexOf(wi[cur]));G.yaw=G.ty=iA(i0);G.pitch=G.tp=ISL_LAT[i0%ISL_LAT.length]+TILT;G.vy=G.vp=0;G.idx=i0;G.free=true;G.auto=!RM;G.spin=0;G.mood='';G.settled=true;G.still=G.act=performance.now();gWake()}
-const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch" data-c="${i}" style="--ic:${c}" aria-label="${w.n}"><span class="cb">${icoH(cur,w.k)}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');$('#gList').classList.toggle('few',ws.length<=4);if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
+const lh=ws.map((w,i)=>{const [em,c]=imeta(cur,w.k),ch=tk===w.k&&!tg;return `<button class="gch${w.n.length>3?' long':''}" data-c="${i}" style="--ic:${c};--nw:${Math.ceil(w.n.length/2)+.1}em" aria-label="${w.n}"><span class="cb">${icoH(cur,w.k)}</span><b>${w.n}</b>${ch?'<i class="tc">✨</i>':''}</button>`}).join('');$('#gList').classList.toggle('few',ws.length<=4);if(lh!==G.lh||!soft){G.lh=lh;$('#gList').innerHTML=lh}
  gResize();gPlate();$('#gWal').innerHTML=star(1)+k.stars;
  const pn=WL(cur).reduce((a,w)=>a+Math.min(7,stampsOf(k,w.k).length),0);$('#gPassN').textContent=`護照 ${pn}`;
  if(!soft){setMood(baseMood());$('#gBub').textContent=dp==='night'?'天黑了，星星出來囉！':`${k.name}，要去哪個島？`}
