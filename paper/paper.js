@@ -28,14 +28,15 @@ const GAMES=[
  {k:'robot',n:'小小程式機器人',st:['robot-happy','robot-dizzy','robot-sleep','rabbit-happy','turtle-happy','penguin-happy','bear-happy','alien-happy'],src:own('robot')},
  {k:'dino',n:'恐龍挖挖樂',st:['trex','tricera','stego','brachio','ankylo','parasaur','egg','ammonite']},
  {k:'ninja',n:'紙片忍者對決',tag:'1～2 人',st:['cat-win','fox-win','rabbit-win','frog-win','star-cat','star-fox','star-rabbit','star-frog'],src:own('ninja')},
- {k:'tower',n:'府城守護隊',st:['shrimp-3','beef-3','fish-3','ice-3','toast-3','tea-3','lion','m-bossN-full'],src:own('tower')}];
+ {k:'tower',n:'府城守護隊',st:['shrimp-3','beef-3','fish-3','ice-3','toast-3','tea-3','lion','m-bossN-full'],src:own('tower')},
+ {k:'journey',n:'小島環遊記',tag:'1～4 人',st:['lantern','teddy','kite','lion','candy','corn','ferry','start'],src:x=>`paper/journey/img/i-${x}.webp`}];
 const pic=(g,x)=>g.src?g.src(x):`${IMG}${g.k}-${x}.webp`;
 /* 一頁最多四款，一次不用選太多。幼兒先看動物朋友、學齡先看大冒險，之後記住上次看的（只記在這台） */
 const TABS=[{n:'動物朋友',ic:'paper/breakfast/img/bear-happy.webp',g:['breakfast','teeth','band','feelings']},
  {n:'畫畫玩色',ic:`${IMG}aquarium-fish.webp`,g:['monster','colors','aquarium','puzzle']},
  {n:'動動腦',ic:`${IMG}blocks-13.webp`,g:['blocks','fruit','contraption','robot']},
  {n:'大冒險',ic:`${IMG}train-dog.webp`,g:['train','runner','shadow','dino']},
- {n:'一起玩',ic:'paper/ninja/img/cat-win.webp',g:['party','ninja','tower']}];
+ {n:'一起玩',ic:'paper/ninja/img/cat-win.webp',g:['party','journey','ninja','tower']}];
 const tabNow=()=>{let t=null;try{t=localStorage.getItem('paper.page.'+I.cur)}catch(e){}return TABS[t]?+t:PRE()?0:3};
 const setTab=i=>{try{localStorage.setItem('paper.page.'+I.cur,i)}catch(e){}};
 const inTab=i=>TABS[i].g.map(k=>GAMES.find(g=>g.k===k));

@@ -27,7 +27,7 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   };
   const shot = async (p, n) => { if (shots) await p.screenshot({ path: path.join(shots, n + '.png') }) };
   const enter = async (p, id) => { await p.evaluate(id => { enterKid(id); renderGlobe(3); wi[id] = WL(id).findIndex(w => w.k === 'paper'); PW.open() }, id); await p.waitForTimeout(400) };
-  const TAB = { breakfast: 0, teeth: 0, band: 0, feelings: 0, monster: 1, colors: 1, aquarium: 1, puzzle: 1, blocks: 2, fruit: 2, contraption: 2, robot: 2, train: 3, runner: 3, shadow: 3, dino: 3, party: 4, ninja: 4, tower: 4 };
+  const TAB = { breakfast: 0, teeth: 0, band: 0, feelings: 0, monster: 1, colors: 1, aquarium: 1, puzzle: 1, blocks: 2, fruit: 2, contraption: 2, robot: 2, train: 3, runner: 3, shadow: 3, dino: 3, party: 4, ninja: 4, tower: 4, journey: 4 };
   const choose = async (p, g) => { await p.click(`#pwMain [data-tab="${TAB[g]}"]`); await p.click(`[data-g=${g}]`) };
   const st = p => p.evaluate(() => ({ stars: K().stars, pw: JSON.parse(JSON.stringify(K().pw)), scr: ISLE.screen, left: K().left }));
 
@@ -92,7 +92,7 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   check('關門回到大門', !(await p.$('#pwFrame iframe')) && !!(await p.$('[data-a=buy]')));
   await p.click('#pwBook'); await p.waitForTimeout(300); await shot(p, '10-貼紙簿'); check('貼紙簿一頁 32 格、1 張亮', (await p.$$('.pwst span')).length === 32 && (await p.$$('.pwst span:not(.no)')).length === 1);
   let broken = 0; for (const i of [0, 1, 2, 3, 4]) { await p.click(`#pwPage [data-page="${i}"]`); await p.waitForTimeout(500); broken += await p.$$eval('#pwPage img', l => l.filter(x => !x.naturalWidth).length); }
-  check('152 張貼紙的圖都在', broken === 0 && (await p.textContent('#pwBook')).includes('/152'), broken);
+  check('160 張貼紙的圖都在', broken === 0 && (await p.textContent('#pwBook')).includes('/160'), broken);
   await p.click('[data-y="1"]');
 
   console.log('5. 每天上限、星星不夠、隔天');
@@ -169,6 +169,9 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
       await f.evaluate(() => { game.wave = game.waves - 1; game.coins = 999; RULES.build(game, 'shrimp', 3, 3) || RULES.build(game, 'shrimp', 0, 0); document.getElementById('call').click(); setInterval(() => { if (game && game.state === 'play') { game.queue.length = 0; game.monsters.length = 0 } }, 50) });
     },
   });
+  // 小島環遊記：走一回合就當作整局結束
+  const tapOn = f => f.evaluate(() => { clearInterval(window.tap); window.tap = setInterval(() => document.querySelector('.throw:not(:disabled),button.die,button.wheel,#card .acts .btn:not(:disabled)')?.click(), 60) });
+  ROUND.journey = async f => { await f.evaluate(() => { Rules.next = s => { s.over = true } }); await f.click('#little'); await f.click('#go'); await tapOn(f); await f.waitForFunction(() => document.body.dataset.screen === 'end', null, { timeout: 40000 }); await f.evaluate(() => clearInterval(tap)) };
   const nine = async (id, games) => {
     const p = await open(); await p.evaluate(() => { window.told = []; addEventListener('message', e => e.data && e.data.paper && told.push(e.data.paper)) });
     await enter(p, id); await p.evaluate(() => { K().pw.s = 600; PW.open() });
@@ -270,6 +273,11 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
     check('府城守護隊：守完一波還沒守完整關，不關門', await playing(p) && await f.evaluate(() => game.wave === 1 && !game.active));
     await both('府城守護隊：守完整關才關門', () => f.evaluate(() => { game.wave = game.waves - 1; document.getElementById('call').click() }));
 
+    await load('journey'); await f.click('#big'); await f.click('#go'); await f.waitForTimeout(300); await up();
+    const ring = f; let kept; await both('環遊記大富翁版：玩完這一輪才關門', async () => { await tapOn(ring); await ring.waitForFunction(() => document.body.dataset.screen === 'home', null, { timeout: 60000 }); await ring.evaluate(() => clearInterval(tap)); kept = await ring.textContent('#resume') });
+    await load('journey'); check('環遊記：下次從第 2 輪接著玩', kept.includes('第 2 輪') && (await f.textContent('#resume')) === kept, kept);
+    await p.evaluate(() => document.getElementById('pwQuit').click()); await p.click('[data-y="0"]');
+
     await load('aquarium'); await f.click('#startTank'); await f.waitForTimeout(500); await f.evaluate(() => { const a = Tank.actors[0]; Tank.pet(a) }); await up();
     await both('海底養成缸：照顧到一半，打開貝殼才關門', () => f.evaluate(() => { const d = Store.data; d.dirt = []; for (const q of Daily.out(d)) { d.fed[q.id] = 3; d.pet[q.id] = true } UI.tasks(); Tank.tapClam() }));
 
@@ -292,7 +300,7 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   const only = process.argv.includes('--only') && process.argv[process.argv.indexOf('--only') + 1];
   if (only) await (only === 'main' ? main() : only === 'endless' ? endless() : only === 'last' ? lastRound(Object.keys(TAB)) : nine('a', only.split(','))); else {
   await Promise.all([main(), apart(), offline(), nine('a', ['teeth', 'puzzle', 'runner']), nine('b', ['band', 'blocks', 'shadow']), nine('a', ['feelings', 'fruit', 'party'])]);
-  await Promise.all([nine('b', ['contraption', 'robot', 'aquarium']), nine('a', ['dino', 'colors']), nine('b', ['ninja', 'tower']), tank()]);
+  await Promise.all([nine('b', ['contraption', 'robot', 'aquarium']), nine('a', ['dino', 'colors']), nine('b', ['ninja', 'tower', 'journey']), tank()]);
   const all = Object.keys(TAB); await Promise.all([endless(), lastRound(all.slice(0, 10)), lastRound(all.slice(10))]);
   }
   check('沒有程式錯誤', !errs.length, errs);
