@@ -20,14 +20,23 @@ const GAMES=[
  {k:'train',n:'小火車救援隊',st:['dog','panda','bear','chick','fox','koala','monkey','tiger']},
  {k:'runner',n:'台南巷弄快跑',st:['beef','shrimp','toast','mango','tofu','ricecake','noodle','tea'],src:own('runner')},
  {k:'shadow',n:'光影魔法',st:['rabbit','duck','cat','turtle','elephant','giraffe','octopus','crab']},
- {k:'party',n:'全家派對',tag:'2～4 人',st:['bear-win','bunny-win','chick-win','mon-win','ele-ok','boat-0','pillow-1','star'],src:own('party')}];
+ {k:'party',n:'全家派對',tag:'2～4 人',st:['bear-win','bunny-win','chick-win','mon-win','ele-ok','boat-0','pillow-1','star'],src:own('party')},
+ {k:'colors',n:'魔法調色師',st:['rabbit','elephant','giraffe','cat','pig','frog','penguin','lion'],src:own('colors','-happy')},
+ {k:'aquarium',n:'海底養成缸',st:['fish','shark','puffer','turtle','jelly','octopus','seahorse','ship']},
+ {k:'contraption',n:'紙箱機關王',st:['ball-0','ball-1','ball-2','goal','cat','star','box','fan']},
+ {k:'robot',n:'小小程式機器人',st:['robot-happy','robot-dizzy','robot-sleep','rabbit-happy','turtle-happy','penguin-happy','bear-happy','alien-happy'],src:own('robot')},
+ {k:'dino',n:'恐龍挖挖樂',st:['trex','tricera','stego','brachio','ankylo','parasaur','egg','ammonite']},
+ {k:'ninja',n:'紙片忍者對決',tag:'1～2 人',st:['cat-win','fox-win','rabbit-win','frog-win','star-cat','star-fox','star-rabbit','star-frog'],src:own('ninja')},
+ {k:'tower',n:'府城守護隊',st:['shrimp-3','beef-3','fish-3','ice-3','toast-3','tea-3','lion','m-bossN-full'],src:own('tower')}];
 const pic=(g,x)=>g.src?g.src(x):`${IMG}${g.k}-${x}.webp`;
-/* 一頁四款，一次不用選太多。幼兒先看第一頁、學齡先看最後一頁，之後記住上次看的（只記在這台） */
+/* 一頁最多四款，一次不用選太多。幼兒先看動物朋友、學齡先看大冒險，之後記住上次看的（只記在這台） */
 const TABS=[{n:'動物朋友',ic:'paper/breakfast/img/bear-happy.webp',g:['breakfast','teeth','band','feelings']},
- {n:'動動腦',ic:`${IMG}blocks-13.webp`,g:['monster','puzzle','blocks','fruit']},
- {n:'大冒險',ic:`${IMG}train-dog.webp`,g:['train','runner','shadow','party']}];
-const tabNow=()=>{let t=null;try{t=localStorage.getItem('paper.tab.'+I.cur)}catch(e){}return TABS[t]?+t:PRE()?0:2};
-const setTab=i=>{try{localStorage.setItem('paper.tab.'+I.cur,i)}catch(e){}};
+ {n:'畫畫玩色',ic:`${IMG}aquarium-fish.webp`,g:['monster','colors','aquarium','puzzle']},
+ {n:'動動腦',ic:`${IMG}blocks-13.webp`,g:['blocks','fruit','contraption','robot']},
+ {n:'大冒險',ic:`${IMG}train-dog.webp`,g:['train','runner','shadow','dino']},
+ {n:'一起玩',ic:'paper/ninja/img/cat-win.webp',g:['party','ninja','tower']}];
+const tabNow=()=>{let t=null;try{t=localStorage.getItem('paper.page.'+I.cur)}catch(e){}return TABS[t]?+t:PRE()?0:3};
+const setTab=i=>{try{localStorage.setItem('paper.page.'+I.cur,i)}catch(e){}};
 const inTab=i=>TABS[i].g.map(k=>GAMES.find(g=>g.k===k));
 const tabsHTML=(at,a)=>`<div class="pwtabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" aria-selected="${i===at}" data-${a}="${i}"><img src="${t.ic}" alt="">${t.n}</button>`).join('')}</div>`;
 const TOTAL=GAMES.reduce((a,g)=>a+g.st.length,0);
@@ -52,7 +61,7 @@ function top(){$('#pwStar').innerHTML=`<img src="${IMG}star.webp" alt="星星"><
 function render(){top();if(busyDoor)return;const k=K(),p=pw(),c=price();
  if(p.s>0){const tab=tabNow();main.className='open';
   main.innerHTML=`<p class="pwsay"><img src="${IMG}key.webp" alt="">鑰匙還能玩 <b>${mins(p.s)}</b></p>
-  ${tabsHTML(tab,'tab')}<div class="pwgames">${inTab(tab).map(g=>`<button class="pwgame" data-g="${g.k}"><img src="${IMG}cover-${g.k}.webp" alt=""><b>${g.n}</b>${g.tag?`<i>${g.tag}</i>`:''}<small>貼紙 ${g.st.filter(x=>p.st[g.k+'-'+x]>0).length}/${g.st.length}</small></button>`).join('')}</div>`;return}
+  ${tabsHTML(tab,'tab')}<div class="pwgames n${TABS[tab].g.length}">${inTab(tab).map(g=>`<button class="pwgame" data-g="${g.k}"><img src="${IMG}cover-${g.k}.webp" alt=""><b>${g.n}</b>${g.tag?`<i>${g.tag}</i>`:''}<small>貼紙 ${g.st.filter(x=>p.st[g.k+'-'+x]>0).length}/${g.st.length}</small></button>`).join('')}</div>`;return}
  const none=left()<1,poor=!none&&k.stars<c;main.className='shut';
  main.innerHTML=`<div class="pwgate"><img src="${IMG}gate-closed.webp" alt="關著的大門"></div><div class="pwbuy">${none
   ?`<p>${rule().x?'今天的門關起來了，明天再來玩！':'剪紙島今天休息！'}</p>`

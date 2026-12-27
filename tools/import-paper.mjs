@@ -119,6 +119,84 @@ const HOOKS = {
       ["if (finished) { finished = false; $('next').hidden = true } demo", "if (finished) { finished = false; Isle.start(); $('next').hidden = true } demo"],
     ],
   },
+  contraption: {
+    'js/main.js': [
+      ["KEY = 'contraption.v1'", "KEY = Isle.key('contraption')"],
+      ["  document.body.dataset.view = view;\n", "  document.body.dataset.view = view; if (view !== 'play') Isle.rest();\n"],
+      ["  go('play'); document.body.classList.toggle('editing'", "  G.mode === 'play' ? Isle.start() : Isle.rest(); // 出關卡時每一步都有存，隨時可以關門\n  go('play'); document.body.classList.toggle('editing'"],
+      ["  const lv = G.lv, d = $('win'); stop();\n", "  const lv = G.lv, d = $('win'); stop(); if (!own) Isle.done(); Isle.rest();\n"],
+      ["$('again').onclick = () => { $('win').close(); refresh(); };", "$('again').onclick = () => { $('win').close(); Isle.start(); refresh(); };"],
+      ["if (/\\/contraption\\//.test(location.pathname)) $('allGames').hidden = false;\n", ''],
+    ],
+  },
+  robot: {
+    'js/main.js': [
+      ["localStorage.getItem('robot.v1')", "localStorage.getItem(Isle.key('robot'))"],
+      ["localStorage.setItem('robot.v1',", "localStorage.setItem(Isle.key('robot'),"],
+      ["  document.body.dataset.screen = name;\n", "  document.body.dataset.screen = name;\n  name === 'play' ? Isle.start() : Isle.rest();\n"],
+      ["  S.over = true;\n  markDone();\n", "  S.over = true;\n  S.wins = (S.wins || 0) + 1;\n  if (S.wins % 2) Isle.done(); // 一關很快，第 1、3、5 關給貼紙\n  Isle.rest();\n  markDone();\n"],
+      ["$('allGames').hidden = !location.pathname.includes('/robot/');\n", ''],
+    ],
+  },
+  dino: {
+    'js/main.js': [
+      ["KEY = 'dino-v1'", "KEY = Isle.key('dino')"],
+      ["function coverScreen() {\n", "function coverScreen() {\n  Isle.rest();\n"],
+      ["function choose() {\n", "function choose() {\n  Isle.rest();\n"],
+      ["function startDig(name) {\n", "function startDig(name) {\n  Isle.start();\n"],
+      ["  if (mode !== 'walk') return;\n  const { name } = hero", "  if (mode !== 'walk') return;\n  Isle.done(); Isle.rest();\n  const { name } = hero"],
+      ["function openPark() {\n", "function openPark() {\n  Isle.rest();\n"],
+      ["if (/\\/dino(\\/|$)/.test(location.pathname)) $('allGames').hidden = false; // 單獨發布時沒有選單\n", ''],
+    ],
+  },
+  aquarium: {
+    'index.html': [[/  <a id="menuLink".*\n/, '']],
+    'js/pad.js': [["localStorage.getItem('aquarium-draft')", "localStorage.getItem(Isle.key('aquarium') + '.draft')"], ["localStorage.setItem('aquarium-draft',", "localStorage.setItem(Isle.key('aquarium') + '.draft',"]],
+    // 一個孩子一缸。畫好一條魚（一天第一條）、照顧完打開貝殼，各給一張貼紙
+    'js/main.js': [
+      ["key: 'aquarium-v1'", "key: Isle.key('aquarium')"],
+      ["    this.screen = name;\n", "    this.screen = name;\n    name === 'draw' || name === 'birth' ? Isle.start() : Isle.rest();\n"],
+      ["    if (!this.popped) return;\n    UI.go('tank');\n", "    if (!this.popped) return;\n    if (Store.data.drew !== Store.today()) { Store.data.drew = Store.today(); Store.save(); Isle.done(); }\n    UI.go('tank');\n"],
+      ["  // 從遊戲選單進來時才顯示回選單的按鈕\n  if (/\\/aquarium\\/(index\\.html)?$/.test(location.pathname)) $('menuLink').hidden = false;\n", ''],
+    ],
+    'js/tank.js': [["    this.clamOpen = 1; this.giftT = 0;", "    Isle.done(); this.clamOpen = 1; this.giftT = 0;"]],
+  },
+  colors: {
+    'js/main.js': [
+      ["KEY = 'magic-colors'", "KEY = Isle.key('colors')"],
+      ["  if (mode === 'free') { openFree(); return; }\n", "  if (mode === 'free') { openFree(); return; }\n  Isle.start();\n"],
+      ["function finale() {\n", "function finale() {\n  Isle.done(); Isle.rest();\n"],
+      ["function openFree() {\n", "function openFree() {\n  Isle.rest();\n"],
+      ["function openBook() {\n", "function openBook() {\n  Isle.rest();\n"],
+      ["function showTitle() {\n", "function showTitle() {\n  Isle.rest();\n"],
+      ["$('allGames').hidden = !location.pathname.includes('/colors/');\n", ''],
+    ],
+  },
+  ninja: {
+    'js/sound.js': mute('ninja'),
+    'js/main.js': [
+      ["localStorage.setItem('ninja.' + k,", "localStorage.setItem(Isle.key('ninja') + '.' + k,"],
+      ["localStorage.getItem('ninja.' + k)", "localStorage.getItem(Isle.key('ninja') + '.' + k)"],
+      ["function goHome() { g = null;", "function goHome() { Isle.rest(); g = null;"],
+      ["function goSetup() { g = null;", "function goSetup() { Isle.rest(); g = null;"],
+      ["  function prepare() {\n", "  function prepare() {\n    Isle.start();\n"],
+      ["    if (single) { go('result'); }", "    if (single) { Isle.done(); Isle.rest(); go('result'); }"],
+      ["  function final(s) {\n", "  function final(s) {\n    Isle.done(); Isle.rest();\n"],
+      ["  $('allGames').hidden = !/\\/ninja(\\/|$)/.test(location.pathname); // 單獨發布時沒有選單\n" + back, ''],
+    ],
+  },
+  tower: {
+    'js/sound.js': mute('tower'),
+    // 一關要好幾分鐘：每守完一波就能關門，下次從下一波接著守；守住一關給一張貼紙
+    'js/main.js': [
+      ["KEY = 'tower.save'", "KEY = Isle.key('tower')"],
+      ["function goHome() { game = null;", "function goHome() { Isle.rest(); game = null;"],
+      ["    else if (e.type === 'wave') {\n", "    else if (e.type === 'wave') {\n      Isle.start();\n"],
+      ["else if (e.type === 'clear') { ", "else if (e.type === 'clear') { Isle.rest(); "],
+      ["  const g = game, won = g.state === 'won',", "  if (game.state === 'won') Isle.done();\n  Isle.rest();\n  const g = game, won = g.state === 'won',"],
+      ["// 單獨發布時沒有選單可以回，就不放連結\nif (location.pathname.includes('/tower/')) { const a = $('allGames'); a.hidden = false; if (/\\/adults\\//.test(document.referrer)) a.href = '../adults/index.html'; }\n", ''],
+    ],
+  },
 };
 
 function text(s, game, file) {

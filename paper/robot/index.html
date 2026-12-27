@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小小程式機器人</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#a9d8dc">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title" data-world="meadow">
+
+<svg width="0" height="0" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 48 48"><path d="M24 6L5 23h6v18h10V30h6v11h10V23h6z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path d="M6 18h9l12-9v30l-12-9H6z" fill="currentColor"/><path class="on" d="M34 16c4 5 4 11 0 16M39 11c7 8 7 18 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M34 18l10 12M44 18L34 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 4a15 15 0 0 0-8 27.5V36h16v-4.5A15 15 0 0 0 24 4zM17 39h14v3H17zM20 44h8v2h-8z" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 48 48"><path d="M14 8.5q0-4 3.5-2L41 21.5q4 2.5 0 5L17.5 41.5q-3.5 2-3.5-2z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="5" fill="currentColor"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 48 48"><path d="M17 9h25q3 0 3 3v24q0 3-3 3H17L3 24z" fill="currentColor"/><path d="M22 17l14 14M36 17L22 31" stroke="#d9503f" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 48 48"><path d="M39 24a15 15 0 1 1-5-11.2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M41 4v14H27z" fill="currentColor"/></symbol>
+  <symbol id="i-map" viewBox="0 0 48 48"><path d="M5 5h16v16H5zM27 5h16v16H27zM5 27h16v16H5zM27 27h16v16H27z" fill="currentColor"/></symbol>
+</svg>
+
+<img id="sky" src="img/bg-meadow.webp" alt="">
+
+<div id="stage">
+  <h1 class="at">小小程式機器人</h1>
+  <img id="hero" class="at" src="img/robot-happy.webp" alt="機器人嗶嗶">
+  <div id="worlds" class="at"></div>
+
+  <ol id="dots" class="at" aria-label="關卡"></ol>
+  <div id="area" class="at"><div id="board"></div></div>
+  <button id="mission" class="at" aria-label="再聽一次任務"><img id="friend" alt=""><span id="wish"></span></button>
+  <div id="stickers" class="at" aria-label="數字貼紙"></div>
+  <div id="pad" class="at"></div>
+  <div id="strip" class="at">
+    <span id="loop"><svg><use href="#i-loop"/></svg><b id="round"></b></span>
+    <ol id="line" aria-label="排好的卡片"></ol>
+  </div>
+  <button id="erase" class="at" aria-label="擦掉一張卡片"><svg><use href="#i-erase"/></svg></button>
+  <button id="go" class="at" aria-label="出發"><svg><use href="#i-play"/></svg></button>
+
+  <button id="next" class="at" hidden aria-label="下一關"><svg><use href="#i-play"/></svg></button>
+
+  <div id="party" class="at"><img id="sleeper" src="img/robot-sleep.webp" alt="嗶嗶在充電"><img id="buddy" alt=""></div>
+  <div id="battery" class="at" aria-hidden="true"></div>
+  <p id="message" class="at" role="status"></p>
+  <div id="finish" class="at" hidden>
+    <button id="onward"><svg><use href="#i-play"/></svg>下一個地方</button>
+    <button id="maps"><svg><use href="#i-map"/></svg>選地方</button>
+  </div>
+</div>
+
+<button id="home" class="corner" aria-label="長按回到封面"><svg><use href="#i-home"/></svg><small>長按</small></button>
+<button id="bulb" class="corner" aria-label="請嗶嗶教我下一步"><svg><use href="#i-bulb"/></svg></button>
+<button id="sound" class="corner" aria-label="聲音開關" aria-pressed="false"><svg><use href="#i-sound"/></svg></button>
+<div id="float" aria-hidden="true"></div>
+<img id="hand" src="img/hand.webp" alt="" hidden>
+
+<script src="../bridge.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

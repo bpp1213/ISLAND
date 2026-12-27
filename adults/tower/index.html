@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>府城守護隊</title>
+<meta name="theme-color" content="#75658c">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="府城地圖，點格子放小吃"></canvas>
+<section id="load"><p id="loadText">正在剪紙</p><div class="track"><i id="loaded"></i></div></section>
+
+<section id="home" hidden>
+  <header><a id="allGames" href="../index.html" hidden>所有遊戲</a><button type="button" class="mute plain">聲音開</button></header>
+  <h1><span>府城</span><span>守護隊</span></h1>
+  <div class="panel">
+    <div id="modes" role="group" aria-label="選玩法">
+      <button type="button" value="family"><b>親子一起守</b><span>大人擺小吃，小孩點妖怪餵糖</span></button>
+      <button type="button" value="duty"><b>大人挑戰</b><span>妖怪更餓，心用完就輸</span></button>
+    </div>
+    <ul id="maps"></ul>
+    <div class="links"><button type="button" id="openBook" class="plain">圖鑑</button><button type="button" id="openRules" class="plain">怎麼玩</button></div>
+  </div>
+</section>
+
+<div id="play" hidden>
+  <div id="stats">
+    <button type="button" id="pauseBtn" aria-label="暫停"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg></button>
+    <div class="tag"><img src="img/heart.webp" alt="心"><b id="hearts"></b></div>
+    <div class="tag"><img src="img/coin.webp" alt="元"><b id="coins"></b></div>
+    <div class="tag" id="waveTag"><b id="wave"></b></div>
+    <button type="button" id="speed" aria-label="速度"></button>
+  </div>
+  <div id="bar">
+    <div id="shop" role="group" aria-label="選小吃"></div>
+    <div id="acts">
+      <button type="button" id="roar"><img src="img/lion.webp" alt=""><span>大吼</span></button>
+      <button type="button" id="feast"><img src="img/feast.webp" alt=""><span>辦桌</span></button>
+      <button type="button" id="call"><b id="callText"></b><span id="nextUp"></span></button>
+    </div>
+    <div id="info" hidden></div>
+  </div>
+  <p id="tip" aria-live="polite"></p>
+  <div id="news" hidden><img alt=""><p><b></b><span></span></p></div>
+</div>
+
+<section id="pause" class="sheet" hidden><div class="panel"><h2>休息一下</h2><button type="button" id="resume" class="main">繼續守</button><button type="button" id="restart">這關重新開始</button><button type="button" id="quit">回地圖</button><button type="button" class="mute">聲音開</button></div></section>
+<section id="end" class="sheet" hidden><div class="panel"><img id="endPic" alt=""><h2 id="endTitle"></h2><div id="endStars" role="img"></div><p id="endNote"></p><button type="button" id="endNext" class="main"></button><button type="button" id="endLess">繼續守，看能守幾波</button><button type="button" id="endHome">回地圖</button></div></section>
+
+<dialog id="book"><h2 tabindex="-1" autofocus>圖鑑</h2><h3>小吃</h3><ul id="snackList"></ul><h3>妖怪</h3><ul id="monsterList"></ul><button type="button" class="main" data-close>關起來</button></dialog>
+<dialog id="rules"><h2 tabindex="-1" autofocus>怎麼玩</h2>
+  <p>小妖怪肚子餓，想把古蹟吃掉。把牠們餵飽，牠們就會開心回家。</p>
+  <ul class="how">
+    <li><img src="img/shrimp-1.webp" alt=""><span><b>擺小吃</b>點下面的小吃，再點路旁邊的格子。也可以直接拖過去</span></li>
+    <li><img src="img/beef-4.webp" alt=""><span><b>升級</b>點擺好的小吃就能升級。升到三級以後，從兩種絕招選一種</span></li>
+    <li><img src="img/candy.webp" alt=""><span><b>餵糖</b>親子模式才有。用手指點妖怪，牠會多飽一點</span></li>
+    <li><img src="img/bag.webp" alt=""><span><b>福袋</b>點一下拿錢，太久沒點會消失</span></li>
+    <li><img src="img/lion.webp" alt=""><span><b>大吼</b>劍獅一吼，全部的妖怪停住 3 秒多</span></li>
+    <li><img src="img/feast.webp" alt=""><span><b>辦桌</b>按了再點地圖，一整圈的妖怪都吃大餐</span></li>
+  </ul>
+  <p>親子模式的心用完會補滿，星星少一點，不會輸。</p>
+  <button type="button" class="main" data-close>知道了</button>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
