@@ -1,6 +1,6 @@
 // 大人世界檢查：node tests/adults.test.js（需要 Playwright；雲端用假的伺服器，不會連到 Supabase）
 // 只跑其中幾段：node tests/adults.test.js 2 3
-// 小門只給管理員帳號看、密碼、自動上鎖、直接打網址進不去、離線首頁不被蓋掉、16 款遊戲都打得開。
+// 小門只給管理員帳號看、密碼、自動上鎖、直接打網址進不去、離線首頁不被蓋掉、22 款遊戲都打得開。
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
@@ -83,7 +83,7 @@ const KID = { name: '小明', mode: 'school', avatar: 'boy', pet: 'dog', stars: 
   x = await open('admin'); p = x.p;
   check('自己家：看得到小門', await door(p));
   check('小門打開前沒有載入大人遊戲', x.req.filter(u => u.includes('/adults/')).every(u => u.endsWith('/adults/door.js')));
-  check('首頁文字沒有大人遊戲的名字', !/麻將|牌桌|拉霸|象棋/.test(await p.locator('#home').innerText()));
+  check('首頁文字沒有大人遊戲的名字', !/麻將|牌桌|拉霸|象棋|偵探|地城|大亨/.test(await p.locator('#home').innerText()));
   await p.click('#adultDoor'); await p.waitForTimeout(300);
   check('第一次要先過家長數學題', await p.locator('#gate').isVisible() && !await p.locator('.apin').count());
   await gate(p); await type(p, '2580'); await type(p, '1111');
@@ -134,10 +134,11 @@ const KID = { name: '小明', mode: 'school', avatar: 'boy', pet: 'dog', stars: 
   x = await open('admin'); p = x.p; await enter(p);
   const bad = []; p.on('response', r => { if (r.status() >= 400) bad.push(r.url()); });
   const list = await p.$$eval('nav a', a => a.map(e => [e.getAttribute('href'), e.querySelector('b').textContent]));
-  check('選單有 16 款', list.length === 16, list.length);
+  check('選單有 22 款', list.length === 22, list.length);
   for (const [href, name] of list) {
     bad.length = 0; const n = errs.length;
     await p.click(`nav a[href="${href}"]`); await p.waitForTimeout(900);
+    await p.locator('a[href="../index.html"]:visible').first().waitFor({ timeout: 6000 }).catch(() => {}); // 有的遊戲要先載入圖
     const link = p.locator('a[href="../index.html"]:visible').first(), can = await link.count();
     const shot = process.env.SHOTS; if (shot) await p.screenshot({ path: path.join(shot, href.split('/')[0] + '.png') });
     if (can) await link.click(); await p.waitForTimeout(300);

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>紙箱機關王</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#a9d8dc">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<svg hidden>
+  <symbol id="i-back" viewBox="0 0 48 48"><path d="M29 9L14 24l15 15"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 48 48"><path d="M18 35h12M20 42h8M24 6a13 13 0 0 0-7 24q1 2 1 5h12q0-3 1-5A13 13 0 0 0 24 6z"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 48 48"><path d="M10 14h28M19 14V8h10v6M14 14l2 27h16l2-27"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path d="M7 19v10h7l11 9V10L14 19z"/><path class="on" d="M32 17q5 7 0 14M37 11q10 13 0 26"/><path class="off" d="M32 18l11 12M43 18L32 30"/></symbol>
+  <symbol id="i-left" viewBox="0 0 48 48"><path d="M12 12v11h11M13 22a15 15 0 1 1-1 9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 48 48"><path d="M36 12v11H25M35 22a15 15 0 1 0 1 9"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 48 48"><path d="M12 17h24l-7-8M36 31H12l7 8"/></symbol>
+</svg>
+
+<main id="home">
+  <div class="title">
+    <h1>紙箱機關王</h1>
+    <p>擺好機關，讓毛線球滾進貓咪的紙箱</p>
+    <nav>
+      <button type="button" id="start" class="big red">開始玩</button>
+      <button type="button" id="toLevels" class="big">選關卡</button>
+      <button type="button" id="toMine" class="big">自己出關卡</button>
+    </nav>
+  </div>
+  <img src="img/hero.webp" alt="貓咪坐在紙箱裡，旁邊有斜坡、毛線球和骨牌">
+</main>
+
+<section id="levels">
+  <header><button type="button" class="round" data-go="home" aria-label="回首頁"><svg><use href="#i-back"/></svg></button><h2>選關卡</h2></header>
+  <div id="tabs" role="tablist"></div>
+  <div id="cards"></div>
+</section>
+
+<section id="play">
+  <div id="side">
+    <button type="button" class="round" id="leave" aria-label="離開"><svg><use href="#i-back"/></svg></button>
+    <h2 id="levelName"></h2>
+    <div id="got" aria-label="拿到的星星"></div>
+    <button type="button" class="round" id="hint" aria-label="提示"><svg><use href="#i-hint"/></svg></button>
+    <button type="button" class="round" id="clear" aria-label="全部收回"><svg><use href="#i-clear"/></svg></button>
+    <button type="button" class="round" id="mute" aria-label="聲音" aria-pressed="false"><svg><use href="#i-sound"/></svg></button>
+  </div>
+  <div id="stageBox">
+    <div id="stageWrap">
+      <canvas id="stage" tabindex="0" role="application" aria-label="舞台。方向鍵移動選到的零件，R 轉方向，Delete 收回，空白鍵開始。"></canvas>
+      <div id="tools" hidden>
+        <button type="button" id="turnL" aria-label="往左轉"><svg><use href="#i-left"/></svg></button>
+        <button type="button" id="turnR" aria-label="往右轉"><svg><use href="#i-right"/></svg></button>
+        <button type="button" id="flip" aria-label="左右翻面"><svg><use href="#i-flip"/></svg></button>
+        <button type="button" id="remove" aria-label="收回"><svg><use href="#i-clear"/></svg></button>
+      </div>
+    </div>
+    <p id="toast" role="status"></p>
+  </div>
+  <div id="dock">
+    <div id="tray" aria-label="零件"></div>
+    <button type="button" id="done" hidden>完成</button>
+    <button type="button" id="go">放球</button>
+  </div>
+</section>
+
+<dialog id="win">
+  <canvas width="360" height="300" aria-hidden="true"></canvas>
+  <h2></h2>
+  <div class="stars"></div>
+  <p></p>
+  <div class="row"><button type="button" id="again" class="big">再玩一次</button><button type="button" id="next" class="big red">下一關</button></div>
+</dialog>
+
+<dialog id="save">
+  <h2>幫關卡取個名字</h2>
+  <input id="mineName" maxlength="12" autocomplete="off" aria-label="關卡名字">
+  <div class="row"><button type="button" class="big" data-close>再改一下</button><button type="button" id="saveOk" class="big red">存起來</button></div>
+</dialog>
+
+<dialog id="share">
+  <h2></h2>
+  <p></p>
+  <textarea id="code" rows="4" spellcheck="false" autocomplete="off" aria-label="關卡代碼"></textarea>
+  <div class="row"><button type="button" class="big" data-close>關閉</button><button type="button" id="shareOk" class="big red"></button></div>
+</dialog>
+
+<dialog id="ask">
+  <h2></h2>
+  <div class="row"><button type="button" class="big" data-close>不要</button><button type="button" id="askOk" class="big red"></button></div>
+</dialog>
+
+<script src="../bridge.js"></script>
+<script src="lib/planck.min.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/mine.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

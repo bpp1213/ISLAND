@@ -136,4 +136,21 @@ if (add) {
   }
   srv.close();
 }
+// 2026-12-27 加的七款（stickers3）：機器人、調色師、忍者、守護隊直接用遊戲圖，這三款要畫出來
+if (want('stickers3')) {
+  const { createServer } = await import('node:http'), { readFileSync, existsSync } = await import('node:fs');
+  const srv = createServer((q, r) => { const f = join(root, decodeURIComponent(q.url.split('?')[0])); if (!existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp' }[f.split('.').pop()] || 'application/octet-stream' }); r.end(readFileSync(f)); });
+  await new Promise(r => srv.listen(0, r));
+  // 在大畫布上畫好，再裁掉空白、縮成 260×260
+  const trim = 'const T=document.createElement("canvas");T.width=T.height=1400;const h=T.getContext("2d",{willReadFrequently:true});const cut=()=>{const d=h.getImageData(0,0,1400,1400).data;let a=1400,b=1400,e=0,f=0;for(let y=0;y<1400;y++)for(let x=0;x<1400;x++)if(d[(y*1400+x)*4+3]>40){a=Math.min(a,x);e=Math.max(e,x);b=Math.min(b,y);f=Math.max(f,y)}const z=236/Math.max(e-a,f-b);g.clearRect(0,0,260,260);g.imageSmoothingQuality="high";g.drawImage(T,a,b,e-a,f-b,130-(e-a)*z/2,130-(f-b)*z/2,(e-a)*z,(f-b)*z);h.clearRect(0,0,1400,1400);return c.toDataURL()};';
+  const draw = async (game, code) => {
+    await page.goto(`http://localhost:${srv.address().port}/${game}/index.html`, { waitUntil: 'networkidle' });
+    for (const [k, u] of await page.evaluate(`(async()=>{${at260}${trim}const out=[];${code};return out})()`)) save(`${game}-${k}`, u);
+  };
+  await draw('contraption', `const A=await im('img/atlas.webp');const put=(n,s=5)=>{const [x,y,w,q,u,v]=SPRITES[n],k=A.width/2048>1.2?A.width/2048:1;h.drawImage(A,u*SPRITE_SCALE,v*SPRITE_SCALE,w*SPRITE_SCALE,q*SPRITE_SCALE,700+x*s,700+y*s,w*s,q*s)};
+    for(const [k,l] of [['ball-0',['ball-0']],['ball-1',['ball-1']],['ball-2',['ball-2']],['goal',['goal-back','cat-wait','goal-front']],['cat',['cat-happy']],['star',['star']],['box',['box']],['fan',['fan','fan-blade']]]){l.forEach(n=>put(n));out.push([k,cut()])}`);
+  await draw('dino', `for(const n of ['trex','tricera','stego','brachio','ankylo','parasaur']){Rig.draw(h,n,{x:700,y:1100,s:1,skin:1,eyes:true});out.push([n,cut()])}for(const n of ['egg','ammonite']){const i=await im('img/'+n+'.webp');h.drawImage(i,300,300);out.push([n,cut()])}`);
+  await draw('aquarium', `for(const [i,k] of ['fish','shark','puffer','turtle','jelly','octopus','seahorse'].entries()){Fish.draw(h,{id:'s'+i,kind:k,base:[1,4,2,3,6,5,0][i],strokes:[],w:370,h:290,flip:false,eyes:'round',tail:'fan',hat:'none',seed:1,days:6},700,700,{s:2.4,ph:.6,amp:.4,shade:false});out.push([k,cut()])}const d=Art.decor('ship');h.drawImage(d.c,300,300);out.push(['ship',cut()])`);
+  srv.close();
+}
 await browser.close();

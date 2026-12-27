@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>魔法調色師</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#a9d8dc">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+
+<svg width="0" height="0" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 48 48"><path d="M24 6L5 23h6v18h10V30h6v11h10V23h6z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 48 48"><path d="M6 18h9l12-9v30l-12-9H6z" fill="currentColor"/><path class="on" d="M34 16c4 5 4 11 0 16M39 11c7 8 7 18 0 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="off" d="M34 18l10 12M44 18L34 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="stage">
+  <img id="rainbow" class="at" src="img/rainbow.webp" alt="">
+  <img id="hills" src="img/hills.webp" alt="">
+  <div id="village" class="at"></div>
+  <button id="guest" class="at" aria-label="再聽一次村民想要什麼"><img alt=""></button>
+  <canvas id="easel" class="at" aria-label="要塗的東西，用手指塗"></canvas>
+  <div id="party" class="at"></div>
+  <img id="table" src="img/table.webp" alt="">
+
+  <button id="cham" class="at" aria-label="變色龍，點一下聽顏色"><canvas width="600" height="615"></canvas></button>
+  <button id="pot" class="at" aria-label="調色鍋，點一下聽顏色"><img src="img/pot.webp" alt=""><canvas id="liquid" width="444" height="132"></canvas></button>
+  <button id="bubble" class="at" aria-label="再聽一次"><span id="want"></span><span id="recipe"></span></button>
+  <div id="tray" class="at"></div>
+
+  <h1 class="at">魔法調色師</h1>
+  <div id="modes" class="at">
+    <button data-mode="small"><span><img src="img/drop-red.webp" alt=""><i>+</i><img src="img/drop-yellow.webp" alt=""></span><b>小小調色師</b><small>3 歲，跟著圖調</small></button>
+    <button data-mode="big"><span><img src="img/ear.webp" alt=""><img src="img/drop-blue.webp" alt=""></span><b>大調色師</b><small>5 歲，自己想，聽英文</small></button>
+    <button data-mode="free"><span><img src="img/brush.webp" alt=""></span><b>自由彩繪村</b><small>想怎麼塗就怎麼塗</small></button>
+  </div>
+
+  <p id="message" class="at" role="status"></p>
+  <div id="finish" class="at" hidden>
+    <button id="again">再玩一次</button>
+    <button id="toFree">去彩繪村</button>
+    <button id="change">換個玩法</button>
+  </div>
+  <div id="book" class="at" aria-label="顏色收集冊"></div>
+  <button id="openBook" class="at"><img src="img/book.webp" alt=""><small></small></button>
+</div>
+
+<ol id="served" aria-label="已經幫忙的村民"></ol>
+<button id="home" class="corner" aria-label="長按回到封面"><svg><use href="#i-home"/></svg><small>長按</small></button>
+<button id="sound" class="corner" aria-label="聲音開關" aria-pressed="false"><svg><use href="#i-sound"/></svg></button>
+<img id="hand" src="img/hand.webp" alt="" hidden>
+<div id="brush" hidden><canvas width="320" height="320"></canvas></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="../bridge.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/masks.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

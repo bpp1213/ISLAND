@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script src="../lock.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜市大亨</title>
+<meta name="theme-color" content="#141b3d">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="cover">
+<header id="bar">
+  <div id="date"><b></b><span></span></div>
+  <div class="stat"><img src="img/icon-star.webp" alt="星等"><b id="star"></b></div>
+  <div class="stat"><img src="img/icon-coin.webp" alt="現金"><b id="cash"></b></div>
+  <button type="button" id="menu">選單</button>
+</header>
+<main>
+  <section id="street"><canvas id="scene" role="img" aria-label="夜市街景"></canvas></section>
+  <section id="prep" aria-label="開市前準備">
+    <div id="sky"></div>
+    <nav id="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="stock">備貨定價</button>
+      <button type="button" role="tab" data-tab="crew">人手</button>
+      <button type="button" role="tab" data-tab="grow">擴張</button>
+    </nav>
+    <div id="panel"></div>
+    <footer id="go"><p id="sum"></p><button type="button" class="main" id="open">開市</button></footer>
+  </section>
+  <section id="night" aria-label="營業中">
+    <div id="clock"><b></b><i><u></u></i><span id="take"></span></div>
+    <div id="chips"></div>
+    <p id="who" aria-live="polite"></p>
+    <div id="acts"></div>
+    <div id="speed"><button type="button" data-speed="1">慢慢看</button><button type="button" data-speed="3">快轉</button><button type="button" id="skip">直接收攤</button></div>
+  </section>
+</main>
+
+<div id="cover">
+  <img src="img/cover.webp" alt="夜市大亨">
+  <div class="enter"><button type="button" id="resume" class="main" hidden></button><button type="button" id="fresh" class="main">開始擺攤</button><a id="allGames" href="../index.html" hidden>所有遊戲</a></div>
+</div>
+
+<dialog id="newBox"><h2 tabindex="-1" autofocus>你的第一攤</h2><div id="firsts" class="picks"></div><h3>難度</h3><div id="levels" class="picks"></div><button type="button" class="main" id="begin">開始第一晚</button><button type="button" class="plain" data-close>回上一頁</button></dialog>
+<dialog id="box"></dialog>
+<dialog id="helpBox"><h2 tabindex="-1" autofocus>怎麼玩</h2>
+  <p><b>目標：</b>28 晚內開滿 8 攤，成為夜市大亨。每週評鑑看攤數、星等和當週淨賺，三項都過就能選一個獎勵。開攤和建設的花費不算進淨賺。</p>
+  <ol>
+    <li>下午看天氣和客人組成，決定每一攤備幾份、賣多少錢。</li>
+    <li>每一攤要有一個人顧。你自己也能顧一攤，不用付薪水。</li>
+    <li>晚上點攤位，可以叫賣、幫忙出餐、臨時補貨或打八折。</li>
+    <li>收攤後看報表：客人嫌貴、嫌久，還是買不到，隔天再調整。</li>
+  </ol>
+  <ul>
+    <li>沒賣完的食材會壞掉一部分。糖葫蘆耐放，牛肉湯隔夜全壞。</li>
+    <li>員工上班一晚少 1 格體力，剩 1 格時動作變慢，休息一晚恢復 3 格。</li>
+    <li>食材每天漲跌，便宜時可以多囤耐放的。</li>
+    <li>客人買到、覺得划算，星等就會升，人潮也跟著變多。</li>
+    <li>進度自動存在這台裝置。營業到一半離開，會回到當天開市前。</li>
+  </ul>
+  <div class="two"><button type="button" id="sound"></button><button type="button" id="quit">回到封面</button></div>
+  <button type="button" class="main" data-close>知道了</button>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

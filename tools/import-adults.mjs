@@ -6,8 +6,8 @@ import path from 'node:path';
 const from = process.argv[2];
 if (!from || !fs.existsSync(path.join(from, 'adults/index.html'))) { console.error('用法：node tools/import-adults.mjs <Game 資料夾>'); process.exit(1); }
 const to = path.join(import.meta.dirname, '../adults');
-const GAMES = ['merge', 'pairs', 'fruit', 'blocks', 'cards', 'mahjong', 'xiangqi', 'gomoku', 'dishes', 'leader', 'fab', 'arcade', 'party', 'runner', 'train', 'shadow'];
-const FROM_KIDS = ['party', 'runner', 'train', 'shadow']; // 選單圖放在 Game 的 images/
+const GAMES = ['merge', 'pairs', 'fruit', 'blocks', 'cards', 'mahjong', 'xiangqi', 'gomoku', 'dishes', 'leader', 'fab', 'arcade', 'party', 'runner', 'train', 'shadow', 'detective', 'deck', 'tycoon', 'contraption', 'ninja', 'tower'];
+const FROM_KIDS = ['party', 'runner', 'train', 'shadow', 'contraption', 'ninja', 'tower']; // 選單圖放在 Game 的 images/
 
 function text(s, file) {
   s = s.replaceAll('../adults/index.html', '../index.html')

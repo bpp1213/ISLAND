@@ -1,8 +1,8 @@
-// 剪紙島檢查：node tests/paper.test.js（需要 Playwright）。加 --shots 資料夾 會存截圖
+// 剪紙島檢查：node tests/paper.test.js（需要 Playwright）。加 --shots 資料夾 會存截圖；--only main 或 --only dino,robot 只跑那一段
 // 換鑰匙、扣星星、倒數、時間到玩完這一局、貼紙、每天上限、家長設定、進度分開、離線快取。
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const root = path.join(__dirname, '..'), shots = process.argv[2] === '--shots' && process.argv[3];
+const root = path.join(__dirname, '..'), shots = process.argv.includes('--shots') && process.argv[process.argv.indexOf('--shots') + 1];
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', json: 'application/json', woff2: 'font/woff2', png: 'image/png' };
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace('window.ISLE={', 'window.G=G;window.FAk=FAk;for(const n of ["S","cur"])Object.defineProperty(window,n,{get:()=>ISLE[n]});for(const n of ["K","WL","W","wi","today"])setTimeout(()=>window[n]=ISLE[n]);window.ISLE={');
 const serve = () => http.createServer((q, s) => {
@@ -26,7 +26,7 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   };
   const shot = async (p, n) => { if (shots) await p.screenshot({ path: path.join(shots, n + '.png') }) };
   const enter = async (p, id) => { await p.evaluate(id => { enterKid(id); renderGlobe(3); wi[id] = WL(id).findIndex(w => w.k === 'paper'); PW.open() }, id); await p.waitForTimeout(400) };
-  const TAB = { breakfast: 0, teeth: 0, band: 0, feelings: 0, monster: 1, puzzle: 1, blocks: 1, fruit: 1, train: 2, runner: 2, shadow: 2, party: 2 };
+  const TAB = { breakfast: 0, teeth: 0, band: 0, feelings: 0, monster: 1, colors: 1, aquarium: 1, puzzle: 1, blocks: 2, fruit: 2, contraption: 2, robot: 2, train: 3, runner: 3, shadow: 3, dino: 3, party: 4, ninja: 4, tower: 4 };
   const choose = async (p, g) => { await p.click(`#pwMain [data-tab="${TAB[g]}"]`); await p.click(`[data-g=${g}]`) };
   const st = p => p.evaluate(() => ({ stars: K().stars, pw: JSON.parse(JSON.stringify(K().pw)), scr: ISLE.screen, left: K().left }));
 
@@ -50,7 +50,17 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   await p.click('[data-a=buy]'); await p.click('[data-y="1"]'); await p.waitForTimeout(1500); await shot(p, '4-開門'); await p.waitForTimeout(1600);
   s = await st(p); check('扣 10 顆、一把 600 秒', s.stars === 13 && s.pw.n === 1 && s.pw.s === 600, s);
   check('帳本有記錄', await p.evaluate(() => FAk('a').lg.some(x => x.z.includes('鑰匙') && x.a === -10)));
-  check('一頁 4 款、共 3 頁', (await p.$$('.pwgame')).length === 4 && (await p.$$('#pwMain [data-tab]')).length === 3);
+  check('一頁 4 款、共 5 頁', (await p.$$('.pwgame')).length === 4 && (await p.$$('#pwMain [data-tab]')).length === 5);
+  for (const [w, h] of [[320, 568], [375, 734], [667, 375], [768, 1024], [1180, 820]]) {
+    await p.setViewportSize({ width: w, height: h }); const bad = [];
+    for (let i = 0; i < 5; i++) {
+      await p.click(`#pwMain [data-tab="${i}"]`); await p.waitForTimeout(60);
+      bad.push(...await p.evaluate(() => [...document.querySelectorAll('#pwMain .pwtabs button,#pwMain .pwgame')].filter(x => { const r = x.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + .5 || x.scrollWidth > x.clientWidth + 1 }).map(x => x.textContent.trim())));
+      if (i > 1) await shot(p, `5-選遊戲-${w}-${i}`);
+    }
+    check(`${w}×${h} 五頁選單都沒有超出畫面`, !bad.length, bad);
+  }
+  await p.click('#pwMain [data-tab="3"]');
   check('學齡先看大冒險', (await p.textContent('#pwMain [aria-selected=true]')) === '大冒險'); await shot(p, '5-選遊戲');
 
   console.log('3. 玩遊戲：鑰匙倒數，每日時間不動');
@@ -80,8 +90,8 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   await f.evaluate(() => Isle.rest()); await p.waitForTimeout(6500);
   check('關門回到大門', !(await p.$('#pwFrame iframe')) && !!(await p.$('[data-a=buy]')));
   await p.click('#pwBook'); await p.waitForTimeout(300); await shot(p, '10-貼紙簿'); check('貼紙簿一頁 32 格、1 張亮', (await p.$$('.pwst span')).length === 32 && (await p.$$('.pwst span:not(.no)')).length === 1);
-  let broken = 0; for (const i of [0, 1, 2]) { await p.click(`#pwPage [data-page="${i}"]`); await p.waitForTimeout(500); broken += await p.$$eval('#pwPage img', l => l.filter(x => !x.naturalWidth).length); }
-  check('96 張貼紙的圖都在', broken === 0 && (await p.textContent('#pwBook')).includes('/96'), broken);
+  let broken = 0; for (const i of [0, 1, 2, 3, 4]) { await p.click(`#pwPage [data-page="${i}"]`); await p.waitForTimeout(500); broken += await p.$$eval('#pwPage img', l => l.filter(x => !x.naturalWidth).length); }
+  check('152 張貼紙的圖都在', broken === 0 && (await p.textContent('#pwBook')).includes('/152'), broken);
   await p.click('[data-y="1"]');
 
   console.log('5. 每天上限、星星不夠、隔天');
@@ -117,7 +127,7 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   await p.context().close();
   };
 
-  /* 後來加的九款：真的開起來，用程式把一局快轉到結束，看有沒有依序說「開始、完成、可以關門」和拿到貼紙 */
+  /* 後來加的十六款：真的開起來，用程式把一局快轉到結束，看有沒有依序說「開始、完成、可以關門」和拿到貼紙 */
   const ROUND = {
     teeth: async f => { await f.evaluate(() => { choose('game'); begin('croc') }); await f.waitForTimeout(300); await f.evaluate(() => { goStep('shine'); stepT = 5 }) },
     band: async f => { await f.click('#free'); await f.waitForTimeout(500); await f.evaluate(() => endShow()) },
@@ -139,6 +149,25 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
       for (let i = 0; i < 3; i++) { await f.click('#skip'); await f.waitForSelector('#next', { state: 'visible', timeout: 20000 }); await f.click('#next') }
     },
   };
+  Object.assign(ROUND, {
+    contraption: async f => { await f.waitForFunction(() => document.body.dataset.ready); await f.click('#start'); await f.waitForTimeout(400); await f.evaluate(() => { G.things = G.lv.sol.map(q => [...q]); refresh(); document.getElementById('go').click() }) },
+    robot: async f => { await f.click('#worlds button'); await f.waitForTimeout(500); await f.evaluate(() => { for (let i = 0; i < 20; i++) { const h = Robot.hint(S.level, S.cards); if (!h || !h.dir) break; addCard(h.dir) } go() }) },
+    dino: async f => { await f.click('#play'); await f.waitForTimeout(300); await f.click('#cards button'); await f.waitForFunction(() => mode === 'dig' && !trans); await f.evaluate(() => { hero = newHero(dig.name); startWalk() }); await f.waitForFunction(() => mode === 'walk'); await f.evaluate(() => finish()) },
+    // 同一天畫第二條魚不會再給貼紙
+    aquarium: async f => {
+      await f.click('#startDraw');
+      for (const color of [1, 2]) { await f.waitForTimeout(300); await f.evaluate(c => { Pad.color = c; Pad.fill() }, color); await f.click('#magic'); await f.waitForTimeout(1800); await f.click('#birthGo'); if (color === 1) { await f.waitForTimeout(300); await f.click('#toDraw') } }
+    },
+    colors: async f => { await f.click('#modes [data-mode="small"]'); await f.waitForTimeout(500); await f.evaluate(() => finale()) },
+    ninja: async f => {
+      await f.evaluate(() => { for (const x of Ninja.GAMES) { const m = x.make; x.make = (...a) => { const g = m(...a); g.update = () => { g.over = true; g.winner = 0 }; return g } } });
+      await f.click('#single'); await f.click('#games button'); await f.click('#h1 .kind button:last-child'); await f.click('#h0 .main'); await f.waitForTimeout(200); await f.click('#h0 .main');
+    },
+    tower: async f => {
+      await f.waitForFunction(() => document.getElementById('load').hidden); await f.click('#maps button'); await f.waitForTimeout(300);
+      await f.evaluate(() => { game.wave = game.waves - 1; game.coins = 999; RULES.build(game, 'shrimp', 3, 3) || RULES.build(game, 'shrimp', 0, 0); document.getElementById('call').click(); setInterval(() => { if (game && game.state === 'play') { game.queue.length = 0; game.monsters.length = 0 } }, 50) });
+    },
+  });
   const nine = async (id, games) => {
     const p = await open(); await p.evaluate(() => { window.told = []; addEventListener('message', e => e.data && e.data.paper && told.push(e.data.paper)) });
     await enter(p, id); await p.evaluate(() => { K().pw.s = 600; PW.open() });
@@ -172,7 +201,28 @@ const SEED = { minutes: 10, voice: 'zh', kids: { a: kid('大寶', 'school', 'boy
   await choose(p, 'train'); await p.waitForTimeout(16500); check('離線又沒玩過：說明要先連網路', (await p.textContent('#pwFrame')).includes('連上網路'), await p.textContent('#pwFrame'));
   };
 
+  /* 海底養成缸一人一缸；府城守護隊守完一波離開，下次接著守 */
+  const tank = async () => {
+    const p = await open(), frame = g => p.frames().find(x => x.url().includes(`/paper/${g}/`)), out = async () => { await p.evaluate(() => document.getElementById('pwQuit').click()); await p.click('[data-y="0"]') };
+    for (const id of ['a', 'b']) {
+      await enter(p, id); await p.evaluate(() => { K().pw.s = 600; PW.open() }); await choose(p, 'aquarium'); await p.waitForTimeout(1500); const f = frame('aquarium');
+      if (id === 'a') await f.evaluate(() => { Store.data.pearls = 7; Store.save() });
+      else check('海底養成缸：b 看到的是自己的一缸', await f.evaluate(() => Store.data.pearls) === 0);
+      check(`${id} 的水族箱沒有試玩按鈕`, await f.evaluate(() => !document.getElementById('tomorrow') && !document.getElementById('menuLink')));
+      await out();
+    }
+    let f; const load = async () => { await choose(p, 'tower'); await p.waitForTimeout(700); f = frame('tower'); await f.waitForFunction(() => document.getElementById('load').hidden); await f.click('#maps button'); await f.waitForTimeout(200) };
+    await load(); await f.evaluate(() => { RULES.build(game, 'shrimp', 3, 3) || RULES.build(game, 'shrimp', 0, 0); document.getElementById('call').click(); setInterval(() => { game.queue.length = 0; game.monsters.length = 0 }, 50) }); await p.waitForTimeout(700);
+    await out(); await load();
+    const got = await f.evaluate(() => [game.wave, game.snacks.length]); check('府城守護隊：從第 2 波接著守，小吃還在', got.join() === '1,1', got);
+    await p.context().close();
+  };
+
+  const only = process.argv.includes('--only') && process.argv[process.argv.indexOf('--only') + 1];
+  if (only) await (only === 'main' ? main() : nine('a', only.split(','))); else {
   await Promise.all([main(), apart(), offline(), nine('a', ['teeth', 'puzzle', 'runner']), nine('b', ['band', 'blocks', 'shadow']), nine('a', ['feelings', 'fruit', 'party'])]);
+  await Promise.all([nine('b', ['contraption', 'robot', 'aquarium']), nine('a', ['dino', 'colors']), nine('b', ['ninja', 'tower']), tank()]);
+  }
   check('沒有程式錯誤', !errs.length, errs);
   await b.close(); console.log(`\n${pass} 通過，${fail} 失敗`); process.exit(fail ? 1 : 0);
 })();
