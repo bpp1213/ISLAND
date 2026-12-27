@@ -143,7 +143,7 @@ function drawDots() {
     const button = make('button', isDone(S.world, i) ? 'done' : '', image('spark'));
     button.setAttribute('aria-label', `第 ${i + 1} 關`);
     if (i === S.index) button.setAttribute('aria-current', 'step');
-    button.addEventListener('click', () => { if (i !== S.index || S.over) openLevel(S.world, i); });
+    button.addEventListener('click', () => { if (S.over || i !== S.index && !Isle.last) openLevel(S.world, i); });
     return make('li', '', button);
   }));
 }

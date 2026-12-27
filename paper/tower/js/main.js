@@ -32,7 +32,7 @@ function start(index, again) {
   $('play').hidden = false; document.body.classList.remove('cover');
   $('shop').innerHTML = game.map.bag.map(k => `<button type="button" value="${k}"><img src="img/${k}-1.webp" alt="" draggable="false"><span>${SNACKS[k].name}</span><b>${SNACKS[k].tiers[0].cost}</b></button>`).join('');
   $('shop').dataset.n = game.map.bag.length;
-  shown = {}; closeInfo(); fit(); refresh(); Sound.play('build'); Sound.tempo(1); Sound.music(true);
+  Isle.start(); shown = {}; closeInfo(); fit(); refresh(); Sound.play('build'); Sound.tempo(1); Sound.music(true);
   if (index && !old) for (const k of game.map.fresh) tell(`${k}-1`, `新小吃：${SNACKS[k].name}`, SNACKS[k].job);
   coach = !old && index === 0 && !starsOf('family', 0) && !starsOf('duty', 0) ? 'pick' : '';
   if (coach) tip('先點蝦捲，再點路旁邊的格子', 99); else if (old) tip(`接著上次，從第 ${old.wave + 1} 波開始`, 4); else tip(`守住${game.map.guard}！先擺好小吃，再叫妖怪出來`, 4);
@@ -190,7 +190,7 @@ function hear() {
       Sound.play(e.boss ? 'boss' : 'wave'); Sound.tempo(e.boss ? 1.25 : 1); if (!coach) tip(!game.endless && e.n === game.waves ? '最後一波！' : `第 ${e.n} 波`, 1.8);
       for (const k of new Set(game.queue.map(q => q.kind))) if (!save.seen.includes(k)) { save.seen.push(k); if (k === 'd') save.seen.push('s'); tell(VIEW.face(k), MONSTERS[k].name, MONSTERS[k].say); } keep();
     }
-    else if (e.type === 'clear') { Isle.rest(); save.run = RULES.pack(game); keep(); Sound.play('clear'); Sound.tempo(1); if (game.state === 'play') tip(`守住了，賺 ${e.coins} 元`); }
+    else if (e.type === 'clear') { if (game.endless) Isle.rest(); save.run = RULES.pack(game); keep(); Sound.play('clear'); Sound.tempo(1); if (game.state === 'play') tip(`守住了，賺 ${e.coins} 元`); }
     else if (e.type === 'mend') { Sound.play('mend'); tip('大家一起把城修好了，心補滿！', 3.5); }
     else if (e.type === 'won' || e.type === 'lost') { Sound.play(e.type); finish(); }
     else if (e.type === 'trick') { Sound.play('trick'); if (e.m.info.boss) tip({ N: '年獸大吼，小吃嚇到了！', T: '颱風妖颳大風，妖怪變快了！', K: '餓餓大王叫小弟來了！' }[e.m.kind], 1.8); }

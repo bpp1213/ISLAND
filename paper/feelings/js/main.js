@@ -137,6 +137,7 @@
     let tools = [...F[f].me];
     for (;;) {
       await comfort(m, tools, f, null);
+      if (Isle.last) break;
       const good = make('button', 'card face', '<span class="art"></span><b>好多了</b>'), more = make('button', 'card tool', `<span class="art"><img src="${pic('heart')}" alt=""></span><b>還要陪</b>`);
       good.firstChild.append(new Monster(who).mood('happy').el);
       if (await ask([good, more], '現在有沒有好一點？', () => { Sound.tap(); }) === good) break;

@@ -124,7 +124,7 @@ const Run = (() => {
     const to = [-1, 0, 1].filter(l => l !== s.lane).sort((a, b) => cost(a) - cost(b))[0];
     return { how: to < s.lane ? 'left' : 'right', o: best };
   }
-  const zoneAt = (m, z) => { const i = Math.floor(Math.max(0, z) / m.zone); return m.goal ? Math.min(i, ZONES - 1) : i % ZONES; };
+  const zoneAt = (m, z) => { const i = Math.floor(Math.max(0, z) / m.zone); return m.goal && !m.loop ? Math.min(i, ZONES - 1) : i % ZONES; };
   return { LANE, SNACKS, OBST, MODES, POWER_T, VIEW, create, step, move, jump, duck, advise, zoneAt, speedAt };
 })();
 if (typeof module !== 'undefined') module.exports = Run;

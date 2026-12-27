@@ -60,6 +60,7 @@ const UI = {
     if (t.done && !Store.data.gift && this.done && !this.told) { this.told = true; setTimeout(() => { if (Store.data.gift || UI.screen !== 'tank') return; UI.toast('貝殼要打開了', '點點貝殼'); Sound.say('都照顧好了，點點貝殼看看', 'Open the clam!'); }, 1900); }
     if (!t.done || Store.data.gift) this.told = false;
     this.done = now;
+    if (this.screen === 'tank') !Store.data.gift && ['feed', 'wipe', 'pet'].some(k => t[k][0]) ? Isle.start() : Isle.rest();
   },
   hint() { for (const k of ['feed', 'wipe', 'pet']) { const el = $('task-' + k); if (!el.classList.contains('done')) { el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); } } },
   buttons() {

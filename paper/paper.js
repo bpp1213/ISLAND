@@ -4,7 +4,8 @@ window.PW=(()=>{
 const I=window.ISLE,{$,K,PRE,W,WL,KIDS,IC,wi,synth,hx,today,save,pick}=I;// 其他用到的（T、tone、show…）是 index.html 的函式
 const RULE={a:10,p:5,m:10,x:2};// 預設規則：學齡 10 顆星、幼兒 5 顆星、一把 10 分鐘、每天 2 把（家長設定可以改）
 const RANGE={a:[1,50,1],p:[1,50,1],m:[5,30,5],x:[0,5,1]};
-const GRACE=180;// 時間到之後，這一局最多再玩幾秒
+/* 時間到之後，這一關一定可以玩完，沒有秒數上限。怕關卡開著沒人玩：ASK 秒沒碰先問，IDLE 秒沒碰就關門；一直在玩就每 NAG 秒提醒一次 */
+const ASK=150,IDLE=180,NAG=180;
 const IMG='paper/img/';
 /* 每款 8 張貼紙；src 沒寫就是 paper/img/<遊戲>-<貼紙>.webp。加遊戲：放資料夾、接 bridge.js 的訊號、在這裡加一行、在 TABS 選一頁 */
 const own=(g,end='')=>x=>`paper/${g}/img/${x}${end}.webp`;
@@ -101,7 +102,7 @@ function page(at){const st=pw().st;$('#pwPage').innerHTML=tabsHTML(at,'page')+in
 /* ---- 玩遊戲 ---- */
 async function start(id){const g=GAMES.find(x=>x.k===id);if(!g||P||pw().s<=0)return render();
  try{synth&&synth.cancel()}catch(e){}
- const me=P={g,who:I.cur,busy:false,ready:false,over:0,end:0};$('#pwName').textContent=g.n;note.hidden=true;$('#pwGot').hidden=true;play.hidden=false;bar();
+ const me=P={g,who:I.cur,busy:false,ready:false,over:0,end:0,quiet:0,won:0};$('#pwName').textContent=g.n;note.hidden=true;$('#pwGot').hidden=true;play.hidden=false;bar();
  $('#pwFrame').innerHTML='<p class="pwwait">準備中…</p>';
  if(!await subReady()){if(P===me)stuck('小島剛更新好，請把小島關掉再打開一次');return}
  if(P!==me)return;
@@ -110,20 +111,24 @@ async function start(id){const g=GAMES.find(x=>x.k===id);if(!g||P||pw().s<=0)ret
 function stuck(t){$('#pwFrame').innerHTML=`<p class="pwwait">${t}</p>`}
 function stop(){if(!P)return;clearTimeout(P.wait);P=null;$('#pwFrame').innerHTML='';play.hidden=true;note.hidden=true;$('#pwGot').hidden=true;try{synth&&synth.cancel()}catch(e){}save()}
 const quit=()=>{stop();render()};
-function bar(){const s=pw().s;$('#pwLeft').textContent=P&&P.over?'最後一局':mins(s);$('#pwFill').style.transform=`scaleX(${Math.min(1,s/(rule().m*60)).toFixed(3)})`}
+function bar(){const s=pw().s;$('#pwLeft').textContent=P&&P.over?'最後一關':mins(s);$('#pwFill').style.transform=`scaleX(${Math.min(1,s/(rule().m*60)).toFixed(3)})`}
 let noteT=0;function say2(t,ms){note.textContent=t;note.hidden=false;clearTimeout(noteT);if(ms)noteT=setTimeout(()=>{note.hidden=true},ms)}
-/* 關門：先說一聲，5 秒後回到大門 */
+/* 關門：先說一聲，5 秒後回到大門；剛過關就多留一下，看完結果 */
 function finish(){if(!P||P.end)return;const me=P;P.end=1;closeAsk();say2('時間到囉，大門要關起來了！');tone(660,.2);tone(523,.3,'sine',.2);
- setTimeout(()=>{if(P!==me)return;quit();T(left()?'鑰匙的時間用完囉！':'鑰匙的時間用完囉，明天再來玩！',left()?'Your key has run out!':'Your key has run out. See you tomorrow!')},5000)}
+ setTimeout(()=>{if(P!==me)return;quit();T(left()?'鑰匙的時間用完囉！':'鑰匙的時間用完囉，明天再來玩！',left()?'Your key has run out!':'Your key has run out. See you tomorrow!')},Date.now()-P.won<30000?8000:5000)}
 setInterval(()=>{if(!P)return;
  if(I.screen!=='paper'||I.cur!==P.who||!K())return stop();
  if(!P.ready||P.end||document.hidden)return;const p=pw();
  logEnt(K(),'paper').s++;
  if(p.s>0){p.s--;if(p.s%5===0)save();if(p.s===60){say2('還剩一分鐘喔',5000);tone(880,.15)}}
- if(p.s<=0){if(!P.busy||P.over>=GRACE)finish();else if(!P.over++)say2('時間到囉，玩完這一局就回家',6000)}
+ if(p.s<=0){if(!P.busy)finish();else if(!P.over++){P.quiet=0;say2('時間到囉，玩完這一關就回家',6000);tone(660,.2);P.f.contentWindow.postMessage({isle:'last'},'*')}
+  else if(++P.quiet>=IDLE)finish();else if(P.quiet===ASK)say2('還在玩嗎？碰一下畫面就繼續');else if(P.over%NAG===0&&P.quiet<ASK)say2('這是最後一關，玩完就回家囉',6000)}
  bar()},1000);
 addEventListener('message',e=>{if(!P||!P.f||e.source!==P.f.contentWindow||!e.data)return;const m=e.data.paper;
- if(m==='ready')P.ready=true;else if(m==='start')P.busy=true;else if(m==='rest')P.busy=false;else if(m==='done')reward()});
+ if(m==='ready')P.ready=true;else if(m==='start')P.busy=true;else if(m==='rest'){P.busy=false;if(P.over)finish()}else if(m==='done'){P.won=Date.now();reward()}else if(m==='touch')awake()});
+/* 有人在玩：重新算，問過的話收起來 */
+function awake(){if(!P)return;if(P.quiet>=ASK&&!P.end)note.hidden=true;P.quiet=0}
+play.addEventListener('pointerdown',awake);askBox.addEventListener('pointerdown',awake);
 /* 完成一局：給還沒有的貼紙，都有了就給張數最少的；不給星星 */
 function reward(){const g=P.g,k=K(),p=pw(),n=x=>p.st[g.k+'-'+x]||0,low=Math.min(...g.st.map(n)),x=pick(g.st.filter(y=>n(y)===low));
  p.st[g.k+'-'+x]=low+1;const X=islandDone(islStage(k,W()),null);save();
@@ -134,7 +139,7 @@ main.onclick=e=>{const g=e.target.closest('[data-g]'),a=e.target.closest('[data-
  if(t){tone(600,.06);setTab(+t.dataset.tab);return render()}
  if(g){tone(600,.08);start(g.dataset.g)}else if(a&&a.dataset.a==='buy'){tone(600,.08);askBuy()}else if(a){renderGlobe(0);show('globe');T('去闖關賺星星吧！','Let us play some levels and earn stars!')}};
 $('#pwBack').onclick=leave;$('#pwBook').onclick=()=>{tone(600,.08);book()};
-$('#pwQuit').onclick=()=>{if(!P)return;if(!P.ready||P.end)return quit();ask('<p>要離開這個遊戲嗎？</p><small>鑰匙剩下的時間會留著，今天還能用</small>','繼續玩','離開',null);askBox.querySelector('.quiet').onclick=quit};
+$('#pwQuit').onclick=()=>{if(!P)return;if(!P.ready||P.end)return quit();ask(`<p>要離開這個遊戲嗎？</p><small>${P.over?'時間到了，離開之後大門就會關起來':'鑰匙剩下的時間會留著，今天還能用'}</small>`,'繼續玩','離開',null);askBox.querySelector('.quiet').onclick=quit};
 addEventListener('pagehide',()=>{if(P)save()});
 
 /* ---- 「今天的遊戲時間到囉」畫面：鑰匙時間另外算，所以這裡也能進大門 ---- */
@@ -146,7 +151,7 @@ function sleepBtn(){$('#sleepPaper').hidden=!(pw().s>0||(left()>0&&K().stars>=pr
 function setHTML(){const r=rule(),row=(t,k,u)=>`<div class="srow" style="margin-top:12px"><span>${t}</span><div class="stp"><button data-pw="${k}:-1">−</button><b>${r[k]}${u}</b><button data-pw="${k}:1">+</button></div></div>`;
  return `<div class="kman"><b>🗝️ 剪紙島的鑰匙</b>${row('學齡模式的價格','a',' 顆')}${row('幼兒模式的價格','p',' 顆')}${row('一把可以玩','m',' 分')}${row('每人每天最多','x',' 把')}
  ${KIDS().map(id=>{const p=pw(I.S.kids[id]);return `<div class="srow" style="margin-top:12px"><span>${hx(I.S.kids[id].name)}：今天換了 ${p.n} 把${p.s>0?`，還剩 ${mins(p.s)}`:''}</span><button class="btn" data-pwg="${id}" style="width:auto">送一把</button></div>`}).join('')}
- <p class="hint" style="text-align:start">鑰匙當天有效，不算在每天的遊戲時間裡；時間到時，這一局可以玩完（最多再 3 分鐘）。每天 0 把就是關閉。送的鑰匙不扣星星，也不算把數。</p></div>`}
+ <p class="hint" style="text-align:start">鑰匙當天有效，不算在每天的遊戲時間裡；時間到時，正在玩的那一關可以玩完再結束；放著 3 分鐘沒人碰就會關門。每天 0 把就是關閉。送的鑰匙不扣星星，也不算把數。</p></div>`}
 $('#setBody').addEventListener('click',e=>{const b=e.target.closest('[data-pw]'),g=e.target.closest('[data-pwg]');if(!b&&!g)return;e.stopPropagation();
  if(b){const [k,d]=b.dataset.pw.split(':'),[lo,hi,by]=RANGE[k];I.S.pw={...rule(),[k]:Math.max(lo,Math.min(hi,rule()[k]+d*by))}}
  else pw(I.S.kids[g.dataset.pwg]).s+=rule().m*60;
