@@ -214,6 +214,18 @@ const HOOKS = {
       ["// 單獨發布時沒有選單可以回，就不放連結\nif (location.pathname.includes('/tower/')) { const a = $('allGames'); a.hidden = false; if (/\\/adults\\//.test(document.referrer)) a.href = '../adults/index.html'; }\n", ''],
     ],
   },
+  journey: {
+    'index.html': [['<a class="link" id="allGames" href="../index.html" hidden>所有遊戲</a>', '']],
+    // 小小孩版整局玩完才算一關。大富翁版比一把鑰匙長：每回合都有存，時間到就玩完這一輪，下次接著玩；每四輪和玩完各給一張貼紙
+    'js/main.js': [
+      ["KEY = 'journey.v1'", "KEY = Isle.key('journey')"],
+      ["    show('home'); Sound.hush();\n", "    Isle.rest(); show('home'); Sound.hush();\n"],
+      ["      while (!s.over) {\n", "      while (!s.over) {\n        Isle.start();\n"],
+      ["await wait(250); R.next(s);\n", "await wait(250); R.next(s);\n        if (s.mode === 'big' && !s.cur && !s.over) {\n          if (s.round % 4 === 1) Isle.done();\n          if (Isle.last) { store.game = structuredClone(s); save(); home(); return; }\n        }\n"],
+      ["show('end'); Sound.play('win');", "show('end'); Isle.done(); Isle.rest(); Sound.play('win');"],
+      ["  $('allGames').hidden = !/\\/journey(\\/|$)/.test(location.pathname); // 單獨發布時沒有選單\n", ''],
+    ],
+  },
 };
 
 function text(s, game, file) {

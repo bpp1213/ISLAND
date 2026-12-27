@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>小島環遊記</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#1f6a74">
+<link rel="stylesheet" href="../../fonts/huninn.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+
+<section id="home">
+  <div class="boat"><div class="crew"></div><img src="img/hull.webp" alt=""></div>
+  <h1><img src="img/title.webp" alt="小島環遊記"></h1>
+  <div class="starts">
+    <button type="button" id="resume" class="btn main" hidden></button>
+    <button type="button" id="little" class="btn"><b>小小孩版</b><span>一起收集貼紙，沒有輸贏</span></button>
+    <button type="button" id="big" class="btn"><b>大富翁版</b><span>買店、升級、收過路費</span></button>
+  </div>
+  <nav><button type="button" class="link sound"></button><button type="button" class="link" id="help">怎麼玩</button></nav>
+</section>
+
+<section id="setup">
+  <header><button type="button" class="btn small" id="setupBack">回首頁</button><h2></h2></header>
+  <div id="seats"></div>
+  <div id="rules">
+    <div class="row"><span>玩多久</span><div class="seg" id="rounds"></div></div>
+    <div class="row"><span>孩子算算看</span><div class="seg" id="math"></div></div>
+  </div>
+  <footer><p id="need"></p><button type="button" class="btn main" id="go">出發</button></footer>
+</section>
+
+<section id="maker">
+  <div class="me"><canvas id="face" aria-label="現在的樣子"></canvas><label>名字<input id="name" maxlength="6" autocomplete="off" enterkeyhint="done"></label></div>
+  <div class="pick">
+    <div id="tabs" role="tablist"></div>
+    <div id="colors"></div>
+    <div id="options"></div>
+    <footer><button type="button" class="btn" id="dice">隨便變</button><button type="button" class="btn main" id="made">做好了</button></footer>
+  </div>
+</section>
+
+<section id="game">
+  <div id="board" aria-label="地圖"><div id="map"><img class="land" src="img/board.webp" alt=""></div></div>
+  <aside>
+    <header><div id="round"></div><button type="button" class="btn small sound"></button><button type="button" class="btn small" id="leave">先休息</button></header>
+    <div id="players"></div>
+    <div id="album" aria-label="貼紙收集本"></div>
+    <div id="card" aria-live="polite"></div>
+  </aside>
+</section>
+
+<section id="end"><div class="paper"></div></section>
+
+<dialog id="info"></dialog>
+<dialog id="helpBox">
+  <h2 tabindex="-1" autofocus>怎麼玩</h2>
+  <h3>小小孩版，大約 5 分鐘</h3>
+  <p>輪流轉轉盤，走 1 到 3 步。走到店就拿到一張貼紙，走到別的格子就一起做動作。大家合力收集 10 張就完成。</p>
+  <h3>大富翁版，大約 10 到 20 分鐘</h3>
+  <ul>
+    <li>走到沒人的店可以買下來。別人走到你的店，要付過路費給你。</li>
+    <li>回到小島碼頭拿 5 枚金幣，還能升級一間店。走到自己的店也能升級。</li>
+    <li>同一條街的店越多，過路費越高。</li>
+    <li>錢不夠付的時候，阿嬤會幫忙出，沒有人會出局。</li>
+    <li>最後把金幣和店的價值加起來，最多的人是小島島主。</li>
+  </ul>
+  <p>點地圖上的格子，可以看價錢和過路費。每個回合都會自動存檔，名字和小人只存在這台裝置。</p>
+  <button type="button" class="btn main" data-close>知道了</button>
+</dialog>
+
+<script src="../bridge.js"></script>
+<script src="js/data.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/look.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/board.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
