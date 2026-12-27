@@ -18,6 +18,7 @@
   const start = (mode, again = false) => {
     clearTimeout(timer);
     g = !again && data.games[mode] || fresh(mode);
+    mode === 'classic' ? Isle.rest() : Isle.start();
     data.games[mode] = g; save();
     $('back').href = g.level ? '#levels' : '#home';
     $('undo').hidden = g.little;
@@ -80,6 +81,7 @@
     }
     $('say').textContent = say;
     hud(); save();
+    if (g.mode === 'classic' && g.tray.every(q => q)) Isle.rest();
   };
   const friend = (lines, row) => { // 小小孩：每消一條就來一隻動物，滿七隻開派對
     const from = g.friends;
@@ -150,10 +152,10 @@
     ? ['把下面的動物拖進格子。', '排滿一橫排或一直排，就會有一隻動物來作客。', '七隻都來了就開派對！', '放不下時掃把會來幫忙，不會輸。']
     : ['把下面三塊拖進格子，三塊用完再給三塊。', '排滿一橫排或一直排就會消除。', ...(g.level ? ['小雞所在的那一排消掉，小雞就得救。', '冰塊要消兩次，第一次只會裂開。', '用的塊數越少，星星越多。'] : ['一次消多條，或連續消除，分數更高。中間最多隔兩塊沒消，連爆不會斷。']), '變淡的方塊，代表現在放不下。', '每次給的三塊，一定有辦法全部放完，順序和位置很重要。']
   ).map(t => `<li>${t}</li>`).join('')}</ul>`, [['知道了']]);
-  const menu = () => box('<h2 tabindex="-1" autofocus>選單</h2>', [['繼續玩'], ['玩法', help], [Sound.on ? '關掉聲音' : '打開聲音', () => Sound.toggle()], ['重新開始', () => {
+  const menu = () => box('<h2 tabindex="-1" autofocus>選單</h2>', [['繼續玩'], ['玩法', help], [Sound.on ? '關掉聲音' : '打開聲音', () => Sound.toggle()], ...(Isle.last ? [] : [['重新開始', () => {
     if (!g.pieces) return start(g.mode, true);
     box('<h2 tabindex="-1" autofocus>重新開始？</h2><p class="mid">這一局的進度會清掉。</p>', [['繼續玩'], ['重新開始', () => start(g.mode, true)]]);
-  }]]);
+  }]])]);
   $('menu').onclick = menu;
   $('undo').onclick = undo;
 

@@ -175,7 +175,7 @@ $('follow').addEventListener('click', () => begin('follow'));
 SONGS.forEach((s, i) => {
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', s.name);
   const img = new Image(); img.src = `img/song-${s.id}.webp`; img.alt = ''; b.append(img);
-  b.addEventListener('click', () => { if (!show || i === show.n && !show.clapped) return; show.last = Math.max(0, beatAt(Sound.now())); Sound.fade(); startSong(i); tell(s.name); });
+  b.addEventListener('click', () => { if (!show || i === show.n && !show.clapped || Isle.last && i <= show.n) return; show.last = Math.max(0, beatAt(Sound.now())); Sound.fade(); startSong(i); tell(s.name); });
   $('songs').append(b);
 });
 

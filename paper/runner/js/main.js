@@ -54,6 +54,7 @@
     else if (e.t === 'block') { Sound.play('block'); View.knock(s, e.o); View.burst(s, 20); say('劍獅幫你擋住了'); }
     else if (e.t === 'over' || e.t === 'win') finish(e.t === 'win');
   };
+  Isle.onLast(() => { if (!s || s.attract || s.over || s.m.goal) return; s.m = { ...s.m, loop: true, goal: Math.ceil((s.z + 200) / s.m.zone) * s.m.zone }; say('最後一段路', '跑到下一座牌樓就到家'); });
   const finish = won => {
     const before = stamps(), far = Math.floor(s.z), record = s.mode === 'sprint' && far > data.best;
     for (const [k, n] of Object.entries(s.eaten)) data.eaten[k] = (data.eaten[k] || 0) + n;

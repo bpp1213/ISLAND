@@ -164,7 +164,7 @@ function pour(c) {
   splash($('pot'), [Paint.css(c)]);
   chamTo(Paint.rgb(drops));
   const mixing = mixTo(before, drops, c), isNew = discover(id);
-  if (S.phase === 'free') { setBrush(drops); Sound.say(...nameSay(id)); return; }
+  if (S.phase === 'free') { Isle.start(); setBrush(drops); Sound.say(...nameSay(id)); return; }
   const q = quest(), run = S.run;
   if (id === q.color) {
     S.phase = 'idle';
@@ -356,6 +356,7 @@ $('village').addEventListener('click', e => {
   piece.spread((e.clientX - box.left) / box.width * 400, (e.clientY - box.top) / box.height * 400).then(() => { if (flowing === piece) flowing = null; });
   save.village[id] = S.drops;
   store();
+  Isle.rest();
   Sound.say(...(LINES[`${id}-${color}`] ? [`${id}-${color}`] : nameSay(color)));
 });
 
@@ -393,7 +394,7 @@ function setTray(jars) {
     return b;
   });
   const wash = el('button', { className: 'wash' }, pic('bucket'), el('small', { textContent: '洗乾淨' }));
-  wash.addEventListener('click', () => { if (S.phase !== 'mix' && S.phase !== 'free') return; touchIdle(); emptyPot(); hideBrush(); });
+  wash.addEventListener('click', () => { if (S.phase !== 'mix' && S.phase !== 'free') return; touchIdle(); emptyPot(); hideBrush(); if (S.phase === 'free') Isle.rest(); });
   $('tray').classList.remove('away');
   $('tray').replaceChildren(...buttons, wash);
 }
